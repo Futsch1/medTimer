@@ -26,6 +26,7 @@ material = "1.14.0"
 color-picker = "3.1.0"
 simply-pdf = "2.1.1"
 gson = "2.15.0"
+kotlinx-serialization = "1.13.0"
 appintro = "6.3.1"
 calendar = "2.10.1"
 icondialog = "3.3.0"
@@ -86,6 +87,7 @@ material = { module = "com.google.android.material:material", version.ref = "mat
 color-picker = { module = "com.github.martin-stone:hsv-alpha-color-picker-android", version.ref = "color-picker" }
 simply-pdf = { module = "com.github.wwdablu:SimplyPDF", version.ref = "simply-pdf" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 appintro = { module = "com.github.AppIntro:AppIntro", version.ref = "appintro" }
 calendar = { module = "com.kizitonwose.calendar:view", version.ref = "calendar" }
 icondialog = { module = "com.maltaisn:icondialog", version.ref = "icondialog" }
