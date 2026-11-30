@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="help">Hjælp</string>
     <string name="help_english_only">Hjælpen er i øjeblikket kun tilgængelig på engelsk.</string>
@@ -14,7 +14,7 @@
     <string name="expiration_date">Udløbsdato</string>
     <string name="expiration_date_reminder_help">Minder, når medicinens udløbsdato er nået, eller en konfigurerbar tid før den dato.</string>
     <string name="inactive">Inaktiv</string>
-    <string name="interval_time">Interval %s</string>
+    <string name="interval_time">Interval %er</string>
     <string name="linked_reminder">Linket påmindelse</string>
     <string name="linked_reminder_help">En forbundet påmindelse er en opfølgende påmindelse, der er planlagt til et bestemt tidspunkt efter en primær påmindelse. Dette er nyttigt for medicin, der skal tages i rækkefølge med et bestemt interval imellem.</string>
     <string name="linked_reminder_summary">Efter påmindelse ved %1$s</string>
@@ -164,12 +164,12 @@
     <string name="edit_event">Rediger hændelse</string>
     <string name="intro_welcome">Velkommen til MedTimer!</string>
     <string name="intro_welcome_description">MedTimer er en gratis open source-app til medicinpåmindelser med fokus på privatliv.\n\nDen kræver tilladelse til at vise notifikationer for medicinpåmindelser.</string>
-<string name="intro_setup">Konfigurer din første påmindelse</string>
-<string name="intro_setup_description">Tilføj først en medicin, og tilføj derefter en påmindelse for den. MedTimer gemmer disse oplysninger på din enhed og sender ikke dine medicinoplysninger nogen steder hen.\n\nLæs „Kom godt i gang“ for at se alle trin i opsætningen.</string>
-<string name="intro_getting_started_link">Kom godt i gang</string>
-<string name="intro_overview_orientation_description">Oversigten viser påmindelser for den valgte dag. Vælg en dag i ugerækken. Statusikonet ved siden af hver påmindelse viser, om den afventer, er påmindet, taget, sprunget over eller udsat, indtil du er hjemme. Du kan trykke på ikonet for at ændre påmindelsens status.</string>
-<string name="intro_notifications">Tilladelse til notifikationer</string>
-<string name="intro_notifications_description">MedTimer skal have tilladelse til notifikationer for at advare dig, når det er tid til en påmindelse. Du kan springe introduktionen over og vælge, om du vil tillade notifikationer; du kan ændre dette senere i Android-indstillingerne.</string>
+    <string name="intro_setup">Konfigurer din første påmindelse</string>
+    <string name="intro_setup_description">Tilføj først en medicin, og tilføj derefter en påmindelse for den. MedTimer gemmer disse oplysninger på din enhed og sender ikke dine medicinoplysninger nogen steder hen.\n\nLæs „Kom godt i gang“ for at se alle trin i opsætningen.</string>
+    <string name="intro_getting_started_link">Kom godt i gang</string>
+    <string name="intro_overview_orientation_description">Oversigten viser påmindelser for den valgte dag. Vælg en dag i ugerækken. Statusikonet ved siden af hver påmindelse viser, om den afventer, er påmindet, taget, sprunget over eller udsat, indtil du er hjemme. Du kan trykke på ikonet for at ændre påmindelsens status.</string>
+    <string name="intro_notifications">Tilladelse til notifikationer</string>
+    <string name="intro_notifications_description">MedTimer skal have tilladelse til notifikationer for at advare dig, når det er tid til en påmindelse. Du kan springe introduktionen over og vælge, om du vil tillade notifikationer; du kan ændre dette senere i Android-indstillingerne.</string>
     <string name="show_intro">Vis app-intro</string>
     <string name="are_you_sure_delete_reminder_event">Er du sikker på, at du vil slette påmindelseshændelsen?</string>
     <string name="notification_importance">Notifikationsprioritet</string>
@@ -225,7 +225,7 @@
     <string name="amount">Mængde</string>
     <string name="remaining_stock">Resterende lager</string>
     <string name="reminder_threshold">Påmindelsesgrænse</string>
-    <string name="refill_size">Genopfyldningsmængde</string>
+    <string name="refill_size">Genopfyldningsantal</string>
     <string name="refill_now">Genopfyld nu</string>
     <string name="variable_amount">Angiv dosis, når taget</string>
     <string name="tags">Tags</string>
