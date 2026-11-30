@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.mockito.ArgumentMatchers.anyInt
 import org.mockito.ArgumentMatchers.anyList
+import org.mockito.ArgumentMatchers.anyLong
 import org.mockito.Mockito.`when`
 import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
@@ -64,11 +65,15 @@ class RepositoryFakes {
         `when`(runBlocking { reminderEventRepositoryMock.fetch(anyInt()) }).thenAnswer {
             reminderEvents.firstOrNull { r -> r.reminderEventId == it.arguments[0] }?.toModel()
         }
+        `when`(runBlocking { reminderEventRepositoryMock.fetch(anyInt(), anyLong()) }).thenAnswer {
+            val reminderId = it.arguments[0] as Int
+            val remindedTimestamp = it.arguments[1] as Long
+            reminderEvents.firstOrNull { e -> e.reminderId == reminderId && e.remindedTimestamp == remindedTimestamp }?.toModel()
+        }
         `when`(runBlocking { reminderEventRepositoryMock.create(any()) }).thenAnswer {
-            val reminderEvent = (it.arguments[0] as ReminderEvent).toEntity()
-            reminderEvent.reminderEventId = reminderEvents.size + 1
-            reminderEvents.add(reminderEvent)
-            reminderEvents.size.toLong()
+            val reminderEvent = (it.arguments[0] as ReminderEvent).copy(reminderEventId = reminderEvents.size + 1)
+            reminderEvents.add(reminderEvent.toEntity())
+            reminderEvent
         }
         `when`(runBlocking { reminderEventRepositoryMock.update(any()) }).thenAnswer {
             val domainEvent = it.arguments[0] as ReminderEvent
@@ -153,7 +158,7 @@ class TestReminderContext {
     val persistentDataDataSourceMock: PersistentDataDataSource = mock()
 
     var notificationId: Int = 1
-    val localDate: LocalDate = LocalDate.ofEpochDay(0)
+    var localDate: LocalDate = LocalDate.ofEpochDay(0)
     var instant: Instant = Instant.ofEpochSecond(0)
     var userPreferences = UserPreferences.default()
     var persistentData = PersistentData.default()
