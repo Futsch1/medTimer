@@ -459,6 +459,19 @@ class ReminderTest : MedTimerTestBase() {
 
     @Test
     @AllowFlaky(attempts = 3)
+    fun eventDialogsSurviveActivityRecreation() {
+        seed.medicine(TEST_MED) { reminder("1", laterToday()) }
+
+        navigation.toOverview()
+        eventEditor.forEvent(0) {
+            assertMedicineDetails(TEST_MED)
+            recreateActivity()
+            assertMedicineDetails(TEST_MED)
+        }
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
     fun reschedulePickerSurvivesActivityRecreation() {
         seed.medicine(TEST_MED) { reminder("1", laterToday()) }
 

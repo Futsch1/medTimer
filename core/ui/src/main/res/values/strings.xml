@@ -391,4 +391,9 @@
     <string name="inconclusive_dose_units_warning">Dose units are inconclusive: %1$s. Stock tracking and level estimates may be inaccurate.</string>
     <string name="pk_no_unit">no unit</string>
     <string name="custom_range">Custom</string>
+    <string name="out_of_stock">Out of stock</string>
+    <string name="expired">Expired</string>
+    <string name="reminder">Reminder</string>
+    <string name="cycle_reminder_summary">Cyclic reminder %1$d/%2$d</string>
+    <string name="cycle_start_date_summary">First cycle start: %1$s</string>
 </resources>

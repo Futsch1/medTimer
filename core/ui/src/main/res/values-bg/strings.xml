@@ -385,4 +385,9 @@
     <string name="manual_dose_logged">Дозата е записана</string>
     <string name="manual_dose_log_failed">Дозата не можа да бъде записана</string>
     <string name="medicine_name_required">Въведете име на лекарство</string>
+    <string name="out_of_stock">Изчерпан запас</string>
+    <string name="expired">Изтекъл срок</string>
+    <string name="reminder">Напомняне</string>
+    <string name="cycle_reminder_summary">Циклични напомняния %1$d/%2$d</string>
+    <string name="cycle_start_date_summary">Начало на първия цикъл: %1$s</string>
 </resources>

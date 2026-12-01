@@ -385,4 +385,9 @@
     <string name="manual_dose_logged">Annos kirjattu</string>
     <string name="manual_dose_log_failed">Annoksen kirjaaminen epäonnistui</string>
     <string name="medicine_name_required">Anna lääkkeen nimi</string>
+    <string name="out_of_stock">Loppunut</string>
+    <string name="expired">Vanhentunut</string>
+    <string name="reminder">Muistutus</string>
+    <string name="cycle_reminder_summary">Kiertävät muistutukset %1$d/%2$d</string>
+    <string name="cycle_start_date_summary">Ensimmäisen kierroksen alku: %1$s</string>
 </resources>

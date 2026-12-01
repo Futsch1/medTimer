@@ -92,4 +92,10 @@
 <string name="intro_getting_started_link">Kom i gang</string>
 <string name="intro_overview_orientation_description">Oversikten viser påminnelser for den valgte dagen. Velg en dag fra ukerekken. Statusikonet ved siden av hver påminnelse viser om den venter, det er varslet om den, den er tatt, hoppet over eller utsatt til du er hjemme. Du kan trykke på ikonet for å endre påminnelsens status.</string>
 <string name="intro_notifications">Varslingstillatelse</string>
-<string name="intro_notifications_description">MedTimer trenger tillatelse til å sende varsler for å varsle deg når en påminnelse forfaller. Du kan hoppe over introduksjonen og velge om du vil tillate varsler. Dette kan endres senere i Android-innstillingene.</string></resources>
+<string name="intro_notifications_description">MedTimer trenger tillatelse til å sende varsler for å varsle deg når en påminnelse forfaller. Du kan hoppe over introduksjonen og velge om du vil tillate varsler. Dette kan endres senere i Android-innstillingene.</string>
+    <string name="out_of_stock">Beholdning tom</string>
+    <string name="expired">Utløpt</string>
+    <string name="reminder">Påminnelse</string>
+    <string name="cycle_reminder_summary">Syklisk påminnelse %1$d/%2$d</string>
+    <string name="cycle_start_date_summary">Første syklusstart: %1$s</string>
+</resources>

@@ -385,4 +385,9 @@
     <string name="manual_dose_logged">Doz kaydedildi</string>
     <string name="manual_dose_log_failed">Doz kaydedilemedi</string>
     <string name="medicine_name_required">İlaç adı girin</string>
+    <string name="out_of_stock">Stok tükendi</string>
+    <string name="expired">Süresi doldu</string>
+    <string name="reminder">Hatırlatıcı</string>
+    <string name="cycle_reminder_summary">Döngüsel hatırlatıcılar %1$d/%2$d</string>
+    <string name="cycle_start_date_summary">İlk döngü başlangıcı: %1$s</string>
 </resources>

@@ -385,4 +385,9 @@
     <string name="manual_dose_logged">Einnahme eingetragen</string>
     <string name="manual_dose_log_failed">Einnahme konnte nicht eingetragen werden</string>
     <string name="medicine_name_required">Medikamentennamen eingeben</string>
+    <string name="out_of_stock">Vorrat aufgebraucht</string>
+    <string name="expired">Abgelaufen</string>
+    <string name="reminder">Erinnerung</string>
+    <string name="cycle_reminder_summary">Zyklische Erinnerung %1$d/%2$d</string>
+    <string name="cycle_start_date_summary">Beginn des ersten Zyklus: %1$s</string>
 </resources>

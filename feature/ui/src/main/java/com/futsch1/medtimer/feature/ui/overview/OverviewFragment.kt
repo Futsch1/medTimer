@@ -90,11 +90,12 @@ class OverviewFragment : Fragment() {
         setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         setContent {
             val showManualDoseDialog = rememberSaveable { mutableStateOf(false) }
+            val eventDialog = rememberEventDialogState()
 
             MedTimerTheme {
                 OverviewScreen(
                     viewModel = overviewViewModel,
-                    onEventClick = ::onEventClick,
+                    onEventClick = { event -> onEventClick(event) { eventDialog.value = it } },
                     onAction = ::onAction,
                     onLogManualDose = {
                         showManualDoseDialog.value = true
@@ -117,6 +118,11 @@ class OverviewFragment : Fragment() {
                         onDismissDialog = { showManualDoseDialog.value = false },
                     )
                 }
+
+                EventDialogHost(
+                    dialog = eventDialog.value,
+                    onClose = { eventDialog.value = null },
+                )
 
                 RescheduleDialog()
             }
@@ -154,7 +160,7 @@ class OverviewFragment : Fragment() {
         appOptionsActions.onDestroy()
     }
 
-    private fun onEventClick(event: OverviewEvent) {
+    private fun onEventClick(event: OverviewEvent, openDialog: (EventDialog) -> Unit) {
         val editable = event is PastReminderEvent &&
                 event.state != OverviewState.RAISED &&
                 event.state != OverviewState.PENDING &&
@@ -164,8 +170,7 @@ class OverviewFragment : Fragment() {
                 .newInstance(event.reminderEvent.reminderEventId)
                 .show(parentFragmentManager, "EditEventDialog")
         } else {
-            ShowMedicineSheetDialogFragment.newInstance(event.reminderId)
-                .show(parentFragmentManager, "ShowMedicineDialog")
+            openDialog(EventDialog.MedicineDetails(event.reminderId))
         }
     }
 

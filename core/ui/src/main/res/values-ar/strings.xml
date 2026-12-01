@@ -409,4 +409,9 @@
     <string name="manual_dose_logged">تم تسجيل الجرعة</string>
     <string name="manual_dose_log_failed">تعذّر تسجيل الجرعة</string>
     <string name="medicine_name_required">أدخل اسم الدواء</string>
+    <string name="out_of_stock">نفد المخزون</string>
+    <string name="expired">منتهي الصلاحية</string>
+    <string name="reminder">تذكير</string>
+    <string name="cycle_reminder_summary">تذكيرات دورية %1$d/%2$d</string>
+    <string name="cycle_start_date_summary">بداية الدورة الأولى: %1$s</string>
 </resources>

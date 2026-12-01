@@ -9,6 +9,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.util.Locale
 
@@ -34,6 +36,24 @@ fun rememberFormattedTime(
             else -> SystemDateTimeFormat.time(context, instant)
         }
     }
+}
+
+/** A time of day in the system's 12/24-hour clock. */
+@Composable
+fun rememberFormattedTime(time: LocalTime): String {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    return remember(time, configuration) {
+        SystemDateTimeFormat.time(context, time.atDate(LocalDate.now()).atZone(ZoneId.systemDefault()).toInstant())
+    }
+}
+
+/** The system's short date followed by its 12/24-hour time. */
+@Composable
+fun rememberFormattedDateTime(instant: Instant): String {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    return remember(instant, configuration) { SystemDateTimeFormat.dateTime(context, instant) }
 }
 
 /** A locale-aware short measure ("2 h 30 min"); the hour part is dropped when zero. */

@@ -385,4 +385,9 @@
     <string name="manual_dose_logged">Η δόση καταχωρίστηκε</string>
     <string name="manual_dose_log_failed">Δεν ήταν δυνατή η καταχώριση της δόσης</string>
     <string name="medicine_name_required">Εισαγάγετε όνομα φαρμάκου</string>
+    <string name="out_of_stock">Εξαντλήθηκε το απόθεμα</string>
+    <string name="expired">Έληξε</string>
+    <string name="reminder">Υπενθύμιση</string>
+    <string name="cycle_reminder_summary">Κυκλικές υπενθυμίσεις %1$d/%2$d</string>
+    <string name="cycle_start_date_summary">Έναρξη πρώτου κύκλου: %1$s</string>
 </resources>

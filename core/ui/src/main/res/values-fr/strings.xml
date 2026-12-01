@@ -391,4 +391,9 @@
     <string name="manual_dose_logged">Dose enregistrée</string>
     <string name="manual_dose_log_failed">Impossible d’enregistrer la dose</string>
     <string name="medicine_name_required">Saisissez le nom d’un médicament</string>
+    <string name="out_of_stock">Rupture de stock</string>
+    <string name="expired">Expiré</string>
+    <string name="reminder">Rappel</string>
+    <string name="cycle_reminder_summary">Rappel cyclique %1$d/%2$d</string>
+    <string name="cycle_start_date_summary">Début du premier cycle: %1$s</string>
 </resources>
