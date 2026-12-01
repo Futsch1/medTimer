@@ -11,7 +11,9 @@ room {
 
 android {
     namespace = "com.futsch1.medtimer.core.database"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         minSdk = 28
@@ -59,7 +61,7 @@ dependencies {
     implementation(project(":core:common"))
     api(project(":core:domain"))
     implementation(libs.androidx.room.runtime)
-    implementation(libs.gson)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.hilt.android)
     ksp(libs.androidx.room.compiler)
     ksp(libs.hilt.compiler)

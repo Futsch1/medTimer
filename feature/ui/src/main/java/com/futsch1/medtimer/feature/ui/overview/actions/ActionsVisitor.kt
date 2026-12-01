@@ -4,10 +4,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
-import com.futsch1.medtimer.core.common.helpers.TimeHelper
-import com.futsch1.medtimer.core.common.helpers.TimePickerDialogFactory
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
@@ -23,18 +20,14 @@ import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneId
 import javax.inject.Inject
 
 class ActionsVisitor @Inject constructor(
     private val reminderEventRepository: ReminderEventRepository,
     private val medicineRepository: MedicineRepository,
     private val reminderRepository: ReminderRepository,
-    private val timePickerDialogFactory: TimePickerDialogFactory,
     private val fragmentActivity: FragmentActivity,
     private val reminderEventCreator: ReminderEventCreator,
-    private val preferencesDataSource: PreferencesDataSource,
     private val commandBus: ReminderCommandBus,
     private val takenTimePicker: TakenTimePicker,
     private val timeAccess: TimeAccess,
@@ -48,6 +41,9 @@ class ActionsVisitor @Inject constructor(
     }
 
     private val visitedEvents: MutableList<VisitedEvent> = mutableListOf()
+
+    /** Receives the events to reschedule; the time is picked by the UI. */
+    var onRescheduleRequested: (RescheduleRequest) -> Unit = {}
 
     fun startVisit(button: Button): AutoCloseable {
         visitedEvents.clear()
@@ -68,7 +64,7 @@ class ActionsVisitor @Inject constructor(
 
     private suspend fun complete(button: Button) {
         if (button == Button.RESCHEDULE) {
-            rescheduleReminders()
+            requestReschedule()
         } else if (button == Button.TAKEN_AT) {
             pickTakenTime()
         } else {
@@ -108,42 +104,16 @@ class ActionsVisitor @Inject constructor(
         }
     }
 
-    private fun rescheduleReminders() {
+    private fun requestReschedule() {
         if (visitedEvents.isEmpty()) {
             return
         }
-        val scheduledReminders = visitedEvents.filterIsInstance<VisitedEvent.Scheduled>().map { it.scheduledReminder }
-        val pastReminderEvents = visitedEvents.filterIsInstance<VisitedEvent.Past>().map { it.pastReminderEvent }
-
-        val remindedInstant = Instant.ofEpochSecond(
-            pastReminderEvents.firstOrNull()?.timestamp
-                ?: scheduledReminders.first().timestamp.epochSecond
+        onRescheduleRequested(
+            RescheduleRequest(
+                visitedEvents.filterIsInstance<VisitedEvent.Scheduled>().map { it.scheduledReminder },
+                visitedEvents.filterIsInstance<VisitedEvent.Past>().map { it.pastReminderEvent }
+            )
         )
-
-        val localDateTime = LocalDateTime.ofInstant(remindedInstant, ZoneId.systemDefault())
-        timePickerDialogFactory
-            .create(localDateTime.toLocalTime()) { minutes ->
-                val newReminderTime = TimeHelper.changeTimeMinutes(remindedInstant, minutes)
-
-                fragmentActivity.lifecycleScope.launch {
-                    val pendingReminderEvents = scheduledReminders.map { scheduledReminder ->
-                        reminderEventCreator.resolvePending(scheduledReminder, newReminderTime.epochSecond)
-                    } + pastReminderEvents.map { pastReminderEvent ->
-                        pastReminderEvent.reminderEvent.copy(remindedTimestamp = newReminderTime)
-                    }
-                    val newReminderEvents = reminderEventRepository.upsertMany(pendingReminderEvents)
-
-                    applicationScope.launch { commandBus.scheduleNextNotification() }
-
-                    if (preferencesDataSource.preferences.value.combineNotifications) {
-                        requestShowReminders(newReminderEvents, newReminderTime)
-                    } else {
-                        newReminderEvents.forEach {
-                            requestShowReminders(listOf(it), newReminderTime)
-                        }
-                    }
-                }
-            }.show(fragmentActivity.supportFragmentManager, TimePickerDialogFactory.DIALOG_TAG)
     }
 
     /**
@@ -205,17 +175,6 @@ class ActionsVisitor @Inject constructor(
 
     private suspend fun createReminderEvent(scheduledReminder: ScheduledReminder): ReminderEvent =
         reminderEventCreator.getOrCreateReminderEvent(scheduledReminder, scheduledReminder.timestamp.epochSecond)
-
-    private fun requestShowReminders(reminderEvents: List<ReminderEvent>, remindInstant: Instant) {
-        val reminderIds = reminderEvents.map { it.reminderId }
-        val reminderEventIds = reminderEvents.map { it.reminderEventId }
-        val reminderNotificationData = ReminderNotificationData.fromArrays(
-            reminderIds,
-            reminderEventIds,
-            remindInstant
-        )
-        applicationScope.launch { commandBus.showReminderNotification(reminderNotificationData) }
-    }
 
     private fun processTakenOrSkipped(reminderEvent: ReminderEvent, taken: Boolean) {
         val status = if (taken) ReminderEvent.ReminderStatus.TAKEN else ReminderEvent.ReminderStatus.SKIPPED
