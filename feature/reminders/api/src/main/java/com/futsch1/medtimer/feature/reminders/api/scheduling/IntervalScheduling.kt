@@ -1,8 +1,8 @@
 package com.futsch1.medtimer.feature.reminders.api.scheduling
 
+import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
-import com.futsch1.medtimer.core.common.time.TimeAccess
 import java.time.Instant
 import java.time.LocalDate
 import kotlin.math.ceil
@@ -30,9 +30,11 @@ open class IntervalScheduling(
     private fun getNextIntervalTimeFromReminderEvent(lastReminderEvent: ReminderEvent): Instant? {
         val instant =
             if (reminder.intervalStartsFromProcessed) {
-                if (lastReminderEvent.processedTimestamp != Instant.EPOCH)
-                    lastReminderEvent.processedTimestamp
-                else null
+                val processedTimestamp = lastReminderEvent.processedTimestamp
+                if (processedTimestamp != Instant.EPOCH) {
+                    // Edited timestamps can be out of order; don't schedule before this event.
+                    maxOf(processedTimestamp, lastReminderEvent.remindedTimestamp)
+                } else null
             } else {
                 lastReminderEvent.remindedTimestamp
             }
@@ -63,7 +65,8 @@ open class IntervalScheduling(
             if (reminder.periodStart != LocalDate.EPOCH && instantDay < reminder.periodStart) {
                 val instantTimeOfDay = instant.atZone(timeAccess.systemZone()).toLocalTime()
                 val periodStartLocalDateTime = reminder.periodStart.atTime(instantTimeOfDay)
-                adjustedInstant = periodStartLocalDateTime.toInstant(timeAccess.systemZone().rules.getOffset(periodStartLocalDateTime))
+                adjustedInstant =
+                    periodStartLocalDateTime.toInstant(timeAccess.systemZone().rules.getOffset(periodStartLocalDateTime))
             }
 
             if (reminder.periodEnd != LocalDate.EPOCH && instantDay > reminder.periodEnd) {
