@@ -14,9 +14,5 @@ enum class Button(@DrawableRes val iconRes: Int, @StringRes val labelRes: Int) {
     SKIPPED(R.drawable.x_circle, R.string.skipped),
     RERAISE(R.drawable.bell, R.string.re_raise_event),
     RESCHEDULE(R.drawable.bell, R.string.reschedule_reminder),
-    DELETE(R.drawable.trash, R.string.delete);
-
-    /** The action that a long press on this one runs instead, when the menu also offers it. */
-    val longPressAlternative: Button?
-        get() = if (this == TAKEN) TAKEN_AT else null
+    DELETE(R.drawable.trash, R.string.delete),
 }

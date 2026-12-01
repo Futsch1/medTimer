@@ -22,10 +22,11 @@ internal fun showMaterialTimePicker(
     val onPositiveButtonClick: (Int) -> Unit = { minutes ->
         onTimeSelected(LocalTime.of(minutes / 60, minutes % 60))
     }
+    val title = titleText?.let(context::getString)
     val picker = if (force24Hour) {
-        factory.create(time, titleText, TimeFormat.CLOCK_24H, onPositiveButtonClick = onPositiveButtonClick)
+        factory.create(time, title, TimeFormat.CLOCK_24H, onPositiveButtonClick = onPositiveButtonClick)
     } else {
-        factory.create(time, titleText, onPositiveButtonClick = onPositiveButtonClick)
+        factory.create(time, title, onPositiveButtonClick = onPositiveButtonClick)
     }
     val activity = context.findFragmentActivity()
     picker.show(activity.supportFragmentManager, TimePickerDialogFactory.DIALOG_TAG)

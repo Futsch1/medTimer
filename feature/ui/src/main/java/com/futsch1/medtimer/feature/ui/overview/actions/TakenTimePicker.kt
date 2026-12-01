@@ -41,7 +41,7 @@ class TakenTimePicker @Inject constructor(
         }
         timePickerDialogFactory.create(
             initialTime,
-            title = title,
+            titleText = title,
             negativeButtonText = R.string.change_date,
             onNegativeButtonClick = { minutes -> pickDate(date, minutes, onPicked) }
         ) { minutes ->

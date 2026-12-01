@@ -19,31 +19,25 @@ class TimePickerDialogFactory @Inject constructor(private val localeContextAcces
             if (DateFormat.is24HourFormat(localeContextAccessor.getLocaleAwareContext())) TimeFormat.CLOCK_24H else TimeFormat.CLOCK_12H
 
     /**
-     * A null [timeFormat] follows the system 12- or 24-hour setting. [title] takes precedence over [titleText]. With
-     * [negativeButtonText] set, the Cancel button becomes that action and hands the picked minutes to [onNegativeButtonClick];
-     * back and outside tap still cancel without a callback.
+     * With [negativeButtonText] set, the Cancel button becomes that action and hands the picked minutes to
+     * [onNegativeButtonClick]; back and outside tap still cancel without a callback.
      */
     fun create(
         hourOfDay: Int,
         minute: Int,
-        @StringRes titleText: Int? = null,
-        timeFormat: Int? = null,
-        title: CharSequence? = null,
+        titleText: CharSequence? = null,
+        timeFormat: Int = autoTimeFormat,
         @StringRes negativeButtonText: Int? = null,
         onNegativeButtonClick: ((minutes: Int) -> Unit)? = null,
         onPositiveButtonClick: (minutes: Int) -> Unit
     ): MaterialTimePicker {
         val timePickerDialog = MaterialTimePicker.Builder()
-            .setTimeFormat(timeFormat ?: autoTimeFormat)
+            .setTimeFormat(timeFormat)
             .setHour(hourOfDay)
             .setMinute(minute)
             .setInputMode(MaterialTimePicker.INPUT_MODE_CLOCK)
             .apply {
-                if (title != null) {
-                    setTitleText(title)
-                } else if (titleText != null) {
-                    setTitleText(titleText)
-                }
+                if (titleText != null) setTitleText(titleText)
                 if (negativeButtonText != null) setNegativeButtonText(negativeButtonText)
             }.build()
 
@@ -57,13 +51,12 @@ class TimePickerDialogFactory @Inject constructor(private val localeContextAcces
 
     fun create(
         localTime: LocalTime,
-        @StringRes titleText: Int? = null,
-        timeFormat: Int? = null,
-        title: CharSequence? = null,
+        titleText: CharSequence? = null,
+        timeFormat: Int = autoTimeFormat,
         @StringRes negativeButtonText: Int? = null,
         onNegativeButtonClick: ((minutes: Int) -> Unit)? = null,
         onPositiveButtonClick: (minutes: Int) -> Unit
     ): MaterialTimePicker {
-        return create(localTime.hour, localTime.minute, titleText, timeFormat, title, negativeButtonText, onNegativeButtonClick, onPositiveButtonClick)
+        return create(localTime.hour, localTime.minute, titleText, timeFormat, negativeButtonText, onNegativeButtonClick, onPositiveButtonClick)
     }
 }

@@ -2,6 +2,7 @@ package com.futsch1.medtimer.feature.ui.overview.actions
 
 import androidx.fragment.app.FragmentActivity
 import com.futsch1.medtimer.core.common.helpers.DatePickerDialogFactory
+import com.futsch1.medtimer.core.common.helpers.LocaleContextAccessor
 import com.futsch1.medtimer.core.common.helpers.TimePickerDialogFactory
 import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
@@ -33,9 +34,12 @@ import org.junit.runner.RunWith
 import org.mockito.kotlin.any
 import org.mockito.kotlin.anyOrNull
 import org.mockito.kotlin.argumentCaptor
+import org.mockito.kotlin.doAnswer
+import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
+import org.mockito.kotlin.spy
 import org.mockito.kotlin.stub
 import org.mockito.kotlin.verifyBlocking
 import org.mockito.kotlin.whenever
@@ -78,7 +82,8 @@ class ActionsVisitorTakenAtTest {
     private val persistentDataDataSource: PersistentDataDataSource = mock()
     private val timeAccess: TimeAccess = mock()
     private val commandBus: ReminderCommandBus = mock()
-    private val timePickerDialogFactory: TimePickerDialogFactory = mock()
+    // A spy on a real factory, because the default of its timeFormat parameter reads the locale context.
+    private lateinit var timePickerDialogFactory: TimePickerDialogFactory
     private val datePickerDialogFactory: DatePickerDialogFactory = mock()
     private val timeFormatter: TimeFormatter = mock()
     private val variableAmountHandler: VariableAmountHandler = mock()
@@ -98,6 +103,8 @@ class ActionsVisitorTakenAtTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         activity = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
+        val localeContextAccessor: LocaleContextAccessor = mock { on { getLocaleAwareContext() } doReturn activity }
+        timePickerDialogFactory = spy(TimePickerDialogFactory(localeContextAccessor))
         whenever(persistentDataDataSource.getPendingLocationSnoozes()).thenReturn(emptyList())
         whenever(timeAccess.now()).thenReturn(now)
         whenever(timeAccess.systemZone()).thenReturn(zone)
@@ -470,11 +477,10 @@ class ActionsVisitorTakenAtTest {
     private fun at(date: LocalDate, hour: Int, minute: Int): Instant = date.atTime(hour, minute).atZone(zone).toInstant()
 
     private fun stubPickers() {
-        whenever(timePickerDialogFactory.create(any<LocalTime>(), anyOrNull(), anyOrNull(), anyOrNull(), anyOrNull(), anyOrNull(), any()))
-            .thenAnswer {
-                timeDialogs.add(TimeDialog(it.getArgument(0), it.getArgument(3), it.getArgument(4), it.getArgument(5), it.getArgument(6)))
-                mock<MaterialTimePicker>()
-            }
+        doAnswer {
+            timeDialogs.add(TimeDialog(it.getArgument(0), it.getArgument(1), it.getArgument(3), it.getArgument(4), it.getArgument(5)))
+            mock<MaterialTimePicker>()
+        }.whenever(timePickerDialogFactory).create(any<LocalTime>(), anyOrNull(), any(), anyOrNull(), anyOrNull(), any())
         whenever(datePickerDialogFactory.create(anyOrNull(), anyOrNull(), anyOrNull(), any()))
             .thenAnswer {
                 dateDialogs.add(DateDialog(it.getArgument(0), it.getArgument(1), it.getArgument(2), it.getArgument(3)))
