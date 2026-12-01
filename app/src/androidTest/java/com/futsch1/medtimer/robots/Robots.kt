@@ -19,7 +19,7 @@ class Robots(rule: ComposeTestRule) {
     val menus = MenuRobot(ui)
 
     val overview = OverviewRobot(ui)
-    val medicines = MedicinesRobot(ui, navigation, dialogs)
+    val medicines = MedicinesRobot(ui, navigation)
     val statistics = StatisticsRobot(ui)
     val settings = SettingsRobot(menus, preferences)
     val notifications = NotificationShadeRobot()

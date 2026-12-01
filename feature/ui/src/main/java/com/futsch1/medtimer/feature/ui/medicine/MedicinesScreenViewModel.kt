@@ -23,16 +23,17 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.withContext
 
 
 @HiltViewModel(assistedFactory = MedicinesScreenViewModel.Factory::class)
 class MedicinesScreenViewModel @AssistedInject constructor(
-    medicineRepository: MedicineRepository,
+    private val medicineRepository: MedicineRepository,
     @Assisted val tagFilterViewModel: TagFilterViewModel,
     private val medicineIcons: MedicineIcons,
     private val medicineStringFormatter: MedicineStringFormatter,
     private val simulatedRemindersRepository: SimulatedReminders,
-    @Dispatcher(MedTimerDispatchers.IO) ioDispatcher: CoroutineDispatcher,
+    @Dispatcher(MedTimerDispatchers.IO) private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -83,5 +84,12 @@ class MedicinesScreenViewModel @AssistedInject constructor(
             state.medicines = medicines.toImmutableList()
             state.isLoaded = true
         }.launchIn(viewModelScope)
+    }
+
+    /** Creates a medicine with [name] at the highest sort order and returns the medicine id. */
+    suspend fun addMedicine(name: String): Int = withContext(ioDispatcher) {
+        val medicine = Medicine.default()
+            .copy(name = name, sortOrder = medicineRepository.getHighestSortOrder())
+        medicineRepository.create(medicine)
     }
 }
