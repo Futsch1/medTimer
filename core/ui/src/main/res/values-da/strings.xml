@@ -14,7 +14,7 @@
     <string name="expiration_date">Udløbsdato</string>
     <string name="expiration_date_reminder_help">Minder, når medicinens udløbsdato er nået, eller en konfigurerbar tid før den dato.</string>
     <string name="inactive">Inaktiv</string>
-    <string name="interval_time">Interval %er</string>
+    <string name="interval_time">Interval %s</string>
     <string name="linked_reminder">Linket påmindelse</string>
     <string name="linked_reminder_help">En forbundet påmindelse er en opfølgende påmindelse, der er planlagt til et bestemt tidspunkt efter en primær påmindelse. Dette er nyttigt for medicin, der skal tages i rækkefølge med et bestemt interval imellem.</string>
     <string name="linked_reminder_summary">Efter påmindelse ved %1$s</string>
