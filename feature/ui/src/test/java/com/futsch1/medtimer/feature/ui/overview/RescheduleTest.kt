@@ -15,7 +15,6 @@ import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.actions.ReminderEventCreator
 import com.futsch1.medtimer.feature.ui.overview.actions.RescheduleRequest
 import com.futsch1.medtimer.feature.ui.overview.actions.Rescheduler
-import com.futsch1.medtimer.feature.ui.overview.actions.TakenTimePicker
 import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -95,8 +94,6 @@ class RescheduleTest {
             activity,
             reminderEventCreator,
             commandBus,
-            mock<TakenTimePicker>(),
-            mock<TimeAccess>(),
             mock<VariableAmountHandler>(),
             CoroutineScope(testDispatcher),
         )

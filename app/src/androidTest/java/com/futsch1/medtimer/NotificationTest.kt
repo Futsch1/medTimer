@@ -230,7 +230,7 @@ class NotificationTest : MedTimerTestBase() {
         overview.clickSelectionAction(R.string.taken_at)
 
         val takenTime = earlierToday()
-        pickers.pickTime(takenTime)
+        composePickers.pickTime(takenTime)
         enterVariableAmount(TEST_MED, "10")
 
         overview.assertEventState(0, R.string.taken)
@@ -245,6 +245,27 @@ class NotificationTest : MedTimerTestBase() {
         }
         eventEditor.forEventContaining(TEST_MED_2) {
             assertTakenAt(takenTimeString, takenDateString)
+        }
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun takenAtPickerSurvivesActivityRecreation() {
+        seed.medicine(TEST_MED) { reminder("1", laterToday()) }
+
+        navigation.toOverview()
+        overview.clickEventState(0)
+        overview.clickAction(R.string.taken_at)
+
+        recreateActivity()
+
+        val takenTime = earlierToday()
+        composePickers.pickTime(takenTime)
+
+        overview.assertEventState(0, R.string.taken)
+        val takenInstant = LocalDate.now().atTime(takenTime).atZone(ZoneId.systemDefault()).toInstant()
+        eventEditor.forEventContaining(TEST_MED) {
+            assertTakenAt(timeFormatter().toTimeString(takenInstant), timeFormatter().toDateString(takenInstant))
         }
     }
 

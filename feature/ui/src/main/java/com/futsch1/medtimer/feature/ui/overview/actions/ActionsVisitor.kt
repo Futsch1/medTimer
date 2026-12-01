@@ -4,7 +4,6 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
-import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
@@ -22,6 +21,12 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import javax.inject.Inject
 
+/** One upcoming dose or one dose with an event row, in the order the caller visited them, which is screen order. */
+sealed interface VisitedEvent {
+    data class Scheduled(val scheduledReminder: ScheduledReminder) : VisitedEvent
+    data class Past(val pastReminderEvent: PastReminderEvent) : VisitedEvent
+}
+
 class ActionsVisitor @Inject constructor(
     private val reminderEventRepository: ReminderEventRepository,
     private val medicineRepository: MedicineRepository,
@@ -29,21 +34,16 @@ class ActionsVisitor @Inject constructor(
     private val fragmentActivity: FragmentActivity,
     private val reminderEventCreator: ReminderEventCreator,
     private val commandBus: ReminderCommandBus,
-    private val takenTimePicker: TakenTimePicker,
-    private val timeAccess: TimeAccess,
     private val variableAmountHandler: VariableAmountHandler,
     @param:ApplicationScope private val applicationScope: CoroutineScope
 ) {
-    /** One upcoming dose or one dose with an event row, in the order the caller visited them, which is screen order. */
-    private sealed interface VisitedEvent {
-        data class Scheduled(val scheduledReminder: ScheduledReminder) : VisitedEvent
-        data class Past(val pastReminderEvent: PastReminderEvent) : VisitedEvent
-    }
-
     private val visitedEvents: MutableList<VisitedEvent> = mutableListOf()
 
     /** Receives the events to reschedule; the time is picked by the UI. */
     var onRescheduleRequested: (RescheduleRequest) -> Unit = {}
+
+    /** Receives the events of a Taken at action; the time is picked by the UI, which then calls [takeAt]. */
+    var onTakenTimeRequested: (TakenTimeRequest) -> Unit = {}
 
     fun startVisit(button: Button): AutoCloseable {
         visitedEvents.clear()
@@ -66,7 +66,7 @@ class ActionsVisitor @Inject constructor(
         if (button == Button.RESCHEDULE) {
             requestReschedule()
         } else if (button == Button.TAKEN_AT) {
-            pickTakenTime()
+            requestTakenTime()
         } else {
             for (visitedEvent in visitedEvents) {
                 when (visitedEvent) {
@@ -118,19 +118,20 @@ class ActionsVisitor @Inject constructor(
 
     /**
      * One picker serves every visited event, so a whole group or a whole selection records the
-     * same taken time. The visited events are copied first: a later visit clears the list while
+     * same taken time. The visited events are copied: a later visit clears the list while
      * the picker is still open.
      */
-    private fun pickTakenTime() {
+    private fun requestTakenTime() {
         if (visitedEvents.isEmpty()) {
             return
         }
-        val events = visitedEvents.toList()
+        onTakenTimeRequested(TakenTimeRequest(visitedEvents.toList()))
+    }
 
-        takenTimePicker.pick(timeAccess.now()) { takenTime ->
-            fragmentActivity.lifecycleScope.launch {
-                take(events, takenTime)
-            }
+    /** Takes the doses of [request] at the picked [takenTime]. */
+    fun takeAt(request: TakenTimeRequest, takenTime: Instant) {
+        fragmentActivity.lifecycleScope.launch {
+            take(request.events, takenTime)
         }
     }
 

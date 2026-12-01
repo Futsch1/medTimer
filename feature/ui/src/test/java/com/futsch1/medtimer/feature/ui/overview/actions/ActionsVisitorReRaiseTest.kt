@@ -74,8 +74,6 @@ class ActionsVisitorReRaiseTest {
             activity,
             reminderEventCreator,
             commandBus,
-            mock<TakenTimePicker>(),
-            timeAccess,
             mock<VariableAmountHandler>(),
             CoroutineScope(testDispatcher)
         )

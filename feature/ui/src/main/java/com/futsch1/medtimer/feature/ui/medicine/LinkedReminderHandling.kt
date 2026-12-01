@@ -55,7 +55,7 @@ class LinkedReminderHandling @AssistedInject constructor(
             linkedReminderId = reminder.id
         )
 
-        timePickerDialogFactory.create(0, 0, fragmentActivity.getString(R.string.linked_reminder_delay), TimeFormat.CLOCK_24H) { minutes: Int ->
+        timePickerDialogFactory.create(0, 0, R.string.linked_reminder_delay, TimeFormat.CLOCK_24H) { minutes: Int ->
             coroutineScope.launch {
                 reminderRepository.create(linkedReminder.copy(time = ReminderTime(minutes, isDuration = true)))
                 fragmentActivity.supportFragmentManager.popBackStack()

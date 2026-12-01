@@ -66,7 +66,7 @@ class TimeEditor @AssistedInject constructor(
             startMinutes = DEFAULT_TIME
         }
         timePickerDialogFactory
-            .create(startMinutes / 60, startMinutes % 60, fragmentActivity.getString(durationHintText!!), TimeFormat.CLOCK_24H) { minutes: Int ->
+            .create(startMinutes / 60, startMinutes % 60, durationHintText!!, TimeFormat.CLOCK_24H) { minutes: Int ->
                 val selectedTime = TimeHelper.minutesToDurationString(minutes)
                 timeEdit.setText(selectedTime)
                 timeChangedCallback(minutes)
