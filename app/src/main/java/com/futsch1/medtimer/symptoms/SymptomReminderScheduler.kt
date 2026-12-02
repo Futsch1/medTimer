@@ -12,6 +12,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import com.futsch1.medtimer.MainActivity
 import com.futsch1.medtimer.core.common.ActivityCodes
 import com.futsch1.medtimer.core.common.di.ApplicationScope
@@ -62,9 +63,9 @@ class SymptomReminderScheduler @Inject constructor(
                 planned in target..now && !wasPrompted(symptom, today)
             }
             if (due.isNotEmpty() && postNotification()) {
-                prompts.edit().apply {
+                prompts.edit {
                     due.forEach { putLong(it.id.toString(), today.toEpochDay()) }
-                }.apply()
+                }
             }
         }
         schedule(history, now, zone)
