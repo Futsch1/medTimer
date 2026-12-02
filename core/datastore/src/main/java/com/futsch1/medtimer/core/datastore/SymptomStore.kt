@@ -25,6 +25,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileNotFoundException
+import java.io.IOException
 import java.time.Instant
 import java.time.LocalDate
 import javax.inject.Inject
@@ -59,8 +60,7 @@ class SymptomStore @Inject constructor(
         val updated = if (existing == null) {
             previous.symptoms + symptom.copy(id = (previous.symptoms.maxOfOrNull { it.id } ?: 0L) + 1L)
         } else previous.symptoms.map { if (it.id == symptom.id) symptom else it }
-        write(previous.copy(symptoms = updated))
-        true
+        tryWrite(previous.copy(symptoms = updated))
     }
 
     override suspend fun log(symptomId: Long, day: LocalDate, recordedAt: Instant, value: Int): Boolean = access {
@@ -79,8 +79,7 @@ class SymptomStore @Inject constructor(
             value = value,
         )
         val logs = if (lastForDay == null) history.logs + updatedLog else history.logs.map { if (it.id == lastForDay.id) updatedLog else it }
-        write(history.copy(logs = logs))
-        true
+        tryWrite(history.copy(logs = logs))
     }
 
     override suspend fun restore(history: SymptomHistory) = access {
@@ -98,6 +97,13 @@ class SymptomStore @Inject constructor(
         }
     } catch (_: FileNotFoundException) {
         SymptomHistory()
+    }
+
+    private fun tryWrite(history: SymptomHistory): Boolean = try {
+        write(history)
+        true
+    } catch (_: IOException) {
+        false
     }
 
     private fun write(history: SymptomHistory) {

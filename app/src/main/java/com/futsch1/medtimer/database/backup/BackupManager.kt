@@ -37,6 +37,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.IOException
 import java.time.LocalDate
 
 class BackupManager @AssistedInject constructor(
@@ -254,6 +255,8 @@ class BackupManager @AssistedInject constructor(
             root[SETTINGS_KEY]?.let { JSONSettingsBackup(preferencesDataSource).applyBackup(it.toString()) }
             return true
         } catch (_: JsonSyntaxException) {
+            return false
+        } catch (_: IOException) {
             return false
         }
     }

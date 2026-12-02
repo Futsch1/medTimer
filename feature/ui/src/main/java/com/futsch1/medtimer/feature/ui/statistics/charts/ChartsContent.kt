@@ -149,6 +149,9 @@ private fun HistoryChart(lines: List<ChartLine>, period: ChartPeriod, days: Int,
         ChartPeriod.MONTH -> days.coerceAtLeast(240)
     }
     val zoom = rememberVicoZoomState(zoomEnabled = true, initialZoom = remember(visible) { Zoom.x(visible.toDouble()) })
-    val scroll = rememberVicoScrollState(initialScroll = remember(lastDay) { Scroll.Absolute.x(lastDay.toDouble(), bias = 1f) })
+    val scroll = rememberVicoScrollState(
+        scrollEnabled = true,
+        initialScroll = remember(lastDay) { Scroll.Absolute.x(lastDay.toDouble(), bias = 1f) },
+    )
     CartesianChartHost(chart, model, modifier = modifier, scrollState = scroll, zoomState = zoom)
 }

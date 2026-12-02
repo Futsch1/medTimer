@@ -49,10 +49,11 @@ class StatisticsScreenTest {
         setScreen(tableState())
 
         // Chips are icon-only; their localized labels are exposed as icon content descriptions.
-        composeTestRule.onNodeWithContentDescription("Analysis").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Time from reminder to dose (minutes)").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("Tabular view").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("Calendar").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("Levels").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Symptoms").assertIsDisplayed()
     }
 
     @Test
