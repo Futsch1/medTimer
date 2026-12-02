@@ -38,6 +38,15 @@ Time left divides the remaining stock by the estimated daily use. The lines assu
 that no refills occur. The estimate can differ from the run-out date in a medicine's stock settings, which follows
 the timing of individual scheduled doses.
 
+## Refill or enable a reminder from Stocks
+
+Tap a medicine in **Stocks** to open its actions. Tap **Refill** to add the amount shown in the action. If you have not
+set an amount, choose **Refill amount** to open the medicine's stock settings.
+
+Tap **Create out of stock reminder** to set a threshold and notification frequency. If the medicine already has a
+disabled stock reminder, choose **Enable** to resume it with its saved settings. An active reminder is shown as
+**Active**.
+
 ## Stock reminders
 
 Add an **Out of stock reminder** to a medicine's reminders and set the stock threshold and frequency. The reminder is

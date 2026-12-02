@@ -2,6 +2,7 @@ package com.futsch1.medtimer.feature.ui.stocks
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,21 +22,34 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
+import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.component.MedTimerTopAppBar
 import java.text.NumberFormat
 
 @Composable
-internal fun StocksScreen(forecasts: List<StockForecast>?) {
+internal fun StocksScreen(
+    forecasts: List<StockForecast>?,
+    onRefill: (Int) -> Unit,
+    onConfigureRefill: (Int) -> Unit,
+    onCreateReminder: (Medicine) -> Unit,
+    onEnableReminder: (Int) -> Unit,
+) {
+    var selectedMedicineId by rememberSaveable { mutableStateOf<Int?>(null) }
     Column(Modifier.fillMaxSize()) {
         MedTimerTopAppBar(title = stringResource(R.string.tab_stocks))
         when {
@@ -43,13 +57,37 @@ internal fun StocksScreen(forecasts: List<StockForecast>?) {
                 CircularProgressIndicator()
             }
             forecasts.isEmpty() -> Text(stringResource(R.string.stocks_empty), Modifier.padding(16.dp))
-            else -> StockTable(forecasts)
+            else -> StockTable(forecasts, onMedicineSelected = { selectedMedicineId = it })
         }
+    }
+
+    val medicine = forecasts?.firstOrNull { it.medicine.id == selectedMedicineId }?.medicine
+    if (medicine != null) {
+        StockActionsDialog(
+            medicine = medicine,
+            onRefill = {
+                selectedMedicineId = null
+                onRefill(medicine.id)
+            },
+            onConfigureRefill = {
+                selectedMedicineId = null
+                onConfigureRefill(medicine.id)
+            },
+            onCreateReminder = {
+                selectedMedicineId = null
+                onCreateReminder(medicine)
+            },
+            onEnableReminder = {
+                selectedMedicineId = null
+                onEnableReminder(medicine.id)
+            },
+            onDismiss = { selectedMedicineId = null },
+        )
     }
 }
 
 @Composable
-private fun StockTable(forecasts: List<StockForecast>) {
+private fun StockTable(forecasts: List<StockForecast>, onMedicineSelected: (Int) -> Unit) {
     val dark = isSystemInDarkTheme()
     val colors = forecasts.mapIndexed { index, forecast ->
         forecast.daysRemaining?.takeIf { it > 0 }?.let {
@@ -71,7 +109,7 @@ private fun StockTable(forecasts: List<StockForecast>) {
             HorizontalDivider()
         }
         itemsIndexed(forecasts, key = { _, forecast -> forecast.medicine.id }) { index, forecast ->
-            StockGridRow {
+            StockGridRow(Modifier.clickable(role = Role.Button) { onMedicineSelected(forecast.medicine.id) }) {
                 Row(Modifier.weight(1.3f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     colors[index]?.let { Box(Modifier.size(8.dp).background(it, CircleShape)) }
                     Text(forecast.medicine.name)
