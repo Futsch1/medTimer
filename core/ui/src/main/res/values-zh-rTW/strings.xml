@@ -116,7 +116,7 @@
     <string name="backup_failed">備份失敗</string>
     <string name="export_failed">匯出失敗</string>
     <string name="restore_successful">還原成功</string>
-    <string name="restore_start">這將會取代所有藥品設定及／或提醒事件。\n\n是否繼續？</string>
+    <string name="restore_start">還原會取代備份中包含的資料。是否繼續？</string>
     <string name="log_additional_dose">記錄額外劑量</string>
     <string name="dismiss_notification_action">關閉通知時的動作</string>
     <string name="skip_reminder">略過劑量</string>
@@ -404,4 +404,19 @@
     <string name="tracking_existing_amounts">沒有單位的現有數量會使用所選模式。</string>
     <string name="tracking_incompatible_amounts">部分現有數量使用了不相容的單位。</string>
     <string name="tracking_substance_totals">各成分總量</string>
+    <string name="symptoms">症狀</string>
+    <string name="log_symptom">記錄症狀</string>
+    <string name="add_symptom">新增症狀</string>
+    <string name="symptom_scale">評分量表</string>
+    <string name="symptom_scale_min">最小值</string>
+    <string name="symptom_scale_max">最大值</string>
+    <string name="symptom_value">數值</string>
+    <string name="symptom_on_demand">按需記錄</string>
+    <string name="symptom_daily">每日一次並提醒</string>
+    <string name="symptom_archived">已封存</string>
+    <string name="symptom_archive">封存</string>
+    <string name="symptom_no_definitions">請先在「症狀」分頁新增症狀。</string>
+    <string name="symptom_average">症狀平均評分</string>
+    <string name="timing_minutes">從提醒到服藥的時間（分鐘）</string>
+    <string name="chart_no_data">此圖表尚無資料。</string>
 </resources>

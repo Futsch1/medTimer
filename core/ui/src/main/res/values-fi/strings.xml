@@ -122,7 +122,7 @@
     <string name="backup_failed">Varmuuskopiointi epäonnistui</string>
     <string name="export_failed">Vienti epäonnistui</string>
     <string name="restore_successful">Palautus onnistui</string>
-    <string name="restore_start">Tämä korvaa kaikki lääkeasetukset ja/tai -muistutustapahtumat.\n\nJatka?</string>
+    <string name="restore_start">Palautus korvaa varmuuskopioon sisältyvät tiedot. Jatketaanko?</string>
     <string name="log_additional_dose">Kirjaa lisäannos</string>
     <string name="dismiss_notification_action">Toiminto ilmoitusta hylättäessä</string>
     <string name="skip_reminder">Ohita annos</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">Aiempien yksiköttömien määrien tulkinnassa käytetään valittua tilaa.</string>
     <string name="tracking_incompatible_amounts">Joillakin aiemmilla määrillä on yhteensopimaton yksikkö.</string>
     <string name="tracking_substance_totals">Kokonaismäärät aineittain</string>
+    <string name="symptoms">Oireet</string>
+    <string name="log_symptom">Kirjaa oireita</string>
+    <string name="add_symptom">Lisää oire</string>
+    <string name="symptom_scale">Asteikko</string>
+    <string name="symptom_scale_min">Vähimmäisarvo</string>
+    <string name="symptom_scale_max">Enimmäisarvo</string>
+    <string name="symptom_value">Arvo</string>
+    <string name="symptom_on_demand">Tarvittaessa</string>
+    <string name="symptom_daily">Kerran päivässä muistutuksella</string>
+    <string name="symptom_archived">Arkistoitu</string>
+    <string name="symptom_archive">Arkistoi</string>
+    <string name="symptom_no_definitions">Lisää ensin oire Oireet-välilehdellä.</string>
+    <string name="symptom_average">Oirearvojen keskiarvot</string>
+    <string name="timing_minutes">Aika muistutuksesta lääkkeenottoon (minuuttia)</string>
+    <string name="chart_no_data">Kaaviossa ei ole vielä tietoja.</string>
 </resources>

@@ -93,6 +93,7 @@
     <string-array name="backup_types">
         <item>@string/medicine_data</item>
         <item>@string/event_data</item>
+        <item>@string/symptoms</item>
     </string-array>
     <string-array name="repeat_reminders_repetitions">
         <item>1</item>

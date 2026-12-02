@@ -122,7 +122,7 @@
     <string name="backup_failed">Yedekleme başarısız</string>
     <string name="export_failed">Dışa aktarma başarısız</string>
     <string name="restore_successful">Geri yükleme başarılı</string>
-    <string name="restore_start">Bu işlem tüm ilaç ayarlarını ve/veya hatırlatma olaylarını değiştirecektir.\n\nDevam etmek istiyor musunuz?</string>
+    <string name="restore_start">Geri yükleme, yedekte yer alan verilerin yerine geçer. Devam edilsin mi?</string>
     <string name="log_additional_dose">Ek doz kaydet</string>
     <string name="dismiss_notification_action">Bildirim reddedildiğinde yapılacak işlem</string>
     <string name="skip_reminder">Dozu atla</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">Birimi olmayan mevcut miktarlar seçilen modu kullanır.</string>
     <string name="tracking_incompatible_amounts">Bazı mevcut miktarlar uyumsuz birimler kullanıyor.</string>
     <string name="tracking_substance_totals">Maddeye göre toplamlar</string>
+    <string name="symptoms">Belirtiler</string>
+    <string name="log_symptom">Belirtileri kaydet</string>
+    <string name="add_symptom">Belirti ekle</string>
+    <string name="symptom_scale">Ölçek</string>
+    <string name="symptom_scale_min">En düşük</string>
+    <string name="symptom_scale_max">En yüksek</string>
+    <string name="symptom_value">Değer</string>
+    <string name="symptom_on_demand">Gerektiğinde</string>
+    <string name="symptom_daily">Hatırlatıcıyla günde bir kez</string>
+    <string name="symptom_archived">Arşivlendi</string>
+    <string name="symptom_archive">Arşivle</string>
+    <string name="symptom_no_definitions">Önce Belirtiler sekmesine bir belirti ekleyin.</string>
+    <string name="symptom_average">Ortalama belirti puanları</string>
+    <string name="timing_minutes">Hatırlatıcıdan doz alınana kadar geçen süre (dakika)</string>
+    <string name="chart_no_data">Bu grafik için henüz veri yok.</string>
 </resources>

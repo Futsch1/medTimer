@@ -152,7 +152,7 @@
     <string name="backup_failed">فشل النسخ الاحتياطي</string>
     <string name="export_failed">فشل التصدير</string>
     <string name="restore_successful">تمت الاستعادة بنجاح</string>
-    <string name="restore_start">سيؤدي هذا إلى استبدال جميع إعدادات الأدوية و/أو أحداث التذكير.\n\nهل تريد المتابعة؟</string>
+    <string name="restore_start">تستبدل الاستعادة أجزاء بياناتك الموجودة في النسخة الاحتياطية. هل تريد المتابعة؟</string>
     <string name="weekend_mode_days">الأيام</string>
     <string name="monday">الاثنين</string>
     <string name="tuesday">الثلاثاء</string>
@@ -435,4 +435,19 @@
     <string name="tracking_existing_amounts">تستخدم الكميات الحالية دون وحدة الوضع المحدد.</string>
     <string name="tracking_incompatible_amounts">بعض الكميات الحالية تستخدم وحدات غير متوافقة.</string>
     <string name="tracking_substance_totals">إجماليات المواد</string>
+    <string name="symptoms">الأعراض</string>
+    <string name="log_symptom">تسجيل الأعراض</string>
+    <string name="add_symptom">إضافة عرض</string>
+    <string name="symptom_scale">المقياس</string>
+    <string name="symptom_scale_min">الحد الأدنى</string>
+    <string name="symptom_scale_max">الحد الأقصى</string>
+    <string name="symptom_value">القيمة</string>
+    <string name="symptom_on_demand">عند الطلب</string>
+    <string name="symptom_daily">مرة يوميًا مع تذكير</string>
+    <string name="symptom_archived">مؤرشف</string>
+    <string name="symptom_archive">أرشفة</string>
+    <string name="symptom_no_definitions">أضف عرضًا في تبويب الأعراض أولًا.</string>
+    <string name="symptom_average">متوسط درجات الأعراض</string>
+    <string name="timing_minutes">الوقت من التذكير إلى الجرعة (بالدقائق)</string>
+    <string name="chart_no_data">لا توجد بيانات لهذا المخطط بعد.</string>
 </resources>

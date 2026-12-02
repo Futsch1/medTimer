@@ -138,7 +138,7 @@
     <string name="export_failed">Nie udało się wyeksportować</string>
     <string name="restore_successful">Przywrócono</string>
     <string name="medicine_data">Dane lekarstw</string>
-    <string name="restore_start">Spowoduje to zastąpienie wszystkich ustawień leków i/lub zdarzeń przypominających.\n\nKontynuować?</string>
+    <string name="restore_start">Przywrócenie zastępuje dane zawarte w kopii zapasowej. Kontynuować?</string>
     <string name="log_additional_dose">Zarejestruj dodatkową dawkę</string>
     <string name="dismiss_notification_action">Działanie przy odrzuceniu powiadomienia</string>
     <string name="skip_reminder">Pomiń dawkę</string>
@@ -423,4 +423,19 @@
     <string name="tracking_existing_amounts">Dotychczasowe ilości bez jednostki używają wybranego trybu.</string>
     <string name="tracking_incompatible_amounts">Niektóre dotychczasowe ilości mają niezgodne jednostki.</string>
     <string name="tracking_substance_totals">Sumy według substancji</string>
+    <string name="symptoms">Objawy</string>
+    <string name="log_symptom">Zapisz objawy</string>
+    <string name="add_symptom">Dodaj objaw</string>
+    <string name="symptom_scale">Skala</string>
+    <string name="symptom_scale_min">Minimum</string>
+    <string name="symptom_scale_max">Maksimum</string>
+    <string name="symptom_value">Wartość</string>
+    <string name="symptom_on_demand">W razie potrzeby</string>
+    <string name="symptom_daily">Raz dziennie z przypomnieniem</string>
+    <string name="symptom_archived">Zarchiwizowano</string>
+    <string name="symptom_archive">Zarchiwizuj</string>
+    <string name="symptom_no_definitions">Najpierw dodaj objaw na karcie Objawy.</string>
+    <string name="symptom_average">Średnie wartości objawów</string>
+    <string name="timing_minutes">Czas od przypomnienia do przyjęcia dawki (minuty)</string>
+    <string name="chart_no_data">Brak danych do tego wykresu.</string>
 </resources>

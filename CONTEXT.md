@@ -23,14 +23,15 @@ independently-derived view slices (Charts, Reminder Table rows, Calendar day eve
 own recompute trigger. The screen collects it once at the Compose edge (`collectAsStateWithLifecycle`),
 so the flow-to-snapshot conversion isn't a ViewModel concern.
 
-**Charts**:
-One of the three Statistics views — pie charts (taken vs. skipped) plus a per-day stacked bar chart of
-medicines. `StatisticsProvider` folds a single reminder-event read into the **Charts data** —
-the per-day series plus the windowed and all-time taken/skipped tallies. The **Charts presenter**
-(`ChartsPresenter`) then turns that data into the render-ready `ChartsState`: it formats per-day
-labels and delegates per-series coloring to **Chart series colors** (`ChartSeriesColors`) — a pure
-rule where a medicine's opted-in custom color wins, otherwise a fixed fallback palette cycles in
-order. The ViewModel supplies the medicines' custom colors; both modules are pure and JVM-testable.
+**Medication timing**:
+A time series of signed minutes from a scheduled reminder to the recorded intake, grouped by the reminder’s local
+day. A medicine’s opted-in color is used when available. Daily, weekly, and monthly points average individual
+scheduled doses marked taken. The chart also shows substance totals for the selected range.
+
+**Symptom history**:
+A named symptom definition with a bounded integer scale, an optional daily reminder time, and readings tied to
+Overview days. The symptom chart averages daily readings for each symptom, then gives each logged day equal weight
+in weekly and monthly points. Symptom definitions and readings are a separate section in JSON backups.
 
 **Calendar events provider** (`CalendarEventsProvider`):
 The single month-events traversal behind the Calendar. It loads events once and buckets past reminders
@@ -57,15 +58,8 @@ One of the three Statistics views — a month calendar marking reminder events p
 read-only detail panel for the selected day.
 
 **Analysis range**:
-The look-back window the Charts aggregate over. The actual options are **1 / 2 / 3 / 7 / 14 / 30 days**
-(`R.array.analysis_days_values`). Persisted across sessions. Drives the **Charts only** — the Reminder
-Table shows all taken/skipped events and the Calendar pages by month (neither is range-driven). The
-range and the active view are the two **session selections** — each a `PersistedSelection` (seeded from
-persistence, written through to it on change, skipping unchanged values) — so the persist rule lives in
-one module rather than per handler. The dropdown reads the range through the screen's single derived
-state, so the displayed range and the aggregated range cannot drift apart.
-_Avoid_: days, time span (in user-facing text "Analysis" owns this; the underlying setting key is
-`analysisDays`).
+The saved range controls the visible span of the Levels chart and the look-back window for substance totals. The
+timing and symptom charts can be scrolled through saved history and grouped by day, week, or month.
 
 ### Reminder events
 
@@ -128,12 +122,10 @@ _Avoid_: forecast horizon, lookahead period.
 ## Example dialogue
 
 > **Dev:** When the user opens Analysis, which view shows first?
-> **Expert:** Charts by default, unless they last left it on the Reminder Table or Calendar — the
-> active view is remembered.
+> **Expert:** Medication timing by default. Analysis remembers the last view selected.
 > **Dev:** And the 30-day setting — does that affect the Calendar too?
-> **Expert:** No. The Analysis range drives the **Charts only**. The Reminder Table shows all
-> taken/skipped events, and the Calendar pages by month and filters by a chosen medicine — neither is
-> driven by the range or the tag filter.
+> **Expert:** The Reminder Table shows all taken and skipped events, and the Calendar pages by month.
+> The range controls the Levels display and substance totals.
 > **Dev:** So a tag filter set elsewhere only changes the Reminder Table?
 > **Expert:** Right — Charts ignore tags, the Calendar is per-medicine, only the Reminder Table is
 > tag-filtered.

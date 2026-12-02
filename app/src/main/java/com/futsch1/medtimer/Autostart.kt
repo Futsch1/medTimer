@@ -9,6 +9,7 @@ import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import com.futsch1.medtimer.core.location.GeofenceRegistrar
+import com.futsch1.medtimer.symptoms.SymptomReminderScheduler
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -34,6 +35,9 @@ class Autostart : BroadcastReceiver() {
     lateinit var commandBus: ReminderCommandBus
 
     @Inject
+    lateinit var symptomReminderScheduler: SymptomReminderScheduler
+
+    @Inject
     @ApplicationScope
     lateinit var applicationScope: CoroutineScope
     override fun onReceive(context: Context, intent: Intent) {
@@ -55,6 +59,7 @@ class Autostart : BroadcastReceiver() {
                 }
                 Log.i(LogTags.AUTOSTART, "Requesting reschedule")
                 commandBus.scheduleNextNotification()
+                symptomReminderScheduler.refresh()
             } finally {
                 pendingResult.finish()
             }

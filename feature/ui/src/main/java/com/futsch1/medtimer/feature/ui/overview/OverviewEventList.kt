@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListDefaults
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -92,6 +93,8 @@ fun OverviewEventList(
     modifier: Modifier = Modifier,
     scrollTargetEventIds: ImmutableSet<Int> = persistentSetOf(),
     onScrolledToTarget: () -> Unit = {},
+    hasSymptomButton: Boolean = false,
+    footer: LazyListScope.() -> Unit = {},
 ) {
     val railColor = MaterialTheme.colorScheme.primary
     val railAnchors = remember { mutableStateMapOf<Int, Float>() }
@@ -108,7 +111,7 @@ fun OverviewEventList(
     LazyColumn(
         state = listState,
         verticalArrangement = Arrangement.spacedBy(EVENT_SPACING),
-        contentPadding = PaddingValues(bottom = FAB_CLEARANCE),
+        contentPadding = PaddingValues(bottom = if (hasSymptomButton) 144.dp else FAB_CLEARANCE),
         overscrollEffect = overscrollEffect?.withoutVisualEffect(),
         cacheWindow = cacheWindow,
         modifier = modifier
@@ -145,6 +148,7 @@ fun OverviewEventList(
                 onRailAnchor = { railAnchors[event.id] = it },
             )
         }
+        footer()
     }
 }
 

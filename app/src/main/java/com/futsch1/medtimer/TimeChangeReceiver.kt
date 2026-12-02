@@ -7,6 +7,7 @@ import android.util.Log
 import com.futsch1.medtimer.core.common.LogTags
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
+import com.futsch1.medtimer.symptoms.SymptomReminderScheduler
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -19,6 +20,9 @@ class TimeChangeReceiver : BroadcastReceiver() {
     lateinit var commandBus: ReminderCommandBus
 
     @Inject
+    lateinit var symptomReminderScheduler: SymptomReminderScheduler
+
+    @Inject
     @ApplicationScope
     lateinit var applicationScope: CoroutineScope
 
@@ -27,6 +31,14 @@ class TimeChangeReceiver : BroadcastReceiver() {
             return
         }
         Log.i(LogTags.AUTOSTART, "Time or timezone changed (${intent.action}), requesting reschedule")
-        applicationScope.launch { commandBus.scheduleNextNotification() }
+        val result = goAsync()
+        applicationScope.launch {
+            try {
+                commandBus.scheduleNextNotification()
+                symptomReminderScheduler.refresh()
+            } finally {
+                result.finish()
+            }
+        }
     }
 }

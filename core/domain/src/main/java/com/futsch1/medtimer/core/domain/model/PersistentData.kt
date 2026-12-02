@@ -8,7 +8,8 @@ enum class StatisticFragment {
     CHARTS,
     TABLE,
     CALENDAR,
-    LEVELS
+    LEVELS,
+    SYMPTOMS,
 }
 
 enum class OverviewFilter {

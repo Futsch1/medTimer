@@ -19,6 +19,7 @@ import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.BackupInterval
 import com.futsch1.medtimer.core.domain.repository.BackupRepository
+import com.futsch1.medtimer.core.domain.repository.SymptomRepository
 import com.futsch1.medtimer.core.ui.ProgressDialogFragment
 import com.futsch1.medtimer.feature.ui.exporters.ExportBackupPath
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -47,6 +48,7 @@ class BackupManager @AssistedInject constructor(
     private val preferencesDataSource: PreferencesDataSource,
     private val persistentDataDataSource: PersistentDataDataSource,
     private val backupRepository: BackupRepository,
+    private val symptomRepository: SymptomRepository,
     @param:Dispatcher(MedTimerDispatchers.IO) private val ioDispatcher: CoroutineDispatcher,
     @param:Dispatcher(MedTimerDispatchers.Main) private val mainDispatcher: CoroutineDispatcher
 ) {
@@ -71,7 +73,9 @@ class BackupManager @AssistedInject constructor(
     fun restoreBackup() {
         MaterialAlertDialogBuilder(context)
             .setTitle(com.futsch1.medtimer.core.ui.R.string.restore)
-            .setMessage(com.futsch1.medtimer.core.ui.R.string.restore_start)
+            .setMessage(
+                context.getString(com.futsch1.medtimer.core.ui.R.string.restore_start),
+            )
             .setCancelable(true)
             .setPositiveButton(com.futsch1.medtimer.core.ui.R.string.ok) { _, _ -> openBackup() }
             .setNegativeButton(com.futsch1.medtimer.core.ui.R.string.cancel) { _, _ -> }.show()
@@ -80,7 +84,7 @@ class BackupManager @AssistedInject constructor(
     private fun selectBackupType() {
         val alertDialogBuilder = MaterialAlertDialogBuilder(context)
         alertDialogBuilder.setTitle(com.futsch1.medtimer.core.ui.R.string.backup)
-        val checkedItems = booleanArrayOf(true, true)
+        val checkedItems = booleanArrayOf(true, true, true)
         alertDialogBuilder.setMultiChoiceItems(
             com.futsch1.medtimer.core.ui.R.array.backup_types,
             checkedItems
@@ -161,7 +165,10 @@ class BackupManager @AssistedInject constructor(
                 )
             )
         }
-        if (checkedItems[0] || checkedItems[1]) {
+        if (checkedItems[2]) {
+            jsonObject.add(SYMPTOMS_KEY, createBackup(JSONSymptomsBackup(symptomRepository), listOf(symptomRepository.read())))
+        }
+        if (checkedItems.any { it }) {
             jsonObject.add(SETTINGS_KEY, JSONSettingsBackup(preferencesDataSource).createBackup())
             createAndSave(gson.toJson(jsonObject))
         }
@@ -225,7 +232,7 @@ class BackupManager @AssistedInject constructor(
         }
     }
 
-    private suspend fun restoreCombinedBackup(json: String): Boolean {
+    internal suspend fun restoreCombinedBackup(json: String): Boolean {
         try {
             val rootElement = JsonParser.parseString(json)
             if (!rootElement.isJsonObject) return false
@@ -233,12 +240,17 @@ class BackupManager @AssistedInject constructor(
             val medicineBackup = JSONMedicineBackup(backupRepository)
             val medicines = root[MEDICINE_KEY]?.let { medicineBackup.parseBackup(it.toString()) ?: return false }
             val events = root[EVENT_KEY]?.let { JSONReminderEventBackup(backupRepository).parseBackup(it.toString()) ?: return false }
-            if (medicines == null && events == null) return false
+            val symptomBackup = JSONSymptomsBackup(symptomRepository)
+            val symptoms = root[SYMPTOMS_KEY]?.let {
+                symptomBackup.parseSection(it) ?: return false
+            }
+            if (medicines == null && events == null && symptoms == null) return false
 
             val restoredMedicineIds = medicines?.let { medicineBackup.restoreMedicines(it) }.orEmpty()
             if (events != null) {
                 JSONReminderEventBackup(backupRepository, restoredMedicineIds).applyBackup(events)
             }
+            symptoms?.let { symptomBackup.applyBackup(it) }
             root[SETTINGS_KEY]?.let { JSONSettingsBackup(preferencesDataSource).applyBackup(it.toString()) }
             return true
         } catch (_: JsonSyntaxException) {
@@ -319,6 +331,7 @@ class BackupManager @AssistedInject constructor(
                     backupRepository.getReminderEventBackup()
                 )
             )
+            jsonObject.add(SYMPTOMS_KEY, createBackup(JSONSymptomsBackup(symptomRepository), listOf(symptomRepository.read())))
             jsonObject.add(SETTINGS_KEY, JSONSettingsBackup(preferencesDataSource).createBackup())
 
             val success = saveToDirectory(directoryUri, ExportBackupPath.backupFilename, gson.toJson(jsonObject))
@@ -383,6 +396,7 @@ class BackupManager @AssistedInject constructor(
     companion object {
         private const val MEDICINE_KEY = "medicines"
         private const val EVENT_KEY = "events"
+        private const val SYMPTOMS_KEY = "symptoms"
         private const val SETTINGS_KEY = "settings"
     }
 }

@@ -122,7 +122,7 @@
     <string name="backup_failed">Back-up mislukt</string>
     <string name="export_failed">Export mislukt</string>
     <string name="restore_successful">Succesvol herstellen</string>
-    <string name="restore_start">Alle behandelingen-instellingen en/of herinneringsgebeurtenissen worden overschreven.\n\nDoorgaan?</string>
+    <string name="restore_start">Herstellen vervangt de gegevens die in de back-up staan. Doorgaan?</string>
     <string name="log_additional_dose">Extra inname toevoegen</string>
     <string name="dismiss_notification_action">Actie bij het negeren van een melding</string>
     <string name="skip_reminder">Overslaan</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">Bestaande hoeveelheden zonder eenheid volgen de gekozen modus.</string>
     <string name="tracking_incompatible_amounts">Sommige bestaande hoeveelheden hebben onverenigbare eenheden.</string>
     <string name="tracking_substance_totals">Totalen per werkzame stof</string>
+    <string name="symptoms">Symptomen</string>
+    <string name="log_symptom">Symptomen registreren</string>
+    <string name="add_symptom">Symptoom toevoegen</string>
+    <string name="symptom_scale">Schaal</string>
+    <string name="symptom_scale_min">Minimum</string>
+    <string name="symptom_scale_max">Maximum</string>
+    <string name="symptom_value">Waarde</string>
+    <string name="symptom_on_demand">Op verzoek</string>
+    <string name="symptom_daily">Eenmaal per dag met herinnering</string>
+    <string name="symptom_archived">Gearchiveerd</string>
+    <string name="symptom_archive">Archiveren</string>
+    <string name="symptom_no_definitions">Voeg eerst een symptoom toe op het tabblad Symptomen.</string>
+    <string name="symptom_average">Gemiddelde symptoomscores</string>
+    <string name="timing_minutes">Tijd tussen herinnering en inname (minuten)</string>
+    <string name="chart_no_data">Er zijn nog geen gegevens voor deze grafiek.</string>
 </resources>

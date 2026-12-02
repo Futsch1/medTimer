@@ -204,7 +204,7 @@
     <string name="sticky_on_lockscreen">Lembretes persistentes na tela de bloqueio</string>
     <string name="big_notifications">Botões de notificação grandes</string>
     <string name="two_days">2 dias</string>
-    <string name="restore_start">Isso substituirá todas as configurações de medicamentos e/ou eventos de lembrete.\n\nContinuar?</string>
+    <string name="restore_start">A restauração substitui os dados incluídos no backup. Continuar?</string>
     <string name="minutes_10">10 minutos</string>
     <string name="create_reminder_dosage_hint">Dosagem para novo lembrete</string>
     <string name="are_you_sure_delete_events">Isso excluirá permanentemente todo o histórico de medicamentos. Esta ação não pode ser desfeita.</string>
@@ -407,4 +407,19 @@
     <string name="tracking_existing_amounts">As quantidades existentes sem unidade seguem o modo selecionado.</string>
     <string name="tracking_incompatible_amounts">Algumas quantidades existentes usam unidades incompatíveis.</string>
     <string name="tracking_substance_totals">Totais por substância</string>
+    <string name="symptoms">Sintomas</string>
+    <string name="log_symptom">Registrar sintomas</string>
+    <string name="add_symptom">Adicionar sintoma</string>
+    <string name="symptom_scale">Escala</string>
+    <string name="symptom_scale_min">Mínimo</string>
+    <string name="symptom_scale_max">Máximo</string>
+    <string name="symptom_value">Valor</string>
+    <string name="symptom_on_demand">Sob demanda</string>
+    <string name="symptom_daily">Uma vez por dia com lembrete</string>
+    <string name="symptom_archived">Arquivado</string>
+    <string name="symptom_archive">Arquivar</string>
+    <string name="symptom_no_definitions">Adicione primeiro um sintoma na aba Sintomas.</string>
+    <string name="symptom_average">Valores médios dos sintomas</string>
+    <string name="timing_minutes">Tempo entre o lembrete e a dose (minutos)</string>
+    <string name="chart_no_data">Ainda não há dados para este gráfico.</string>
 </resources>

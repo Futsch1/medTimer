@@ -177,6 +177,7 @@ class PersistentDataDataSource @Inject constructor(
                 StatisticFragment.CHARTS.ordinal -> StatisticFragment.CHARTS
                 StatisticFragment.TABLE.ordinal -> StatisticFragment.TABLE
                 StatisticFragment.LEVELS.ordinal -> StatisticFragment.LEVELS
+                StatisticFragment.SYMPTOMS.ordinal -> StatisticFragment.SYMPTOMS
                 else -> StatisticFragment.CALENDAR
             },
             analysisDays = defaultSharedPreferences.getInt(ANALYSIS_DAYS, default.analysisDays),

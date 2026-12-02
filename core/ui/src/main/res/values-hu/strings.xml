@@ -122,7 +122,7 @@
     <string name="backup_failed">Biztonsági mentés sikertelen</string>
     <string name="export_failed">Exportálás sikertelen</string>
     <string name="restore_successful">Visszaállítás sikeres</string>
-    <string name="restore_start">Ez felülírja az összes gyógyszerbeállítást és/vagy emlékeztető eseményt.\n\nFolytatod?</string>
+    <string name="restore_start">A visszaállítás lecseréli a biztonsági mentésben található adatokat. Folytatod?</string>
     <string name="log_additional_dose">Extra adag rögzítése</string>
     <string name="dismiss_notification_action">Művelet az értesítés elvetésekor</string>
     <string name="skip_reminder">Adag kihagyása</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">A mértékegység nélküli meglévő mennyiségekre a kiválasztott mód érvényes.</string>
     <string name="tracking_incompatible_amounts">Néhány meglévő mennyiség mértékegysége nem kompatibilis.</string>
     <string name="tracking_substance_totals">Összesítés hatóanyagonként</string>
+    <string name="symptoms">Tünetek</string>
+    <string name="log_symptom">Tünetek rögzítése</string>
+    <string name="add_symptom">Tünet hozzáadása</string>
+    <string name="symptom_scale">Skála</string>
+    <string name="symptom_scale_min">Minimum</string>
+    <string name="symptom_scale_max">Maximum</string>
+    <string name="symptom_value">Érték</string>
+    <string name="symptom_on_demand">Igény szerint</string>
+    <string name="symptom_daily">Naponta egyszer, emlékeztetővel</string>
+    <string name="symptom_archived">Archiválva</string>
+    <string name="symptom_archive">Archiválás</string>
+    <string name="symptom_no_definitions">Először adj hozzá egy tünetet a Tünetek lapon.</string>
+    <string name="symptom_average">Átlagos tünetértékek</string>
+    <string name="timing_minutes">Az emlékeztetőtől a bevételig eltelt idő (perc)</string>
+    <string name="chart_no_data">Ehhez a diagramhoz még nincsenek adatok.</string>
 </resources>

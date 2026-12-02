@@ -14,6 +14,7 @@ import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -89,6 +90,8 @@ fun OverviewScreen(
     onLogManualDose: () -> Unit,
     topBarActions: @Composable RowScope.() -> Unit,
     modifier: Modifier = Modifier,
+    onLogSymptom: (() -> Unit)? = null,
+    symptomFooter: LazyListScope.(LocalDate) -> Unit = {},
 ) {
     val context = LocalContext.current
     OverviewScreen(
@@ -116,6 +119,8 @@ fun OverviewScreen(
         onLogManualDose = onLogManualDose,
         topBarActions = topBarActions,
         modifier = modifier,
+        onLogSymptom = onLogSymptom,
+        symptomFooter = symptomFooter,
     )
 }
 
@@ -149,6 +154,8 @@ fun OverviewScreen(
     onLogManualDose: () -> Unit,
     topBarActions: @Composable RowScope.() -> Unit,
     modifier: Modifier = Modifier,
+    onLogSymptom: (() -> Unit)? = null,
+    symptomFooter: LazyListScope.(LocalDate) -> Unit = {},
 ) {
     // Keep the event payload separate from the animation key. The selected day changes before
     // its asynchronous event query completes, so the incoming composition must be able to update
@@ -271,18 +278,30 @@ fun OverviewScreen(
                         scrollTargetEventIds = if (content == state.day) state.scrollTargetEventIds else persistentSetOf(),
                         onScrolledToTarget = onScrolledToTarget,
                         modifier = Modifier.padding(end = 8.dp),
+                        hasSymptomButton = onLogSymptom != null,
+                        footer = { symptomFooter(content) },
                     )
                 }
 
-                ExtendedFloatingActionButton(
-                    onClick = onLogManualDose,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(16.dp)
-                        .testTag(OverviewTestTags.LOG_MANUAL_DOSE),
-                    icon = { Icon(painterResource(CoreUiR.drawable.capsule), contentDescription = null) },
-                    text = { Text(stringResource(CoreUiR.string.log_additional_dose), maxLines = 2) },
-                )
+                Column(
+                    Modifier.align(Alignment.BottomEnd).padding(16.dp),
+                    horizontalAlignment = Alignment.End,
+                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+                ) {
+                    if (onLogSymptom != null && !state.day.isAfter(LocalDate.now())) {
+                        ExtendedFloatingActionButton(
+                            onClick = onLogSymptom,
+                            icon = { Icon(painterResource(CoreUiR.drawable.clipboard_plus), contentDescription = null) },
+                            text = { Text(stringResource(CoreUiR.string.log_symptom)) },
+                        )
+                    }
+                    ExtendedFloatingActionButton(
+                        onClick = onLogManualDose,
+                        modifier = Modifier.testTag(OverviewTestTags.LOG_MANUAL_DOSE),
+                        icon = { Icon(painterResource(CoreUiR.drawable.capsule), contentDescription = null) },
+                        text = { Text(stringResource(CoreUiR.string.log_additional_dose), maxLines = 2) },
+                    )
+                }
             }
         }
     }

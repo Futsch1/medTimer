@@ -122,7 +122,7 @@
     <string name="backup_failed">Η δημιουργία αντιγράφου ασφαλείας απέτυχε</string>
     <string name="export_failed">Η εξαγωγή απέτυχε</string>
     <string name="restore_successful">Η αποκατάσταση του αντιγράφου ασφαλείας ήταν επιτυχής</string>
-    <string name="restore_start">Αυτό θα αντικαταστήσει όλες τις ρυθμίσεις σχετικά με τις φαρμακευτικές αγωγές και/ή τα συμβάντα υπενθυμίσεων.\n\nΣυνέχεια;</string>
+    <string name="restore_start">Η επαναφορά αντικαθιστά τα δεδομένα που περιλαμβάνονται στο αντίγραφο ασφαλείας. Συνέχεια;</string>
     <string name="log_additional_dose">Καταχώρηση επιπρόσθετης δόσης</string>
     <string name="dismiss_notification_action">Ενέργεια κατά την παράλειψη μίας ειδοποίησης</string>
     <string name="skip_reminder">Παράλειψη δόσης</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">Οι υπάρχουσες ποσότητες χωρίς μονάδα χρησιμοποιούν την επιλεγμένη λειτουργία.</string>
     <string name="tracking_incompatible_amounts">Ορισμένες υπάρχουσες ποσότητες έχουν ασύμβατες μονάδες.</string>
     <string name="tracking_substance_totals">Σύνολα ανά ουσία</string>
+    <string name="symptoms">Συμπτώματα</string>
+    <string name="log_symptom">Καταγραφή συμπτωμάτων</string>
+    <string name="add_symptom">Προσθήκη συμπτώματος</string>
+    <string name="symptom_scale">Κλίμακα</string>
+    <string name="symptom_scale_min">Ελάχιστο</string>
+    <string name="symptom_scale_max">Μέγιστο</string>
+    <string name="symptom_value">Τιμή</string>
+    <string name="symptom_on_demand">Κατ’ απαίτηση</string>
+    <string name="symptom_daily">Μία φορά την ημέρα με υπενθύμιση</string>
+    <string name="symptom_archived">Αρχειοθετημένο</string>
+    <string name="symptom_archive">Αρχειοθέτηση</string>
+    <string name="symptom_no_definitions">Προσθέστε πρώτα ένα σύμπτωμα στην καρτέλα Συμπτώματα.</string>
+    <string name="symptom_average">Μέσες τιμές συμπτωμάτων</string>
+    <string name="timing_minutes">Χρόνος από την υπενθύμιση έως τη δόση (λεπτά)</string>
+    <string name="chart_no_data">Δεν υπάρχουν ακόμη δεδομένα για αυτό το γράφημα.</string>
 </resources>

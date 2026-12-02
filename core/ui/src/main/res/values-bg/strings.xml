@@ -122,7 +122,7 @@
     <string name="backup_failed">Резервното копие е неуспешно</string>
     <string name="export_failed">Експортирането е неуспешно</string>
     <string name="restore_successful">Възстановяването е успешно</string>
-    <string name="restore_start">Това ще презапише всички настройки за лекарства и/или напомяния.\n\nПродължаване?</string>
+    <string name="restore_start">Възстановяването заменя данните, включени в резервното копие. Да продължа ли?</string>
     <string name="log_additional_dose">Запазване на допълнителна доза</string>
     <string name="dismiss_notification_action">Действие при затваряне на уведомление</string>
     <string name="skip_reminder">Пропускане на доза</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">Съществуващите количества без мерна единица използват избрания режим.</string>
     <string name="tracking_incompatible_amounts">Някои съществуващи количества използват несъвместими единици.</string>
     <string name="tracking_substance_totals">Общо по вещества</string>
+    <string name="symptoms">Симптоми</string>
+    <string name="log_symptom">Запис на симптоми</string>
+    <string name="add_symptom">Добавяне на симптом</string>
+    <string name="symptom_scale">Скала</string>
+    <string name="symptom_scale_min">Минимум</string>
+    <string name="symptom_scale_max">Максимум</string>
+    <string name="symptom_value">Стойност</string>
+    <string name="symptom_on_demand">При нужда</string>
+    <string name="symptom_daily">Веднъж дневно с напомняне</string>
+    <string name="symptom_archived">Архивиран</string>
+    <string name="symptom_archive">Архивиране</string>
+    <string name="symptom_no_definitions">Първо добавете симптом от раздела „Симптоми“.</string>
+    <string name="symptom_average">Средни оценки на симптомите</string>
+    <string name="timing_minutes">Време от напомнянето до приема (минути)</string>
+    <string name="chart_no_data">Все още няма данни за тази диаграма.</string>
 </resources>

@@ -12,6 +12,7 @@ object ActivityCodes {
 
     const val VARIABLE_AMOUNT_ACTIVITY: String = "com.futsch1.medtimer.VARIABLE_AMOUNT_ACTIVITY"
     const val CUSTOM_SNOOZE_ACTIVITY: String = "com.futsch1.medtimer.CUSTOM_SNOOZE_ACTIVITY"
+    const val LOG_SYMPTOM_ACTIVITY = "com.futsch1.medtimer.LOG_SYMPTOM_ACTIVITY"
     const val SHOW_REMINDER_DAY_ACTIVITY: String = "com.futsch1.medtimer.SHOW_REMINDER_DAY_ACTIVITY"
 }
 

@@ -127,7 +127,7 @@
     <string name="backup_failed">La sauvegarde a échoué</string>
     <string name="export_failed">Échec de l\'exportation</string>
     <string name="restore_successful">Restauration réussie</string>
-    <string name="restore_start">Cela remplacera tous les réglages de médicaments et/ou les événements de rappel.\n\nContinuer ?</string>
+    <string name="restore_start">La restauration remplace les données présentes dans la sauvegarde. Continuer ?</string>
     <string name="log_additional_dose">Enregistrer une dose supplémentaire</string>
     <string name="dismiss_notification_action">Action en cas de rejet d\'une notification</string>
     <string name="skip_reminder">Sauter une dose</string>
@@ -417,4 +417,19 @@
     <string name="tracking_existing_amounts">Les quantités existantes sans unité suivent le mode choisi.</string>
     <string name="tracking_incompatible_amounts">Certaines quantités existantes utilisent des unités incompatibles.</string>
     <string name="tracking_substance_totals">Totaux par substance</string>
+    <string name="symptoms">Symptômes</string>
+    <string name="log_symptom">Consigner des symptômes</string>
+    <string name="add_symptom">Ajouter un symptôme</string>
+    <string name="symptom_scale">Échelle</string>
+    <string name="symptom_scale_min">Minimum</string>
+    <string name="symptom_scale_max">Maximum</string>
+    <string name="symptom_value">Valeur</string>
+    <string name="symptom_on_demand">À la demande</string>
+    <string name="symptom_daily">Une fois par jour avec rappel</string>
+    <string name="symptom_archived">Archivé</string>
+    <string name="symptom_archive">Archiver</string>
+    <string name="symptom_no_definitions">Ajoutez d’abord un symptôme dans l’onglet Symptômes.</string>
+    <string name="symptom_average">Valeurs moyennes des symptômes</string>
+    <string name="timing_minutes">Temps entre le rappel et la prise (minutes)</string>
+    <string name="chart_no_data">Ce graphique ne contient encore aucune donnée.</string>
 </resources>

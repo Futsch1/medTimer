@@ -24,6 +24,7 @@ interface StatisticsScreenState {
     val activeView: StatisticFragment
     val analysisDays: Int
     val charts: ChartsState?
+    val symptomSamples: List<ChartSample>
     val levels: LevelsState?
 
     /** The Table view's filter text — updates instantly so the field stays responsive. */
@@ -52,6 +53,7 @@ class MutableStatisticsScreenState(
     override var activeView by mutableStateOf(activeView)
     override var analysisDays by mutableIntStateOf(analysisDays)
     override var charts by mutableStateOf<ChartsState?>(null)
+    override var symptomSamples by mutableStateOf<List<ChartSample>>(emptyList())
     override var levels by mutableStateOf<LevelsState?>(null)
     override var query by mutableStateOf("")
     override var calendarDayEvents by mutableStateOf<ImmutableMap<LocalDate, List<CalendarDayEvent>>>(persistentMapOf())

@@ -128,7 +128,7 @@
     <string name="backup_failed">Резервное копирование не удалось</string>
     <string name="export_failed">Экспорт не удался</string>
     <string name="restore_successful">Восстановление прошло успешно</string>
-    <string name="restore_start">Это заменит все настройки лекарства и/или события напоминания.\n\nПродолжить?</string>
+    <string name="restore_start">При восстановлении данные из резервной копии заменят соответствующие данные. Продолжить?</string>
     <string name="log_additional_dose">Записать дополнительную дозу</string>
     <string name="dismiss_notification_action">Действие при закрытии уведомления</string>
     <string name="skip_reminder">Пропустить дозу</string>
@@ -419,4 +419,19 @@
     <string name="tracking_existing_amounts">Для существующих количеств без единиц используется выбранный режим.</string>
     <string name="tracking_incompatible_amounts">Некоторые существующие количества используют несовместимые единицы.</string>
     <string name="tracking_substance_totals">Итоги по веществам</string>
+    <string name="symptoms">Симптомы</string>
+    <string name="log_symptom">Записать симптомы</string>
+    <string name="add_symptom">Добавить симптом</string>
+    <string name="symptom_scale">Шкала</string>
+    <string name="symptom_scale_min">Минимум</string>
+    <string name="symptom_scale_max">Максимум</string>
+    <string name="symptom_value">Значение</string>
+    <string name="symptom_on_demand">По необходимости</string>
+    <string name="symptom_daily">Раз в день с напоминанием</string>
+    <string name="symptom_archived">В архиве</string>
+    <string name="symptom_archive">Архивировать</string>
+    <string name="symptom_no_definitions">Сначала добавьте симптом на вкладке «Симптомы».</string>
+    <string name="symptom_average">Средние оценки симптомов</string>
+    <string name="timing_minutes">Время от напоминания до приёма (минуты)</string>
+    <string name="chart_no_data">Для этого графика пока нет данных.</string>
 </resources>

@@ -127,7 +127,7 @@
     <string name="backup_failed">Error al hacer una copia de seguridad</string>
     <string name="export_failed">Error al exportar</string>
     <string name="restore_successful">Restauración correcta</string>
-    <string name="restore_start">Esto sustituirá a todos los ajustes de medicina y / o los recordatorios.\n\n¿Continuar?</string>
+    <string name="restore_start">La restauración reemplaza los datos incluidos en la copia de seguridad. ¿Continuar?</string>
     <string name="log_additional_dose">Registrar dosis adicional</string>
     <string name="dismiss_notification_action">Acción al rechazar la notificación</string>
     <string name="skip_reminder">Omitir dosis</string>
@@ -417,4 +417,19 @@
     <string name="tracking_existing_amounts">Las cantidades existentes sin unidad usan el modo seleccionado.</string>
     <string name="tracking_incompatible_amounts">Algunas cantidades existentes usan unidades incompatibles.</string>
     <string name="tracking_substance_totals">Totales por sustancia</string>
+    <string name="symptoms">Síntomas</string>
+    <string name="log_symptom">Registrar síntomas</string>
+    <string name="add_symptom">Añadir síntoma</string>
+    <string name="symptom_scale">Escala</string>
+    <string name="symptom_scale_min">Mínimo</string>
+    <string name="symptom_scale_max">Máximo</string>
+    <string name="symptom_value">Valor</string>
+    <string name="symptom_on_demand">Según sea necesario</string>
+    <string name="symptom_daily">Una vez al día con recordatorio</string>
+    <string name="symptom_archived">Archivado</string>
+    <string name="symptom_archive">Archivar</string>
+    <string name="symptom_no_definitions">Añade primero un síntoma en la pestaña Síntomas.</string>
+    <string name="symptom_average">Valores medios de los síntomas</string>
+    <string name="timing_minutes">Tiempo entre el recordatorio y la toma (minutos)</string>
+    <string name="chart_no_data">Todavía no hay datos para este gráfico.</string>
 </resources>

@@ -5,6 +5,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.futsch1.medtimer.feature.ui.symptoms.LogSymptomDialog
+import com.futsch1.medtimer.feature.ui.symptoms.SymptomLogRequests
+import com.futsch1.medtimer.feature.ui.symptoms.SymptomsViewModel
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.ComposeView
@@ -63,6 +77,10 @@ class OverviewFragment : Fragment() {
     )
 
     // The same instance ManualDoseDialog gets from hiltViewModel(): both use this fragment as the owner.
+    @Inject
+    lateinit var symptomLogRequests: SymptomLogRequests
+
+    private val symptomsViewModel: SymptomsViewModel by viewModels()
     private val manualDoseViewModel: ManualDoseViewModel by viewModels()
     // The same instance RescheduleDialog gets from hiltViewModel(): both use this fragment as the owner.
     private val rescheduleViewModel: RescheduleViewModel by viewModels()
@@ -90,6 +108,15 @@ class OverviewFragment : Fragment() {
         setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         setContent {
             val showManualDoseDialog = rememberSaveable { mutableStateOf(false) }
+            val symptoms by symptomsViewModel.history.collectAsStateWithLifecycle()
+            var symptomDay by rememberSaveable { mutableStateOf<Long?>(null) }
+            val symptomsById = symptoms.symptoms.associateBy { it.id }
+            LaunchedEffect(symptomLogRequests) {
+                symptomLogRequests.requests.collect { day ->
+                    overviewViewModel.selectDay(day)
+                    symptomDay = day.toEpochDay()
+                }
+            }
 
             MedTimerTheme {
                 OverviewScreen(
@@ -100,6 +127,24 @@ class OverviewFragment : Fragment() {
                         showManualDoseDialog.value = true
                         manualDoseViewModel.reset()
                         manualDoseViewModel.setSelectedDateTime(overviewViewModel.state.day.atTime(LocalTime.now()))
+                    },
+                    onLogSymptom = { symptomDay = overviewViewModel.state.day.toEpochDay() },
+                    symptomFooter = { day ->
+                        val logs = symptoms.logs.filter { it.day == day.toEpochDay() }.sortedBy { it.recordedAt }
+                        if (logs.isNotEmpty()) {
+                            item(key = "symptom-header") {
+                                Text(
+                                    stringResource(com.futsch1.medtimer.core.ui.R.string.symptoms),
+                                    Modifier.padding(start = 16.dp, top = 8.dp),
+                                )
+                            }
+                            items(logs, key = { "symptom-${it.id}" }) { log ->
+                                val symptom = symptomsById[log.symptomId]
+                                if (symptom != null) {
+                                    ListItem(trailingContent = { Text(log.value.toString()) }) { Text(symptom.name) }
+                                }
+                            }
+                        }
                     },
                     topBarActions = {
                         AppOptionsMenuHost(
@@ -118,6 +163,9 @@ class OverviewFragment : Fragment() {
                     )
                 }
 
+                symptomDay?.let { day ->
+                    LogSymptomDialog(symptoms, java.time.LocalDate.ofEpochDay(day), symptomsViewModel, onDismiss = { symptomDay = null })
+                }
                 RescheduleDialog()
             }
         }

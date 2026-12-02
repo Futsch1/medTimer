@@ -72,7 +72,7 @@
     <string name="next_reminders">அடுத்த நினைவூட்டல்கள்</string>
     <string name="all_taken">அனைத்தும் எடு (%s)</string>
     <string name="app_url">கிட்அப்பில் மெட்டிமர்</string>
-    <string name="restore_start">இது அனைத்து மருந்து அமைப்புகள் மற்றும்/அல்லது நினைவூட்டல் நிகழ்வுகளை மாற்றும்.\n\n தொடரவா?</string>
+    <string name="restore_start">மீட்டமைத்தல் காப்புப்பிரதியில் உள்ள தரவை மாற்றும். தொடரவா?</string>
     <string name="log_additional_dose">கூடுதல் டோச் பதிவு</string>
     <string name="dismiss_notification_action">அறிவிப்பை நிராகரிக்கும் போது நடவடிக்கை</string>
     <string name="skip_reminder">கப்பல்கள் டோச்</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">அலகு இல்லாத முந்தைய அளவுகள் தேர்ந்தெடுத்த முறையைப் பயன்படுத்தும்.</string>
     <string name="tracking_incompatible_amounts">சில முந்தைய அளவுகளின் அலகுகள் பொருந்தவில்லை.</string>
     <string name="tracking_substance_totals">பொருள் வாரியான மொத்தம்</string>
+    <string name="symptoms">அறிகுறிகள்</string>
+    <string name="log_symptom">அறிகுறிகளைப் பதிவுசெய்</string>
+    <string name="add_symptom">அறிகுறியைச் சேர்க்கவும்</string>
+    <string name="symptom_scale">அளவுகோல்</string>
+    <string name="symptom_scale_min">குறைந்தபட்சம்</string>
+    <string name="symptom_scale_max">அதிகபட்சம்</string>
+    <string name="symptom_value">மதிப்பு</string>
+    <string name="symptom_on_demand">தேவைக்கேற்ப</string>
+    <string name="symptom_daily">நினைவூட்டலுடன் தினமும் ஒருமுறை</string>
+    <string name="symptom_archived">காப்பகத்தில் உள்ளது</string>
+    <string name="symptom_archive">காப்பகப்படுத்து</string>
+    <string name="symptom_no_definitions">முதலில் அறிகுறிகள் தாவலில் ஒரு அறிகுறியைச் சேர்க்கவும்.</string>
+    <string name="symptom_average">சராசரி அறிகுறி மதிப்புகள்</string>
+    <string name="timing_minutes">நினைவூட்டலிலிருந்து மருந்து எடுத்த நேரம் வரை (நிமிடங்கள்)</string>
+    <string name="chart_no_data">இந்த விளக்கப்படத்திற்கு இதுவரை தரவு இல்லை.</string>
 </resources>

@@ -11,8 +11,8 @@ import com.futsch1.medtimer.core.domain.model.StatisticFragment
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.TagRepository
+import com.futsch1.medtimer.core.domain.repository.SymptomRepository
 import com.futsch1.medtimer.core.ui.filter.TagEventFilter
-import com.futsch1.medtimer.feature.ui.statistics.charts.ChartsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderRowFilter
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderRowFilterInputs
@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.shareIn
 import java.time.Instant
+import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
@@ -48,13 +49,13 @@ import kotlin.time.Duration.Companion.minutes
 @HiltViewModel
 class StatisticsScreenViewModel @Inject constructor(
     statisticsProvider: StatisticsProvider,
-    chartsPresenter: ChartsPresenter,
     levelsPresenter: LevelsPresenter,
     reminderTablePresenter: ReminderTablePresenter,
     calendarEventsProvider: CalendarEventsProvider,
     medicineRepository: MedicineRepository,
     reminderEventRepository: ReminderEventRepository,
     tagRepository: TagRepository,
+    symptomRepository: SymptomRepository,
     private val persistentDataDataSource: PersistentDataDataSource,
     tagEventFilter: TagEventFilter,
     @Dispatcher(MedTimerDispatchers.IO) ioDispatcher: CoroutineDispatcher,
@@ -89,6 +90,18 @@ class StatisticsScreenViewModel @Inject constructor(
         .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
 
     init {
+        symptomRepository.observe()
+            .map { history ->
+                val definitions = history.symptoms.associateBy { it.id }
+                history.logs.mapNotNull { log ->
+                    val symptom = definitions[log.symptomId] ?: return@mapNotNull null
+                    ChartSample(symptom.id.toString(), symptom.name, LocalDate.ofEpochDay(log.day), log.value.toDouble())
+                }
+            }
+            .flowOn(ioDispatcher)
+            .onEach { state.symptomSamples = it }
+            .launchIn(viewModelScope)
+
         // Charts depend on the Analysis range, which now lives in Compose state — bridge it back into
         // the flow world with snapshotFlow so the aggregation stays reactive while the heavy work runs
         // off the main thread. Each slice writes only its own property, so one input recomputes one slice.
@@ -97,13 +110,7 @@ class StatisticsScreenViewModel @Inject constructor(
             snapshotFlow { state.analysisDays },
             medicineRepository.getAllFlow(),
         ) { events, days, medicines ->
-            val data = statisticsProvider.aggregate(events, days)
-            // First custom color wins if names somehow collide — matches the prior firstOrNull lookup.
-            val medicineColorsByName = medicines
-                .filter { it.useColor }
-                .reversed()
-                .associate { it.name to it.color }
-            chartsPresenter.present(data, medicineColorsByName, days)
+            ChartsState(statisticsProvider.timing(events, medicines), days, statisticsProvider.substanceTotals(events, days))
         }
             .flowOn(ioDispatcher)
             .onEach { state.charts = it }

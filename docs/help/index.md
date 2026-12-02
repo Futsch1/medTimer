@@ -5,4 +5,5 @@
 - [Stock tracking and reminders](stock-handling.md): compare stocks across medicines, interpret forecasts, and set stock reminders.
 - [Notifications missing or late](notifications-missing-or-late.md): check the schedule, Android permissions, and
   notification settings.
+- [Symptoms and timing charts](symptoms-and-analysis.md): set up, record, chart, and back up symptoms, and review medication timing.
 - [More tasks](more-tasks.md): find help for scheduling, medicine management, event history, and notification options.

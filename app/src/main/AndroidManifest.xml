@@ -58,6 +58,9 @@
             android:theme="@style/Theme.MedTimer" />
 
         <receiver
+            android:name=".symptoms.SymptomReminderReceiver"
+            android:exported="false" />
+        <receiver
             android:name=".Autostart"
             android:enabled="true"
             android:exported="false"

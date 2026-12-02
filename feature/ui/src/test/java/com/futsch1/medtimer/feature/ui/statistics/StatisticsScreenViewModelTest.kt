@@ -1,7 +1,6 @@
 package com.futsch1.medtimer.feature.ui.statistics
 
 import androidx.compose.runtime.snapshots.Snapshot
-import androidx.compose.ui.graphics.toArgb
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.PersistentData
@@ -11,9 +10,10 @@ import com.futsch1.medtimer.core.domain.model.Tag
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.TagRepository
+import com.futsch1.medtimer.core.domain.repository.SymptomRepository
+import com.futsch1.medtimer.core.domain.model.SymptomHistory
 import com.futsch1.medtimer.core.ui.TimeFormatter
 import com.futsch1.medtimer.core.ui.filter.TagEventFilter
-import com.futsch1.medtimer.feature.ui.statistics.charts.ChartsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderTablePresenter
 import kotlinx.coroutines.Dispatchers
@@ -44,15 +44,15 @@ class StatisticsScreenViewModelTest {
 
     private val testDispatcher = UnconfinedTestDispatcher()
 
-    private val statisticsProvider: StatisticsProvider = mock()
+    private val statisticsProvider = StatisticsProvider()
     private val calendarEventsProvider: CalendarEventsProvider = mock()
     private val medicineRepository: MedicineRepository = mock()
     private val reminderEventRepository: ReminderEventRepository = mock()
     private val tagRepository: TagRepository = mock()
+    private val symptomRepository: SymptomRepository = mock()
     private val persistentDataDataSource: PersistentDataDataSource = mock()
     private val tagEventFilter = TagEventFilter()
     private val timeFormatter: TimeFormatter = mock()
-    private val chartsPresenter = ChartsPresenter(timeFormatter)
     private val levelsPresenter = LevelsPresenter(timeFormatter)
     private val reminderTablePresenter = ReminderTablePresenter(timeFormatter)
 
@@ -71,13 +71,7 @@ class StatisticsScreenViewModelTest {
         whenever(tagRepository.getAllFlow()).thenReturn(flowOf(emptyList()))
         whenever(timeFormatter.toDateTimeString(any<java.time.Instant>())).thenReturn("")
 
-        whenever(statisticsProvider.aggregate(any(), any())).thenReturn(
-            ChartsData(
-                perDay = MedicinePerDayData(emptyList(), emptyList()),
-                period = StatisticsProvider.TakenSkipped(0, 0),
-                total = StatisticsProvider.TakenSkipped(0, 0),
-            )
-        )
+        whenever(symptomRepository.observe()).thenReturn(flowOf(SymptomHistory()))
         whenever(calendarEventsProvider.structuredEventsFlow(any(), any())).thenReturn(flowOf(emptyMap()))
         whenever(medicineRepository.getAllFlow()).thenReturn(medicinesFlow)
 
@@ -201,25 +195,19 @@ class StatisticsScreenViewModelTest {
 
     @Test
     fun `charts recompute live when the medicine repository emits a custom color`() {
-        // One series named "Vitamin X" so its color is driven by the medicine flow.
-        whenever(statisticsProvider.aggregate(any(), any())).thenReturn(
-            ChartsData(
-                perDay = MedicinePerDayData(epochDays = listOf(0L), series = listOf(MedicineDaySeries("Vitamin X", listOf(1)))),
-                period = StatisticsProvider.TakenSkipped(0, 0),
-                total = StatisticsProvider.TakenSkipped(0, 0),
-            )
+        eventsFlow.value = listOf(
+            ReminderEvent.default().copy(
+                medicineId = 3,
+                reminderId = 10,
+                status = ReminderEvent.ReminderStatus.TAKEN,
+                remindedTimestamp = java.time.Instant.parse("2026-03-10T09:00:00Z"),
+                processedTimestamp = java.time.Instant.parse("2026-03-10T09:15:00Z"),
+            ),
         )
         val vm = buildViewModel()
-        // No custom colors yet → the series falls back to the first palette slot.
-        assertEquals(
-            com.futsch1.medtimer.feature.ui.statistics.charts.ChartSeriesColors.PALETTE[0].toArgb(),
-            vm.state.charts?.seriesColors?.first(),
-        )
-
-        medicinesFlow.value = listOf(Medicine.default().copy(name = "Vitamin X", color = 0x12345678, useColor = true))
-
-        // The flow input recomputed the chart with no other trigger — the custom color now wins.
-        assertEquals(0x12345678, vm.state.charts?.seriesColors?.first())
+        assertEquals(15.0, vm.state.charts?.timing?.first()?.value)
+        medicinesFlow.value = listOf(Medicine.default().copy(id = 3, name = "Vitamin X", color = 0x12345678, useColor = true))
+        assertEquals(0x12345678, vm.state.charts?.timing?.first()?.color)
     }
 
     @Test
@@ -259,13 +247,13 @@ class StatisticsScreenViewModelTest {
 
     private fun buildViewModel() = StatisticsScreenViewModel(
         statisticsProvider = statisticsProvider,
-        chartsPresenter = chartsPresenter,
         levelsPresenter = levelsPresenter,
         reminderTablePresenter = reminderTablePresenter,
         calendarEventsProvider = calendarEventsProvider,
         medicineRepository = medicineRepository,
         reminderEventRepository = reminderEventRepository,
         tagRepository = tagRepository,
+            symptomRepository = symptomRepository,
         persistentDataDataSource = persistentDataDataSource,
         tagEventFilter = tagEventFilter,
         ioDispatcher = testDispatcher,

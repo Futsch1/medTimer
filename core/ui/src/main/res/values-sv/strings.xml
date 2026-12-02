@@ -135,7 +135,7 @@
     <string name="backup_failed">Backup misslyckades</string>
     <string name="export_failed">Exportering misslyckades</string>
     <string name="restore_successful">Återställning lyckades</string>
-    <string name="restore_start">Detta kommer att ersätta alla inställningar och/eller påminnelser för detta läkemdel.\n\nFortsätt?</string>
+    <string name="restore_start">Återställning ersätter de data som ingår i säkerhetskopian. Fortsätt?</string>
     <string name="log_additional_dose">Logga ytterligare dos</string>
     <string name="dismiss_notification_action">Åtgärd när du avfärdar ett meddelande</string>
     <string name="skip_reminder">Hoppa dos</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">Befintliga mängder utan enhet följer det valda läget.</string>
     <string name="tracking_incompatible_amounts">Vissa befintliga mängder använder inkompatibla enheter.</string>
     <string name="tracking_substance_totals">Totalt per substans</string>
+    <string name="symptoms">Symtom</string>
+    <string name="log_symptom">Registrera symtom</string>
+    <string name="add_symptom">Lägg till symtom</string>
+    <string name="symptom_scale">Skala</string>
+    <string name="symptom_scale_min">Minimum</string>
+    <string name="symptom_scale_max">Maximum</string>
+    <string name="symptom_value">Värde</string>
+    <string name="symptom_on_demand">Vid behov</string>
+    <string name="symptom_daily">En gång om dagen med påminnelse</string>
+    <string name="symptom_archived">Arkiverat</string>
+    <string name="symptom_archive">Arkivera</string>
+    <string name="symptom_no_definitions">Lägg först till ett symtom på fliken Symtom.</string>
+    <string name="symptom_average">Genomsnittliga symtomvärden</string>
+    <string name="timing_minutes">Tid från påminnelse till dos (minuter)</string>
+    <string name="chart_no_data">Det finns ännu inga data för diagrammet.</string>
 </resources>

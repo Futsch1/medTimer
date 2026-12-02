@@ -127,7 +127,7 @@
     <string name="backup_failed">Backup non riuscito</string>
     <string name="export_failed">Esportazione non riuscita</string>
     <string name="restore_successful">Ripristino riuscito</string>
-    <string name="restore_start">Questo sostituirà tutte le impostazioni dei farmaci e/o gli eventi dei promemoria.\n\nContinuare?</string>
+    <string name="restore_start">Il ripristino sostituisce i dati inclusi nel backup. Continuare?</string>
     <string name="log_additional_dose">Registra la dose aggiuntiva</string>
     <string name="dismiss_notification_action">Azione per chiusura notifica</string>
     <string name="skip_reminder">Salta la dose</string>
@@ -417,4 +417,19 @@
     <string name="tracking_existing_amounts">Le quantità esistenti senza unità usano la modalità selezionata.</string>
     <string name="tracking_incompatible_amounts">Alcune quantità esistenti usano unità incompatibili.</string>
     <string name="tracking_substance_totals">Totali per sostanza</string>
+    <string name="symptoms">Sintomi</string>
+    <string name="log_symptom">Registra sintomi</string>
+    <string name="add_symptom">Aggiungi sintomo</string>
+    <string name="symptom_scale">Scala</string>
+    <string name="symptom_scale_min">Minimo</string>
+    <string name="symptom_scale_max">Massimo</string>
+    <string name="symptom_value">Valore</string>
+    <string name="symptom_on_demand">Su richiesta</string>
+    <string name="symptom_daily">Una volta al giorno con promemoria</string>
+    <string name="symptom_archived">Archiviato</string>
+    <string name="symptom_archive">Archivia</string>
+    <string name="symptom_no_definitions">Aggiungi prima un sintomo nella scheda Sintomi.</string>
+    <string name="symptom_average">Valori medi dei sintomi</string>
+    <string name="timing_minutes">Tempo tra promemoria e assunzione (minuti)</string>
+    <string name="chart_no_data">Non ci sono ancora dati per questo grafico.</string>
 </resources>

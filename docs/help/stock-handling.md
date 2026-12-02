@@ -25,7 +25,7 @@ variable-dose notifications, and edits to past events. Enter just the number for
 low-stock thresholds, too. To change a medicine's configured unit, open **Tracking mode**.
 
 For example, configure one pill as 45 mg of substance X. In **Medicine mode**, refill with 20 pills and log a dose of 1.
-Stocks shows 19 pills. In **Analysis**, the Table shows 45 mg of X for the dose, and **Charts** includes it in
+Stocks shows 19 pills. In **Analysis**, the Table shows 45 mg of X for the dose, and the medication timing chart includes it in
 **Substance totals** for the selected period. Totals group identical substance names and measurement units across
 medicines. The amount recorded for a dose is based on the formulation saved with it. Compound doses are reported
 ingredient by ingredient in the Table and Charts.

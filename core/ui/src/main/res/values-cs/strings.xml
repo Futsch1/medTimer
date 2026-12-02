@@ -132,7 +132,7 @@
     <string name="backup_failed">Záloha selhala</string>
     <string name="export_failed">Export selhal</string>
     <string name="restore_successful">Obnova úspěšná</string>
-    <string name="restore_start">Toto přepíše veškerá nastavení léků a události připomenutí.\n\nPokračovat?</string>
+    <string name="restore_start">Obnovení nahradí části dat obsažené v záloze. Pokračovat?</string>
     <string name="log_additional_dose">Zaznamenat mimořádnou dávku</string>
     <string name="dismiss_notification_action">Akce při zrušení notifikace</string>
     <string name="skip_reminder">Přeskočit dávku</string>
@@ -423,4 +423,19 @@
     <string name="tracking_existing_amounts">Stávající množství bez jednotky použijí vybraný režim.</string>
     <string name="tracking_incompatible_amounts">Některá stávající množství používají nekompatibilní jednotky.</string>
     <string name="tracking_substance_totals">Součty podle látky</string>
+    <string name="symptoms">Příznaky</string>
+    <string name="log_symptom">Zaznamenat příznaky</string>
+    <string name="add_symptom">Přidat příznak</string>
+    <string name="symptom_scale">Stupnice</string>
+    <string name="symptom_scale_min">Minimum</string>
+    <string name="symptom_scale_max">Maximum</string>
+    <string name="symptom_value">Hodnota</string>
+    <string name="symptom_on_demand">Podle potřeby</string>
+    <string name="symptom_daily">Jednou denně s připomenutím</string>
+    <string name="symptom_archived">Archivováno</string>
+    <string name="symptom_archive">Archivovat</string>
+    <string name="symptom_no_definitions">Nejdřív přidejte příznak na kartě Příznaky.</string>
+    <string name="symptom_average">Průměrné hodnoty příznaků</string>
+    <string name="timing_minutes">Čas od připomenutí do užití (minuty)</string>
+    <string name="chart_no_data">Pro tento graf zatím nejsou žádná data.</string>
 </resources>

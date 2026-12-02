@@ -117,7 +117,7 @@
     <string name="backup_failed">备份失败</string>
     <string name="export_failed">导出失败</string>
     <string name="restore_successful">恢复成功</string>
-    <string name="restore_start">恢复操作将覆盖现有的所有药品数据、服药提醒、服药记录。\n\n确定继续吗?</string>
+    <string name="restore_start">恢复将替换备份中包含的数据。是否继续？</string>
     <string name="log_additional_dose">添加单次服药记录</string>
     <string name="dismiss_notification_action">忽略通知时的操作</string>
     <string name="skip_reminder">跳过本次服药</string>
@@ -405,4 +405,19 @@
     <string name="tracking_existing_amounts">没有单位的现有数量会使用所选模式。</string>
     <string name="tracking_incompatible_amounts">部分现有数量使用了不兼容的单位。</string>
     <string name="tracking_substance_totals">各成分总量</string>
+    <string name="symptoms">症状</string>
+    <string name="log_symptom">记录症状</string>
+    <string name="add_symptom">添加症状</string>
+    <string name="symptom_scale">评分量表</string>
+    <string name="symptom_scale_min">最小值</string>
+    <string name="symptom_scale_max">最大值</string>
+    <string name="symptom_value">数值</string>
+    <string name="symptom_on_demand">按需记录</string>
+    <string name="symptom_daily">每日一次并提醒</string>
+    <string name="symptom_archived">已归档</string>
+    <string name="symptom_archive">归档</string>
+    <string name="symptom_no_definitions">请先在“症状”标签页添加症状。</string>
+    <string name="symptom_average">症状平均评分</string>
+    <string name="timing_minutes">从提醒到服药的时间（分钟）</string>
+    <string name="chart_no_data">此图表暂无数据。</string>
 </resources>

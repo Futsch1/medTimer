@@ -118,7 +118,7 @@
     <string name="backup_failed">Backup fejlet</string>
     <string name="export_failed">Eksport fejlet</string>
     <string name="restore_successful">Gendannelse gennemført</string>
-    <string name="restore_start">Dette erstatter alle medicinindstillinger og/eller påmindelser.\n\nFortsæt?</string>
+    <string name="restore_start">Gendannelse erstatter de data, der er med i sikkerhedskopien. Fortsæt?</string>
     <string name="log_additional_dose">Tilføj ekstra dosis</string>
     <string name="dismiss_notification_action">Handling ved afvisning af notifikation</string>
     <string name="skip_reminder">Spring dosis over</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">Eksisterende mængder uden enhed bruger den valgte tilstand.</string>
     <string name="tracking_incompatible_amounts">Nogle eksisterende mængder bruger inkompatible enheder.</string>
     <string name="tracking_substance_totals">Samlet mængde pr. stof</string>
+    <string name="symptoms">Symptomer</string>
+    <string name="log_symptom">Registrer symptomer</string>
+    <string name="add_symptom">Tilføj symptom</string>
+    <string name="symptom_scale">Skala</string>
+    <string name="symptom_scale_min">Minimum</string>
+    <string name="symptom_scale_max">Maksimum</string>
+    <string name="symptom_value">Værdi</string>
+    <string name="symptom_on_demand">Efter behov</string>
+    <string name="symptom_daily">Én gang om dagen med påmindelse</string>
+    <string name="symptom_archived">Arkiveret</string>
+    <string name="symptom_archive">Arkivér</string>
+    <string name="symptom_no_definitions">Tilføj først et symptom på fanen Symptomer.</string>
+    <string name="symptom_average">Gennemsnitlige symptomværdier</string>
+    <string name="timing_minutes">Tid fra påmindelse til dosis (minutter)</string>
+    <string name="chart_no_data">Der er endnu ingen data til dette diagram.</string>
 </resources>

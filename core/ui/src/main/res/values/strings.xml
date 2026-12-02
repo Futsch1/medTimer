@@ -145,7 +145,7 @@
     <string name="backup_failed">Backup failed</string>
     <string name="export_failed">Export failed</string>
     <string name="restore_successful">Restore successful</string>
-    <string name="restore_start">This will replace all medicine settings and/or reminder events.\n\nContinue?</string>
+    <string name="restore_start">Restoring replaces the parts of your data included in the backup. Continue?</string>
     <string name="log_additional_dose">Log additional dose</string>
     <string name="dismiss_notification_action">Action when dismissing notification</string>
     <string name="skip_reminder">Skip dose</string>
@@ -417,4 +417,19 @@
     <string name="tracking_existing_amounts">Existing amounts without a unit use the selected mode.</string>
     <string name="tracking_incompatible_amounts">Some existing amounts use incompatible units.</string>
     <string name="tracking_substance_totals">Substance totals</string>
+    <string name="symptoms">Symptoms</string>
+    <string name="log_symptom">Log symptoms</string>
+    <string name="add_symptom">Add symptom</string>
+    <string name="symptom_scale">Scale</string>
+    <string name="symptom_scale_min">Minimum</string>
+    <string name="symptom_scale_max">Maximum</string>
+    <string name="symptom_value">Value</string>
+    <string name="symptom_on_demand">On demand</string>
+    <string name="symptom_daily">Once a day with reminder</string>
+    <string name="symptom_archived">Archived</string>
+    <string name="symptom_archive">Archive</string>
+    <string name="symptom_no_definitions">Add a symptom on the Symptoms tab first.</string>
+    <string name="symptom_average">Average symptom scores</string>
+    <string name="timing_minutes">Time from reminder to dose (minutes)</string>
+    <string name="chart_no_data">No data for this chart yet.</string>
 </resources>

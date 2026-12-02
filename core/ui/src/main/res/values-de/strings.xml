@@ -122,7 +122,7 @@
     <string name="backup_failed">Erstellen fehlgeschlagen</string>
     <string name="export_failed">Exportieren fehlgeschlagen</string>
     <string name="restore_successful">Wiederherstellen erfolgreich</string>
-    <string name="restore_start">Alle Medikamenteneinstellungen und/oder Ereignisse werden überschrieben.\n\nFortfahren?</string>
+    <string name="restore_start">Beim Wiederherstellen werden die in der Sicherung enthaltenen Daten ersetzt. Fortfahren?</string>
     <string name="log_additional_dose">Zusätzliche Einnahme eintragen</string>
     <string name="dismiss_notification_action">Aktion beim Verwerfen einer Benachrichtigung</string>
     <string name="skip_reminder">Überspringen</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">Bestehende Mengen ohne Einheit verwenden den gewählten Modus.</string>
     <string name="tracking_incompatible_amounts">Einige bestehende Mengen verwenden inkompatible Einheiten.</string>
     <string name="tracking_substance_totals">Gesamtmenge je Wirkstoff</string>
+    <string name="symptoms">Symptome</string>
+    <string name="log_symptom">Symptome erfassen</string>
+    <string name="add_symptom">Symptom hinzufügen</string>
+    <string name="symptom_scale">Skala</string>
+    <string name="symptom_scale_min">Minimum</string>
+    <string name="symptom_scale_max">Maximum</string>
+    <string name="symptom_value">Wert</string>
+    <string name="symptom_on_demand">Bei Bedarf</string>
+    <string name="symptom_daily">Einmal täglich mit Erinnerung</string>
+    <string name="symptom_archived">Archiviert</string>
+    <string name="symptom_archive">Archivieren</string>
+    <string name="symptom_no_definitions">Füge zuerst im Tab „Symptome“ ein Symptom hinzu.</string>
+    <string name="symptom_average">Durchschnittliche Symptomwerte</string>
+    <string name="timing_minutes">Zeit von der Erinnerung bis zur Einnahme (Minuten)</string>
+    <string name="chart_no_data">Für dieses Diagramm gibt es noch keine Daten.</string>
 </resources>

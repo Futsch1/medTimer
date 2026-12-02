@@ -26,6 +26,8 @@ import androidx.navigation.NavOptions
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.fragment.NavHostFragment
 import com.futsch1.medtimer.core.common.ActivityCodes
+import com.futsch1.medtimer.feature.ui.symptoms.SymptomLogRequests
+import java.time.LocalDate
 import com.futsch1.medtimer.core.common.LogTags
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.di.IsDebugBuild
@@ -53,6 +55,9 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var autostartService: AutostartService
+
+    @Inject
+    lateinit var symptomLogRequests: SymptomLogRequests
     private val requestNotificationPermission =
         RequestPostNotificationPermission(this) { persistentDataDataSource.setShowNotifications(false) }
 
@@ -283,6 +288,11 @@ class MainActivity : AppCompatActivity() {
 
             ActivityCodes.CUSTOM_SNOOZE_ACTIVITY -> {
                 customSnoozeHandler.show(this, intent)
+            }
+
+            ActivityCodes.LOG_SYMPTOM_ACTIVITY -> {
+                symptomLogRequests.open(LocalDate.now())
+                showOverviewTab()
             }
 
             ActivityCodes.SHOW_REMINDER_DAY_ACTIVITY -> {

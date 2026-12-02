@@ -8,6 +8,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,6 +43,7 @@ import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.statistics.calendar.CalendarContent
 import com.futsch1.medtimer.feature.ui.statistics.charts.ChartsContent
+import com.futsch1.medtimer.feature.ui.statistics.charts.TimeSeriesContent
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsContent
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderTable
 
@@ -100,8 +103,11 @@ fun StatisticsScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ViewChip(R.drawable.bar_chart, R.string.analysis, StatisticFragment.CHARTS, state.activeView) {
+                Row(
+                    Modifier.weight(1f, fill = false).horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    ViewChip(R.drawable.bar_chart, R.string.timing_minutes, StatisticFragment.CHARTS, state.activeView) {
                         onSelectView(StatisticFragment.CHARTS)
                     }
                     ViewChip(R.drawable.table, R.string.tabular_view, StatisticFragment.TABLE, state.activeView) {
@@ -112,6 +118,9 @@ fun StatisticsScreen(
                     }
                     ViewChip(R.drawable.graph_up, R.string.levels, StatisticFragment.LEVELS, state.activeView) {
                         onSelectView(StatisticFragment.LEVELS)
+                    }
+                    ViewChip(R.drawable.clipboard_plus, R.string.symptoms, StatisticFragment.SYMPTOMS, state.activeView) {
+                        onSelectView(StatisticFragment.SYMPTOMS)
                     }
                 }
 
@@ -145,6 +154,7 @@ fun StatisticsScreen(
             Box(modifier = Modifier.fillMaxSize()) {
                 when (view) {
                     StatisticFragment.CHARTS -> state.charts?.let { ChartsContent(it) }
+                    StatisticFragment.SYMPTOMS -> TimeSeriesContent(state.symptomSamples, symptoms = true, days = 14)
                     StatisticFragment.TABLE -> ReminderTable(
                         rows = state.filteredRows,
                         query = state.query,

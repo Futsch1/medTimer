@@ -2,38 +2,27 @@ package com.futsch1.medtimer.feature.ui.statistics
 
 import androidx.compose.runtime.Immutable
 import com.futsch1.medtimer.core.domain.model.SubstanceAmount
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.temporal.TemporalAdjusters
 
-// Decoupled from Vico: ViewModel builds this; composables map it to chart-library types.
-data class MedicinePerDayData(
-    val epochDays: List<Long>,
-    val series: List<MedicineDaySeries>,
-)
+enum class ChartPeriod {
+    DAY, WEEK, MONTH;
 
-data class MedicineDaySeries(
-    val medicineName: String,
-    val counts: List<Int>,
-)
+    fun start(day: LocalDate): LocalDate = when (this) {
+        DAY -> day
+        WEEK -> day.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        MONTH -> day.withDayOfMonth(1)
+    }
+}
 
-// One aggregation of a single events read: the per-day bar series plus the windowed and all-time
-// taken/skipped tallies the pie charts need. StatisticsProvider builds it; the ViewModel formats it.
-data class ChartsData(
-    val perDay: MedicinePerDayData,
-    val period: StatisticsProvider.TakenSkipped,
-    val total: StatisticsProvider.TakenSkipped,
-    val substances: List<SubstanceAmount> = emptyList(),
-)
+data class ChartSample(val id: String, val name: String, val day: LocalDate, val value: Double, val color: Int? = null)
+data class ChartPoint(val day: LocalDate, val value: Double)
+data class ChartLine(val name: String, val color: Int, val points: List<ChartPoint>)
 
 @Immutable
 data class ChartsState(
-    val perDay: MedicinePerDayData,
-    val dayLabels: ImmutableList<String>,
-    val seriesColors: ImmutableList<Int>,
-    val takenPeriod: Long,
-    val skippedPeriod: Long,
-    val takenTotal: Long,
-    val skippedTotal: Long,
+    val timing: List<ChartSample>,
     val days: Int,
-    val substances: ImmutableList<SubstanceAmount> = persistentListOf(),
+    val substances: List<SubstanceAmount>,
 )

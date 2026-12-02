@@ -127,7 +127,7 @@
     <string name="backup_failed">הגיבוי נכשל</string>
     <string name="export_failed">הייצוא נכשל</string>
     <string name="restore_successful">השחזור הושלם בהצלחה</string>
-    <string name="restore_start">זה יחליף את כל הגדרות התרופות ו/או תזכורות\n\nלהמשיך?</string>
+    <string name="restore_start">השחזור מחליף את הנתונים הכלולים בגיבוי. להמשיך?</string>
     <string name="log_additional_dose">רשום מינון נוסף</string>
     <string name="dismiss_notification_action">פעולה בזמן סגירת התראה</string>
     <string name="skip_reminder">דלגו על מינון</string>
@@ -417,4 +417,19 @@
     <string name="tracking_existing_amounts">כמויות קיימות בלי יחידה משתמשות במצב שנבחר.</string>
     <string name="tracking_incompatible_amounts">חלק מהכמויות הקיימות משתמשות ביחידות לא תואמות.</string>
     <string name="tracking_substance_totals">סכומים לפי חומר</string>
+    <string name="symptoms">תסמינים</string>
+    <string name="log_symptom">רישום תסמינים</string>
+    <string name="add_symptom">הוספת תסמין</string>
+    <string name="symptom_scale">סולם</string>
+    <string name="symptom_scale_min">מינימום</string>
+    <string name="symptom_scale_max">מקסימום</string>
+    <string name="symptom_value">ערך</string>
+    <string name="symptom_on_demand">לפי הצורך</string>
+    <string name="symptom_daily">פעם ביום עם תזכורת</string>
+    <string name="symptom_archived">בארכיון</string>
+    <string name="symptom_archive">העברה לארכיון</string>
+    <string name="symptom_no_definitions">יש להוסיף תחילה תסמין בכרטיסייה תסמינים.</string>
+    <string name="symptom_average">ממוצע ציוני התסמינים</string>
+    <string name="timing_minutes">זמן מתזכורת עד נטילת מנה (בדקות)</string>
+    <string name="chart_no_data">עדיין אין נתונים לתרשים זה.</string>
 </resources>

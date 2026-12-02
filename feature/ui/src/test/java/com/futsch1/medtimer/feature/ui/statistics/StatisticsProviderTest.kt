@@ -10,146 +10,27 @@ import org.junit.Test
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 class StatisticsProviderTest {
 
     private val provider = StatisticsProvider()
 
-    // ── getTakenSkippedData ───────────────────────────────────────────────────
-
     @Test
-    fun `getTakenSkippedData with days=0 counts all taken and skipped regardless of age`() {
-        val events = listOf(
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 100),
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 1),
-            event(status = ReminderEvent.ReminderStatus.SKIPPED, daysAgo = 50),
+    fun `timing uses scheduled day and keeps early and late deltas while excluding unpaired doses`() {
+        val scheduled = Instant.parse("2026-01-31T23:50:00Z")
+        val early = ReminderEvent.default().copy(
+            reminderId = 1, medicineId = 2, medicineName = "Old name", status = ReminderEvent.ReminderStatus.TAKEN,
+            remindedTimestamp = scheduled, processedTimestamp = scheduled.minusSeconds(600),
         )
-
-        val result = provider.getTakenSkippedData(events, 0)
-
-        assertEquals(2L, result.taken)
-        assertEquals(1L, result.skipped)
-    }
-
-    @Test
-    fun `getTakenSkippedData with days filter excludes events outside the window`() {
-        val events = listOf(
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 2),
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 10),
-        )
-
-        val result = provider.getTakenSkippedData(events, 7)
-
-        assertEquals(1L, result.taken)
-    }
-
-    @Test
-    fun `getTakenSkippedData returns zeros when there are no events`() {
-        val result = provider.getTakenSkippedData(emptyList(), 7)
-
-        assertEquals(0L, result.taken)
-        assertEquals(0L, result.skipped)
-    }
-
-    @Test
-    fun `getTakenSkippedData ignores raised events`() {
-        val events = listOf(
-            event(status = ReminderEvent.ReminderStatus.RAISED, daysAgo = 1),
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 1),
-        )
-
-        val result = provider.getTakenSkippedData(events, 0)
-
-        assertEquals(1L, result.taken)
-        assertEquals(0L, result.skipped)
-    }
-
-    // ── getLastDaysReminders ──────────────────────────────────────────────────
-
-    @Test
-    fun `getLastDaysReminders returns the full date range with no series when there are no events`() {
-        val result = provider.getLastDaysReminders(emptyList(), 7)
-
-        // No medicine data, but the dates are still emitted so the bar chart can show empty dates.
-        assertTrue(result.series.isEmpty())
-        assertEquals(7, result.epochDays.size)
-    }
-
-    @Test
-    fun `getLastDaysReminders returns one epoch day per requested day`() {
-        val events = listOf(event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 1))
-
-        val result = provider.getLastDaysReminders(events, 7)
-
-        assertEquals(7, result.epochDays.size)
-    }
-
-    @Test
-    fun `getLastDaysReminders excludes events outside the window`() {
-        val events = listOf(
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 2, medicineName = "Vitamin X"),
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 10, medicineName = "Vitamin X"),
-        )
-
-        val result = provider.getLastDaysReminders(events, 7)
-
-        assertEquals(1, result.series.size)
-        assertEquals(1, result.series[0].counts.sum())
-    }
-
-    @Test
-    fun `getLastDaysReminders groups events by medicine name`() {
-        val events = listOf(
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 1, medicineName = "Vitamin X"),
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 1, medicineName = "Medicine A"),
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 2, medicineName = "Vitamin X"),
-        )
-
-        val result = provider.getLastDaysReminders(events, 7)
-
-        assertEquals(2, result.series.size)
-        val vitaminSeries = result.series.first { it.medicineName == "Vitamin X" }
-        assertEquals(2, vitaminSeries.counts.sum())
-        val medicineSeries = result.series.first { it.medicineName == "Medicine A" }
-        assertEquals(1, medicineSeries.counts.sum())
-    }
-
-    @Test
-    fun `getLastDaysReminders excludes skipped events`() {
-        val events = listOf(
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 1, medicineName = "Vitamin X"),
-            event(status = ReminderEvent.ReminderStatus.SKIPPED, daysAgo = 1, medicineName = "Medicine A"),
-        )
-
-        val result = provider.getLastDaysReminders(events, 7)
-
-        // Only TAKEN events appear in the bar chart
-        assertEquals(1, result.series.size)
-        assertEquals("Vitamin X", result.series[0].medicineName)
-    }
-
-    // ── aggregate ─────────────────────────────────────────────────────────────
-
-    @Test
-    fun `aggregate folds one events list into per-day, period and total tallies`() {
-        val events = listOf(
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 1, medicineName = "Vitamin X"),
-            event(status = ReminderEvent.ReminderStatus.TAKEN, daysAgo = 10, medicineName = "Vitamin X"),
-            event(status = ReminderEvent.ReminderStatus.SKIPPED, daysAgo = 2, medicineName = "Vitamin X"),
-        )
-
-        val data = provider.aggregate(events, 7)
-
-        // Per-day bar chart only counts TAKEN within the window
-        assertEquals(1, data.perDay.series.size)
-        assertEquals(1, data.perDay.series[0].counts.sum())
-        // Windowed pie: 1 taken (daysAgo=1), 1 skipped (daysAgo=2); the 10-day-old taken is excluded
-        assertEquals(1L, data.period.taken)
-        assertEquals(1L, data.period.skipped)
-        // All-time pie: both taken events count
-        assertEquals(2L, data.total.taken)
-        assertEquals(1L, data.total.skipped)
+        val late = early.copy(processedTimestamp = scheduled.plusSeconds(1800))
+        val skipped = early.copy(status = ReminderEvent.ReminderStatus.SKIPPED)
+        val additional = early.copy(reminderId = -1)
+        val missing = early.copy(processedTimestamp = Instant.EPOCH)
+        val medicine = com.futsch1.medtimer.core.domain.model.Medicine.default().copy(id = 2, name = "Renamed")
+        val timing = provider.timing(listOf(early, late, skipped, additional, missing), listOf(medicine), java.time.ZoneOffset.UTC)
+        assertEquals(listOf(-10.0, 30.0), timing.map { it.value })
+        assertEquals(listOf("Renamed", "Renamed"), timing.map { it.name })
+        assertEquals(setOf(java.time.LocalDate.of(2026, 1, 31)), timing.map { it.day }.toSet())
     }
 
     @Test
@@ -166,8 +47,8 @@ class StatisticsProviderTest {
         val compoundDose = event(daysAgo = 1).copy(trackedDose = TrackedDose(compound, 2.0))
         val skipped = compoundDose.copy(status = ReminderEvent.ReminderStatus.SKIPPED)
         val old = event(daysAgo = 20).copy(trackedDose = TrackedDose(single, 4.0))
-        val result = provider.aggregate(listOf(takenOutsideScheduleWindow, compoundDose, skipped, old), 7)
-        assertEquals(listOf(SubstanceAmount("X", 75.0, "mg"), SubstanceAmount("Y", 10.0, "mL")), result.substances)
+        val result = provider.substanceTotals(listOf(takenOutsideScheduleWindow, compoundDose, skipped, old), 7)
+        assertEquals(listOf(SubstanceAmount("X", 75.0, "mg"), SubstanceAmount("Y", 10.0, "mL")), result)
     }
 
     // ── helpers ───────────────────────────────────────────────────────────────

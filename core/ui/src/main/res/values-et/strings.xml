@@ -285,7 +285,7 @@
     <string name="exact_reminders_summary">Meeldetuletuste kuvamine ajastatakse täpselt (suurendab akukasutust)</string>
     <string name="enable_alarm_dialog">Täpsete äratuste toimimiseks luba järgmisest vaatest MedTimeri jaoks sellised õigused</string>
     <string name="cycle_consecutive_days">Aktiivseid päevi</string>
-    <string name="restore_start">Järgnevaga asendad kõik ravimite seadistused ja /või meeldetuletused.\n\nKas jätkad?</string>
+    <string name="restore_start">Taastamine asendab varukoopias sisalduvad andmed. Kas jätkata?</string>
     <string name="log_additional_dose">Logi täiendav annus</string>
     <string name="dismiss_notification_action">Tegevus teavitusest loobumisel</string>
     <string name="weekend_mode_summary">Kindla nädalapäeva ja ajavahemiku puhul viivita teavitust</string>
@@ -411,4 +411,19 @@
     <string name="tracking_existing_amounts">Ühikuta koguste puhul kasutatakse valitud režiimi.</string>
     <string name="tracking_incompatible_amounts">Mõnel olemasoleval kogusel on ühildumatu ühik.</string>
     <string name="tracking_substance_totals">Kogused ainete kaupa</string>
+    <string name="symptoms">Sümptomid</string>
+    <string name="log_symptom">Logi sümptomeid</string>
+    <string name="add_symptom">Lisa sümptom</string>
+    <string name="symptom_scale">Skaala</string>
+    <string name="symptom_scale_min">Miinimum</string>
+    <string name="symptom_scale_max">Maksimum</string>
+    <string name="symptom_value">Väärtus</string>
+    <string name="symptom_on_demand">Vajaduse korral</string>
+    <string name="symptom_daily">Kord päevas meeldetuletusega</string>
+    <string name="symptom_archived">Arhiveeritud</string>
+    <string name="symptom_archive">Arhiveeri</string>
+    <string name="symptom_no_definitions">Lisa esmalt sümptom vahekaardil Sümptomid.</string>
+    <string name="symptom_average">Sümptomite keskmised väärtused</string>
+    <string name="timing_minutes">Meeldetuletuse ja annuse võtmise vahe (minutites)</string>
+    <string name="chart_no_data">Selle diagrammi jaoks pole veel andmeid.</string>
 </resources>
