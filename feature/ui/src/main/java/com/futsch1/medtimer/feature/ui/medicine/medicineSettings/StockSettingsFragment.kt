@@ -84,11 +84,16 @@ class StockSettingsFragment : MedicinePreferences(
 
     /** The medicine's unit while the stock reminder dialog is open, `null` while it is closed. */
     private var stockReminderDialogUnit by mutableStateOf<String?>(null)
+    private var trackingMedicine by mutableStateOf<Medicine?>(null)
+    private var trackingDialogOpen by mutableStateOf(false)
+    private var trackingError by mutableStateOf(false)
+    private var savingTracking by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         appOptionsActions = appOptionsActionsFactory.create(this)
         stockReminderDialogUnit = savedInstanceState?.getString(STATE_STOCK_REMINDER_DIALOG_UNIT)
+        trackingDialogOpen = savedInstanceState?.getBoolean(STATE_TRACKING_DIALOG) ?: false
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -99,6 +104,27 @@ class StockSettingsFragment : MedicinePreferences(
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
                     MedTimerTheme {
+                        val medicine = trackingMedicine
+                        if (trackingDialogOpen && medicine != null) {
+                            TrackingSettingsDialog(
+                                initial = medicine.tracking,
+                                saving = savingTracking,
+                                hasSaveError = trackingError,
+                                onDismiss = { trackingDialogOpen = false },
+                                onSave = { configuration ->
+                                    savingTracking = true
+                                    viewLifecycleOwner.lifecycleScope.launch {
+                                        try {
+                                            val saved = medicineRepository.configureTracking(medicine.id, configuration)
+                                            trackingError = !saved
+                                            if (saved) trackingDialogOpen = false
+                                        } finally {
+                                            savingTracking = false
+                                        }
+                                    }
+                                },
+                            )
+                        }
                         stockReminderDialogUnit?.let { unit ->
                             NewReminderStockDialog(
                                 medicineUnit = unit,
@@ -116,6 +142,7 @@ class StockSettingsFragment : MedicinePreferences(
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(STATE_STOCK_REMINDER_DIALOG_UNIT, stockReminderDialogUnit)
+        outState.putBoolean(STATE_TRACKING_DIALOG, trackingDialogOpen)
     }
 
     override val customOnClick: Map<String, (FragmentActivity, Preference) -> Unit>
@@ -123,6 +150,10 @@ class StockSettingsFragment : MedicinePreferences(
             "stock_run_out_to_calendar" to { _, _ -> addToCalendar() },
             "stock_tracking_help" to { _, _ -> appOptionsActions.openHelp("stock-handling") },
             "stock_refill_now" to { _, _ -> refillNow() },
+            "tracking_mode" to { _, _ ->
+                trackingError = false
+                trackingDialogOpen = true
+            },
             "production_date" to { activity, preference ->
                 dateEditHandler.show(
                     activity,
@@ -163,6 +194,11 @@ class StockSettingsFragment : MedicinePreferences(
 
     override fun onModelDataUpdated(modelData: Medicine) {
         super.onModelDataUpdated(modelData)
+        trackingMedicine = modelData
+        val unit = MedicineHelper.getUnit(modelData)
+        setupAmountEdit(findPreference("amount")!!, unit)
+        setupAmountEdit(findPreference("stock_refill_size")!!, unit)
+        findPreference<Preference>("tracking_mode")?.summary = modelData.tracking?.displayUnit
 
         findPreference<EditTextPreference>("amount")!!.summary =
             MedicineHelper.formatAmount(modelData.amount, modelData)
@@ -248,6 +284,7 @@ class StockSettingsFragment : MedicinePreferences(
 
     private companion object {
         const val STATE_STOCK_REMINDER_DIALOG_UNIT = "stockReminderDialogUnit"
+        const val STATE_TRACKING_DIALOG = "trackingDialogOpen"
     }
 }
 

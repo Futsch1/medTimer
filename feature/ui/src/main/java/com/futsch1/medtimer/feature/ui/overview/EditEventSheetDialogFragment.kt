@@ -83,7 +83,7 @@ class EditEventSheetDialogFragment : DialogFragment() {
         editEventNotes = editEventSheetDialog.requireViewById(R.id.editEventNotes)
         editEventToggleGroup = editEventSheetDialog.requireViewById(R.id.editEventToggleGroup)
 
-        setupTextFieldBindings()
+        setupTextFieldBindings(editEventSheetDialog)
         setupRemindedTimeDateFields()
         setupStatusDependentUI(editEventSheetDialog)
         setupToggleGroupListener()
@@ -96,14 +96,22 @@ class EditEventSheetDialogFragment : DialogFragment() {
         return editEventSheetDialog
     }
 
-    private fun setupTextFieldBindings() {
+    private fun setupTextFieldBindings(dialog: AppCompatDialog) {
         viewModel.medicineName.onEach { if (editEventName.text.toString() != it) editEventName.setText(it) }
             .launchIn(lifecycleScope)
         editEventName.doAfterTextChanged { viewModel.setMedicineName(it?.toString() ?: "") }
 
-        viewModel.amount.onEach { if (editEventAmount.text.toString() != it) editEventAmount.setText(it) }
+        val amountLayout = dialog.requireViewById<TextInputLayout>(R.id.editEventAmountLayout)
+        viewModel.amount.onEach {
+            val trackingUnit = viewModel.doseInputUnit
+            if (trackingUnit != null) amountLayout.helperText = trackingUnit
+            if (editEventAmount.text.toString() != it) editEventAmount.setText(it)
+        }
             .launchIn(lifecycleScope)
-        editEventAmount.doAfterTextChanged { viewModel.setAmount(it?.toString() ?: "") }
+        editEventAmount.doAfterTextChanged {
+            val valid = viewModel.setAmount(it?.toString().orEmpty())
+            amountLayout.error = if (valid) null else getString(com.futsch1.medtimer.core.ui.R.string.invalid_input)
+        }
 
         viewModel.notes.onEach { if (editEventNotes.text.toString() != it) editEventNotes.setText(it) }
             .launchIn(lifecycleScope)

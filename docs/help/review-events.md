@@ -20,8 +20,9 @@ In **Settings → Display settings**, turn on **Sort Overview by taken time** to
 Other entries use their reminder time. Each reminder stays on its original Overview day, even if you took the dose after
 midnight. You can show or hide taken times independently.
 
-Overview uses the current name, icon, and color for entries still linked to a medicine through a reminder. Entries
-without that link, including older entries for deleted reminders and additional doses, use the saved appearance.
+Overview uses the current name, icon, and color for entries linked to a medicine. This includes additional doses
+logged by selecting a medicine. Older entries that MedTimer cannot link with confidence keep their saved appearance,
+as do entries for deleted medicines and doses entered using a custom label.
 
 ## Correct a recorded event
 

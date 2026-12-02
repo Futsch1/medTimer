@@ -392,4 +392,13 @@
     <string name="stocks_chart_description">庫存預測。各項估算請見表格。</string>
     <string name="sort_overview_by_taken_time">按服用時間排序總覽</string>
     <string name="sort_overview_by_taken_time_summary">對所選日期已服用的劑量使用記錄的服用時間。</string>
+    <string name="tracking_mode">追蹤模式</string>
+    <string name="tracking_units">單位</string>
+    <string name="tracking_substance">成分</string>
+    <string name="tracking_measurement_unit">計量單位</string>
+    <string name="tracking_strength_per_unit">每單位含量</string>
+    <string name="tracking_add_substance">新增成分</string>
+    <string name="tracking_existing_amounts">沒有單位的現有數量會使用所選模式。</string>
+    <string name="tracking_incompatible_amounts">部分現有數量使用了不相容的單位。</string>
+    <string name="tracking_substance_totals">各成分總量</string>
 </resources>

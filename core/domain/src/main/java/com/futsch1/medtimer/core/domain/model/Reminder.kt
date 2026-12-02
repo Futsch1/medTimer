@@ -31,7 +31,8 @@ data class Reminder(
     val outOfStockThreshold: Double,
     val outOfStockReminderType: OutOfStockReminderType,
     val expirationReminderType: ExpirationReminderType,
-    val notificationImportance: NotificationImportance
+    val notificationImportance: NotificationImportance,
+    val doseUnits: Double? = null,
 ) {
     val reminderType: ReminderType
         get() = when {

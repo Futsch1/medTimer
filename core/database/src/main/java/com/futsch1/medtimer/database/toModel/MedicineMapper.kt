@@ -43,6 +43,7 @@ fun FullMedicineEntity.toModel(): Medicine {
         reminders = reminders.map { it.toModel() },
         cannotBeSkipped = medicine.cannotBeSkipped,
         halfLifeHours = medicine.halfLifeHours,
-        timeToPeakHours = medicine.timeToPeakHours
+        timeToPeakHours = medicine.timeToPeakHours,
+        tracking = tracking?.toModel()
     )
 }

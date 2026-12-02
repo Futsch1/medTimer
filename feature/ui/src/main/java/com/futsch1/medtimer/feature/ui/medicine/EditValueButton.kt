@@ -38,6 +38,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
+import com.futsch1.medtimer.core.common.helpers.formatUnits
+import com.futsch1.medtimer.core.common.helpers.parseInput
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
@@ -75,6 +78,7 @@ fun EditTextButton(
     onConfirm: (String) -> Unit,
     modifier: Modifier = Modifier,
     showStockEffect: Boolean = false,
+    tracking: MedicineTracking? = null,
 ) {
     var showDialog by rememberSaveable { mutableStateOf(false) }
     EditValueButton(label = label, value = value, onClick = { showDialog = true }, modifier = modifier)
@@ -83,6 +87,7 @@ fun EditTextButton(
             label = label,
             initialValue = value,
             showStockEffect = showStockEffect,
+            tracking = tracking,
             onDismiss = { showDialog = false },
             onConfirm = {
                 if (it != value) onConfirm(it)
@@ -97,6 +102,7 @@ private fun EditTextDialog(
     label: String,
     initialValue: String,
     showStockEffect: Boolean,
+    tracking: MedicineTracking?,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
@@ -106,6 +112,8 @@ private fun EditTextDialog(
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
+    val trackedAmount = tracking?.parseInput(draft.text)
+    val invalid = tracking != null && trackedAmount == null && draft.text.trim() !in listOf("", "?")
     AlertDialog(
         modifier = Modifier.testTag(EditMedicineTestTags.EDIT_VALUE_DIALOG),
         onDismissRequest = onDismiss,
@@ -119,23 +127,29 @@ private fun EditTextDialog(
                     value = draft,
                     onValueChange = { draft = it },
                     label = { Text(label) },
+                    supportingText = tracking?.let { { Text(it.displayUnit) } },
+                    isError = invalid,
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester)
                         .testTag(EditMedicineTestTags.EDIT_VALUE_INPUT),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { onConfirm(draft.text) }),
+                    keyboardActions = KeyboardActions(onDone = { if (!invalid) onConfirm(draft.text) }),
                 )
                 if (showStockEffect) {
-                    val dose = DoseAmountParser.parse(draft.text)
+                    val formatted = if (tracking != null) {
+                        trackedAmount?.let(tracking::formatUnits)
+                    } else {
+                        DoseAmountParser.parse(draft.text)?.let { MedicineHelper.formatAmount(it.amount, it.unit) }
+                    }
                     Text(
-                        text = if (dose == null) {
+                        text = if (formatted == null) {
                             stringResource(R.string.stock_decrement_unreadable)
                         } else {
                             stringResource(
                                 R.string.stock_decrement_preview,
-                                MedicineHelper.formatAmount(dose.amount, dose.unit),
+                                formatted,
                             )
                         },
                         style = MaterialTheme.typography.bodySmall,
@@ -143,7 +157,7 @@ private fun EditTextDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onConfirm(draft.text) }) { Text(stringResource(R.string.ok)) } },
+        confirmButton = { TextButton(enabled = !invalid, onClick = { onConfirm(draft.text) }) { Text(stringResource(R.string.ok)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

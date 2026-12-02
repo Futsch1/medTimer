@@ -1,6 +1,7 @@
 package com.futsch1.medtimer.core.domain.repository
 
 import com.futsch1.medtimer.core.domain.model.Medicine
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import kotlinx.coroutines.flow.Flow
 
 interface MedicineRepository {
@@ -11,6 +12,7 @@ interface MedicineRepository {
     suspend fun create(medicine: Medicine): Int
     suspend fun delete(medicineId: Int)
     suspend fun update(medicine: Medicine)
+    suspend fun configureTracking(medicineId: Int, tracking: MedicineTracking): Boolean
     suspend fun updateAll(medicines: List<Medicine>)
     suspend fun decreaseStock(medicineId: Int, decreaseAmount: Double): Medicine?
     suspend fun getHighestSortOrder(): Double

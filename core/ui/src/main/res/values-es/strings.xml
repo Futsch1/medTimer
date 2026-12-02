@@ -405,4 +405,13 @@
     <string name="stocks_chart_description">Proyección de existencias. Consulta las estimaciones en la tabla.</string>
     <string name="sort_overview_by_taken_time">Ordenar el resumen por hora de toma</string>
     <string name="sort_overview_by_taken_time_summary">Usar la hora de toma registrada para las dosis tomadas el día seleccionado.</string>
+    <string name="tracking_mode">Modo de seguimiento</string>
+    <string name="tracking_units">Unidades</string>
+    <string name="tracking_substance">Sustancia</string>
+    <string name="tracking_measurement_unit">Unidad de medida</string>
+    <string name="tracking_strength_per_unit">Cantidad por unidad</string>
+    <string name="tracking_add_substance">Añadir sustancia</string>
+    <string name="tracking_existing_amounts">Las cantidades existentes sin unidad usan el modo seleccionado.</string>
+    <string name="tracking_incompatible_amounts">Algunas cantidades existentes usan unidades incompatibles.</string>
+    <string name="tracking_substance_totals">Totales por sustancia</string>
 </resources>

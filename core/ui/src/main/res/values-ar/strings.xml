@@ -423,4 +423,13 @@
     <string name="stocks_chart_description">توقع المخزون. راجع الجدول للاطلاع على التقديرات.</string>
     <string name="sort_overview_by_taken_time">ترتيب النظرة العامة حسب وقت التناول</string>
     <string name="sort_overview_by_taken_time_summary">استخدام وقت التناول المسجّل للجرعات المأخوذة في اليوم المحدّد.</string>
+    <string name="tracking_mode">وضع التتبع</string>
+    <string name="tracking_units">وحدات</string>
+    <string name="tracking_substance">المادة</string>
+    <string name="tracking_measurement_unit">وحدة القياس</string>
+    <string name="tracking_strength_per_unit">التركيز لكل وحدة</string>
+    <string name="tracking_add_substance">إضافة مادة</string>
+    <string name="tracking_existing_amounts">تستخدم الكميات الحالية دون وحدة الوضع المحدد.</string>
+    <string name="tracking_incompatible_amounts">بعض الكميات الحالية تستخدم وحدات غير متوافقة.</string>
+    <string name="tracking_substance_totals">إجماليات المواد</string>
 </resources>

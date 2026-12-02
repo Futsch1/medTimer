@@ -3,12 +3,13 @@ package com.futsch1.medtimer.feature.reminders
 import android.app.NotificationManager
 import android.util.Log
 import com.futsch1.medtimer.core.common.LogTags
-import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
+import com.futsch1.medtimer.core.common.helpers.inventoryAmount
 import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
+import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.feature.reminders.api.notificationData.ReminderNotificationData
@@ -39,7 +40,8 @@ class NotificationProcessor @Inject constructor(
     private val reminderEventRepository: ReminderEventRepository,
     private val preferencesDataSource: PreferencesDataSource,
     private val persistentDataDataSource: PersistentDataDataSource,
-    private val timeAccess: TimeAccess
+    private val timeAccess: TimeAccess,
+    private val medicineRepository: MedicineRepository,
 ) {
     suspend fun processReminderEventsInNotification(reminderEventIds: List<Int>, status: ReminderEvent.ReminderStatus) {
         Log.d(LogTags.REMINDER, "Process reminder events in notification $reminderEventIds")
@@ -145,7 +147,7 @@ class NotificationProcessor @Inject constructor(
                 processedTimestamp = processedTime,
                 stockHandled = stockResult.stockHandled,
                 stockAfter = when {
-                    stockResult.stockChange != null && reminderEvent.stockBefore >= 0 -> stockResult.stockChange.after
+                    stockResult.stockChange != null && reminderEvent.stockBefore >= 0 && stockResult.canCompareStock -> stockResult.stockChange.after
                     status == ReminderEvent.ReminderStatus.SKIPPED -> reminderEvent.stockBefore
                     else -> reminderEvent.stockAfter
                 }
@@ -157,19 +159,25 @@ class NotificationProcessor @Inject constructor(
         removeRemindersFromNotification(reminderEvents)
     }
 
-    private data class StockHandlingResult(val stockHandled: Boolean, val stockChange: StockChange?)
+    private data class StockHandlingResult(
+        val stockHandled: Boolean,
+        val stockChange: StockChange?,
+        val canCompareStock: Boolean = true,
+    )
 
     private suspend fun doStockHandling(status: ReminderEvent.ReminderStatus, reminderEvent: ReminderEvent, processedTime: Instant): StockHandlingResult {
         if (!reminderEvent.stockHandled && status == ReminderEvent.ReminderStatus.TAKEN ||
             reminderEvent.stockHandled && status == ReminderEvent.ReminderStatus.SKIPPED
         ) {
-            val reminder = reminderRepository.fetch(reminderEvent.reminderId) ?: return StockHandlingResult(false, null)
-            var amount = DoseAmountParser.parseAmount(reminderEvent.amount) ?: return StockHandlingResult(false, null)
+            val medicineId = reminderEvent.medicineId ?: reminderRepository.fetch(reminderEvent.reminderId)?.medicineRelId
+                ?: return StockHandlingResult(false, null)
+            val tracking = if (reminderEvent.trackedDose == null) medicineRepository.fetch(medicineId)?.tracking else null
+            var amount = reminderEvent.inventoryAmount(tracking) ?: return StockHandlingResult(false, null)
             if (status == ReminderEvent.ReminderStatus.SKIPPED) {
                 amount = -amount
             }
-            val stockChange = stockHandlingProcessor.processStock(amount, reminder.medicineRelId, processedTime)
-            return StockHandlingResult(status == ReminderEvent.ReminderStatus.TAKEN, stockChange)
+            val stockChange = stockHandlingProcessor.processStock(amount, medicineId, processedTime)
+            return StockHandlingResult(status == ReminderEvent.ReminderStatus.TAKEN, stockChange, canCompareStock = tracking == null)
         }
         return StockHandlingResult(status == ReminderEvent.ReminderStatus.TAKEN, null)
     }

@@ -411,4 +411,13 @@
     <string name="stocks_chart_description">Прогноз запасів. Оцінки наведено в таблиці.</string>
     <string name="sort_overview_by_taken_time">Сортувати огляд за часом приймання</string>
     <string name="sort_overview_by_taken_time_summary">Використовувати записаний час приймання для доз, прийнятих у вибраний день.</string>
+    <string name="tracking_mode">Режим обліку</string>
+    <string name="tracking_units">Одиниці</string>
+    <string name="tracking_substance">Речовина</string>
+    <string name="tracking_measurement_unit">Одиниця вимірювання</string>
+    <string name="tracking_strength_per_unit">Вміст в одній одиниці</string>
+    <string name="tracking_add_substance">Додати речовину</string>
+    <string name="tracking_existing_amounts">Для наявних кількостей без одиниць діє вибраний режим.</string>
+    <string name="tracking_incompatible_amounts">Деякі наявні кількості мають несумісні одиниці.</string>
+    <string name="tracking_substance_totals">Підсумки за речовинами</string>
 </resources>

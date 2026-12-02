@@ -2,6 +2,7 @@ package com.futsch1.medtimer.feature.ui.stocks
 
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.helpers.DoseUnitComparator
+import com.futsch1.medtimer.core.common.helpers.inventoryAmount
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
@@ -54,28 +55,50 @@ internal fun stockForecasts(
         val reminders = medicine.reminders.filter { it.active && !it.isOutOfStockOrExpirationReminder }.associateBy { it.id }
         val counts = upcoming[medicine.id].orEmpty().asSequence().filter { it.reminder.id in reminders }
             .groupingBy { it.reminder.id }.eachCount()
-        val stockUnit = DoseAmountParser.summarize(reminders.values.map { it.amount }).unit
+        val tracking = medicine.tracking
+        val stockUnit = tracking?.displayUnit ?: DoseAmountParser.summarize(reminders.values.map { it.amount }).unit
         val stockKnown = medicine.isStockManagementActive() || medicine.refillSize > 0 ||
             medicine.reminders.any { reminder -> history[reminder.id].orEmpty().any { it.stockBefore >= 0.0 } }
         val quantity = medicine.amount.takeIf { stockKnown && it.isFinite() && it >= 0.0 }
-        val usage = if (quantity != null && simulatedThrough >= endDay && stockUnit != null) {
-            val amounts = reminders.mapValues { (id, reminder) ->
-                if (reminder.variableAmount) history[id].orEmpty().map { it.amount }
-                else listOf(reminder.amount)
+        val usage = when {
+            quantity == null || simulatedThrough < endDay || stockUnit == null -> null
+            tracking != null -> {
+                val total = forecastTotal(counts) { id ->
+                    val reminder = reminders.getValue(id)
+                    reminder.doseUnits ?: if (reminder.variableAmount) {
+                        history[id].orEmpty().mapNotNull { it.inventoryAmount(tracking) }.average()
+                    } else null
+                }
+                total?.let { ForecastUsage(tracking.displayAmount(it), tracking.displayUnit) }
             }
-            forecastUsage(counts, amounts)?.takeIf {
-                stockUnit.isEmpty() || DoseUnitComparator.compare(stockUnit, it.unit) != null
+            else -> {
+                val amounts = reminders.mapValues { (id, reminder) ->
+                    val configuredAmount = DoseAmountParser.parseAmount(reminder.amount)
+                    if (configuredAmount?.isFinite() == true || !reminder.variableAmount) listOf(reminder.amount)
+                    else history[id].orEmpty().map { it.amount }
+                }
+                forecastUsage(counts, amounts)?.takeIf {
+                    stockUnit.isEmpty() || DoseUnitComparator.compare(stockUnit, it.unit) != null
+                }
             }
-        } else {
-            null
         }
         StockForecast(
             medicine = medicine,
-            quantity = quantity,
+            quantity = quantity?.let { tracking?.displayAmount(it) ?: it }?.takeIf(Double::isFinite),
             unit = stockUnit.orEmpty().ifEmpty { usage?.unit.orEmpty() },
-            dailyUse = usage?.let { it.total / days },
+            dailyUse = usage?.let { it.total / days }?.takeIf(Double::isFinite),
         )
     }
+}
+
+private fun forecastTotal(counts: Map<Int, Int>, amount: (Int) -> Double?): Double? {
+    if (counts.isEmpty()) return null
+    var total = 0.0
+    for ((id, count) in counts) {
+        val quantity = amount(id)?.takeIf(Double::isFinite) ?: return null
+        total += quantity * count
+    }
+    return total.takeIf(Double::isFinite)
 }
 
 private data class ForecastUsage(val total: Double, val unit: String)

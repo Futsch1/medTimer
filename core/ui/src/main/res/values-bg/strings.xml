@@ -399,4 +399,13 @@
     <string name="stocks_chart_description">Прогноза за запасите. Вижте оценките в таблицата.</string>
     <string name="sort_overview_by_taken_time">Подреждане на обзора по час на прием</string>
     <string name="sort_overview_by_taken_time_summary">Използвайте записания час на прием за взетите дози в избрания ден.</string>
+    <string name="tracking_mode">Режим на проследяване</string>
+    <string name="tracking_units">Единици</string>
+    <string name="tracking_substance">Вещество</string>
+    <string name="tracking_measurement_unit">Мерна единица</string>
+    <string name="tracking_strength_per_unit">Количество в една единица</string>
+    <string name="tracking_add_substance">Добавяне на вещество</string>
+    <string name="tracking_existing_amounts">Съществуващите количества без мерна единица използват избрания режим.</string>
+    <string name="tracking_incompatible_amounts">Някои съществуващи количества използват несъвместими единици.</string>
+    <string name="tracking_substance_totals">Общо по вещества</string>
 </resources>

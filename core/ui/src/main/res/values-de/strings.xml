@@ -399,4 +399,13 @@
     <string name="stocks_chart_description">Vorratsprognose. Die Schätzwerte stehen in der Tabelle.</string>
     <string name="sort_overview_by_taken_time">Übersicht nach Einnahmezeit sortieren</string>
     <string name="sort_overview_by_taken_time_summary">Für eingenommene Dosen des gewählten Tages die erfasste Einnahmezeit verwenden.</string>
+    <string name="tracking_mode">Erfassungsmodus</string>
+    <string name="tracking_units">Einheiten</string>
+    <string name="tracking_substance">Wirkstoff</string>
+    <string name="tracking_measurement_unit">Maßeinheit</string>
+    <string name="tracking_strength_per_unit">Wirkstoffmenge pro Einheit</string>
+    <string name="tracking_add_substance">Wirkstoff hinzufügen</string>
+    <string name="tracking_existing_amounts">Bestehende Mengen ohne Einheit verwenden den gewählten Modus.</string>
+    <string name="tracking_incompatible_amounts">Einige bestehende Mengen verwenden inkompatible Einheiten.</string>
+    <string name="tracking_substance_totals">Gesamtmenge je Wirkstoff</string>
 </resources>

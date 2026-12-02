@@ -115,11 +115,11 @@ private fun StockTable(forecasts: List<StockForecast>, onMedicineSelected: (Int)
                     Text(forecast.medicine.name)
                 }
                 Text(
-                    forecast.quantity?.let { MedicineHelper.formatAmount(it, forecast.unit) } ?: stringResource(R.string.stocks_untracked),
+                    forecast.quantity?.let { formatQuantity(it, forecast) } ?: stringResource(R.string.stocks_untracked),
                     Modifier.weight(1f),
                 )
                 Text(
-                    forecast.dailyUse?.let { MedicineHelper.formatAmount(it, forecast.unit) } ?: stringResource(R.string.stocks_unknown),
+                    forecast.dailyUse?.let { formatQuantity(it, forecast) } ?: stringResource(R.string.stocks_unknown),
                     Modifier.weight(1f),
                 )
                 val timeLeft = when (val days = forecast.daysRemaining) {
@@ -133,6 +133,10 @@ private fun StockTable(forecasts: List<StockForecast>, onMedicineSelected: (Int)
         }
     }
 }
+
+private fun formatQuantity(amount: Double, forecast: StockForecast): String =
+    if (forecast.medicine.tracking == null) MedicineHelper.formatAmount(amount, forecast.unit)
+    else MedicineHelper.formatTrackedQuantity(amount, forecast.unit)
 
 @Composable
 private fun StockGridRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {

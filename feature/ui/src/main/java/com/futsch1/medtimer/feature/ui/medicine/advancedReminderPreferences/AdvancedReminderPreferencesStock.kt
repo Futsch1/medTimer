@@ -77,6 +77,7 @@ class AdvancedReminderPreferencesStockFragment : AdvancedReminderPreferencesFrag
         this.lifecycleScope.launch(ioDispatcher) {
             val medicine = medicineRepository.fetch(modelData.medicineRelId) ?: return@launch
             this.launch(mainDispatcher) {
+                (dataStore as ReminderDataStore).tracking = medicine.tracking
                 findPreference<Preference>("medicine_stock")?.summary =
                     MedicineHelper.formatAmount(medicine.amount, medicine)
                 findPreference<EditTextPreference>("stock_threshold")?.let {

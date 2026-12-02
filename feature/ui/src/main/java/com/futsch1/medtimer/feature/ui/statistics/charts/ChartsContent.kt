@@ -8,12 +8,15 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -41,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass.Companion.BREAKPOINTS_V1
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOWER_BOUND
 import androidx.window.core.layout.computeWindowSizeClass
+import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
@@ -110,7 +114,13 @@ fun ChartsContent(
                 modifier = modifier.fillMaxSize(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                barChart(Modifier.fillMaxHeight().weight(2f))
+                Column(
+                    Modifier.fillMaxHeight().weight(2f),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    barChart(Modifier.fillMaxWidth().weight(1f))
+                    SubstanceTotals(state)
+                }
                 TwoPies(state = state, stacked = true, modifier = Modifier.fillMaxHeight().weight(1f))
             }
         } else {
@@ -120,6 +130,25 @@ fun ChartsContent(
             ) {
                 barChart(Modifier.fillMaxWidth().weight(2f))
                 TwoPies(state = state, stacked = false, modifier = Modifier.fillMaxWidth().weight(1f))
+                SubstanceTotals(state)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SubstanceTotals(state: ChartsState) {
+    if (state.substances.isEmpty()) return
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            Text(stringResource(R.string.tracking_substance_totals), style = MaterialTheme.typography.titleSmall)
+            LazyColumn(Modifier.heightIn(max = 100.dp)) {
+                items(state.substances) { entry ->
+                    Text(
+                        "${entry.substance} · ${MedicineHelper.formatTrackedQuantity(entry.amount)} ${entry.measurementUnit}",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
         }
     }

@@ -25,6 +25,7 @@ class ChartsPresenter @Inject constructor(
             takenTotal = data.total.taken,
             skippedTotal = data.total.skipped,
             days = days,
+            substances = data.substances.toImmutableList(),
         )
     }
 }

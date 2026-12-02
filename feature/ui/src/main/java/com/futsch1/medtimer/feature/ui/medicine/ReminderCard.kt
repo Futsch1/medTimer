@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.getHelp
@@ -40,6 +41,7 @@ fun ReminderCard(
     onEditAmount: (id: Int, amount: String) -> Unit,
     onEditTime: (id: Int, timeMinutesOfDay: Int) -> Unit,
     stockTrackingActive: Boolean,
+    tracking: MedicineTracking? = null,
 ) {
     var showTypeHelp by rememberSaveable(reminder.id) { mutableStateOf(false) }
 
@@ -77,6 +79,7 @@ fun ReminderCard(
                         value = reminder.amount,
                         onConfirm = { onEditAmount(reminder.id, it) },
                         showStockEffect = stockTrackingActive,
+                        tracking = tracking,
                         modifier = Modifier
                             .weight(1f)
                             .padding(4.dp),

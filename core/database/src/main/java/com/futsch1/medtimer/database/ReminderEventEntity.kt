@@ -4,6 +4,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.futsch1.medtimer.core.domain.model.TrackedDose
 import com.futsch1.medtimer.database.ReminderEventEntity.ReminderEntityStatus
 
 val allStatusValues: List<ReminderEntityStatus> = ReminderEntityStatus.entries
@@ -36,7 +37,9 @@ class ReminderEventEntity(
     @ColumnInfo(defaultValue = "-1.0") var stockBefore: Double = -1.0,
     @ColumnInfo(defaultValue = "-1.0") var stockAfter: Double = -1.0,
     @ColumnInfo(defaultValue = "") var stockUnit: String = "",
-    @ColumnInfo(defaultValue = "false") var cannotBeSkipped: Boolean = false
+    @ColumnInfo(defaultValue = "false") var cannotBeSkipped: Boolean = false,
+    var medicineId: Int? = null,
+    var trackedDose: TrackedDose? = null,
 ) {
     enum class ReminderEntityStatus {
         RAISED,

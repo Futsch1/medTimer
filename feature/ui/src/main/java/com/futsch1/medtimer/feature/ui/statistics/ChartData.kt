@@ -1,7 +1,9 @@
 package com.futsch1.medtimer.feature.ui.statistics
 
 import androidx.compose.runtime.Immutable
+import com.futsch1.medtimer.core.domain.model.SubstanceAmount
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 // Decoupled from Vico: ViewModel builds this; composables map it to chart-library types.
 data class MedicinePerDayData(
@@ -20,6 +22,7 @@ data class ChartsData(
     val perDay: MedicinePerDayData,
     val period: StatisticsProvider.TakenSkipped,
     val total: StatisticsProvider.TakenSkipped,
+    val substances: List<SubstanceAmount> = emptyList(),
 )
 
 @Immutable
@@ -32,4 +35,5 @@ data class ChartsState(
     val takenTotal: Long,
     val skippedTotal: Long,
     val days: Int,
+    val substances: ImmutableList<SubstanceAmount> = persistentListOf(),
 )

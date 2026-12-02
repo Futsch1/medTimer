@@ -399,4 +399,13 @@
     <string name="stocks_chart_description">Stok tahmini. Tahminler için tabloya bakın.</string>
     <string name="sort_overview_by_taken_time">Genel bakışı alınma saatine göre sırala</string>
     <string name="sort_overview_by_taken_time_summary">Seçilen günde alınan dozlar için kayıtlı alınma saatini kullan.</string>
+    <string name="tracking_mode">Takip modu</string>
+    <string name="tracking_units">Birimler</string>
+    <string name="tracking_substance">Madde</string>
+    <string name="tracking_measurement_unit">Ölçü birimi</string>
+    <string name="tracking_strength_per_unit">Birim başına miktar</string>
+    <string name="tracking_add_substance">Madde ekle</string>
+    <string name="tracking_existing_amounts">Birimi olmayan mevcut miktarlar seçilen modu kullanır.</string>
+    <string name="tracking_incompatible_amounts">Bazı mevcut miktarlar uyumsuz birimler kullanıyor.</string>
+    <string name="tracking_substance_totals">Maddeye göre toplamlar</string>
 </resources>

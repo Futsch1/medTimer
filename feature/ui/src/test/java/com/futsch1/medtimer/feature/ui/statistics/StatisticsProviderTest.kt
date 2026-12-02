@@ -1,6 +1,11 @@
 package com.futsch1.medtimer.feature.ui.statistics
 
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.SubstanceAmount
+import com.futsch1.medtimer.core.domain.model.SubstanceStrength
+import com.futsch1.medtimer.core.domain.model.TrackedDose
+import com.futsch1.medtimer.core.domain.model.TrackingMode
 import org.junit.Test
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -145,6 +150,24 @@ class StatisticsProviderTest {
         // All-time pie: both taken events count
         assertEquals(2L, data.total.taken)
         assertEquals(1L, data.total.skipped)
+    }
+
+    @Test
+    fun `totals use taken timestamps and saved amounts from single and compound medicines`() {
+        val single = MedicineTracking(TrackingMode.DOSAGE, "pill", listOf(SubstanceStrength("X", 45.0, "mg")))
+        val compound = MedicineTracking(
+            TrackingMode.UNITS, "capsule",
+            listOf(SubstanceStrength("x", 15.0, "mg"), SubstanceStrength("Y", 5.0, "mL")),
+        )
+        val takenOutsideScheduleWindow = event(daysAgo = 30).copy(
+            processedTimestamp = Instant.now(),
+            trackedDose = TrackedDose(single, 1.0),
+        )
+        val compoundDose = event(daysAgo = 1).copy(trackedDose = TrackedDose(compound, 2.0))
+        val skipped = compoundDose.copy(status = ReminderEvent.ReminderStatus.SKIPPED)
+        val old = event(daysAgo = 20).copy(trackedDose = TrackedDose(single, 4.0))
+        val result = provider.aggregate(listOf(takenOutsideScheduleWindow, compoundDose, skipped, old), 7)
+        assertEquals(listOf(SubstanceAmount("X", 75.0, "mg"), SubstanceAmount("Y", 10.0, "mL")), result.substances)
     }
 
     // ── helpers ───────────────────────────────────────────────────────────────

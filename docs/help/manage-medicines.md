@@ -8,7 +8,8 @@ them.
 
 ## Track stock
 
-Open the medicine and choose **Medicine stock**. Enter the current stock amount and unit. You can also set a refill size
+Open the medicine and choose **Medicine stock**. Enter the current stock amount. To choose a physical unit or a
+measured dosage, open **Tracking mode**. You can also set a refill size
 to the size of a new pack of the medicine and use **Refill now** when you buy a new pack. MedTimer estimates stock from
 reminder amounts and events it records; review the estimate and correct it when needed.
 

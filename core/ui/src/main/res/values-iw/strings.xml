@@ -405,4 +405,13 @@
     <string name="stocks_chart_description">תחזית מלאי. ההערכות מופיעות בטבלה.</string>
     <string name="sort_overview_by_taken_time">מיון הסקירה לפי שעת הנטילה</string>
     <string name="sort_overview_by_taken_time_summary">שימוש בשעת הנטילה שתועדה עבור המנות שנלקחו ביום שנבחר.</string>
+    <string name="tracking_mode">מצב מעקב</string>
+    <string name="tracking_units">יחידות</string>
+    <string name="tracking_substance">חומר</string>
+    <string name="tracking_measurement_unit">יחידת מידה</string>
+    <string name="tracking_strength_per_unit">כמות ליחידה</string>
+    <string name="tracking_add_substance">הוספת חומר</string>
+    <string name="tracking_existing_amounts">כמויות קיימות בלי יחידה משתמשות במצב שנבחר.</string>
+    <string name="tracking_incompatible_amounts">חלק מהכמויות הקיימות משתמשות ביחידות לא תואמות.</string>
+    <string name="tracking_substance_totals">סכומים לפי חומר</string>
 </resources>

@@ -13,14 +13,19 @@ import com.futsch1.medtimer.database.MedicineRoomDatabase.AutoMigration1To2
 import com.futsch1.medtimer.database.MedicineRoomDatabase.AutoMigration20To21
 import com.futsch1.medtimer.database.MedicineRoomDatabase.AutoMigration21To22
 import com.futsch1.medtimer.database.MedicineRoomDatabase.AutoMigration5To6
+import com.futsch1.medtimer.database.MedicineRoomDatabase.AutoMigration26To27
 import com.futsch1.medtimer.database.dao.MedicineDao
 import com.futsch1.medtimer.database.dao.ReminderDao
 import com.futsch1.medtimer.database.dao.ReminderEventDao
 import com.futsch1.medtimer.database.dao.TagDao
+import com.futsch1.medtimer.database.dao.TrackingDao
 
 @Database(
-    entities = [MedicineEntity::class, ReminderEntity::class, ReminderEventEntity::class, TagEntity::class, MedicineToTagEntity::class],
-    version = 26,
+    entities = [
+        MedicineEntity::class, ReminderEntity::class, ReminderEventEntity::class, TagEntity::class, MedicineToTagEntity::class,
+        MedicineUnitEntity::class, SubstanceEntity::class, UnitSubstanceEntity::class,
+    ],
+    version = 27,
     autoMigrations = [AutoMigration(
         from = 1,
         to = 2,
@@ -62,7 +67,9 @@ import com.futsch1.medtimer.database.dao.TagDao
         from = 21,
         to = 22,
         spec = AutoMigration21To22::class
-    ), AutoMigration(from = 22, to = 23), AutoMigration(from = 23, to = 24), AutoMigration(from = 24, to = 25), AutoMigration(from = 25, to = 26)],
+    ), AutoMigration(from = 22, to = 23), AutoMigration(from = 23, to = 24), AutoMigration(from = 24, to = 25), AutoMigration(from = 25, to = 26),
+        AutoMigration(from = 26, to = 27, spec = AutoMigration26To27::class),
+    ],
 )
 @TypeConverters(Converters::class)
 abstract class MedicineRoomDatabase : RoomDatabase() {
@@ -73,6 +80,7 @@ abstract class MedicineRoomDatabase : RoomDatabase() {
     abstract fun reminderDao(): ReminderDao
     abstract fun reminderEventDao(): ReminderEventDao
     abstract fun tagDao(): TagDao
+    abstract fun trackingDao(): TrackingDao
 
     @RenameColumn(
         fromColumnName = "raisedTimestamp",
@@ -129,6 +137,37 @@ abstract class MedicineRoomDatabase : RoomDatabase() {
         override fun onPostMigrate(db: SupportSQLiteDatabase) {
             db.execSQL("CREATE INDEX IF NOT EXISTS `index_ReminderEvent_remindedTimestamp` ON `ReminderEvent` (`remindedTimestamp`)")
             db.execSQL("CREATE INDEX IF NOT EXISTS `index_ReminderEvent_reminderId` ON `ReminderEvent` (`reminderId`)")
+        }
+    }
+
+    internal class AutoMigration26To27 : AutoMigrationSpec {
+        override fun onPostMigrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                """
+                UPDATE ReminderEvent
+                SET medicineId = (
+                    SELECT Medicine.medicineId FROM Reminder
+                    JOIN Medicine ON Medicine.medicineId = Reminder.medicineRelId
+                    WHERE Reminder.reminderId = ReminderEvent.reminderId
+                )
+                WHERE reminderId > 0
+                """.trimIndent(),
+            )
+            // Older manual and refill rows have no reminder ID. Link only individually recognizable saved snapshots.
+            db.execSQL(
+                """
+                UPDATE ReminderEvent
+                SET medicineId = (
+                    SELECT MIN(Medicine.medicineId) FROM Medicine
+                    WHERE Medicine.medicineName = ReminderEvent.medicineName
+                      AND Medicine.color = ReminderEvent.color AND Medicine.useColor = ReminderEvent.useColor
+                      AND Medicine.iconId = ReminderEvent.iconId
+                    HAVING COUNT(*) = 1
+                )
+                WHERE medicineId IS NULL
+                  AND (reminderId > 0 OR reminderType = 'REFILL' OR stockBefore >= 0 OR color != 0 OR useColor OR iconId != 0)
+                """.trimIndent(),
+            )
         }
     }
 

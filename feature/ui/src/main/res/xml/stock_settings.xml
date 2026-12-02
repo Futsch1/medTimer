@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.preference.PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Preference
+        app:key="tracking_mode"
+        app:title="@string/tracking_mode" />
     <EditTextPreference
         app:key="amount"
         app:title="@string/remaining_stock" />

@@ -172,7 +172,9 @@ class SchedulingSimulator(
         val stockBefore = medicines[scheduledReminder.medicine.id]?.amount ?: 0.0
         return if (stockBefore > 0.0) {
             val reminderAmount: Double =
-                DoseAmountParser.parseAmount(scheduledReminder.reminder.amount) ?: 0.0
+                if (scheduledReminder.reminder.isOutOfStockOrExpirationReminder) 0.0
+                else if (scheduledReminder.medicine.tracking != null) scheduledReminder.reminder.doseUnits ?: 0.0
+                else DoseAmountParser.parseAmount(scheduledReminder.reminder.amount) ?: 0.0
             val stockAfter = (stockBefore - reminderAmount).coerceAtLeast(0.0)
 
             medicines[scheduledReminder.medicine.id] = scheduledReminder.medicine.copy(

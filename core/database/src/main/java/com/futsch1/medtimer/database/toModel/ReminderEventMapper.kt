@@ -29,7 +29,9 @@ fun ReminderEventEntity.toModel(): ReminderEvent =
         stockBefore = stockBefore,
         stockAfter = stockAfter,
         stockUnit = stockUnit,
-        cannotBeSkipped = cannotBeSkipped
+        cannotBeSkipped = cannotBeSkipped,
+        medicineId = medicineId,
+        trackedDose = trackedDose
     )
 
 fun ReminderEvent.toEntity(): ReminderEventEntity = ReminderEventEntity(
@@ -54,7 +56,9 @@ fun ReminderEvent.toEntity(): ReminderEventEntity = ReminderEventEntity(
     stockBefore = stockBefore,
     stockAfter = stockAfter,
     stockUnit = stockUnit,
-    cannotBeSkipped = cannotBeSkipped
+    cannotBeSkipped = cannotBeSkipped,
+    medicineId = medicineId,
+    trackedDose = trackedDose
 )
 
 fun ReminderEventEntity.ReminderEntityStatus.toModel(): ReminderEvent.ReminderStatus =

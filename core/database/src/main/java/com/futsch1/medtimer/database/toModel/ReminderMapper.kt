@@ -35,7 +35,8 @@ fun ReminderEntity.toModel(): Reminder =
         outOfStockThreshold = outOfStockThreshold,
         outOfStockReminderType = outOfStockReminderType.toModel(),
         expirationReminderType = expirationReminderType.toModel(),
-        notificationImportance = notificationImportance.toModel()
+        notificationImportance = notificationImportance.toModel(),
+        doseUnits = doseUnits
     )
 
 fun Reminder.toEntity(): ReminderEntity = ReminderEntity(
@@ -64,7 +65,8 @@ fun Reminder.toEntity(): ReminderEntity = ReminderEntity(
     outOfStockThreshold = outOfStockThreshold,
     outOfStockReminderType = outOfStockReminderType.toEntity(),
     expirationReminderType = expirationReminderType.toEntity(),
-    notificationImportance = notificationImportance.toEntity()
+    notificationImportance = notificationImportance.toEntity(),
+    doseUnits = doseUnits
 )
 
 fun ReminderEntity.OutOfStockReminderType.toModel(): Reminder.OutOfStockReminderType =

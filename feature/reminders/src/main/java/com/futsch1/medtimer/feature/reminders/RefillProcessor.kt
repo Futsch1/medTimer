@@ -7,6 +7,7 @@ import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
+import com.futsch1.medtimer.core.domain.model.TrackedDose
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
@@ -74,7 +75,12 @@ class RefillProcessor @Inject constructor(
             remindedTimestamp = timeAccess.now(),
             processedTimestamp = timeAccess.now(),
             reminderId = -1,
-            reminderType = ReminderType.REFILL
+            reminderType = ReminderType.REFILL,
+            medicineId = medicine.id.takeIf { it > 0 },
+            trackedDose = medicine.tracking?.let { TrackedDose(it, null) },
+            stockBefore = if (medicine.tracking != null) medicine.amount - medicine.refillSize else -1.0,
+            stockAfter = if (medicine.tracking != null) medicine.amount else -1.0,
+            stockUnit = medicine.tracking?.unitName.orEmpty(),
         )
 
         return reminderEvent

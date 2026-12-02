@@ -46,6 +46,7 @@ class LevelsPresenter @Inject constructor(
 
         // Each curve is normalized, so any unit works, but only if all doses of a medicine share it.
         val (modelled, blocked) = medicines
+            .filter { (it.tracking?.strengths?.size ?: 1) == 1 }
             .mapNotNull { medicine -> medicine.pharmacokineticModel()?.let { medicine to it } }
             .distinctBy { it.first.name }
             .partition { (medicine, _) -> classifiedByName[medicine.name]?.units?.consistent ?: true }
@@ -165,15 +166,22 @@ class LevelsPresenter @Inject constructor(
     private fun classifyDoses(taken: List<ReminderEvent>): ClassifiedDoses {
         val labelled = mutableListOf<Pair<Dose, String>>()
         val unreadable = mutableListOf<ReminderEvent>()
-        for (event in taken) {
-            val dose = DoseAmountParser.parse(event.amount)
+        val amounts = taken.mapNotNull { event ->
+            val snapshot = event.trackedDose
+            if (snapshot == null) event to event.amount else snapshot.substanceAmounts().singleOrNull()?.let { substance ->
+                event to MedicineHelper.formatTrackedQuantity(substance.amount, substance.measurementUnit)
+            }
+        }
+        unreadable.addAll(taken.filter { event -> event.trackedDose != null && event.trackedDose?.substanceAmounts()?.size != 1 })
+        for ((event, amount) in amounts) {
+            val dose = DoseAmountParser.parse(amount)
             if (dose != null) {
-                labelled.add(Dose(event.doseTime(), dose.amount) to event.amount.trim())
+                labelled.add(Dose(event.doseTime(), dose.amount) to amount.trim())
             } else {
                 unreadable.add(event)
             }
         }
-        return ClassifiedDoses(DoseAmountParser.summarize(taken.map { it.amount }), labelled, unreadable)
+        return ClassifiedDoses(DoseAmountParser.summarize(amounts.map { it.second }), labelled, unreadable)
     }
 
     private fun ReminderEvent.doseTime(): Instant =

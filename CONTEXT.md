@@ -88,10 +88,18 @@ A distinct combination of medicine name, linked medicine (if any), and amount fr
 ### Stock and simulation
 
 **Dose amount**:
-The quantity recorded for a medicine dose, expressed in the user's chosen unit (for example, mg or capsules). For a given medicine, stock is tracked in that same unit and reduced by the dose amount; the app does not convert between units or track physical packaging separately. A missing unit is unspecified, not interchangeable with a named unit. When a dose includes an explanatory amount, only its primary quantity affects the stock decrement.
+The quantity recorded for a medicine dose. With a configured tracking mode, the dose is entered as a physical-unit
+count or as the measured dosage of a single substance. The recorded dose saves the physical-unit count and the
+formulation in effect at that time. In legacy tracking, the first number is the stock decrement and any explanatory
+amount is kept as text.
 
 **Stock**:
-The remaining dose-equivalent quantity of a medicine, expressed in the same unit as its dose amounts. It is not inherently a count of tablets, capsules, or packages; users may choose one of those as the dose unit when that matches how they record doses.
+The remaining quantity of a medicine. For configured medicines it is stored in physical units and shown in the
+selected tracking mode. Legacy medicines keep the unit inferred from their reminder amounts.
+
+**Substance strength**:
+The measured amount of one named substance in a physical unit of a medicine. A substance can appear in several
+medicines, and a compound medicine has strengths for several substances. Compound medicines track physical units.
 
 **Stock run-out date**:
 The predicted date a medicine's remaining stock reaches zero, derived from the scheduling simulation.

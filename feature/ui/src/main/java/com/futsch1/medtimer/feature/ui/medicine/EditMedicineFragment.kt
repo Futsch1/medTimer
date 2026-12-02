@@ -158,7 +158,8 @@ class EditMedicineFragment : Fragment(), IconDialog.Callback {
                             onStartCreatingReminder = {
                                 newReminderViewModel.startNewReminder(
                                     medicineId = editMedicineScreenViewModel.medicineId,
-                                    amount = editMedicineScreenViewModel.state.amount
+                                    amount = editMedicineScreenViewModel.state.amount,
+                                    tracking = editMedicineScreenViewModel.state.tracking,
                                 )
                             },
                             onUpdateReminderDraft = newReminderViewModel::updateDraft,

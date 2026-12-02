@@ -1,6 +1,8 @@
 package com.futsch1.medtimer.feature.ui.overview.model
 
-import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
+import com.futsch1.medtimer.core.common.helpers.displayTracking
+import com.futsch1.medtimer.core.common.helpers.formatUnits
+import com.futsch1.medtimer.core.common.helpers.inventoryAmount
 import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
@@ -26,16 +28,28 @@ class PastReminderEvent @AssistedInject constructor(
         fun create(reminderEvent: ReminderEvent, medicine: Medicine?): PastReminderEvent
     }
 
+    private val tracking = reminderEvent.displayTracking(medicine?.tracking?.mode)
+
+    private val trackedUnits = reminderEvent.trackedDose?.units
+
     private val preferences = preferencesDataSource.preferences.value
 
     override val content: OverviewEventContent = OverviewEventContent(
         reminderType = reminderEvent.reminderType,
         time = reminderEvent.remindedTimestamp.takeIf { preferences.showRemindedTimeInOverview },
         medicineName = medicine?.let { it.name + CYCLE_SUFFIX.find(reminderEvent.medicineName)?.value.orEmpty() } ?: reminderEvent.medicineName,
-        dose = reminderEvent.amount,
+        dose = when {
+            tracking != null && reminderEvent.reminderType == ReminderType.REFILL && reminderEvent.stockBefore >= 0 ->
+                "${tracking.formatUnits(reminderEvent.stockBefore)} ➡ ${tracking.formatUnits(reminderEvent.stockAfter)}"
+            tracking != null && trackedUnits != null -> tracking.formatUnits(trackedUnits)
+            else -> reminderEvent.amount
+        },
         takenTime = takenTime(reminderEvent).takeIf { preferences.showTakenTimeInOverview },
         interval = interval(reminderEvent),
-        stock = stockChange(reminderEvent).takeIf { preferences.showStockChangesInOverview },
+        stock = stockChange(reminderEvent).takeUnless { reminderEvent.reminderType == ReminderType.REFILL }?.let { change ->
+            if (tracking == null || change.before < 0 || change.after < 0) change
+            else StockChange(tracking.displayAmount(change.before), tracking.displayAmount(change.after), tracking.displayUnit)
+        }.takeIf { preferences.showStockChangesInOverview },
         useRelativeTime = preferences.useRelativeDateTime,
     )
 
@@ -93,7 +107,7 @@ class PastReminderEvent @AssistedInject constructor(
             return null
         }
 
-        val amount = DoseAmountParser.parseAmount(reminderEvent.amount) ?: return null
+        val amount = reminderEvent.inventoryAmount(null) ?: return null
         return StockChange(
             reminderEvent.stockBefore,
             (reminderEvent.stockBefore - amount).coerceAtLeast(0.0),

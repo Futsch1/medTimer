@@ -33,7 +33,8 @@ fun MedicineEntity.toBackup(): MedicineBackup = MedicineBackup(
     expirationDate = expirationDate,
     cannotBeSkipped = cannotBeSkipped,
     halfLifeHours = halfLifeHours,
-    timeToPeakHours = timeToPeakHours
+    timeToPeakHours = timeToPeakHours,
+    medicineId = medicineId,
 )
 
 fun MedicineBackup.toEntity(): MedicineEntity = MedicineEntity(
@@ -79,6 +80,7 @@ fun ReminderEntity.toBackup(): ReminderBackup = ReminderBackup(
     intervalStartTimeOfDay = intervalStartTimeOfDay,
     intervalEndTimeOfDay = intervalEndTimeOfDay,
     windowedInterval = windowedInterval,
+    doseUnits = doseUnits,
     outOfStockThreshold = outOfStockThreshold,
     outOfStockReminderType = Reminder.OutOfStockReminderType.valueOf(outOfStockReminderType.name),
     expirationReminderType = Reminder.ExpirationReminderType.valueOf(expirationReminderType.name),
@@ -107,6 +109,7 @@ fun ReminderBackup.toEntity(): ReminderEntity = ReminderEntity(
     intervalStartTimeOfDay = intervalStartTimeOfDay,
     intervalEndTimeOfDay = intervalEndTimeOfDay,
     windowedInterval = windowedInterval,
+    doseUnits = doseUnits,
     outOfStockThreshold = outOfStockThreshold,
     outOfStockReminderType = ReminderEntity.OutOfStockReminderType.valueOf(outOfStockReminderType.name),
     expirationReminderType = ReminderEntity.ExpirationReminderType.valueOf(expirationReminderType.name),
@@ -138,6 +141,9 @@ fun ReminderEventEntity.toBackup(): ReminderEventBackup = ReminderEventBackup(
     stockBefore = stockBefore,
     stockAfter = stockAfter,
     stockUnit = stockUnit,
+    medicineId = medicineId,
+    trackedDose = trackedDose,
+    stockHandled = stockHandled.takeIf { it },
     cannotBeSkipped = cannotBeSkipped
 )
 
@@ -158,13 +164,16 @@ fun ReminderEventBackup.toEntity(): ReminderEventEntity = ReminderEventEntity(
     stockBefore = stockBefore,
     stockAfter = stockAfter,
     stockUnit = stockUnit,
+    medicineId = medicineId,
+    trackedDose = trackedDose,
+    stockHandled = stockHandled ?: false,
     cannotBeSkipped = cannotBeSkipped
 )
 
 // --- FullMedicine ---
 
 fun FullMedicineEntity.toBackup(): FullMedicineBackup = FullMedicineBackup(
-    medicine = medicine.toBackup(),
+    medicine = medicine.toBackup().apply { tracking = this@toBackup.tracking?.toModel() },
     tags = tags.map { it.toBackup() },
     reminders = reminders.map { it.toBackup() }.toMutableList(),
 )

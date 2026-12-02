@@ -1,10 +1,14 @@
 package com.futsch1.medtimer.feature.ui.stocks
 
 import com.futsch1.medtimer.core.domain.model.Medicine
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
+import com.futsch1.medtimer.core.domain.model.SubstanceStrength
+import com.futsch1.medtimer.core.domain.model.TrackedDose
+import com.futsch1.medtimer.core.domain.model.TrackingMode
 import org.junit.Test
 import java.time.Instant
 import java.time.ZoneOffset
@@ -16,7 +20,7 @@ class StockForecastTest {
     private val now = Instant.parse("2026-10-12T00:00:00Z")
     private val end = now.atOffset(ZoneOffset.UTC).toLocalDate().plusDays(STOCK_FORECAST_DAYS)
     private val fixed = Reminder.default().copy(id = 1, amount = "2 tablets")
-    private val variable = Reminder.default().copy(id = 2, amount = "1 tablet", variableAmount = true)
+    private val variable = Reminder.default().copy(id = 2, amount = "?", variableAmount = true)
     private val medicine = Medicine.default().copy(id = 1, amount = 14.0, reminders = listOf(fixed, variable))
 
     @Test
@@ -75,6 +79,37 @@ class StockForecastTest {
 
         assertEquals(14.0, forecast.quantity)
         assertNull(forecast.dailyUse)
+    }
+
+    @Test
+    fun `configured amounts take precedence over past logs and are shown in the chosen mode`() {
+        val tracked = medicine.copy(
+            amount = 20.0,
+            tracking = MedicineTracking(TrackingMode.DOSAGE, "pill", listOf(SubstanceStrength("X", 45.0, "mg"))),
+            reminders = listOf(
+                variable.copy(doseUnits = 1.0),
+                fixed.copy(doseUnits = 12.0, active = false),
+            ),
+        )
+        val estimate = stockForecasts(listOf(tracked), daily(variable) + daily(fixed), listOf(taken("6 pills")), end, now, ZoneOffset.UTC).single()
+        assertEquals(900.0, estimate.quantity)
+        assertEquals(45.0, estimate.dailyUse)
+        assertEquals(20.0, estimate.daysRemaining)
+        assertEquals("mg", estimate.unit)
+    }
+
+    @Test
+    fun `a compound variable reminder without a planned amount uses recorded physical units`() {
+        val tracking = MedicineTracking(
+            TrackingMode.UNITS, "pill",
+            listOf(SubstanceStrength("X", 45.0, "mg"), SubstanceStrength("Y", 9.0, "mg")),
+        )
+        val tracked = medicine.copy(amount = 20.0, reminders = listOf(variable), tracking = tracking)
+        val history = listOf(taken("irrelevant").copy(trackedDose = TrackedDose(tracking, 2.0)))
+        val estimate = stockForecasts(listOf(tracked), daily(variable), history, end, now, ZoneOffset.UTC).single()
+        assertEquals(2.0, estimate.dailyUse)
+        assertEquals(10.0, estimate.daysRemaining)
+        assertEquals("pill", estimate.unit)
     }
 
     private fun forecast(reminders: List<SimulatedReminder>, history: List<ReminderEvent>): StockForecast =

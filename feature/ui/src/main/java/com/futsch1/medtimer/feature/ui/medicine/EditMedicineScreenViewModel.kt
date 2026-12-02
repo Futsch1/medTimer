@@ -53,7 +53,8 @@ class EditMedicineScreenViewModel @Inject constructor(
         viewModelScope.launch {
             medicine.collect { medicine ->
                 state.id = medicine?.id
-                state.amount = medicine?.amount ?: 0.0
+                state.amount = medicine?.let { it.tracking?.displayAmount(it.amount) ?: it.amount } ?: 0.0
+                state.tracking = medicine?.tracking
                 state.stockTrackingActive = medicine?.isStockManagementActive() ?: false
                 state.unit = medicine?.let { MedicineHelper.getUnit(it) } ?: ""
                 state.name = medicine?.name.orEmpty()
@@ -73,7 +74,8 @@ class EditMedicineScreenViewModel @Inject constructor(
         state.icon = medicine.iconId
         state.color = if (medicine.useColor) medicine.color else null
         val doseUnitSummary = DoseAmountParser.summarize(
-            medicine.reminders.filter { it.active && !it.isOutOfStockOrExpirationReminder }.map { it.amount }
+            medicine.reminders.filter { it.active && !it.isOutOfStockOrExpirationReminder }
+                .map { MedicineHelper.formatReminderAmount(it, medicine) }
         )
         state.showDoseUnitWarning = (medicine.isStockManagementActive() || medicine.pharmacokineticModel() != null) &&
                 !doseUnitSummary.consistent
@@ -89,7 +91,7 @@ class EditMedicineScreenViewModel @Inject constructor(
                 timeMinutesOfDay = reminder.time.minutes,
                 timeText = if (reminder.reminderType == ReminderType.LINKED) TimeHelper.minutesToDurationString(reminder.time.minutes)
                 else timeFormatter.minutesToTimeString(reminder.time.minutes),
-                amount = reminder.amount,
+                amount = MedicineHelper.formatReminderAmount(reminder, medicine),
                 type = reminder.reminderType,
                 summary = summaries[reminder.id] ?: "?"
             )

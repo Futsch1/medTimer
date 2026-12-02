@@ -1,5 +1,6 @@
 package com.futsch1.medtimer.feature.ui.statistics.table
 
+import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.ui.TimeFormatter
 import com.futsch1.medtimer.core.ui.component.SortableTableCell
@@ -27,12 +28,16 @@ class ReminderTablePresenter @Inject constructor(
         } else {
             "-"
         }
+        val substanceAmounts = trackedDose?.substanceAmounts().orEmpty()
+        val displayedAmount = if (substanceAmounts.isEmpty()) amount else substanceAmounts.joinToString(" · ") {
+            "${MedicineHelper.formatTrackedQuantity(it.amount)} ${it.measurementUnit} ${it.substance}"
+        }
         return SortableTableRow(
             id = reminderEventId.toLong(),
             cells = persistentListOf(
                 SortableTableCell(takenText, processedTimestamp),
                 SortableTableCell(medicineName),
-                SortableTableCell(amount),
+                SortableTableCell(displayedAmount),
                 SortableTableCell(timeFormatter.toDateTimeString(remindedTimestamp), remindedTimestamp),
             ),
         )

@@ -405,4 +405,13 @@
     <string name="inconclusive_dose_units_warning">Dose units are inconclusive: %1$s. Stock tracking and level estimates may be inaccurate.</string>
     <string name="pk_no_unit">no unit</string>
     <string name="custom_range">Custom</string>
+    <string name="tracking_mode">Tracking mode</string>
+    <string name="tracking_units">Units</string>
+    <string name="tracking_substance">Substance</string>
+    <string name="tracking_measurement_unit">Measurement unit</string>
+    <string name="tracking_strength_per_unit">Strength per unit</string>
+    <string name="tracking_add_substance">Add substance</string>
+    <string name="tracking_existing_amounts">Existing amounts without a unit use the selected mode.</string>
+    <string name="tracking_incompatible_amounts">Some existing amounts use incompatible units.</string>
+    <string name="tracking_substance_totals">Substance totals</string>
 </resources>

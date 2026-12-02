@@ -2,11 +2,19 @@ package com.futsch1.medtimer
 
 import android.graphics.Color
 import com.futsch1.medtimer.core.domain.backup.ReminderEventBackup
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.database.backup.JSONReminderEventBackup
+import com.futsch1.medtimer.core.domain.model.SubstanceAmount
+import com.futsch1.medtimer.core.domain.model.SubstanceStrength
+import com.futsch1.medtimer.core.domain.model.TrackedDose
+import com.futsch1.medtimer.core.domain.model.TrackingMode
+import com.futsch1.medtimer.core.domain.repository.BackupRepository
+import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.verify
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 
@@ -68,6 +76,27 @@ internal class JSONReminderEventBackupUnitTest {
         val parsedReminders =
             assertNotNull(jsonReminderEventBackup.parseBackup(result))
         compareListReminderEvents(parsedReminders, reminderEvents)
+    }
+
+    @Test
+    fun `restore remaps the medicine id and retains compound dose amounts`() = runBlocking {
+        val repository: BackupRepository = mock()
+        val backup = JSONReminderEventBackup(repository, mapOf(10 to 30))
+        val tracking = MedicineTracking(
+            TrackingMode.UNITS, "pill",
+            listOf(SubstanceStrength("X", 45.0, "mg"), SubstanceStrength("Y", 7.0, "mg")),
+        )
+        val event = ReminderEventBackup(medicineId = 10, trackedDose = TrackedDose(tracking, 2.0), stockHandled = true)
+        val restored = assertNotNull(backup.parseBackup(backup.createBackupAsString(27, listOf(event))))
+        backup.applyBackup(restored)
+
+        verify(repository).insertReminderEvents(restored)
+        assertEquals(30, restored.single().medicineId)
+        assertEquals(true, restored.single().stockHandled)
+        assertEquals(
+            listOf(SubstanceAmount("X", 90.0, "mg"), SubstanceAmount("Y", 14.0, "mg")),
+            restored.single().trackedDose?.substanceAmounts(),
+        )
     }
 
     private fun compareListReminderEvents(

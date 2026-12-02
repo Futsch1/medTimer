@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -17,6 +18,7 @@ interface EditMedicineScreenState {
     val showDoseUnitWarning: Boolean
     val doseUnits: ImmutableList<String>
     val unit: String
+    val tracking: MedicineTracking?
     val name: String
     val notes: String?
     val color: Int?
@@ -32,6 +34,7 @@ class MutableEditMedicineScreenState : EditMedicineScreenState {
     override var showDoseUnitWarning by mutableStateOf(false)
     override var doseUnits by mutableStateOf<ImmutableList<String>>(persistentListOf())
     override var unit by mutableStateOf("")
+    override var tracking by mutableStateOf<MedicineTracking?>(null)
     override var name by mutableStateOf("")
     override var notes by mutableStateOf<String?>(null)
     override var color by mutableStateOf<Int?>(null)

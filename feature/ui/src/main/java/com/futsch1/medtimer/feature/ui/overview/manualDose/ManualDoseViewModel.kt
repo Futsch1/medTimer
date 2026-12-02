@@ -7,12 +7,15 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
+import com.futsch1.medtimer.core.common.helpers.formatUnits
+import com.futsch1.medtimer.core.common.helpers.parseInput
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.domain.model.ManualDose
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.TrackedDose
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
@@ -43,7 +46,7 @@ data class ManualDoseSaveResult(val event: ReminderEvent?, val day: LocalDate)
 
 @HiltViewModel
 class ManualDoseViewModel @Inject constructor(
-    medicineRepository: MedicineRepository,
+    private val medicineRepository: MedicineRepository,
     private val reminderRepository: ReminderRepository,
     private val reminderEventRepository: ReminderEventRepository,
     private val persistentDataDataSource: PersistentDataDataSource,
@@ -71,6 +74,7 @@ class ManualDoseViewModel @Inject constructor(
             val entries = medicines.map { ManualDoseMedicineEntry(it.name, it) }.toMutableList()
             persistentData.lastManualDoses.doses.forEach { dose ->
                 val label = dose.medicineLabel?.takeIf(String::isNotBlank) ?: return@forEach
+                if (dose.medicineId != null && medicines.any { it.id == dose.medicineId }) return@forEach
                 if (entries.any { it.label.equals(label, ignoreCase = true) }) return@forEach
                 val medicine = dose.medicineId?.let { id -> medicines.find { it.id == id } }
                 entries += ManualDoseMedicineEntry(label, medicine)
@@ -111,20 +115,24 @@ class ManualDoseViewModel @Inject constructor(
             emptyList()
         } else {
             reminders.filter { !it.isOutOfStockOrExpirationReminder }
-                .map { it.amount.trim() }
+                .map { MedicineHelper.formatReminderAmount(it, medicine).trim() }
                 .filter(String::isNotEmpty)
         }
-        (reminderAmounts + persistentData.lastManualDoses.doses
-            .filter { dose ->
-                dose.medicineLabel.equals(manualDoseEntry.label, ignoreCase = true) ||
-                        (medicine != null && dose.medicineId == medicine.id)
-            }
-            .mapNotNull { it.amount?.trim()?.takeIf(String::isNotEmpty) })
+        val recentAmounts = persistentData.lastManualDoses.doses.filter { dose ->
+            dose.medicineLabel.equals(manualDoseEntry.label, ignoreCase = true) ||
+                (medicine != null && dose.medicineId == medicine.id)
+        }.mapNotNull { dose ->
+            val amount = dose.amount?.trim()?.takeIf(String::isNotEmpty) ?: return@mapNotNull null
+            amount.takeIf { medicine?.tracking?.parseInput(it, requireUnit = true) != null || medicine?.tracking == null }
+        }
+        (reminderAmounts + recentAmounts)
+            .filter { medicine?.tracking?.let { tracking -> tracking.parseInput(it) != null } ?: true }
             .distinct()
     }
 
     fun selectAmount(amount: String) {
-        selectedManualDoseAmount.value = amount
+        val tracking = selectedManualDoseEntry.value.medicine?.tracking
+        selectedManualDoseAmount.value = tracking?.parseInput(amount)?.let { tracking.formatUnits(it) } ?: amount
         step.value = ManualDoseStep.TIME
     }
 
@@ -161,7 +169,10 @@ class ManualDoseViewModel @Inject constructor(
             lastCustomDoses = persistentData.lastManualDoses.doses.mapNotNull { dose ->
                 dose.medicineLabel?.takeIf(String::isNotBlank)?.let { label ->
                     val medicine = dose.medicineId?.let { id -> medicineList.find { it.id == id } }
-                    ManualDoseMedicineWithAmountEntry(label, medicine, dose.amount ?: "")
+                    val amount = dose.amount.orEmpty()
+                    if (amount.isBlank() || medicine?.tracking?.let { it.parseInput(amount, requireUnit = true) != null } != false) {
+                        ManualDoseMedicineWithAmountEntry(medicine?.name ?: label, medicine, amount)
+                    } else null
                 }
             }.toImmutableList(),
         )
@@ -217,17 +228,28 @@ class ManualDoseViewModel @Inject constructor(
         val entry = selectedEntry.copy(label = label)
         val trimmedAmount = amount.trim()
         val doseInstant = doseDateTime.toInstant(ZoneId.systemDefault().rules.getOffset(doseDateTime))
-        val reminderEvent = createReminderEvent(entry, trimmedAmount, doseInstant)
         val medicineId = selectedEntry.medicine?.id
 
         viewModelScope.launch {
+            val medicine = if (medicineId != null) medicineRepository.fetch(medicineId) else null
+            // The chosen medicine may have been removed or its tracking mode changed while the dialog was open.
+            val currentMedic = medicine ?: entry.medicine?.takeIf { it.tracking == null }
+            val currentEntry = entry.copy(label = currentMedic?.name ?: entry.label, medicine = currentMedic)
+            val tracking = currentEntry.medicine?.tracking
+            val units = tracking?.parseInput(trimmedAmount)
+            if (tracking != null && trimmedAmount.isNotBlank() && units == null) {
+                onResult(ManualDoseSaveResult(null, doseDateTime.toLocalDate()))
+                return@launch
+            }
+            val savedAmount = if (tracking != null && units != null) tracking.formatUnits(units) else trimmedAmount
+            val reminderEvent = createReminderEvent(currentEntry, savedAmount, units, doseInstant)
             val event = reminderEventRepository.create(reminderEvent)
-            persistentDataDataSource.addManualDose(ManualDose(entry.label, medicineId, trimmedAmount))
+            persistentDataDataSource.addManualDose(ManualDose(currentEntry.label, currentMedic?.id, savedAmount))
             onResult(ManualDoseSaveResult(event, doseDateTime.toLocalDate()))
-            entry.medicine?.let { medicine ->
-                val parsedAmount = DoseAmountParser.parseAmount(trimmedAmount)
-                if (parsedAmount != null && medicine.isStockManagementActive()) {
-                    val stockAfter = commandBus.processStockHandling(parsedAmount, medicine.id, doseInstant.epochSecond)
+            currentEntry.medicine?.let { selectedMedicine ->
+                val quantity = if (tracking != null) units else DoseAmountParser.parseAmount(trimmedAmount)
+                if (quantity != null && selectedMedicine.isStockManagementActive()) {
+                    val stockAfter = commandBus.processStockHandling(quantity, selectedMedicine.id, doseInstant.epochSecond)
                     if (stockAfter != null) {
                         reminderEventRepository.update(event.copy(stockAfter = stockAfter, stockHandled = true))
                     }
@@ -239,6 +261,7 @@ class ManualDoseViewModel @Inject constructor(
     private fun createReminderEvent(
         selectedEntry: ManualDoseMedicineEntry,
         amount: String,
+        doseUnits: Double?,
         doseInstant: Instant,
     ): ReminderEvent {
         var event = ReminderEvent.default().copy(
@@ -258,7 +281,9 @@ class ManualDoseViewModel @Inject constructor(
                 tags = medicine.tags.map { tag -> tag.name },
                 stockBefore = stockAmount,
                 stockAfter = stockAmount,
-                stockUnit = MedicineHelper.getUnit(medicine),
+                stockUnit = medicine.tracking?.unitName ?: MedicineHelper.getUnit(medicine),
+                medicineId = medicine.id.takeIf { it > 0 },
+                trackedDose = medicine.tracking?.let { TrackedDose(it, doseUnits) },
             )
         }
         return event

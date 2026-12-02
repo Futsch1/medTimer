@@ -42,6 +42,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.futsch1.medtimer.core.common.helpers.parseInput
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -257,7 +258,14 @@ private fun ColumnScope.DoseStepContent(
             OutlinedButton(onClick = { onSelectAmount("") }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.no_amount))
             }
-            CustomButton(R.string.amount, Modifier.fillMaxWidth(), onEntered = onSelectAmount)
+            val tracking = state.selectedMedicine?.medicine?.tracking
+            CustomButton(
+                R.string.amount,
+                Modifier.fillMaxWidth(),
+                unit = tracking?.displayUnit,
+                isValidAmount = tracking?.let { configuration -> { configuration.parseInput(it) != null } },
+                onEntered = onSelectAmount,
+            )
             AmountList(
                 amounts = state.amounts,
                 modifier = Modifier.weight(1f, fill = false),
@@ -519,6 +527,8 @@ fun CustomButton(
     @StringRes text: Int,
     modifier: Modifier = Modifier,
     requireNonBlank: Boolean = false,
+    unit: String? = null,
+    isValidAmount: ((String) -> Boolean)? = null,
     onEntered: (String) -> Unit,
 ) {
     var showDialog by remember { mutableStateOf(false) }
@@ -540,12 +550,13 @@ fun CustomButton(
                         value = value,
                         onValueChange = { value = it; showError = false },
                         label = { Text(stringResource(text)) },
+                        suffix = unit?.let { { Text(it) } },
                         isError = showError,
                         modifier = Modifier.testTag(ManualDoseTestTags.CUSTOM_INPUT),
                     )
                     if (showError) {
                         Text(
-                            text = stringResource(R.string.medicine_name_required),
+                            text = stringResource(if (isValidAmount == null) R.string.medicine_name_required else R.string.stock_decrement_unreadable),
                             color = MaterialTheme.colorScheme.error,
                             modifier = Modifier.testTag(ManualDoseTestTags.CUSTOM_ERROR),
                         )
@@ -557,7 +568,7 @@ fun CustomButton(
                     modifier = Modifier.testTag(ManualDoseTestTags.CUSTOM_CONFIRM),
                     onClick = {
                         val entered = value.trim()
-                        if (requireNonBlank && entered.isEmpty()) {
+                        if (requireNonBlank && entered.isEmpty() || isValidAmount?.invoke(entered) == false) {
                             showError = true
                         } else {
                             onEntered(entered)

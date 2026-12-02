@@ -393,4 +393,13 @@
     <string name="stocks_chart_description">库存预测。各项估算见表格。</string>
     <string name="sort_overview_by_taken_time">按服用时间排序主页</string>
     <string name="sort_overview_by_taken_time_summary">对选定日期已服用的剂量使用记录的服用时间。</string>
+    <string name="tracking_mode">跟踪模式</string>
+    <string name="tracking_units">单位</string>
+    <string name="tracking_substance">成分</string>
+    <string name="tracking_measurement_unit">计量单位</string>
+    <string name="tracking_strength_per_unit">每单位含量</string>
+    <string name="tracking_add_substance">添加成分</string>
+    <string name="tracking_existing_amounts">没有单位的现有数量会使用所选模式。</string>
+    <string name="tracking_incompatible_amounts">部分现有数量使用了不兼容的单位。</string>
+    <string name="tracking_substance_totals">各成分总量</string>
 </resources>

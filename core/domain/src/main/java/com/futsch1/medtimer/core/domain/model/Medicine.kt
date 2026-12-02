@@ -23,7 +23,8 @@ data class Medicine(
     val reminders: List<Reminder>,
     val cannotBeSkipped: Boolean,
     val halfLifeHours: Double,
-    val timeToPeakHours: Double
+    val timeToPeakHours: Double,
+    val tracking: MedicineTracking? = null,
 ) {
     enum class NotificationImportance(val value: Int) {
         DEFAULT(NotificationManager.IMPORTANCE_DEFAULT),
@@ -47,7 +48,7 @@ data class Medicine(
     }
 
     fun isStockManagementActive(): Boolean {
-        return (amount != 0.0 || hasStockReminder())
+        return tracking != null || amount != 0.0 || hasStockReminder()
     }
 
     /** Returns the model to estimate the drug level with, or null unless both half-life and time to peak are configured. */

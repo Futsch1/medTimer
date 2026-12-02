@@ -72,6 +72,7 @@ class EditEventViewModelTest {
             commandBus,
             timeFormatter,
             CoroutineScope(UnconfinedTestDispatcher()),
+            medicineRepository = mock(),
         )
     }
 

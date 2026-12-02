@@ -57,7 +57,9 @@ class SimulatedReminderEvent @AssistedInject constructor(
         get() = scheduledReminder.medicine.cannotBeSkipped
 
     private fun dose(scheduledReminder: ScheduledReminder) =
-        if (scheduledReminder.reminder.isOutOfStockOrExpirationReminder) "" else scheduledReminder.reminder.amount
+        if (scheduledReminder.reminder.isOutOfStockOrExpirationReminder) "" else {
+            MedicineHelper.formatReminderAmount(scheduledReminder.reminder, displayMedicine)
+        }
 
     /** The stock this dose is projected to consume; absent when the amount or the stock is unknown. */
     private fun projectedStock(simulatedReminder: SimulatedReminder): StockChange? {
@@ -69,10 +71,11 @@ class SimulatedReminderEvent @AssistedInject constructor(
         ) {
             return null
         }
+        val tracking = displayMedicine.tracking
         return StockChange(
-            simulatedReminder.stockBefore,
-            simulatedReminder.stockAfter,
-            MedicineHelper.getUnit(medicine)
+            tracking?.displayAmount(simulatedReminder.stockBefore) ?: simulatedReminder.stockBefore,
+            tracking?.displayAmount(simulatedReminder.stockAfter) ?: simulatedReminder.stockAfter,
+            MedicineHelper.getUnit(displayMedicine),
         )
     }
 }

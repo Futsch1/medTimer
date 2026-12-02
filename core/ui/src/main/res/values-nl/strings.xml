@@ -399,4 +399,13 @@
     <string name="stocks_chart_description">Voorraadprognose. Zie de schattingen in de tabel.</string>
     <string name="sort_overview_by_taken_time">Sorteer het overzicht op innametijd</string>
     <string name="sort_overview_by_taken_time_summary">Gebruik de geregistreerde innametijd voor doses die op de gekozen dag zijn ingenomen.</string>
+    <string name="tracking_mode">Registratiemodus</string>
+    <string name="tracking_units">Eenheden</string>
+    <string name="tracking_substance">Werkzame stof</string>
+    <string name="tracking_measurement_unit">Maateenheid</string>
+    <string name="tracking_strength_per_unit">Sterkte per eenheid</string>
+    <string name="tracking_add_substance">Werkzame stof toevoegen</string>
+    <string name="tracking_existing_amounts">Bestaande hoeveelheden zonder eenheid volgen de gekozen modus.</string>
+    <string name="tracking_incompatible_amounts">Sommige bestaande hoeveelheden hebben onverenigbare eenheden.</string>
+    <string name="tracking_substance_totals">Totalen per werkzame stof</string>
 </resources>

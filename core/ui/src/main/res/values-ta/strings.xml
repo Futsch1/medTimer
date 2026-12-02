@@ -399,4 +399,13 @@
     <string name="stocks_chart_description">இருப்புக் கணிப்பு. மதிப்பீடுகளை அட்டவணையில் காணலாம்.</string>
     <string name="sort_overview_by_taken_time">எடுத்த நேரத்தின்படி கண்ணோட்டத்தை வரிசைப்படுத்து</string>
     <string name="sort_overview_by_taken_time_summary">தேர்ந்தெடுத்த நாளில் எடுத்த அளவுகளுக்குப் பதிவுசெய்த நேரத்தைப் பயன்படுத்தவும்.</string>
+    <string name="tracking_mode">கண்காணிப்பு முறை</string>
+    <string name="tracking_units">அலகுகள்</string>
+    <string name="tracking_substance">பொருள்</string>
+    <string name="tracking_measurement_unit">அளவீட்டு அலகு</string>
+    <string name="tracking_strength_per_unit">ஓர் அலகில் உள்ள அளவு</string>
+    <string name="tracking_add_substance">பொருளைச் சேர்க்கவும்</string>
+    <string name="tracking_existing_amounts">அலகு இல்லாத முந்தைய அளவுகள் தேர்ந்தெடுத்த முறையைப் பயன்படுத்தும்.</string>
+    <string name="tracking_incompatible_amounts">சில முந்தைய அளவுகளின் அலகுகள் பொருந்தவில்லை.</string>
+    <string name="tracking_substance_totals">பொருள் வாரியான மொத்தம்</string>
 </resources>

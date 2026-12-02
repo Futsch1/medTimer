@@ -28,6 +28,7 @@ class TextInputDialogBuilder(
     private var textSink: TextSink? = null
     private var cancelCallback: CancelCallback? = null
     private var inputType: Int? = null
+    private var validator: ((String) -> Int?)? = null
 
     fun interface TextSink {
         fun consumeText(text: String)
@@ -51,6 +52,8 @@ class TextInputDialogBuilder(
         apply { this.cancelCallback = cancelCallback }
 
     fun inputType(inputType: Int) = apply { this.inputType = inputType }
+
+    fun validate(validator: (String) -> Int?) = apply { this.validator = validator }
 
     fun show() {
         create().show()
@@ -93,7 +96,21 @@ class TextInputDialogBuilder(
             }
             .apply {
                 titleString?.let { setTitle(it) }
-            }.create()
+            }.create().apply {
+                val validateText = validator ?: return@apply
+                setOnShowListener {
+                    getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                        val input = editText.text?.toString().orEmpty()
+                        val error = validateText(input)
+                        if (error == null) {
+                            textSink?.consumeText(input)
+                            dismiss()
+                        } else {
+                            textInputLayout.error = context.getString(error)
+                        }
+                    }
+                }
+            }
     }
 
     private fun createTextInputLayout(context: Context): TextInputLayout {

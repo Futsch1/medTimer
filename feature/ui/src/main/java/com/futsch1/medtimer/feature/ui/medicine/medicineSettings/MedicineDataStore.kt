@@ -3,6 +3,7 @@ package com.futsch1.medtimer.feature.ui.medicine.medicineSettings
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
+import com.futsch1.medtimer.core.common.helpers.parseInput
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.ui.TimeFormatter
@@ -48,8 +49,8 @@ class MedicineDataStore @AssistedInject constructor(
 
     override fun getString(key: String?, defValue: String?): String? {
         return when (key) {
-            "amount" -> MedicineHelper.formatAmount(modelData.amount, "")
-            "stock_refill_size" -> MedicineHelper.formatAmount(modelData.refillSize, "")
+            "amount" -> formatStockInput(modelData.amount)
+            "stock_refill_size" -> formatStockInput(modelData.refillSize)
             "half_life_hours" -> formatOptionalHours(modelData.halfLifeHours)
             "time_to_peak_hours" -> formatOptionalHours(modelData.timeToPeakHours)
             "production_date" -> timeFormatter.localDateToString(modelData.productionDate)
@@ -66,10 +67,10 @@ class MedicineDataStore @AssistedInject constructor(
 
     override fun putString(key: String?, value: String?) {
         when (key) {
-            "amount" -> DoseAmountParser.parseAmount(value)
+            "amount" -> parseStockInput(value)
                 ?.let { modelData = modelData.copy(amount = it) }
 
-            "stock_refill_size" -> DoseAmountParser.parseAmount(value)
+            "stock_refill_size" -> parseStockInput(value)
                 ?.let { modelData = modelData.copy(refillSize = it) }
 
             "half_life_hours" -> modelData = modelData.copy(halfLifeHours = parseOptionalHours(value))
@@ -90,6 +91,15 @@ class MedicineDataStore @AssistedInject constructor(
         coroutineScope.launch {
             medicineRepository.update(modelData)
         }
+    }
+
+    private fun formatStockInput(units: Double): String = modelData.tracking?.let {
+        MedicineHelper.formatTrackedQuantity(it.displayAmount(units))
+    } ?: MedicineHelper.formatAmount(units, "")
+
+    private fun parseStockInput(value: String?): Double? {
+        val tracking = modelData.tracking
+        return if (tracking != null) tracking.parseInput(value) else DoseAmountParser.parseAmount(value)
     }
 
     // 0 means "not set" for the level estimate parameters; an empty input clears them

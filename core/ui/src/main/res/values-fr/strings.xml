@@ -405,4 +405,13 @@
     <string name="stocks_chart_description">Prévision de stock. Voir les estimations dans le tableau.</string>
     <string name="sort_overview_by_taken_time">Trier l’aperçu par heure de prise</string>
     <string name="sort_overview_by_taken_time_summary">Utiliser l’heure de prise enregistrée pour les doses prises le jour sélectionné.</string>
+    <string name="tracking_mode">Mode de suivi</string>
+    <string name="tracking_units">Unités</string>
+    <string name="tracking_substance">Substance</string>
+    <string name="tracking_measurement_unit">Unité de mesure</string>
+    <string name="tracking_strength_per_unit">Teneur par unité</string>
+    <string name="tracking_add_substance">Ajouter une substance</string>
+    <string name="tracking_existing_amounts">Les quantités existantes sans unité suivent le mode choisi.</string>
+    <string name="tracking_incompatible_amounts">Certaines quantités existantes utilisent des unités incompatibles.</string>
+    <string name="tracking_substance_totals">Totaux par substance</string>
 </resources>

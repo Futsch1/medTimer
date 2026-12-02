@@ -3,6 +3,9 @@ package com.futsch1.medtimer.feature.ui.medicine
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
+import com.futsch1.medtimer.core.common.helpers.MedicineHelper
+import com.futsch1.medtimer.core.common.helpers.parseInput
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.domain.model.ReminderType
@@ -27,18 +30,21 @@ class NewReminderViewModel @Inject constructor(
     val state: NewReminderState = mutableState
 
     private var medicineId: Int = 0
+    private var tracking: MedicineTracking? = null
 
     fun startNewReminder(
         medicineId: Int,
-        amount: Double
+        amount: Double,
+        tracking: MedicineTracking? = null,
     ) {
         this.medicineId = medicineId
+        this.tracking = tracking
         val defaultTime = LocalTime.of(ReminderTime.DEFAULT_TIME / 60, ReminderTime.DEFAULT_TIME % 60)
         val defaultDateTime = LocalDateTime.of(LocalDate.now(), defaultTime)
         mutableState.draft = NewReminderDraft(
             time = defaultTime,
             intervalStart = defaultDateTime,
-            threshold = amount.toInt().toString()
+            threshold = if (tracking != null) MedicineHelper.formatTrackedQuantity(amount) else amount.toInt().toString()
         )
         mutableState.created = false
         mutableState.invalid = false
@@ -50,7 +56,16 @@ class NewReminderViewModel @Inject constructor(
     }
 
     fun createReminder(): Boolean {
-        val reminder = mutableState.draft.toReminder(medicineId)
+        val reminder = mutableState.draft.toReminder(medicineId)?.let { draft ->
+            val configuration = tracking
+            when {
+                configuration == null || draft.reminderType == ReminderType.EXPIRATION_DATE -> draft
+                draft.reminderType == ReminderType.OUT_OF_STOCK ->
+                    configuration.parseInput(mutableState.draft.threshold)?.let { draft.copy(outOfStockThreshold = it) }
+                draft.amount in listOf("", "?") -> draft
+                else -> configuration.parseInput(draft.amount)?.let { draft.copy(doseUnits = it) }
+            }
+        }
         if (reminder == null) {
             mutableState.invalid = true
             return false

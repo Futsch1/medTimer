@@ -5,7 +5,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.futsch1.medtimer.core.common.di.Dispatcher
 import com.futsch1.medtimer.core.common.di.MedTimerDispatchers
+import com.futsch1.medtimer.core.common.helpers.displayTracking
+import com.futsch1.medtimer.core.common.helpers.formatUnits
+import com.futsch1.medtimer.core.common.helpers.parseInput
+import com.futsch1.medtimer.core.common.helpers.withDoseInput
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.TrackingMode
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
@@ -39,15 +44,21 @@ class VariableAmountHandler @Inject constructor(
             val medicine = medicineRepository.fetch(reminder.medicineRelId) ?: continue
 
             suspendCancellableCoroutine { continuation ->
-                val title = "${activity.getString(R.string.amount)}: ${medicine.name}"
+                val tracking = event.displayTracking(medicine.tracking?.mode)
+                val title = if (tracking == null) medicine.name else "${medicine.name} · ${tracking.displayUnit}"
                 TextInputDialogBuilder(activity)
                     .title(title)
                     .hint(R.string.dosage)
-                    .initialText(reminder.amount)
+                    .initialText(if (tracking == null) reminder.amount else event.trackedDose?.units?.let(tracking::formatUnits))
+                    .apply {
+                        if (tracking != null) {
+                            validate { if (tracking.parseInput(it) == null) R.string.stock_decrement_unreadable else null }
+                        }
+                    }
                     .textSink { amountLocal: String? ->
                         amountLocal?.let {
                             activity.lifecycleScope.launch(ioDispatcher) {
-                                confirmAmount(eventId, it)
+                                confirmAmount(eventId, it, medicine.tracking?.mode)
                             }
                         }
                         continuation.resume(Unit)
@@ -82,9 +93,14 @@ class VariableAmountHandler @Inject constructor(
      * The event is re-read here and only an open dose is taken; writing back the copy read when the
      * dialog opened would reset stockHandled and deduct the stock once per dialog.
      */
-    internal suspend fun confirmAmount(eventId: Int, amount: String) {
+    internal suspend fun confirmAmount(
+        eventId: Int,
+        amount: String,
+        mode: TrackingMode? = null,
+    ) {
         val event = openReminderEvent(eventId) ?: return
-        reminderEventRepository.update(event.copy(amount = amount))
+        val updated = event.withDoseInput(amount, mode) ?: return
+        reminderEventRepository.update(updated)
         commandBus.markReminderEvents(listOf(eventId), ReminderEvent.ReminderStatus.TAKEN)
     }
 

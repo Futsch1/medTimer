@@ -4,6 +4,7 @@ import android.text.SpannableStringBuilder
 import androidx.core.text.bold
 import androidx.core.text.color
 import com.futsch1.medtimer.core.domain.model.Medicine
+import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import java.text.NumberFormat
 import java.util.regex.Pattern
@@ -54,13 +55,27 @@ object MedicineHelper {
     }
 
     fun getUnit(medicine: Medicine): String {
+        medicine.tracking?.let { return it.displayUnit }
         val doseAmounts = medicine.reminders
             .filter { it.active && !it.isOutOfStockOrExpirationReminder }
             .map { it.amount }
         return DoseAmountParser.summarize(doseAmounts).unit ?: ""
     }
 
-    fun formatAmount(amount: Double, medicine: Medicine): String = formatAmount(amount, getUnit(medicine))
+    fun formatAmount(amount: Double, medicine: Medicine): String =
+        medicine.tracking?.formatUnits(amount) ?: formatAmount(amount, getUnit(medicine))
+
+    fun formatReminderAmount(reminder: Reminder, medicine: Medicine): String =
+        reminder.doseUnits?.let { medicine.tracking?.formatUnits(it) } ?: reminder.amount
+
+    fun formatTrackedQuantity(amount: Double, unit: String = ""): String {
+        val format = NumberFormat.getNumberInstance().apply {
+            isGroupingUsed = false
+            maximumFractionDigits = 12
+        }
+        val displayUnit = DoseUnitInflector.inflect(unit, amount)
+        return format.format(amount) + if (displayUnit.isEmpty()) "" else " $displayUnit"
+    }
 
     fun formatAmount(amount: Double, unit: String): String {
         val fmt = numberFormat.get() ?: return ""

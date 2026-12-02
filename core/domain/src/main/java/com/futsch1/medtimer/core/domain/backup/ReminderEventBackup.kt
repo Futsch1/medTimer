@@ -2,6 +2,7 @@ package com.futsch1.medtimer.core.domain.backup
 
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
+import com.futsch1.medtimer.core.domain.model.TrackedDose
 
 class ReminderEventBackup(
     var medicineName: String = "",
@@ -21,4 +22,7 @@ class ReminderEventBackup(
     var stockAfter: Double = -1.0,
     var stockUnit: String = "",
     var cannotBeSkipped: Boolean = false,
+    var medicineId: Int? = null,
+    var trackedDose: TrackedDose? = null,
+    var stockHandled: Boolean? = null,
 )

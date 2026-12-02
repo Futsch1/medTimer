@@ -6,6 +6,7 @@ import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
+import com.futsch1.medtimer.core.domain.model.TrackedDose
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.feature.reminders.api.scheduling.CyclesHelper
 import java.time.Instant
@@ -30,7 +31,7 @@ suspend fun buildReminderEvent(
         }
 
         else -> {
-            reminder.amount
+            MedicineHelper.formatReminderAmount(reminder, medicine)
         }
     }
 
@@ -66,8 +67,10 @@ suspend fun buildReminderEvent(
         lastIntervalReminderTimeInMinutes = lastIntervalReminderTimeInMinutes,
         stockBefore = if (medicine.isStockManagementActive()) medicine.amount else -1.0,
         stockAfter = if (medicine.isStockManagementActive()) medicine.amount else -1.0,
-        stockUnit = MedicineHelper.getUnit(medicine),
-        cannotBeSkipped = medicine.cannotBeSkipped
+        stockUnit = medicine.tracking?.unitName ?: MedicineHelper.getUnit(medicine),
+        cannotBeSkipped = medicine.cannotBeSkipped,
+        medicineId = medicine.id.takeIf { it > 0 },
+        trackedDose = medicine.tracking?.let { TrackedDose(it, reminder.doseUnits) },
     )
 }
 

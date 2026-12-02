@@ -41,6 +41,7 @@ class ReminderEntity(
     @ColumnInfo(defaultValue = "OFF") var outOfStockReminderType: OutOfStockReminderType = OutOfStockReminderType.OFF,
     @ColumnInfo(defaultValue = "OFF") var expirationReminderType: ExpirationReminderType = ExpirationReminderType.OFF,
     @ColumnInfo(defaultValue = "SAME_AS_MEDICINE") var notificationImportance: NotificationImportance = NotificationImportance.SAME_AS_MEDICINE,
+    var doseUnits: Double? = null,
 ) {
     enum class NotificationImportance {
         SAME_AS_MEDICINE,

@@ -1,5 +1,6 @@
 package com.futsch1.medtimer.database
 
+import androidx.room.withTransaction
 import com.futsch1.medtimer.core.domain.backup.FullMedicineBackup
 import com.futsch1.medtimer.core.domain.backup.MedicineBackup
 import com.futsch1.medtimer.core.domain.backup.ReminderBackup
@@ -39,8 +40,10 @@ class BackupRepositoryImpl(
         tagDao.deleteAll()
     }
 
-    override suspend fun insertMedicine(medicine: MedicineBackup): Int {
-        return medicineDao.create(medicine.toEntity()).toInt()
+    override suspend fun insertMedicine(medicine: MedicineBackup): Int = database.withTransaction {
+        val id = medicineDao.create(medicine.toEntity()).toInt()
+        medicine.tracking?.let { database.trackingDao().save(id, it) }
+        id
     }
 
     override suspend fun insertReminders(reminders: List<ReminderBackup>, medicineId: Int) {

@@ -151,7 +151,7 @@ class ReminderStringFormatter @Inject constructor(
                 }
 
                 else -> {
-                    scheduledReminder.reminder.amount
+                    MedicineHelper.formatReminderAmount(scheduledReminder.reminder, scheduledReminder.medicine)
                 }
             }
         return if (amount.isNotEmpty()) " (${amount})" else ""

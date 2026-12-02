@@ -1,5 +1,7 @@
 package com.futsch1.medtimer.core.domain.backup
 
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
+
 class MedicineBackup(
     var name: String? = null,
     var color: Int = 0,
@@ -16,5 +18,7 @@ class MedicineBackup(
     var expirationDate: Long = 0,
     var cannotBeSkipped: Boolean = false,
     var halfLifeHours: Double = 0.0,
-    var timeToPeakHours: Double = 0.0
+    var timeToPeakHours: Double = 0.0,
+    var medicineId: Int? = null,
+    var tracking: MedicineTracking? = null,
 )

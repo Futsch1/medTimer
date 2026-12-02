@@ -7,17 +7,32 @@ amount from the stock; skipped doses do not use stock. Stock cannot fall below z
 or use **Refill now** to add the configured refill amount. Set the refill amount to the quantity you want added each
 time you refill. A stock reminder can also be enabled without entering an initial stock amount.
 
-Stock is stored as a number; its display unit is inferred from the medicine's active dose reminders. Some recognized
-singular and plural forms, such as `tablet` and `tablets`, are treated as the same unit. Other mixed or missing units
-can make the stock unit unclear. Keep units consistent between doses; MedTimer does not convert units. When units
-conflict, stock changes and run-out estimates still calculate, but their numbers may be unreliable and MedTimer omits
-the stock unit rather than showing a potentially misleading one. A dose without a readable number cannot be deducted
-from stock.
+## Choose what to track
 
-For dose amounts, MedTimer reads the first number using your phone's number format. For example, `1 capsule (25 mg)`
-uses `1` as the amount and `capsule` as the unit; `25 mg` is explanatory and is not included. Use your phone's decimal
-separator when entering amounts. The dose amount editor previews the number MedTimer will subtract. This is not a unit
-conversion: the dose amount and stock need to use the same unit.
+In **Medicine**, open a medicine's **Medicine stock**, then **Tracking mode**. Enter the physical unit, such as a pill,
+capsule, or drop. Enter each substance, its amount in one physical unit, and its measurement unit, such as mg.
+
+- **Units** shows physical counts on Overview and Stocks, and uses those counts when you log doses, refill, or set a
+  reminder.
+- **Dosage** shows and accepts the measured amount of the substance. A medicine with one substance can switch between
+  modes. The switch preserves the quantity in stock and the quantities set in reminders.
+- For a compound medicine, choose **Add substance** for each additional ingredient. Compound medicines use **Units**
+  for stock and dose entry.
+
+For example, enter 20 pills as a refill and configure one pill as 45 mg of substance X. After one pill is logged,
+Stocks shows 19 pills. In **Analysis**, the Table shows 45 mg of X for the dose, and **Charts** includes it in
+**Substance totals** for the selected period. Totals group identical substance names and measurement units across
+medicines. The amount recorded for a dose is based on the formulation saved with it. Compound doses are reported
+ingredient by ingredient in the Table and Charts.
+
+Existing medicines keep their previous stock tracking until you configure them. On first setup, MedTimer uses a
+consistent unit in existing reminders when available. Amounts without a unit use the selected mode if there is no
+explicit basis. If the existing units conflict, correct the affected reminders before saving the configuration.
+Older logs keep their original amounts. Substance totals begin with doses recorded with a formulation.
+
+For medicines using the original tracking, MedTimer reads the first number using your phone's number format. For
+example, `1 capsule (25 mg)` deducts one capsule, with the amount in parentheses treated as a note. Keep the units
+consistent between doses when using the original tracking.
 
 MedTimer estimates when stock may run out from the remaining amount and scheduled doses. The estimate is a projection,
 not a guarantee. When an estimated run-out date is available, use **Add estimated run-out date to calendar** to create a
@@ -29,8 +44,9 @@ Open **Stocks** to see all medicines in one table. Each row shows the remaining 
 estimated time until the quantity reaches zero. The chart draws a line for each available projection, using a share of
 each medicine's current stock so quantities in different units can be viewed together.
 
-The daily estimate uses upcoming dose reminders from the next 28 calendar days. For variable-dose reminders, it uses
-the average readable amount logged as taken for that reminder during the previous 28 days. It excludes skipped doses,
+The daily estimate uses upcoming dose reminders from the next 28 calendar days. It uses each active
+reminder’s configured amount. For a variable-dose reminder without a usable amount, it uses the average readable
+amount logged as taken for that reminder during the previous 28 days. It excludes skipped doses,
 stock and expiration alerts, and additional doses without a reminder link. **Unknown** means a projection is unavailable,
 for example when there are no upcoming doses, a variable dose has no usable history, or projected dose units conflict.
 

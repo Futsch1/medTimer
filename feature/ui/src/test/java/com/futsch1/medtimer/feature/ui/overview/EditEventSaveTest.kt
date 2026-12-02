@@ -65,6 +65,7 @@ class EditEventSaveTest {
             mock<ReminderCommandBus>(),
             timeFormatter,
             CoroutineScope(dispatcher),
+            medicineRepository = mock(),
         )
         advanceUntilIdle()
 

@@ -4,6 +4,8 @@ import android.content.Context
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
+import com.futsch1.medtimer.core.common.helpers.parseInput
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.ui.preferences.ModelDataStore
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderTime
@@ -33,6 +35,8 @@ class ReminderDataStore @AssistedInject constructor(
     fun interface Factory {
         fun create(reminder: Reminder): ReminderDataStore
     }
+
+    var tracking: MedicineTracking? = null
 
     override val modelDataId: Int get() = modelData.id
 
@@ -77,7 +81,9 @@ class ReminderDataStore @AssistedInject constructor(
             "interval_start_time" -> timeFormatter.toDateTimeString(modelData.intervalStart)
             "interval_daily_start_time" -> timeFormatter.toTimeString(modelData.intervalStartTimeOfDay)
             "interval_daily_end_time" -> timeFormatter.toTimeString(modelData.intervalEndTimeOfDay)
-            "stock_threshold" -> MedicineHelper.formatAmount(modelData.outOfStockThreshold, "")
+            "stock_threshold" -> tracking?.let {
+                MedicineHelper.formatTrackedQuantity(it.displayAmount(modelData.outOfStockThreshold))
+            } ?: MedicineHelper.formatAmount(modelData.outOfStockThreshold, "")
             "stock_reminder" -> modelData.outOfStockReminderType.ordinal.toString()
             "expiration_reminder" -> modelData.expirationReminderType.ordinal.toString()
             "expiration_days_before" -> modelData.periodStart.toEpochDay().toString()
@@ -124,8 +130,11 @@ class ReminderDataStore @AssistedInject constructor(
                 ?.takeIf { it >= 0 }
                 ?.let { modelData = modelData.copy(intervalEndTimeOfDay = LocalTime.ofSecondOfDay(it * 60L)) }
 
-            "stock_threshold" -> DoseAmountParser.parseAmount(value)
-                ?.let { modelData = modelData.copy(outOfStockThreshold = it) }
+            "stock_threshold" -> {
+                val configuration = tracking
+                val amount = if (configuration != null) configuration.parseInput(value) else DoseAmountParser.parseAmount(value)
+                amount?.let { modelData = modelData.copy(outOfStockThreshold = it) }
+            }
 
             "stock_reminder" -> value?.toIntOrNull()?.let {
                 modelData =

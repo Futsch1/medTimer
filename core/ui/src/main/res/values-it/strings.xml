@@ -405,4 +405,13 @@
     <string name="stocks_chart_description">Previsione delle scorte. Le stime sono riportate nella tabella.</string>
     <string name="sort_overview_by_taken_time">Ordina la panoramica per orario di assunzione</string>
     <string name="sort_overview_by_taken_time_summary">Usa l’orario di assunzione registrato per le dosi prese nel giorno selezionato.</string>
+    <string name="tracking_mode">Modalità di monitoraggio</string>
+    <string name="tracking_units">Unità</string>
+    <string name="tracking_substance">Sostanza</string>
+    <string name="tracking_measurement_unit">Unità di misura</string>
+    <string name="tracking_strength_per_unit">Quantità per unità</string>
+    <string name="tracking_add_substance">Aggiungi sostanza</string>
+    <string name="tracking_existing_amounts">Le quantità esistenti senza unità usano la modalità selezionata.</string>
+    <string name="tracking_incompatible_amounts">Alcune quantità esistenti usano unità incompatibili.</string>
+    <string name="tracking_substance_totals">Totali per sostanza</string>
 </resources>

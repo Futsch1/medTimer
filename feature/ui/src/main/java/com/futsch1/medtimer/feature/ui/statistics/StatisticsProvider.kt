@@ -2,9 +2,11 @@ package com.futsch1.medtimer.feature.ui.statistics
 
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper.normalizeMedicineName
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.SubstanceAmount
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Locale
 import javax.inject.Inject
 
 // Pure aggregation over an already-loaded reminder-event list. Holds no repository, so a single
@@ -15,7 +17,25 @@ class StatisticsProvider @Inject constructor() {
         perDay = getLastDaysReminders(events, days),
         period = getTakenSkippedData(events, days),
         total = getTakenSkippedData(events, 0),
+        substances = getSubstanceTotals(events, days),
     )
+
+    private fun getSubstanceTotals(events: List<ReminderEvent>, days: Int): List<SubstanceAmount> {
+        val today = LocalDate.now()
+        val zone = ZoneId.systemDefault()
+        val start = today.minusDays(days - 1L)
+        return events.asSequence()
+            .filter { event ->
+                val date = event.processedTimestamp.takeUnless { it == Instant.EPOCH }
+                    ?.atZone(zone)?.toLocalDate() ?: event.remindedTimestamp.atZone(zone).toLocalDate()
+                event.status == ReminderEvent.ReminderStatus.TAKEN && (days == 0 || date in start..today)
+            }
+            .flatMap { it.trackedDose?.substanceAmounts().orEmpty() }
+            .groupBy { it.substance.trim().lowercase(Locale.ROOT) to it.measurementUnit }
+            .values.map { entries -> entries.first().copy(amount = entries.sumOf { it.amount }) }
+            .filter { it.amount.isFinite() }
+            .sortedWith(compareBy({ it.substance.lowercase(Locale.ROOT) }, { it.measurementUnit }))
+    }
 
     fun getTakenSkippedData(events: List<ReminderEvent>, days: Int): TakenSkipped {
         val taken = events.count { eventStatusDaysFilter(it, days, ReminderEvent.ReminderStatus.TAKEN) }

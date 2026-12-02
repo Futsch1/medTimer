@@ -399,4 +399,13 @@
     <string name="stocks_chart_description">Készlet-előrejelzés. A becslések a táblázatban láthatók.</string>
     <string name="sort_overview_by_taken_time">Az áttekintés rendezése a bevétel ideje szerint</string>
     <string name="sort_overview_by_taken_time_summary">A kiválasztott napon bevett adagoknál a rögzített bevételi idő használata.</string>
+    <string name="tracking_mode">Követési mód</string>
+    <string name="tracking_units">Egységek</string>
+    <string name="tracking_substance">Hatóanyag</string>
+    <string name="tracking_measurement_unit">Mértékegység</string>
+    <string name="tracking_strength_per_unit">Hatóanyag-tartalom egységenként</string>
+    <string name="tracking_add_substance">Hatóanyag hozzáadása</string>
+    <string name="tracking_existing_amounts">A mértékegység nélküli meglévő mennyiségekre a kiválasztott mód érvényes.</string>
+    <string name="tracking_incompatible_amounts">Néhány meglévő mennyiség mértékegysége nem kompatibilis.</string>
+    <string name="tracking_substance_totals">Összesítés hatóanyagonként</string>
 </resources>

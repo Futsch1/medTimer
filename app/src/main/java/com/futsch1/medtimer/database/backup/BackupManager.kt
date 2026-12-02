@@ -226,28 +226,24 @@ class BackupManager @AssistedInject constructor(
     }
 
     private suspend fun restoreCombinedBackup(json: String): Boolean {
-        var restoreSuccessful = false
         try {
-            val rootElement = JsonParser.parseString(json).getAsJsonObject()
-            if (rootElement.has(MEDICINE_KEY)) {
-                restoreSuccessful = restoreBackup(
-                    rootElement[MEDICINE_KEY].toString(),
-                    JSONMedicineBackup(backupRepository)
-                )
+            val rootElement = JsonParser.parseString(json)
+            if (!rootElement.isJsonObject) return false
+            val root = rootElement.asJsonObject
+            val medicineBackup = JSONMedicineBackup(backupRepository)
+            val medicines = root[MEDICINE_KEY]?.let { medicineBackup.parseBackup(it.toString()) ?: return false }
+            val events = root[EVENT_KEY]?.let { JSONReminderEventBackup(backupRepository).parseBackup(it.toString()) ?: return false }
+            if (medicines == null && events == null) return false
+
+            val restoredMedicineIds = medicines?.let { medicineBackup.restoreMedicines(it) }.orEmpty()
+            if (events != null) {
+                JSONReminderEventBackup(backupRepository, restoredMedicineIds).applyBackup(events)
             }
-            if (rootElement.has(EVENT_KEY)) {
-                restoreSuccessful = restoreSuccessful && restoreBackup(
-                    rootElement[EVENT_KEY].toString(),
-                    JSONReminderEventBackup(backupRepository)
-                )
-            }
-            if (rootElement.has(SETTINGS_KEY)) {
-                JSONSettingsBackup(preferencesDataSource).applyBackup(rootElement[SETTINGS_KEY].toString())
-            }
+            root[SETTINGS_KEY]?.let { JSONSettingsBackup(preferencesDataSource).applyBackup(it.toString()) }
+            return true
         } catch (_: JsonSyntaxException) {
-            restoreSuccessful = false
+            return false
         }
-        return restoreSuccessful
     }
 
     private suspend fun <T> restoreBackup(json: String, backup: JSONBackup<T>): Boolean {

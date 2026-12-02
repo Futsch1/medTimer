@@ -26,11 +26,21 @@ class JSONMedicineBackup(
     }
 
     override fun isInvalid(item: FullMedicineBackup?): Boolean {
-        return item == null
+        return item == null || !runCatching {
+            item.medicine.tracking?.isValid != false &&
+                item.reminders.all { reminder -> reminder.doseUnits?.let { it.isFinite() && it >= 0 } != false }
+        }.getOrDefault(false)
     }
 
     override suspend fun applyBackup(list: List<FullMedicineBackup>) {
+        restoreMedicines(list)
+    }
+
+    internal suspend fun restoreMedicines(list: List<FullMedicineBackup>): Map<Int, Int> {
         backupRepository.clearMedicineData()
+        val uniqueIds = list.mapNotNull { it.medicine.medicineId?.takeIf { id -> id > 0 } }
+            .groupingBy { it }.eachCount().filterValues { it == 1 }.keys
+        val restoredIds = mutableMapOf<Int, Int>()
 
         var sortOrder = 1.0
 
@@ -41,7 +51,9 @@ class JSONMedicineBackup(
             val medicineId = backupRepository.insertMedicine(fullMedicine.medicine)
             backupRepository.insertReminders(fullMedicine.reminders, medicineId)
             processTags(fullMedicine, medicineId)
+            fullMedicine.medicine.medicineId?.takeIf { it in uniqueIds }?.let { restoredIds[it] = medicineId }
         }
+        return restoredIds
     }
 
     private suspend fun processTags(fullMedicine: FullMedicineBackup, medicineId: Int) {

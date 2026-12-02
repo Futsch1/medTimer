@@ -411,4 +411,13 @@
     <string name="stocks_chart_description">Prognoza zapasów. Zobacz szacunki w tabeli.</string>
     <string name="sort_overview_by_taken_time">Sortuj przegląd według czasu przyjęcia</string>
     <string name="sort_overview_by_taken_time_summary">Użyj zapisanego czasu przyjęcia dla dawek przyjętych w wybranym dniu.</string>
+    <string name="tracking_mode">Tryb śledzenia</string>
+    <string name="tracking_units">Jednostki</string>
+    <string name="tracking_substance">Substancja</string>
+    <string name="tracking_measurement_unit">Jednostka miary</string>
+    <string name="tracking_strength_per_unit">Zawartość w jednostce</string>
+    <string name="tracking_add_substance">Dodaj substancję</string>
+    <string name="tracking_existing_amounts">Dotychczasowe ilości bez jednostki używają wybranego trybu.</string>
+    <string name="tracking_incompatible_amounts">Niektóre dotychczasowe ilości mają niezgodne jednostki.</string>
+    <string name="tracking_substance_totals">Sumy według substancji</string>
 </resources>

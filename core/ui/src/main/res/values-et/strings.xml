@@ -399,4 +399,13 @@
     <string name="stocks_chart_description">Varude prognoos. Vaata hinnanguid tabelist.</string>
     <string name="sort_overview_by_taken_time">Sordi ülevaade võtmise aja järgi</string>
     <string name="sort_overview_by_taken_time_summary">Kasuta valitud päeval võetud annuste puhul salvestatud võtmise aega.</string>
+    <string name="tracking_mode">Jälgimisrežiim</string>
+    <string name="tracking_units">Ühikud</string>
+    <string name="tracking_substance">Aine</string>
+    <string name="tracking_measurement_unit">Mõõtühik</string>
+    <string name="tracking_strength_per_unit">Sisaldus ühiku kohta</string>
+    <string name="tracking_add_substance">Lisa aine</string>
+    <string name="tracking_existing_amounts">Ühikuta koguste puhul kasutatakse valitud režiimi.</string>
+    <string name="tracking_incompatible_amounts">Mõnel olemasoleval kogusel on ühildumatu ühik.</string>
+    <string name="tracking_substance_totals">Kogused ainete kaupa</string>
 </resources>

@@ -24,7 +24,9 @@ data class ReminderEvent(
     val stockBefore: Double,
     val stockAfter: Double,
     val stockUnit: String,
-    val cannotBeSkipped: Boolean
+    val cannotBeSkipped: Boolean,
+    val medicineId: Int? = null,
+    val trackedDose: TrackedDose? = null,
 ) {
     enum class ReminderStatus { RAISED, TAKEN, SKIPPED, DELETED, ACKNOWLEDGED }
 

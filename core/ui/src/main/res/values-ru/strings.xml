@@ -407,4 +407,13 @@
     <string name="stocks_chart_description">Прогноз запасов. Оценки приведены в таблице.</string>
     <string name="sort_overview_by_taken_time">Сортировать обзор по времени приёма</string>
     <string name="sort_overview_by_taken_time_summary">Использовать записанное время приёма для доз, принятых в выбранный день.</string>
+    <string name="tracking_mode">Режим учёта</string>
+    <string name="tracking_units">Единицы</string>
+    <string name="tracking_substance">Вещество</string>
+    <string name="tracking_measurement_unit">Единица измерения</string>
+    <string name="tracking_strength_per_unit">Содержание в одной единице</string>
+    <string name="tracking_add_substance">Добавить вещество</string>
+    <string name="tracking_existing_amounts">Для существующих количеств без единиц используется выбранный режим.</string>
+    <string name="tracking_incompatible_amounts">Некоторые существующие количества используют несовместимые единицы.</string>
+    <string name="tracking_substance_totals">Итоги по веществам</string>
 </resources>

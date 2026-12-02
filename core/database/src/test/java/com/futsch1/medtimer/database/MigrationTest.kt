@@ -68,6 +68,45 @@ class MigrationTest {
     }
 
     @Test
+    fun testMigrate26To27PreservesStockAndLinksRecognizableHistory() {
+        helper.createDatabase(testDb, 26).use { db ->
+            db.execSQL("INSERT INTO Medicine (medicineId, medicineName, color, amount) VALUES (10, 'Alpha', 4, 20.0), (11, 'Beta', 4, 0)")
+            db.execSQL("INSERT INTO Medicine (medicineId, medicineName, color) VALUES (12, 'Beta', 4)")
+            db.execSQL("INSERT INTO Reminder (reminderId, medicineRelId, timeInMinutes, amount) VALUES (20, 10, 480, '1 pill')")
+            db.execSQL(
+                """
+                INSERT INTO ReminderEvent (medicineName, amount, status, remindedTimestamp, processedTimestamp, reminderId, color)
+                VALUES ('Old Alpha', '1 pill', 'TAKEN', 1, 2, 20, 4),
+                       ('Alpha', '1 pill', 'TAKEN', 3, 4, -1, 4),
+                       ('Beta', '1 pill', 'TAKEN', 5, 6, -1, 4),
+                       ('Alpha', '1 pill', 'TAKEN', 7, 8, -1, 0)
+                """.trimIndent(),
+            )
+        }
+        helper.runMigrationsAndValidate(testDb, 27, true).use { db ->
+            db.query("SELECT amount FROM Medicine WHERE medicineId = 10").use { row ->
+                row.moveToFirst()
+                assertEquals(20.0, row.getDouble(0))
+            }
+            db.query("SELECT amount, doseUnits FROM Reminder").use { row ->
+                row.moveToFirst()
+                assertEquals("1 pill", row.getString(0))
+                assertEquals(true, row.isNull(1))
+            }
+            db.query("SELECT medicineId, trackedDose, amount FROM ReminderEvent ORDER BY reminderEventId").use { rows ->
+                val ids = buildList {
+                    while (rows.moveToNext()) {
+                        assertEquals(true, rows.isNull(1))
+                        assertEquals("1 pill", rows.getString(2))
+                        add(if (rows.isNull(0)) null else rows.getInt(0))
+                    }
+                }
+                assertEquals(listOf(10, 10, null, null), ids)
+            }
+        }
+    }
+
+    @Test
     @Throws(IOException::class)
     fun testMigrate16To17() {
         // Create version 16 of the database and insert two Medicine rows (no sortOrder column yet).

@@ -304,7 +304,9 @@ class OverviewViewModel @AssistedInject constructor(
         val medicinesById = medicines.associateBy { it.id }
 
         for (reminderEvent in events) {
-            val overviewEvent = reminderEventFactory.create(reminderEvent, medicinesByReminder[reminderEvent.reminderId])
+            val currentMedicine = reminderEvent.medicineId?.let(medicinesById::get)
+                ?: medicinesByReminder[reminderEvent.reminderId].takeIf { reminderEvent.medicineId == null }
+            val overviewEvent = reminderEventFactory.create(reminderEvent, currentMedicine)
             if (isOverviewEventVisible(overviewEvent, filterState)) {
                 filteredOverviewEvents.add(overviewEvent)
             }
