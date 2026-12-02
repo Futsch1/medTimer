@@ -33,14 +33,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
-import com.futsch1.medtimer.core.common.helpers.formatUnits
-import com.futsch1.medtimer.core.common.helpers.parseInput
-import com.futsch1.medtimer.core.domain.model.MedicineTracking
+import com.futsch1.medtimer.core.common.helpers.isNumericQuantityInput
+import com.futsch1.medtimer.core.common.helpers.parseNumericQuantity
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
@@ -78,19 +78,22 @@ fun EditTextButton(
     onConfirm: (String) -> Unit,
     modifier: Modifier = Modifier,
     showStockEffect: Boolean = false,
-    tracking: MedicineTracking? = null,
+    unit: String? = null,
+    inputValue: String = value,
+    allowUnspecified: Boolean = false,
 ) {
     var showDialog by rememberSaveable { mutableStateOf(false) }
     EditValueButton(label = label, value = value, onClick = { showDialog = true }, modifier = modifier)
     if (showDialog) {
         EditTextDialog(
             label = label,
-            initialValue = value,
+            initialValue = inputValue,
             showStockEffect = showStockEffect,
-            tracking = tracking,
+            unit = unit,
+            allowUnspecified = allowUnspecified,
             onDismiss = { showDialog = false },
             onConfirm = {
-                if (it != value) onConfirm(it)
+                if (it != inputValue) onConfirm(it)
                 showDialog = false
             },
         )
@@ -102,7 +105,8 @@ private fun EditTextDialog(
     label: String,
     initialValue: String,
     showStockEffect: Boolean,
-    tracking: MedicineTracking?,
+    unit: String?,
+    allowUnspecified: Boolean,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
@@ -112,8 +116,8 @@ private fun EditTextDialog(
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
-    val trackedAmount = tracking?.parseInput(draft.text)
-    val invalid = tracking != null && trackedAmount == null && draft.text.trim() !in listOf("", "?")
+    val quantity = if (unit == null) null else parseNumericQuantity(draft.text)
+    val invalid = unit != null && quantity == null && !(allowUnspecified && draft.text.isEmpty())
     AlertDialog(
         modifier = Modifier.testTag(EditMedicineTestTags.EDIT_VALUE_DIALOG),
         onDismissRequest = onDismiss,
@@ -125,21 +129,26 @@ private fun EditTextDialog(
             ) {
                 OutlinedTextField(
                     value = draft,
-                    onValueChange = { draft = it },
+                    onValueChange = {
+                        if (unit == null || isNumericQuantityInput(it.text)) draft = it
+                    },
                     label = { Text(label) },
-                    supportingText = tracking?.let { { Text(it.displayUnit) } },
+                    suffix = unit?.takeIf(String::isNotEmpty)?.let { { Text(it) } },
                     isError = invalid,
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester)
                         .testTag(EditMedicineTestTags.EDIT_VALUE_INPUT),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Done,
+                        keyboardType = if (unit == null) KeyboardType.Text else KeyboardType.Decimal,
+                    ),
                     keyboardActions = KeyboardActions(onDone = { if (!invalid) onConfirm(draft.text) }),
                 )
                 if (showStockEffect) {
-                    val formatted = if (tracking != null) {
-                        trackedAmount?.let(tracking::formatUnits)
+                    val formatted = if (unit != null) {
+                        quantity?.let { MedicineHelper.formatTrackedQuantity(it, unit) }
                     } else {
                         DoseAmountParser.parse(draft.text)?.let { MedicineHelper.formatAmount(it.amount, it.unit) }
                     }

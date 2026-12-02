@@ -126,6 +126,20 @@ class EditEventViewModelTest {
     }
 
     @Test
+    fun `legacy event editing keeps its recorded unit and explanatory text`() = runTest {
+        val viewModel = viewModelFor(takenEvent("1 capsule (45 mg)").copy(stockUnit = "mg"))
+
+        assertEquals("1", viewModel.amount.value)
+        assertEquals("capsule", viewModel.doseInputUnit)
+        assertFalse(viewModel.setAmount("2 mg"))
+        assertTrue(viewModel.setAmount("2"))
+        viewModel.updateEvent()
+
+        verify(commandBus).processStockHandling(eq(1.0), eq(MEDICINE_ID), eq(PROCESSED_EPOCH_SECONDS))
+        assertEquals("2 capsule (45 mg)", savedEvent().amount)
+    }
+
+    @Test
     fun `should return stock when the amount of a taken dose is decreased`() = runTest {
         val viewModel = viewModelFor(takenEvent(amount = "2"))
 

@@ -55,8 +55,26 @@ fun ReminderEvent.inventoryAmount(currentTracking: MedicineTracking?): Double? {
     return currentTracking.toUnits(parsed.amount, basis).takeIf { it.isFinite() && it >= 0.0 }
 }
 
-fun ReminderEvent.withDoseInput(input: String, inputMode: TrackingMode? = null): ReminderEvent? {
-    val snapshot = trackedDose ?: return copy(amount = input)
+fun fixedDoseUnit(amount: String, fallback: String = ""): String? =
+    (DoseAmountParser.parse(amount)?.unit.orEmpty().ifBlank { fallback }).takeIf(String::isNotBlank)
+
+fun fixedDosePrefill(amount: String): String =
+    DoseAmountParser.parseAmount(amount)?.takeIf(Double::isFinite)?.let { MedicineHelper.formatTrackedQuantity(it) }.orEmpty()
+
+/** Reuses the recorded unit and any explanatory text for legacy doses. */
+fun legacyDoseInput(input: String, unit: String?, previous: String = ""): String? {
+    if (unit == null) return input
+    if (parseNumericQuantity(input) == null) return null
+    val number = input.trim()
+    if (unit.isEmpty()) return number
+    return if (fixedDoseUnit(previous) != null) {
+        DoseAmountParser.replacePrimaryAmount(previous, number)
+    } else "$number $unit"
+}
+
+fun ReminderEvent.withDoseInput(input: String, inputMode: TrackingMode? = null, fallbackUnit: String = ""): ReminderEvent? {
+    val snapshot = trackedDose ?: return legacyDoseInput(input, fixedDoseUnit(amount, stockUnit.ifBlank { fallbackUnit }), amount)
+        ?.let { copy(amount = it) }
     val format = displayTracking(inputMode) ?: return null
     val units = format.parseQuantity(input) ?: return null
     return copy(amount = format.formatUnits(units), trackedDose = snapshot.copy(units = units))

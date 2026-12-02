@@ -31,7 +31,7 @@ class BasicUITest : MedTimerTestBase() {
             assertDosingInstructions(getString(R.string.before_meal))
         }
 
-        medicineEditor.setAmount(" 2 ")
+        medicineEditor.setAmount("2")
 
         medicines.clickItem(0)
         navigation.toOverview()

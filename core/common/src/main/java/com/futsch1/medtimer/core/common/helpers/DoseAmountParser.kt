@@ -17,7 +17,7 @@ data class DoseUnitSummary(val units: List<UnitCount>, val unreadable: Int) {
 
 /** Locale-aware primary-amount parsing and unit recovery, without unit conversion. */
 object DoseAmountParser {
-    private val AMOUNT_PATTERN = Regex("""(?:\d|\.\d)[.,\s\d]*""")
+    private val AMOUNT_PATTERN = Regex("""(?:\p{Nd}|[.,\u066B]\p{Nd})[.,\s\p{Nd}\u066B\u066C]*""")
 
     // NumberFormat is mutable and not thread-safe; do not share it with amount formatting.
     private val numberFormat = ThreadLocal.withInitial { NumberFormat.getNumberInstance() }
@@ -42,6 +42,11 @@ object DoseAmountParser {
             .trimStart { it.isWhitespace() || it == '.' || it == ',' || it == '-' }
             .trimEnd()
         return DoseAmount(parsed.toDouble(), unit)
+    }
+
+    fun replacePrimaryAmount(text: String, amount: String): String? {
+        val match = AMOUNT_PATTERN.find(text) ?: return null
+        return text.replaceRange(match.range, amount + match.value.takeLastWhile(Char::isWhitespace))
     }
 
     /** Units are compared ignoring case. */

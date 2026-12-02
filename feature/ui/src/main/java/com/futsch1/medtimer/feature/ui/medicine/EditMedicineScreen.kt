@@ -129,7 +129,6 @@ private fun EditMedicineScreen(
         NewReminderFlowDialog(
             state = newReminderState,
             medicineUnit = editMedicineScreenState.unit,
-            tracking = editMedicineScreenState.tracking,
             showStockEffect = editMedicineScreenState.stockTrackingActive,
             onCreate = onCreateReminder,
             onDraftChange = onUpdateReminderDraft,
@@ -359,7 +358,7 @@ private fun ReminderList(
         }
         items(state.reminders, key = { it.id }) { reminder ->
             SwipeToDeleteContainer({ onReminderDelete(reminder.id) }, R.string.are_you_sure_delete_reminder) {
-                ReminderCard(reminder, onReminderEdit, onEditAmount, onEditTime, state.stockTrackingActive, state.tracking)
+                ReminderCard(reminder, onReminderEdit, onEditAmount, onEditTime, state.stockTrackingActive)
             }
         }
     }

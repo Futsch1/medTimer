@@ -14,6 +14,9 @@ active. An empty selection means no restriction for that option.
 To limit a reminder to a date range, open **Reminder status** in Advanced settings and enable **Period start** and/or
 **Period end**. A reminder outside its active range is not scheduled.
 
+When the medicine has a known unit, enter just the dose number when you create or edit a reminder. MedTimer
+shows the fixed unit beside the field. The same applies when you add a linked reminder.
+
 ## Set a repeating active/pause cycle
 
 Under **Cyclic reminder**, review **First cycle start**, **Active days**, and **Pause days**. MedTimer repeats the

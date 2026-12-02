@@ -8,8 +8,15 @@ import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.common.helpers.TimeHelper
+import com.futsch1.medtimer.core.common.helpers.fixedDosePrefill
+import com.futsch1.medtimer.core.common.helpers.fixedDoseUnit
+import com.futsch1.medtimer.core.common.helpers.formatInputQuantity
+import com.futsch1.medtimer.core.common.helpers.legacyDoseInput
+import com.futsch1.medtimer.core.common.helpers.parseNumericQuantity
+import com.futsch1.medtimer.core.common.helpers.parseQuantity
 import com.futsch1.medtimer.core.common.helpers.setRemindersActive
 import com.futsch1.medtimer.core.domain.model.Medicine
+import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
@@ -83,6 +90,9 @@ class EditMedicineScreenViewModel @Inject constructor(
             .toImmutableList()
 
         state.reminders = linkedReminderAlgorithms.sortRemindersList(medicine.reminders).map { reminder ->
+            val tracking = medicine.tracking
+            val unit = tracking?.displayUnit ?: reminderInputUnit(reminder, state.unit)
+            val shownAmount = MedicineHelper.formatReminderAmount(reminder, medicine)
             ReminderItem(
                 id = reminder.id,
                 timeVisible = reminder.usesTimeInMinutes,
@@ -91,7 +101,13 @@ class EditMedicineScreenViewModel @Inject constructor(
                 timeMinutesOfDay = reminder.time.minutes,
                 timeText = if (reminder.reminderType == ReminderType.LINKED) TimeHelper.minutesToDurationString(reminder.time.minutes)
                 else timeFormatter.minutesToTimeString(reminder.time.minutes),
-                amount = MedicineHelper.formatReminderAmount(reminder, medicine),
+                amount = shownAmount,
+                doseUnit = unit,
+                doseInput = when {
+                    tracking != null -> reminder.doseUnits?.let(tracking::formatInputQuantity).orEmpty()
+                    unit != null -> fixedDosePrefill(reminder.amount)
+                    else -> shownAmount
+                },
                 type = reminder.reminderType,
                 summary = summaries[reminder.id] ?: "?"
             )
@@ -128,8 +144,26 @@ class EditMedicineScreenViewModel @Inject constructor(
 
     fun editReminderAmount(id: Int, amount: String) = enqueueEdit {
         val reminder = reminderRepository.fetch(id) ?: return@enqueueEdit
-        reminderRepository.update(reminder.copy(amount = amount.trim()))
+        val medicine = medicineRepository.fetch(medicineId) ?: return@enqueueEdit
+        val tracking = medicine.tracking
+        val input = amount.trim()
+        val updated = when {
+            tracking != null && input.isEmpty() -> reminder.copy(amount = "?", doseUnits = null)
+            tracking != null -> {
+                val units = tracking.parseQuantity(input) ?: return@enqueueEdit
+                reminder.copy(amount = "$input ${tracking.displayUnit}", doseUnits = units)
+            }
+            else -> {
+                val unit = reminderInputUnit(reminder, MedicineHelper.getUnit(medicine))
+                val stored = if (unit != null && input.isEmpty()) "?" else legacyDoseInput(input, unit, reminder.amount)
+                reminder.copy(amount = stored ?: return@enqueueEdit)
+            }
+        }
+        reminderRepository.update(updated)
     }
+
+    private fun reminderInputUnit(reminder: Reminder, medicineUnit: String): String? =
+        fixedDoseUnit(reminder.amount, medicineUnit) ?: "".takeIf { parseNumericQuantity(reminder.amount) != null }
 
     fun editReminderTime(id: Int, timeMinutesOfDay: Int) = enqueueEdit {
         val reminder = reminderRepository.fetch(id) ?: return@enqueueEdit

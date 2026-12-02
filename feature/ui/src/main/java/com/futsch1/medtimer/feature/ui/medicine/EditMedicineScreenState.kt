@@ -51,5 +51,7 @@ data class ReminderItem(
     val timeText: String,
     val amount: String,
     val type: ReminderType,
-    val summary: String
+    val summary: String,
+    val doseUnit: String? = null,
+    val doseInput: String = amount,
 )

@@ -48,6 +48,8 @@ class DoseAmountParserTest {
             Triple("10.5mg", hungarian, DoseAmount(10.0, "mg")),
             Triple("0.5", hungarian, DoseAmount(0.0, "")),
             Triple("10,5 mg", hungarian, DoseAmount(10.5, "mg")),
+            Triple(",5 mg", hungarian, DoseAmount(0.5, "mg")),
+            Triple("٠٫٥ mg", NumberFormat.getNumberInstance(Locale.forLanguageTag("ar-EG")), DoseAmount(0.5, "mg")),
             Triple("1.2.3 mg", us, DoseAmount(1.2, "mg")),
             Triple("12.5mg", NumberFormat.getNumberInstance(Locale.GERMANY), DoseAmount(125.0, "mg")),
             Triple("5. mg", us, DoseAmount(5.0, "mg")),

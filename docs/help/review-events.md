@@ -27,14 +27,14 @@ as do entries for deleted medicines and doses entered using a custom label.
 ## Correct a recorded event
 
 On **Overview**, tap the event's icon to update its status. To edit event details, tap the event's data to open its
-editor. Available fields depend on the event; an additional dose can also have its date changed. Check the edited entry
-after saving.
+editor. When the dose has a known unit, enter the new number with the unit shown beside it. Older doses use their
+recorded unit when available. An additional dose can also have its date changed. Check the edited entry after saving.
 
 ## Record an additional dose
 
 On **Overview**, choose **Log additional dose**. Select a medicine, then choose a suggested amount, enter a custom
-amount, or select **No amount**. If the medicine has a tracking mode, enter just the dose number with the unit
-shown next to it. The dialog shows the selected date and the clock time captured when it opened.
+amount, or select **No amount**. If a unit is shown beside the field, enter just the dose number. The dialog shows the
+selected date and the clock time captured when it opened.
 Choose **Log at this time** to use that displayed date and time, or choose **Log at another time** and confirm a
 different clock time for the selected date. MedTimer confirms when the dose is saved.
 

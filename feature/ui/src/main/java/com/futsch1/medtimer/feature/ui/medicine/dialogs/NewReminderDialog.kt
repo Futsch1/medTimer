@@ -30,7 +30,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderTime
-import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.Interval
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
@@ -67,7 +66,6 @@ fun NewReminderFlowDialog(
     state: NewReminderState,
     medicineUnit: String,
     showStockEffect: Boolean = false,
-    tracking: MedicineTracking? = null,
     onCreate: () -> Unit,
     onDraftChange: (draft: NewReminderDraft) -> Unit,
     onDismiss: () -> Unit,
@@ -109,7 +107,6 @@ fun NewReminderFlowDialog(
                                 type = type,
                                 medicineUnit = medicineUnit,
                                 showStockEffect = showStockEffect,
-                                tracking = tracking,
                                 state = state,
                                 draft = draft,
                                 onDraftChange = onDraftChange,
@@ -175,7 +172,6 @@ private fun ReminderDetailsFields(
     type: ReminderType,
     medicineUnit: String,
     showStockEffect: Boolean,
-    tracking: MedicineTracking?,
     state: NewReminderState,
     draft: NewReminderDraft,
     onDraftChange: (NewReminderDraft) -> Unit,
@@ -183,7 +179,7 @@ private fun ReminderDetailsFields(
     when (type) {
         ReminderType.OUT_OF_STOCK -> StockReminderFields(medicineUnit, state, draft, onDraftChange)
         ReminderType.EXPIRATION_DATE -> ExpirationReminderFields(state, draft, onDraftChange)
-        else -> ScheduledReminderFields(type, showStockEffect, tracking, state, draft, onDraftChange)
+        else -> ScheduledReminderFields(type, showStockEffect, medicineUnit, state, draft, onDraftChange)
     }
     if (state.invalid) Text(stringResource(CoreUiR.string.invalid_input), color = MaterialTheme.colorScheme.error)
 }
@@ -197,7 +193,9 @@ private fun StockReminderFields(
 ) {
     EditTextButton(
         label = stringResource(CoreUiR.string.reminder_threshold),
-        value = "${draft.threshold} $medicineUnit",
+        value = listOf(draft.threshold, medicineUnit).filter(String::isNotBlank).joinToString(" "),
+        unit = medicineUnit,
+        inputValue = draft.threshold,
         onConfirm = { onDraftChange(draft.copy(threshold = it)) },
         modifier = Modifier.fillMaxWidth(),
     )
@@ -259,18 +257,22 @@ private fun ExpirationReminderFields(
 private fun ScheduledReminderFields(
     type: ReminderType,
     showStockEffect: Boolean,
-    tracking: MedicineTracking?,
+    medicineUnit: String,
     state: NewReminderState,
     draft: NewReminderDraft,
     onDraftChange: (NewReminderDraft) -> Unit,
 ) {
+    val unit = medicineUnit.ifBlank { null }
+    val input = if (unit != null && draft.amount == "?") "" else draft.amount
     EditTextButton(
         label = stringResource(CoreUiR.string.dose),
-        value = draft.amount,
+        value = if (input.isNotEmpty() && unit != null) "$input $unit" else draft.amount,
+        inputValue = input,
+        unit = unit,
+        allowUnspecified = true,
         onConfirm = { onDraftChange(draft.copy(amount = it)) },
         modifier = Modifier.fillMaxWidth(),
         showStockEffect = showStockEffect,
-        tracking = tracking,
     )
     when (type) {
         ReminderType.TIME_BASED -> TimeField(CoreUiR.string.time, draft.time, state.timeText) {

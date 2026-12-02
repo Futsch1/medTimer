@@ -5,8 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.displayTracking
+import com.futsch1.medtimer.core.common.helpers.fixedDosePrefill
+import com.futsch1.medtimer.core.common.helpers.fixedDoseUnit
 import com.futsch1.medtimer.core.common.helpers.formatInputQuantity
 import com.futsch1.medtimer.core.common.helpers.inventoryAmount
+import com.futsch1.medtimer.core.common.helpers.parseNumericQuantity
 import com.futsch1.medtimer.core.common.helpers.parseQuantity
 import com.futsch1.medtimer.core.common.helpers.withDoseInput
 import com.futsch1.medtimer.core.common.helpers.TimeHelper
@@ -62,14 +65,19 @@ class EditEventViewModel @Inject constructor(
     private val _amount = MutableStateFlow("")
     val amount: StateFlow<String> = _amount.asStateFlow()
 
-    private val doseInputTracking
-        get() = storedEvent?.takeUnless {
-            it.reminderType == ReminderType.REFILL || it.reminderType == ReminderType.OUT_OF_STOCK ||
-                it.reminderType == ReminderType.EXPIRATION_DATE
-        }?.displayTracking(inputMode)
+    val amountEditable: Boolean
+        get() = when (storedEvent?.reminderType) {
+            ReminderType.REFILL, ReminderType.OUT_OF_STOCK, ReminderType.EXPIRATION_DATE -> false
+            else -> true
+        }
 
-    val doseInputUnit: String? get() = doseInputTracking?.displayUnit
-    val amountEditable: Boolean get() = storedEvent?.trackedDose == null || doseInputUnit != null
+    val doseInputUnit: String?
+        get() = storedEvent?.takeIf { amountEditable }?.let {
+            it.displayTracking(inputMode)?.displayUnit ?: fixedDoseUnit(it.amount, it.stockUnit)
+        }
+
+    val amountUsesNumber: Boolean
+        get() = amountEditable && (doseInputUnit != null || parseNumericQuantity(storedEvent?.amount) != null)
 
     private val _notes = MutableStateFlow("")
     val notes: StateFlow<String> = _notes.asStateFlow()
@@ -80,8 +88,13 @@ class EditEventViewModel @Inject constructor(
 
     fun setAmount(value: String): Boolean {
         _amount.value = value
-        val tracking = doseInputTracking
-        return value == shownAmount || tracking == null || tracking.parseQuantity(value) != null
+        return isAmountValid(value)
+    }
+
+    private fun isAmountValid(value: String): Boolean {
+        if (value == shownAmount || !amountUsesNumber) return true
+        val tracking = storedEvent?.displayTracking(inputMode)
+        return if (tracking == null) parseNumericQuantity(value) != null else tracking.parseQuantity(value) != null
     }
 
     fun setNotes(value: String) {
@@ -143,8 +156,13 @@ class EditEventViewModel @Inject constructor(
                     val medicine = event.medicineId?.let { medicineRepository.fetch(it) }
                     inputMode = medicine?.tracking?.mode
                     shownName = medicine?.name ?: event.medicineName
-                    val tracking = doseInputTracking
-                    shownAmount = if (tracking == null) event.amount else event.trackedDose?.units?.let(tracking::formatInputQuantity).orEmpty()
+                    val tracking = event.displayTracking(inputMode)
+                    shownAmount = when {
+                        !amountEditable -> event.amount
+                        tracking != null -> event.trackedDose?.units?.let(tracking::formatInputQuantity).orEmpty()
+                        amountUsesNumber -> fixedDosePrefill(event.amount)
+                        else -> event.amount
+                    }
                     _medicineName.value = shownName
                     _amount.value = shownAmount
                     _notes.value = event.notes
@@ -176,7 +194,7 @@ class EditEventViewModel @Inject constructor(
             val processedTimestamp =
                 computeTimestamp(event.processedTimestamp, _processedMinutes.value, _processedDate.value)
 
-            val doseEdited = if (amountEditable && amount.value != shownAmount) {
+            val doseEdited = if (amountEditable && amount.value != shownAmount && isAmountValid(amount.value)) {
                 event.withDoseInput(amount.value, inputMode) ?: event
             } else event
             val updatedEvent = doseEdited.copy(

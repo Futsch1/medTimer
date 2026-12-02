@@ -5,8 +5,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.futsch1.medtimer.core.common.di.Dispatcher
 import com.futsch1.medtimer.core.common.di.MedTimerDispatchers
+import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.common.helpers.displayTracking
+import com.futsch1.medtimer.core.common.helpers.fixedDosePrefill
+import com.futsch1.medtimer.core.common.helpers.fixedDoseUnit
 import com.futsch1.medtimer.core.common.helpers.formatInputQuantity
+import com.futsch1.medtimer.core.common.helpers.parseNumericQuantity
 import com.futsch1.medtimer.core.common.helpers.parseQuantity
 import com.futsch1.medtimer.core.common.helpers.withDoseInput
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
@@ -45,20 +49,30 @@ class VariableAmountHandler @Inject constructor(
 
             suspendCancellableCoroutine { continuation ->
                 val tracking = event.displayTracking(medicine.tracking?.mode)
+                val fallback = fixedDoseUnit(reminder.amount, MedicineHelper.getUnit(medicine)).orEmpty()
+                val unit = tracking?.displayUnit ?: fixedDoseUnit(event.amount, event.stockUnit.ifBlank { fallback })
+                val initial = when {
+                    tracking != null -> event.trackedDose?.units?.let(tracking::formatInputQuantity)
+                    unit != null -> fixedDosePrefill(event.amount)
+                    else -> reminder.amount
+                }
                 TextInputDialogBuilder(activity)
                     .title(medicine.name)
                     .hint(R.string.dose)
-                    .initialText(if (tracking == null) reminder.amount else event.trackedDose?.units?.let(tracking::formatInputQuantity))
+                    .initialText(initial)
                     .apply {
-                        if (tracking != null) {
-                            decimalQuantity(tracking.displayUnit)
-                            validate { if (tracking.parseQuantity(it) == null) R.string.invalid_input else null }
+                        if (unit != null) {
+                            decimalQuantity(unit)
+                            validate {
+                                val amount = if (tracking != null) tracking.parseQuantity(it) else parseNumericQuantity(it)
+                                if (amount == null) R.string.invalid_input else null
+                            }
                         }
                     }
                     .textSink { amountLocal: String? ->
                         amountLocal?.let {
                             activity.lifecycleScope.launch(ioDispatcher) {
-                                confirmAmount(eventId, it, medicine.tracking?.mode)
+                                confirmAmount(eventId, it, medicine.tracking?.mode, fallback)
                             }
                         }
                         continuation.resume(Unit)
@@ -97,9 +111,10 @@ class VariableAmountHandler @Inject constructor(
         eventId: Int,
         amount: String,
         mode: TrackingMode? = null,
+        fallbackUnit: String = "",
     ) {
         val event = openReminderEvent(eventId) ?: return
-        val updated = event.withDoseInput(amount, mode) ?: return
+        val updated = event.withDoseInput(amount, mode, fallbackUnit) ?: return
         reminderEventRepository.update(updated)
         commandBus.markReminderEvents(listOf(eventId), ReminderEvent.ReminderStatus.TAKEN)
     }

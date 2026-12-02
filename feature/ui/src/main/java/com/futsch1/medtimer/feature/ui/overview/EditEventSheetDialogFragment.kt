@@ -105,10 +105,8 @@ class EditEventSheetDialogFragment : DialogFragment() {
         val amountLayout = dialog.requireViewById<TextInputLayout>(R.id.editEventAmountLayout)
         viewModel.reminderStatus.filter { it.first != null }.take(1).onEach {
             editEventAmount.isEnabled = viewModel.amountEditable
-            viewModel.doseInputUnit?.let { unit ->
-                amountLayout.suffixText = unit
-                editEventAmount.useDecimalInput()
-            }
+            amountLayout.suffixText = viewModel.doseInputUnit
+            if (viewModel.amountUsesNumber) editEventAmount.useDecimalInput()
         }.launchIn(lifecycleScope)
         viewModel.amount.onEach {
             if (editEventAmount.text.toString() != it) editEventAmount.setText(it)

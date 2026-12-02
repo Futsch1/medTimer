@@ -70,6 +70,18 @@ class VariableAmountHandlerTest {
     }
 
     @Test
+    fun `legacy variable dose rejects a changed unit and keeps the recorded unit`() = runTest {
+        val open = event(ReminderEvent.ReminderStatus.RAISED).copy(amount = "1 cap", stockUnit = "mg")
+        whenever(reminderEventRepository.fetch(EVENT_ID)).thenReturn(open)
+
+        handler.confirmAmount(EVENT_ID, "90 mg")
+        verify(reminderEventRepository, never()).update(any())
+
+        handler.confirmAmount(EVENT_ID, "2")
+        verify(reminderEventRepository).update(open.copy(amount = "2 cap"))
+    }
+
+    @Test
     fun `should not take the dose again when a second dialog is confirmed`() = runTest {
         whenever(reminderEventRepository.fetch(EVENT_ID)).thenReturn(event(ReminderEvent.ReminderStatus.TAKEN))
 

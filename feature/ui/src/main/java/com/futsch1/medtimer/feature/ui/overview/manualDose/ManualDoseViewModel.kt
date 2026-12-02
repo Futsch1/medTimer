@@ -7,6 +7,9 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
+import com.futsch1.medtimer.core.common.helpers.DoseUnitComparator
+import com.futsch1.medtimer.core.common.helpers.fixedDoseUnit
+import com.futsch1.medtimer.core.common.helpers.legacyDoseInput
 import com.futsch1.medtimer.core.common.helpers.formatUnits
 import com.futsch1.medtimer.core.common.helpers.parseInput
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
@@ -126,13 +129,13 @@ class ManualDoseViewModel @Inject constructor(
             amount.takeIf { medicine?.tracking?.parseInput(it, requireUnit = true) != null || medicine?.tracking == null }
         }
         (reminderAmounts + recentAmounts)
-            .filter { medicine?.tracking?.let { tracking -> tracking.parseInput(it) != null } ?: true }
+            .filter { resolveAmount(it, medicine) != null }
             .distinct()
     }
 
     fun selectAmount(amount: String) {
-        val tracking = selectedManualDoseEntry.value.medicine?.tracking
-        selectedManualDoseAmount.value = tracking?.parseInput(amount)?.let { tracking.formatUnits(it) } ?: amount
+        val resolved = resolveAmount(amount, selectedManualDoseEntry.value.medicine) ?: return
+        selectedManualDoseAmount.value = resolved
         step.value = ManualDoseStep.TIME
     }
 
@@ -170,8 +173,9 @@ class ManualDoseViewModel @Inject constructor(
                 dose.medicineLabel?.takeIf(String::isNotBlank)?.let { label ->
                     val medicine = dose.medicineId?.let { id -> medicineList.find { it.id == id } }
                     val amount = dose.amount.orEmpty()
-                    if (amount.isBlank() || medicine?.tracking?.let { it.parseInput(amount, requireUnit = true) != null } != false) {
-                        ManualDoseMedicineWithAmountEntry(medicine?.name ?: label, medicine, amount)
+                    val tracking = medicine?.tracking
+                    if (amount.isBlank() || tracking == null || tracking.parseInput(amount, requireUnit = true) != null) {
+                        resolveAmount(amount, medicine)?.let { ManualDoseMedicineWithAmountEntry(medicine?.name ?: label, medicine, it) }
                     } else null
                 }
             }.toImmutableList(),
@@ -236,18 +240,18 @@ class ManualDoseViewModel @Inject constructor(
             val currentMedic = medicine ?: entry.medicine?.takeIf { it.tracking == null }
             val currentEntry = entry.copy(label = currentMedic?.name ?: entry.label, medicine = currentMedic)
             val tracking = currentEntry.medicine?.tracking
-            val units = tracking?.parseInput(trimmedAmount)
-            if (tracking != null && trimmedAmount.isNotBlank() && units == null) {
+            val savedAmount = resolveAmount(trimmedAmount, currentMedic)
+            if (savedAmount == null) {
                 onResult(ManualDoseSaveResult(null, doseDateTime.toLocalDate()))
                 return@launch
             }
-            val savedAmount = if (tracking != null && units != null) tracking.formatUnits(units) else trimmedAmount
+            val units = tracking?.parseInput(trimmedAmount)
             val reminderEvent = createReminderEvent(currentEntry, savedAmount, units, doseInstant)
             val event = reminderEventRepository.create(reminderEvent)
             persistentDataDataSource.addManualDose(ManualDose(currentEntry.label, currentMedic?.id, savedAmount))
             onResult(ManualDoseSaveResult(event, doseDateTime.toLocalDate()))
             currentEntry.medicine?.let { selectedMedicine ->
-                val quantity = if (tracking != null) units else DoseAmountParser.parseAmount(trimmedAmount)
+                val quantity = if (tracking != null) units else DoseAmountParser.parseAmount(savedAmount)
                 if (quantity != null && selectedMedicine.isStockManagementActive()) {
                     val stockAfter = commandBus.processStockHandling(quantity, selectedMedicine.id, doseInstant.epochSecond)
                     if (stockAfter != null) {
@@ -256,6 +260,16 @@ class ManualDoseViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    private fun resolveAmount(amount: String, medicine: Medicine?): String? {
+        if (amount.isBlank() || medicine == null) return amount
+        val tracking = medicine.tracking
+        if (tracking != null) return tracking.parseInput(amount)?.let(tracking::formatUnits)
+        val unit = MedicineHelper.getUnit(medicine).takeIf(String::isNotBlank) ?: return amount
+        val recordedUnit = fixedDoseUnit(amount)
+        return if (recordedUnit == null) legacyDoseInput(amount, unit)
+        else amount.takeIf { DoseUnitComparator.compare(unit, recordedUnit) != null }
     }
 
     private fun createReminderEvent(

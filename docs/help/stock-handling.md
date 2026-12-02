@@ -19,9 +19,10 @@ form you count, such as a pill, capsule, or drop. Enter each substance, its stre
 - For a compound medicine, choose **Add substance** for each additional ingredient. Compound medicines use
   **Medicine mode**.
 
-A **dose** is the quantity you log for one intake. For a configured medicine, type just the number when logging
-or editing a dose. The fixed label beside the field shows which unit applies. Enter just the number for remaining
-stock and refill size, too. To change the unit, use **Tracking mode**.
+A **dose** is the quantity you log for one intake. When a dose has a known unit, enter just the number. The fixed
+label beside the field shows which unit applies. This applies to scheduled and linked reminders, additional doses,
+variable-dose notifications, and edits to past events. Enter just the number for remaining stock, refill size, and
+low-stock thresholds, too. To change a medicine's configured unit, open **Tracking mode**.
 
 For example, configure one pill as 45 mg of substance X. In **Medicine mode**, refill with 20 pills and log a dose of 1.
 Stocks shows 19 pills. In **Analysis**, the Table shows 45 mg of X for the dose, and **Charts** includes it in
@@ -36,7 +37,8 @@ Older logs keep their original amounts. Substance totals begin with doses record
 
 For medicines using the original tracking, MedTimer reads the first number using your phone's number format. For
 example, `1 capsule (25 mg)` deducts one capsule, with the amount in parentheses treated as a note. Keep the units
-consistent between doses when using the original tracking.
+consistent between doses when using the original tracking. When you edit an older dose with a recorded unit, the
+editor uses that unit. An unconfigured medicine can use a text dose when there is no known unit.
 
 MedTimer estimates when stock may run out from the remaining amount and scheduled doses. The estimate is a projection,
 not a guarantee. When an estimated run-out date is available, use **Add estimated run-out date to calendar** to create a

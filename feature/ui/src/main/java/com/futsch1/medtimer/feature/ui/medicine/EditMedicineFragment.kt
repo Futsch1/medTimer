@@ -160,6 +160,7 @@ class EditMedicineFragment : Fragment(), IconDialog.Callback {
                                     medicineId = editMedicineScreenViewModel.medicineId,
                                     amount = editMedicineScreenViewModel.state.amount,
                                     tracking = editMedicineScreenViewModel.state.tracking,
+                                    unit = editMedicineScreenViewModel.state.unit,
                                 )
                             },
                             onUpdateReminderDraft = newReminderViewModel::updateDraft,

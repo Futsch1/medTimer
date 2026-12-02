@@ -44,7 +44,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
+import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.common.helpers.isNumericQuantityInput
+import com.futsch1.medtimer.core.common.helpers.parseNumericQuantity
 import com.futsch1.medtimer.core.common.helpers.parseQuantity
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -261,12 +263,16 @@ private fun ColumnScope.DoseStepContent(
             OutlinedButton(onClick = { onSelectAmount("") }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.no_amount))
             }
-            val tracking = state.selectedMedicine?.medicine?.tracking
+            val medicine = state.selectedMedicine?.medicine
+            val tracking = medicine?.tracking
+            val unit = medicine?.let(MedicineHelper::getUnit)?.takeIf(String::isNotBlank)
             CustomButton(
                 R.string.dose,
                 Modifier.fillMaxWidth(),
-                unit = tracking?.displayUnit,
-                isValidAmount = tracking?.let { configuration -> { configuration.parseQuantity(it) != null } },
+                unit = unit,
+                isValidAmount = unit?.let {
+                    { text -> if (tracking == null) parseNumericQuantity(text) != null else tracking.parseQuantity(text) != null }
+                },
                 onEntered = onSelectAmount,
             )
             AmountList(

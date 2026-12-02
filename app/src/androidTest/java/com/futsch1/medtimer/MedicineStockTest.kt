@@ -195,7 +195,7 @@ class MedicineStockTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun stockAmountsAndRunOutEstimates() {
-        seed.medicine("Test")
+        val medicineId = seed.medicine("Test")
 
         medicines.clickItem(0)
 
@@ -226,7 +226,7 @@ class MedicineStockTest : MedTimerTestBase() {
             )
         }
 
-        medicineEditor.addReminder("2 mg", laterToday())
+        seed.remindersOf(medicineId) { reminder("2 mg", laterToday()) }
         medicineEditor.assertDoseUnitWarningDisplayed("pills", "mg")
     }
 
@@ -348,7 +348,7 @@ class MedicineStockTest : MedTimerTestBase() {
         overview.clickAction(R.string.taken)
         assertStock(8.0)
 
-        eventEditor.forEvent(0) { setAmount("3 pills") }
+        eventEditor.forEvent(0) { setAmount("3") }
         assertStock(7.0)
 
         eventEditor.forEvent(0) { markSkipped() }
