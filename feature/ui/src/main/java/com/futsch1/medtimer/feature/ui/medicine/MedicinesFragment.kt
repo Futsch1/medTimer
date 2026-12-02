@@ -27,6 +27,7 @@ import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.ui.ScreenTestTags
 import com.futsch1.medtimer.core.ui.component.MedTimerTopAppBar
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
 import com.futsch1.medtimer.feature.ui.AppOptionsActions
 import com.futsch1.medtimer.feature.ui.AppOptionsActionsFactory
 import com.futsch1.medtimer.feature.ui.AppOptionsMenuHost
@@ -58,6 +59,9 @@ class MedicinesFragment : Fragment() {
     lateinit var medicineRepository: MedicineRepository
 
     @Inject
+    lateinit var simulatedRemindersRepository: SimulatedReminders
+
+    @Inject
     lateinit var medicinesMenu: MedicinesMenu
 
     @Inject
@@ -75,6 +79,16 @@ class MedicinesFragment : Fragment() {
             }
         }
     )
+
+    override fun onStart() {
+        super.onStart()
+        simulatedRemindersRepository.requestWindow("medicines", 365)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        simulatedRemindersRepository.releaseWindow("medicines")
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -40,6 +40,7 @@ import com.futsch1.medtimer.feature.ui.medicine.dialogs.NewReminderStockDialog
 import com.futsch1.medtimer.feature.ui.medicine.dialogs.startStockReminder
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -194,10 +195,11 @@ class StockSettingsFragment : MedicinePreferences(
 
     private fun observeRunOutDate(medicineId: Int) {
         lifecycleScope.launch {
-            simulatedRemindersRepository.stockRunOutDates
-                .collect { dates ->
-                    val runOutDate = dates[medicineId]
-                    val simulatedThrough = simulatedRemindersRepository.simulatedThrough.value
+            combine(
+                simulatedRemindersRepository.stockRunOutDates,
+                simulatedRemindersRepository.simulatedThrough
+            ) { dates, simulatedThrough -> dates[medicineId] to simulatedThrough }
+                .collect { (runOutDate, simulatedThrough) ->
                     val summary = medicineStringFormatter.getStockRunOutText(runOutDate, simulatedThrough)
                     withContext(mainDispatcher) {
                         findPreference<EditTextPreference>("stock_run_out_date")?.summary = summary
