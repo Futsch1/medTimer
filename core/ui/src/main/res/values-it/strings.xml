@@ -391,4 +391,18 @@
     <string name="manual_dose_logged">Dose registrata</string>
     <string name="manual_dose_log_failed">Impossibile registrare la dose</string>
     <string name="medicine_name_required">Inserisci il nome di un farmaco</string>
+    <string name="tab_stocks">Scorte</string>
+    <string name="stocks_tab_description">Scheda Scorte</string>
+    <string name="stocks_empty">Aggiungi un medicinale per vederne le scorte qui.</string>
+    <string name="stocks_per_day">Consumo giornaliero stimato</string>
+    <string name="stocks_time_left">Tempo residuo stimato</string>
+    <string name="stocks_untracked">Non monitorato</string>
+    <string name="stocks_unknown">Sconosciuto</string>
+    <string name="stocks_depleted">Esaurito</string>
+    <string name="stocks_days_value">%1$s gg</string>
+    <string name="stocks_today">Oggi</string>
+    <string name="stocks_chart_title">Percentuale stimata delle scorte rimanenti</string>
+    <string name="stocks_chart_description">Previsione delle scorte. Le stime sono riportate nella tabella.</string>
+    <string name="sort_overview_by_taken_time">Ordina la panoramica per orario di assunzione</string>
+    <string name="sort_overview_by_taken_time_summary">Usa l’orario di assunzione registrato per le dosi prese nel giorno selezionato.</string>
 </resources>

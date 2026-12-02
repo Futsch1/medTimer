@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">மருந்தளவு பதிவுசெய்யப்பட்டது</string>
     <string name="manual_dose_log_failed">மருந்தளவைப் பதிவு செய்ய முடியவில்லை</string>
     <string name="medicine_name_required">மருந்தின் பெயரை உள்ளிடவும்</string>
+    <string name="tab_stocks">இருப்புகள்</string>
+    <string name="stocks_tab_description">இருப்புகள் தாவல்</string>
+    <string name="stocks_empty">மருந்தின் இருப்பை இங்கே காண, மருந்தைச் சேர்க்கவும்.</string>
+    <string name="stocks_per_day">மதிப்பிடப்பட்ட தினசரிப் பயன்பாடு</string>
+    <string name="stocks_time_left">மதிப்பிடப்பட்ட மீதமுள்ள காலம்</string>
+    <string name="stocks_untracked">கண்காணிக்கப்படவில்லை</string>
+    <string name="stocks_unknown">தெரியவில்லை</string>
+    <string name="stocks_depleted">தீர்ந்துவிட்டது</string>
+    <string name="stocks_days_value">%1$s நாள்</string>
+    <string name="stocks_today">இன்று</string>
+    <string name="stocks_chart_title">மீதமிருக்கும் இருப்பின் மதிப்பிடப்பட்ட விகிதம்</string>
+    <string name="stocks_chart_description">இருப்புக் கணிப்பு. மதிப்பீடுகளை அட்டவணையில் காணலாம்.</string>
+    <string name="sort_overview_by_taken_time">எடுத்த நேரத்தின்படி கண்ணோட்டத்தை வரிசைப்படுத்து</string>
+    <string name="sort_overview_by_taken_time_summary">தேர்ந்தெடுத்த நாளில் எடுத்த அளவுகளுக்குப் பதிவுசெய்த நேரத்தைப் பயன்படுத்தவும்.</string>
 </resources>

@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">Doz kaydedildi</string>
     <string name="manual_dose_log_failed">Doz kaydedilemedi</string>
     <string name="medicine_name_required">İlaç adı girin</string>
+    <string name="tab_stocks">Stoklar</string>
+    <string name="stocks_tab_description">Stoklar sekmesi</string>
+    <string name="stocks_empty">Stoğunu burada görmek için bir ilaç ekleyin.</string>
+    <string name="stocks_per_day">Tahmini günlük kullanım</string>
+    <string name="stocks_time_left">Tahmini kalan süre</string>
+    <string name="stocks_untracked">Takip edilmiyor</string>
+    <string name="stocks_unknown">Bilinmiyor</string>
+    <string name="stocks_depleted">Tükendi</string>
+    <string name="stocks_days_value">%1$s gün</string>
+    <string name="stocks_today">Bugün</string>
+    <string name="stocks_chart_title">Kalan stoğun tahmini oranı</string>
+    <string name="stocks_chart_description">Stok tahmini. Tahminler için tabloya bakın.</string>
+    <string name="sort_overview_by_taken_time">Genel bakışı alınma saatine göre sırala</string>
+    <string name="sort_overview_by_taken_time_summary">Seçilen günde alınan dozlar için kayıtlı alınma saatini kullan.</string>
 </resources>

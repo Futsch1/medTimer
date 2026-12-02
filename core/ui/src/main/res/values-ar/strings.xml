@@ -409,4 +409,18 @@
     <string name="manual_dose_logged">تم تسجيل الجرعة</string>
     <string name="manual_dose_log_failed">تعذّر تسجيل الجرعة</string>
     <string name="medicine_name_required">أدخل اسم الدواء</string>
+    <string name="tab_stocks">المخزون</string>
+    <string name="stocks_tab_description">علامة تبويب المخزون</string>
+    <string name="stocks_empty">أضف دواءً لعرض مخزونه هنا.</string>
+    <string name="stocks_per_day">الاستهلاك اليومي المقدر</string>
+    <string name="stocks_time_left">المدة المتبقية المقدرة</string>
+    <string name="stocks_untracked">غير متتبّع</string>
+    <string name="stocks_unknown">غير معروف</string>
+    <string name="stocks_depleted">نفد</string>
+    <string name="stocks_days_value">%1$s يوم</string>
+    <string name="stocks_today">اليوم</string>
+    <string name="stocks_chart_title">النسبة المتوقعة من المخزون المتبقي</string>
+    <string name="stocks_chart_description">توقع المخزون. راجع الجدول للاطلاع على التقديرات.</string>
+    <string name="sort_overview_by_taken_time">ترتيب النظرة العامة حسب وقت التناول</string>
+    <string name="sort_overview_by_taken_time_summary">استخدام وقت التناول المسجّل للجرعات المأخوذة في اليوم المحدّد.</string>
 </resources>

@@ -381,4 +381,18 @@
     <string name="reminder_types_help">Saiba mais sobre os tipos de lembrete</string>
     <string name="stock_decrement_preview">O estoque diminuirá em %1$s.</string>
     <string name="stock_decrement_unreadable">Não é possível determinar a redução do estoque porque esta quantidade é inválida.</string>
+    <string name="tab_stocks">Estoques</string>
+    <string name="stocks_tab_description">Aba Estoques</string>
+    <string name="stocks_empty">Adicione um medicamento para ver o estoque dele aqui.</string>
+    <string name="stocks_per_day">Consumo diário estimado</string>
+    <string name="stocks_time_left">Tempo restante estimado</string>
+    <string name="stocks_untracked">Sem acompanhamento</string>
+    <string name="stocks_unknown">Desconhecido</string>
+    <string name="stocks_depleted">Esgotado</string>
+    <string name="stocks_days_value">%1$s d</string>
+    <string name="stocks_today">Hoje</string>
+    <string name="stocks_chart_title">Proporção estimada do estoque restante</string>
+    <string name="stocks_chart_description">Previsão de estoques. Consulte as estimativas na tabela.</string>
+    <string name="sort_overview_by_taken_time">Ordenar a visão geral por horário da tomada</string>
+    <string name="sort_overview_by_taken_time_summary">Usar o horário registrado para as doses tomadas no dia selecionado.</string>
 </resources>

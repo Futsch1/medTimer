@@ -397,4 +397,18 @@
     <string name="manual_dose_logged">Dávka zaznamenána</string>
     <string name="manual_dose_log_failed">Dávku se nepodařilo zaznamenat</string>
     <string name="medicine_name_required">Zadejte název léku</string>
+    <string name="tab_stocks">Zásoby</string>
+    <string name="stocks_tab_description">Karta Zásoby</string>
+    <string name="stocks_empty">Přidejte lék, aby se zde zobrazila jeho zásoba.</string>
+    <string name="stocks_per_day">Odhad spotřeby za den</string>
+    <string name="stocks_time_left">Odhad času do vyčerpání</string>
+    <string name="stocks_untracked">Nesledováno</string>
+    <string name="stocks_unknown">Neznámé</string>
+    <string name="stocks_depleted">Vyčerpáno</string>
+    <string name="stocks_days_value">%1$s d</string>
+    <string name="stocks_today">Dnes</string>
+    <string name="stocks_chart_title">Předpokládaný podíl zbývající zásoby</string>
+    <string name="stocks_chart_description">Prognóza zásob. Odhady najdete v tabulce.</string>
+    <string name="sort_overview_by_taken_time">Řadit přehled podle času užití</string>
+    <string name="sort_overview_by_taken_time_summary">U užitých dávek ve vybraném dni použít zaznamenaný čas užití.</string>
 </resources>

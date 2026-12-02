@@ -397,4 +397,18 @@
     <string name="manual_dose_logged">Dawka zapisana</string>
     <string name="manual_dose_log_failed">Nie udało się zapisać dawki</string>
     <string name="medicine_name_required">Wpisz nazwę leku</string>
+    <string name="tab_stocks">Zapasy</string>
+    <string name="stocks_tab_description">Karta Zapasy</string>
+    <string name="stocks_empty">Dodaj lek, aby zobaczyć tutaj jego zapas.</string>
+    <string name="stocks_per_day">Szacowane zużycie dzienne</string>
+    <string name="stocks_time_left">Szacowany czas do wyczerpania</string>
+    <string name="stocks_untracked">Brak śledzenia</string>
+    <string name="stocks_unknown">Nieznane</string>
+    <string name="stocks_depleted">Wyczerpany</string>
+    <string name="stocks_days_value">%1$s d</string>
+    <string name="stocks_today">Dzisiaj</string>
+    <string name="stocks_chart_title">Przewidywana część pozostałego zapasu</string>
+    <string name="stocks_chart_description">Prognoza zapasów. Zobacz szacunki w tabeli.</string>
+    <string name="sort_overview_by_taken_time">Sortuj przegląd według czasu przyjęcia</string>
+    <string name="sort_overview_by_taken_time_summary">Użyj zapisanego czasu przyjęcia dla dawek przyjętych w wybranym dniu.</string>
 </resources>

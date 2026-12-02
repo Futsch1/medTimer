@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">Η δόση καταχωρίστηκε</string>
     <string name="manual_dose_log_failed">Δεν ήταν δυνατή η καταχώριση της δόσης</string>
     <string name="medicine_name_required">Εισαγάγετε όνομα φαρμάκου</string>
+    <string name="tab_stocks">Αποθέματα</string>
+    <string name="stocks_tab_description">Καρτέλα αποθεμάτων</string>
+    <string name="stocks_empty">Προσθέστε ένα φάρμακο για να δείτε εδώ το απόθεμά του.</string>
+    <string name="stocks_per_day">Εκτ. χρήση ανά ημέρα</string>
+    <string name="stocks_time_left">Εκτ. χρόνος που απομένει</string>
+    <string name="stocks_untracked">Δεν παρακολουθείται</string>
+    <string name="stocks_unknown">Άγνωστο</string>
+    <string name="stocks_depleted">Εξαντλήθηκε</string>
+    <string name="stocks_days_value">%1$s ημ.</string>
+    <string name="stocks_today">Σήμερα</string>
+    <string name="stocks_chart_title">Εκτιμώμενο ποσοστό αποθέματος που απομένει</string>
+    <string name="stocks_chart_description">Πρόβλεψη αποθέματος. Δείτε τις εκτιμήσεις στον πίνακα.</string>
+    <string name="sort_overview_by_taken_time">Ταξινόμηση της επισκόπησης κατά ώρα λήψης</string>
+    <string name="sort_overview_by_taken_time_summary">Χρησιμοποιήστε την καταγεγραμμένη ώρα λήψης για τις δόσεις που ελήφθησαν την επιλεγμένη ημέρα.</string>
 </resources>

@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">Dosis gelogd</string>
     <string name="manual_dose_log_failed">Dosis kon niet worden gelogd</string>
     <string name="medicine_name_required">Voer een medicijnnaam in</string>
+    <string name="tab_stocks">Voorraden</string>
+    <string name="stocks_tab_description">Tabblad Voorraden</string>
+    <string name="stocks_empty">Voeg een medicijn toe om de voorraad hier te zien.</string>
+    <string name="stocks_per_day">Geschat verbruik per dag</string>
+    <string name="stocks_time_left">Geschatte resterende tijd</string>
+    <string name="stocks_untracked">Niet bijgehouden</string>
+    <string name="stocks_unknown">Onbekend</string>
+    <string name="stocks_depleted">Op</string>
+    <string name="stocks_days_value">%1$s d</string>
+    <string name="stocks_today">Vandaag</string>
+    <string name="stocks_chart_title">Verwacht aandeel van de resterende voorraad</string>
+    <string name="stocks_chart_description">Voorraadprognose. Zie de schattingen in de tabel.</string>
+    <string name="sort_overview_by_taken_time">Sorteer het overzicht op innametijd</string>
+    <string name="sort_overview_by_taken_time_summary">Gebruik de geregistreerde innametijd voor doses die op de gekozen dag zijn ingenomen.</string>
 </resources>

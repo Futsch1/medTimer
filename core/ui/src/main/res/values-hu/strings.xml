@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">Adag naplózva</string>
     <string name="manual_dose_log_failed">Nem sikerült naplózni az adagot</string>
     <string name="medicine_name_required">Adja meg a gyógyszer nevét</string>
+    <string name="tab_stocks">Készletek</string>
+    <string name="stocks_tab_description">Készletek lap</string>
+    <string name="stocks_empty">Adjon hozzá egy gyógyszert, hogy itt láthassa a készletét.</string>
+    <string name="stocks_per_day">Becsült napi fogyás</string>
+    <string name="stocks_time_left">Becsült idő a kifogyásig</string>
+    <string name="stocks_untracked">Nincs nyilvántartva</string>
+    <string name="stocks_unknown">Ismeretlen</string>
+    <string name="stocks_depleted">Elfogyott</string>
+    <string name="stocks_days_value">%1$s nap</string>
+    <string name="stocks_today">Ma</string>
+    <string name="stocks_chart_title">A megmaradó készlet becsült aránya</string>
+    <string name="stocks_chart_description">Készlet-előrejelzés. A becslések a táblázatban láthatók.</string>
+    <string name="sort_overview_by_taken_time">Az áttekintés rendezése a bevétel ideje szerint</string>
+    <string name="sort_overview_by_taken_time_summary">A kiválasztott napon bevett adagoknál a rögzített bevételi idő használata.</string>
 </resources>

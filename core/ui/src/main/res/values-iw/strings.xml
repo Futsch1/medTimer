@@ -391,4 +391,18 @@
     <string name="manual_dose_logged">המנה נרשמה</string>
     <string name="manual_dose_log_failed">לא ניתן לרשום את המנה</string>
     <string name="medicine_name_required">יש להזין שם תרופה</string>
+    <string name="tab_stocks">מלאי</string>
+    <string name="stocks_tab_description">לשונית מלאי</string>
+    <string name="stocks_empty">אפשר להוסיף תרופה כדי לראות כאן את המלאי שלה.</string>
+    <string name="stocks_per_day">צריכה יומית משוערת</string>
+    <string name="stocks_time_left">זמן משוער עד גמר המלאי</string>
+    <string name="stocks_untracked">ללא מעקב</string>
+    <string name="stocks_unknown">לא ידוע</string>
+    <string name="stocks_depleted">אזל</string>
+    <string name="stocks_days_value">%1$s ימים</string>
+    <string name="stocks_today">היום</string>
+    <string name="stocks_chart_title">שיעור המלאי הצפוי להישאר</string>
+    <string name="stocks_chart_description">תחזית מלאי. ההערכות מופיעות בטבלה.</string>
+    <string name="sort_overview_by_taken_time">מיון הסקירה לפי שעת הנטילה</string>
+    <string name="sort_overview_by_taken_time_summary">שימוש בשעת הנטילה שתועדה עבור המנות שנלקחו ביום שנבחר.</string>
 </resources>

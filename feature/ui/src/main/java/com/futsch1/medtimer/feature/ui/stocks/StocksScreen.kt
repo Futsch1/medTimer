@@ -107,7 +107,7 @@ private fun StockGridRow(modifier: Modifier = Modifier, content: @Composable Row
 
 @Composable
 private fun StockChart(series: List<Pair<Double?, Color?>>) {
-    val description = stringResource(R.string.stocks_chart_description, STOCK_FORECAST_DAYS.toInt())
+    val description = stringResource(R.string.stocks_chart_description)
     val grid = MaterialTheme.colorScheme.outlineVariant
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.stocks_chart_title), style = MaterialTheme.typography.titleMedium)

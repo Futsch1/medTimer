@@ -259,7 +259,7 @@
     <string name="stocks_days_value">%1$s d</string>
     <string name="stocks_today">Today</string>
     <string name="stocks_chart_title">Projected share of stock remaining</string>
-    <string name="stocks_chart_description">Projected stock from 100 percent to zero over the next %1$d days. See the table for each estimate.</string>
+    <string name="stocks_chart_description">Stock forecast. See the table for each estimate.</string>
     <string name="remaining_stock">Remaining stock</string>
     <string name="reminder_threshold">Reminder threshold</string>
     <string name="refill_size">Refill amount</string>

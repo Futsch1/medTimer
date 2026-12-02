@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">Annos kirjattu</string>
     <string name="manual_dose_log_failed">Annoksen kirjaaminen epäonnistui</string>
     <string name="medicine_name_required">Anna lääkkeen nimi</string>
+    <string name="tab_stocks">Varastot</string>
+    <string name="stocks_tab_description">Varastot-välilehti</string>
+    <string name="stocks_empty">Lisää lääke, niin näet sen varastosaldon täällä.</string>
+    <string name="stocks_per_day">Arvioitu päiväkulutus</string>
+    <string name="stocks_time_left">Arvioitu aika loppumiseen</string>
+    <string name="stocks_untracked">Ei seurannassa</string>
+    <string name="stocks_unknown">Tuntematon</string>
+    <string name="stocks_depleted">Loppunut</string>
+    <string name="stocks_days_value">%1$s pv</string>
+    <string name="stocks_today">Tänään</string>
+    <string name="stocks_chart_title">Arvioitu jäljellä oleva osuus varastosta</string>
+    <string name="stocks_chart_description">Varastoennuste. Katso arviot taulukosta.</string>
+    <string name="sort_overview_by_taken_time">Järjestä yleiskatsaus ottoajan mukaan</string>
+    <string name="sort_overview_by_taken_time_summary">Käytä valitun päivän otetuille annoksille kirjattua ottoaikaa.</string>
 </resources>

@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">Dosis registreret</string>
     <string name="manual_dose_log_failed">Dosis kunne ikke registreres</string>
     <string name="medicine_name_required">Indtast et lægemiddelnavn</string>
+    <string name="tab_stocks">Lager</string>
+    <string name="stocks_tab_description">Fanen Lager</string>
+    <string name="stocks_empty">Tilføj et lægemiddel for at se lagerbeholdningen her.</string>
+    <string name="stocks_per_day">Anslået forbrug pr. dag</string>
+    <string name="stocks_time_left">Anslået tid tilbage</string>
+    <string name="stocks_untracked">Ikke registreret</string>
+    <string name="stocks_unknown">Ukendt</string>
+    <string name="stocks_depleted">Opbrugt</string>
+    <string name="stocks_days_value">%1$s d</string>
+    <string name="stocks_today">I dag</string>
+    <string name="stocks_chart_title">Forventet andel af lageret tilbage</string>
+    <string name="stocks_chart_description">Lagerprognose. Se estimaterne i tabellen.</string>
+    <string name="sort_overview_by_taken_time">Sortér oversigten efter indtagelsestid</string>
+    <string name="sort_overview_by_taken_time_summary">Brug den registrerede indtagelsestid for doser taget på den valgte dag.</string>
 </resources>

@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">Annus on logitud</string>
     <string name="manual_dose_log_failed">Annuse logimine ei õnnestunud</string>
     <string name="medicine_name_required">Sisesta ravimi nimi</string>
+    <string name="tab_stocks">Varud</string>
+    <string name="stocks_tab_description">Vahekaart „Varud“</string>
+    <string name="stocks_empty">Ravimi varu nägemiseks lisa ravim.</string>
+    <string name="stocks_per_day">Hinnanguline päevakulu</string>
+    <string name="stocks_time_left">Hinnanguline aeg lõppemiseni</string>
+    <string name="stocks_untracked">Ei jälgita</string>
+    <string name="stocks_unknown">Teadmata</string>
+    <string name="stocks_depleted">Otsas</string>
+    <string name="stocks_days_value">%1$s p</string>
+    <string name="stocks_today">Täna</string>
+    <string name="stocks_chart_title">Eeldatav allesjääva varu osakaal</string>
+    <string name="stocks_chart_description">Varude prognoos. Vaata hinnanguid tabelist.</string>
+    <string name="sort_overview_by_taken_time">Sordi ülevaade võtmise aja järgi</string>
+    <string name="sort_overview_by_taken_time_summary">Kasuta valitud päeval võetud annuste puhul salvestatud võtmise aega.</string>
 </resources>

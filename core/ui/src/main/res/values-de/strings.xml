@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">Einnahme eingetragen</string>
     <string name="manual_dose_log_failed">Einnahme konnte nicht eingetragen werden</string>
     <string name="medicine_name_required">Medikamentennamen eingeben</string>
+    <string name="tab_stocks">Vorräte</string>
+    <string name="stocks_tab_description">Tab „Vorräte“</string>
+    <string name="stocks_empty">Füge ein Medikament hinzu, um seinen Vorrat hier zu sehen.</string>
+    <string name="stocks_per_day">Geschätzter Verbrauch pro Tag</string>
+    <string name="stocks_time_left">Geschätzte Restdauer</string>
+    <string name="stocks_untracked">Nicht erfasst</string>
+    <string name="stocks_unknown">Unbekannt</string>
+    <string name="stocks_depleted">Aufgebraucht</string>
+    <string name="stocks_days_value">%1$s T.</string>
+    <string name="stocks_today">Heute</string>
+    <string name="stocks_chart_title">Voraussichtlicher Anteil des Restvorrats</string>
+    <string name="stocks_chart_description">Vorratsprognose. Die Schätzwerte stehen in der Tabelle.</string>
+    <string name="sort_overview_by_taken_time">Übersicht nach Einnahmezeit sortieren</string>
+    <string name="sort_overview_by_taken_time_summary">Für eingenommene Dosen des gewählten Tages die erfasste Einnahmezeit verwenden.</string>
 </resources>

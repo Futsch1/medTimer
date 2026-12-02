@@ -388,4 +388,18 @@
     <string name="manual_dose_logged">Dose registrada</string>
     <string name="manual_dose_log_failed">Não foi possível registrar a dose</string>
     <string name="medicine_name_required">Insira o nome de um medicamento</string>
+    <string name="tab_stocks">Stocks</string>
+    <string name="stocks_tab_description">Separador Stocks</string>
+    <string name="stocks_empty">Adicione um medicamento para ver aqui o respetivo stock.</string>
+    <string name="stocks_per_day">Consumo diário estimado</string>
+    <string name="stocks_time_left">Tempo restante estimado</string>
+    <string name="stocks_untracked">Sem monitorização</string>
+    <string name="stocks_unknown">Desconhecido</string>
+    <string name="stocks_depleted">Esgotado</string>
+    <string name="stocks_days_value">%1$s d</string>
+    <string name="stocks_today">Hoje</string>
+    <string name="stocks_chart_title">Proporção estimada do stock restante</string>
+    <string name="stocks_chart_description">Previsão de stocks. Consulte as estimativas na tabela.</string>
+    <string name="sort_overview_by_taken_time">Ordenar a visão geral por hora da toma</string>
+    <string name="sort_overview_by_taken_time_summary">Usar a hora da toma registada para as doses tomadas no dia selecionado.</string>
 </resources>

@@ -393,4 +393,18 @@
     <string name="manual_dose_logged">Доза записана</string>
     <string name="manual_dose_log_failed">Не удалось записать дозу</string>
     <string name="medicine_name_required">Введите название лекарства</string>
+    <string name="tab_stocks">Запасы</string>
+    <string name="stocks_tab_description">Вкладка «Запасы»</string>
+    <string name="stocks_empty">Добавьте лекарство, чтобы увидеть его запас здесь.</string>
+    <string name="stocks_per_day">Примерный расход в день</string>
+    <string name="stocks_time_left">Примерный срок до исчерпания</string>
+    <string name="stocks_untracked">Не отслеживается</string>
+    <string name="stocks_unknown">Неизвестно</string>
+    <string name="stocks_depleted">Исчерпан</string>
+    <string name="stocks_days_value">%1$s дн.</string>
+    <string name="stocks_today">Сегодня</string>
+    <string name="stocks_chart_title">Прогноз доли оставшегося запаса</string>
+    <string name="stocks_chart_description">Прогноз запасов. Оценки приведены в таблице.</string>
+    <string name="sort_overview_by_taken_time">Сортировать обзор по времени приёма</string>
+    <string name="sort_overview_by_taken_time_summary">Использовать записанное время приёма для доз, принятых в выбранный день.</string>
 </resources>

@@ -379,4 +379,18 @@
     <string name="manual_dose_logged">剂量已记录</string>
     <string name="manual_dose_log_failed">无法记录剂量</string>
     <string name="medicine_name_required">请输入药物名称</string>
+    <string name="tab_stocks">库存</string>
+    <string name="stocks_tab_description">库存标签页</string>
+    <string name="stocks_empty">添加药品后可在此查看其库存。</string>
+    <string name="stocks_per_day">预计每日用量</string>
+    <string name="stocks_time_left">预计剩余时间</string>
+    <string name="stocks_untracked">未跟踪</string>
+    <string name="stocks_unknown">未知</string>
+    <string name="stocks_depleted">已用完</string>
+    <string name="stocks_days_value">%1$s 天</string>
+    <string name="stocks_today">今天</string>
+    <string name="stocks_chart_title">预计剩余库存比例</string>
+    <string name="stocks_chart_description">库存预测。各项估算见表格。</string>
+    <string name="sort_overview_by_taken_time">按服用时间排序主页</string>
+    <string name="sort_overview_by_taken_time_summary">对选定日期已服用的剂量使用记录的服用时间。</string>
 </resources>

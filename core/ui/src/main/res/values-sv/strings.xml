@@ -385,4 +385,18 @@
     <string name="manual_dose_logged">Dosen loggades</string>
     <string name="manual_dose_log_failed">Det gick inte att logga dosen</string>
     <string name="medicine_name_required">Ange ett läkemedelsnamn</string>
+    <string name="tab_stocks">Lager</string>
+    <string name="stocks_tab_description">Fliken Lager</string>
+    <string name="stocks_empty">Lägg till ett läkemedel för att se lagret här.</string>
+    <string name="stocks_per_day">Beräknad förbrukning per dag</string>
+    <string name="stocks_time_left">Beräknad tid kvar</string>
+    <string name="stocks_untracked">Följs inte</string>
+    <string name="stocks_unknown">Okänt</string>
+    <string name="stocks_depleted">Slut</string>
+    <string name="stocks_days_value">%1$s d</string>
+    <string name="stocks_today">I dag</string>
+    <string name="stocks_chart_title">Beräknad andel av lagret som återstår</string>
+    <string name="stocks_chart_description">Lagerprognos. Se uppskattningarna i tabellen.</string>
+    <string name="sort_overview_by_taken_time">Sortera översikten efter intagstid</string>
+    <string name="sort_overview_by_taken_time_summary">Använd den registrerade intagstiden för doser som togs den valda dagen.</string>
 </resources>
