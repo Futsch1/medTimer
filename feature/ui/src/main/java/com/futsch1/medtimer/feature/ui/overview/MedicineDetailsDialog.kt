@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -256,21 +255,15 @@ private fun MedicineDetailsContent(state: MedicineDetailsDialogUiState.Loaded) {
     val groups = detailGroups(state)
     BoxWithConstraints {
         if (maxWidth >= TWO_COLUMN_MIN_WIDTH && groups.size > 1) {
-            // The groups flow from left to right, two groups per row.
-            // An odd last group keeps the width of one column.
-            Column(verticalArrangement = Arrangement.spacedBy(GROUP_GAP)) {
-                groups.chunked(2).forEach { pair ->
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(GROUP_GAP),
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        DetailGroups(pair.take(1), Modifier.weight(1f))
-                        if (pair.size == 2) DetailGroups(
-                            pair.drop(1),
-                            Modifier.weight(1f)
-                        ) else Spacer(Modifier.weight(1f))
-                    }
-                }
+            Row(horizontalArrangement = Arrangement.spacedBy(GROUP_GAP)) {
+                DetailGroups(
+                    groups.filterIndexed { index, _ -> index % 2 == 0 },
+                    Modifier.weight(1f)
+                )
+                DetailGroups(
+                    groups.filterIndexed { index, _ -> index % 2 == 1 },
+                    Modifier.weight(1f)
+                )
             }
         } else {
             DetailGroups(groups)
