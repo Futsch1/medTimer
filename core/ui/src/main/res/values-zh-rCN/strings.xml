@@ -394,7 +394,10 @@
     <string name="sort_overview_by_taken_time">按服用时间排序主页</string>
     <string name="sort_overview_by_taken_time_summary">对选定日期已服用的剂量使用记录的服用时间。</string>
     <string name="tracking_mode">跟踪模式</string>
-    <string name="tracking_units">单位</string>
+    <string name="tracking_medicine_mode">药品模式</string>
+    <string name="tracking_substance_mode">成分模式</string>
+    <string name="tracking_medicine_unit">药品单位</string>
+    <string name="dose">剂量</string>
     <string name="tracking_substance">成分</string>
     <string name="tracking_measurement_unit">计量单位</string>
     <string name="tracking_strength_per_unit">每单位含量</string>

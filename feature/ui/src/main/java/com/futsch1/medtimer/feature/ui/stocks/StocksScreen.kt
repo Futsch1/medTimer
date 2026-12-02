@@ -119,13 +119,13 @@ private fun StockTable(forecasts: List<StockForecast>, onMedicineSelected: (Int)
                     Modifier.weight(1f),
                 )
                 Text(
-                    forecast.dailyUse?.let { formatQuantity(it, forecast) } ?: stringResource(R.string.stocks_unknown),
+                    forecast.dailyUse?.let { MedicineHelper.formatAmount(it, forecast.unit) } ?: stringResource(R.string.stocks_unknown),
                     Modifier.weight(1f),
                 )
                 val timeLeft = when (val days = forecast.daysRemaining) {
                     null -> stringResource(R.string.stocks_unknown)
                     0.0 -> stringResource(R.string.stocks_depleted)
-                    else -> stringResource(R.string.stocks_days_value, MedicineHelper.formatAmount(days, ""))
+                    else -> stringResource(R.string.stocks_days_value, NumberFormat.getIntegerInstance().format(days))
                 }
                 Text(timeLeft, Modifier.weight(1f))
             }

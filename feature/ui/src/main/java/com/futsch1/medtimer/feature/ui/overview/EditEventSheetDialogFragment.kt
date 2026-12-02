@@ -18,6 +18,7 @@ import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.ui.TimeFormatter
 import com.futsch1.medtimer.feature.ui.R
+import com.futsch1.medtimer.feature.ui.helpers.useDecimalInput
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButtonToggleGroup
@@ -102,9 +103,14 @@ class EditEventSheetDialogFragment : DialogFragment() {
         editEventName.doAfterTextChanged { viewModel.setMedicineName(it?.toString() ?: "") }
 
         val amountLayout = dialog.requireViewById<TextInputLayout>(R.id.editEventAmountLayout)
+        viewModel.reminderStatus.filter { it.first != null }.take(1).onEach {
+            editEventAmount.isEnabled = viewModel.amountEditable
+            viewModel.doseInputUnit?.let { unit ->
+                amountLayout.suffixText = unit
+                editEventAmount.useDecimalInput()
+            }
+        }.launchIn(lifecycleScope)
         viewModel.amount.onEach {
-            val trackingUnit = viewModel.doseInputUnit
-            if (trackingUnit != null) amountLayout.helperText = trackingUnit
             if (editEventAmount.text.toString() != it) editEventAmount.setText(it)
         }
             .launchIn(lifecycleScope)

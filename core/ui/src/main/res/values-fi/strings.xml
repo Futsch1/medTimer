@@ -400,7 +400,10 @@
     <string name="sort_overview_by_taken_time">Järjestä yleiskatsaus ottoajan mukaan</string>
     <string name="sort_overview_by_taken_time_summary">Käytä valitun päivän otetuille annoksille kirjattua ottoaikaa.</string>
     <string name="tracking_mode">Seurantatapa</string>
-    <string name="tracking_units">Yksiköt</string>
+    <string name="tracking_medicine_mode">Lääketila</string>
+    <string name="tracking_substance_mode">Ainetila</string>
+    <string name="tracking_medicine_unit">Lääkkeen yksikkö</string>
+    <string name="dose">Annos</string>
     <string name="tracking_substance">Aine</string>
     <string name="tracking_measurement_unit">Mittayksikkö</string>
     <string name="tracking_strength_per_unit">Vahvuus yksikköä kohti</string>

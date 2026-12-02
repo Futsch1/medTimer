@@ -9,17 +9,21 @@ time you refill. A stock reminder can also be enabled without entering an initia
 
 ## Choose what to track
 
-In **Medicine**, open a medicine's **Medicine stock**, then **Tracking mode**. Enter the physical unit, such as a pill,
-capsule, or drop. Enter each substance, its amount in one physical unit, and its measurement unit, such as mg.
+In **Medicine**, select a medicine and open **Medicine stock → Tracking mode**. Set the **Medicine unit** to the
+form you count, such as a pill, capsule, or drop. Enter each substance, its strength per medicine unit, and its
+**Measurement unit**, such as mg.
 
-- **Units** shows physical counts on Overview and Stocks, and uses those counts when you log doses, refill, or set a
-  reminder.
-- **Dosage** shows and accepts the measured amount of the substance. A medicine with one substance can switch between
-  modes. The switch preserves the quantity in stock and the quantities set in reminders.
-- For a compound medicine, choose **Add substance** for each additional ingredient. Compound medicines use **Units**
-  for stock and dose entry.
+- **Medicine mode** counts pills, capsules, drops, or other medicine units in Overview and Stocks.
+- **Substance mode** uses the measured amount of the substance. For medicines with one substance, switching
+  modes preserves the physical stock and the quantities set in reminders.
+- For a compound medicine, choose **Add substance** for each additional ingredient. Compound medicines use
+  **Medicine mode**.
 
-For example, enter 20 pills as a refill and configure one pill as 45 mg of substance X. After one pill is logged,
+A **dose** is the quantity you log for one intake. For a configured medicine, type just the number when logging
+or editing a dose. The fixed label beside the field shows which unit applies. Enter just the number for remaining
+stock and refill size, too. To change the unit, use **Tracking mode**.
+
+For example, configure one pill as 45 mg of substance X. In **Medicine mode**, refill with 20 pills and log a dose of 1.
 Stocks shows 19 pills. In **Analysis**, the Table shows 45 mg of X for the dose, and **Charts** includes it in
 **Substance totals** for the selected period. Totals group identical substance names and measurement units across
 medicines. The amount recorded for a dose is based on the formulation saved with it. Compound doses are reported
@@ -50,7 +54,8 @@ amount logged as taken for that reminder during the previous 28 days. It exclude
 stock and expiration alerts, and additional doses without a reminder link. **Unknown** means a projection is unavailable,
 for example when there are no upcoming doses, a variable dose has no usable history, or projected dose units conflict.
 
-Time left divides the remaining stock by the estimated daily use. The lines assume that average use continues and
+Stocks shows estimated daily use with up to two decimal places and time left rounded to whole days. The
+projection divides the remaining stock by the estimated daily use. The lines assume that average use continues and
 that no refills occur. The estimate can differ from the run-out date in a medicine's stock settings, which follows
 the timing of individual scheduled doses.
 

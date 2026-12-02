@@ -406,7 +406,10 @@
     <string name="sort_overview_by_taken_time">Trier l’aperçu par heure de prise</string>
     <string name="sort_overview_by_taken_time_summary">Utiliser l’heure de prise enregistrée pour les doses prises le jour sélectionné.</string>
     <string name="tracking_mode">Mode de suivi</string>
-    <string name="tracking_units">Unités</string>
+    <string name="tracking_medicine_mode">Mode médicament</string>
+    <string name="tracking_substance_mode">Mode substance</string>
+    <string name="tracking_medicine_unit">Unité du médicament</string>
+    <string name="dose">Dose</string>
     <string name="tracking_substance">Substance</string>
     <string name="tracking_measurement_unit">Unité de mesure</string>
     <string name="tracking_strength_per_unit">Teneur par unité</string>

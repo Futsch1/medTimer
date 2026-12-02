@@ -3,7 +3,8 @@ package com.futsch1.medtimer.feature.ui.medicine.medicineSettings
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
-import com.futsch1.medtimer.core.common.helpers.parseInput
+import com.futsch1.medtimer.core.common.helpers.parseNumericQuantity
+import com.futsch1.medtimer.core.common.helpers.parseQuantity
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.ui.TimeFormatter
@@ -93,13 +94,12 @@ class MedicineDataStore @AssistedInject constructor(
         }
     }
 
-    private fun formatStockInput(units: Double): String = modelData.tracking?.let {
-        MedicineHelper.formatTrackedQuantity(it.displayAmount(units))
-    } ?: MedicineHelper.formatAmount(units, "")
+    private fun formatStockInput(units: Double): String =
+        MedicineHelper.formatTrackedQuantity(modelData.tracking?.displayAmount(units) ?: units)
 
     private fun parseStockInput(value: String?): Double? {
         val tracking = modelData.tracking
-        return if (tracking != null) tracking.parseInput(value) else DoseAmountParser.parseAmount(value)
+        return if (tracking != null) tracking.parseQuantity(value) else parseNumericQuantity(value)
     }
 
     // 0 means "not set" for the level estimate parameters; an empty input clears them

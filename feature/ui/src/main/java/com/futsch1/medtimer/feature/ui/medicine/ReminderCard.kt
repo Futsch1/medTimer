@@ -75,7 +75,7 @@ fun ReminderCard(
                 }
                 if (reminder.type != ReminderType.OUT_OF_STOCK && reminder.type != ReminderType.EXPIRATION_DATE) {
                     EditTextButton(
-                        label = stringResource(R.string.dosage),
+                        label = stringResource(R.string.dose),
                         value = reminder.amount,
                         onConfirm = { onEditAmount(reminder.id, it) },
                         showStockEffect = stockTrackingActive,

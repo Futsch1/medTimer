@@ -33,7 +33,8 @@ after saving.
 ## Record an additional dose
 
 On **Overview**, choose **Log additional dose**. Select a medicine, then choose a suggested amount, enter a custom
-amount, or select **No amount**. The dialog shows the selected date and the clock time captured when it opened.
+amount, or select **No amount**. If the medicine has a tracking mode, enter just the dose number with the unit
+shown next to it. The dialog shows the selected date and the clock time captured when it opened.
 Choose **Log at this time** to use that displayed date and time, or choose **Log at another time** and confirm a
 different clock time for the selected date. MedTimer confirms when the dose is saved.
 

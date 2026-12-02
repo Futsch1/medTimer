@@ -5,9 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.displayTracking
-import com.futsch1.medtimer.core.common.helpers.formatUnits
+import com.futsch1.medtimer.core.common.helpers.formatInputQuantity
 import com.futsch1.medtimer.core.common.helpers.inventoryAmount
-import com.futsch1.medtimer.core.common.helpers.parseInput
+import com.futsch1.medtimer.core.common.helpers.parseQuantity
 import com.futsch1.medtimer.core.common.helpers.withDoseInput
 import com.futsch1.medtimer.core.common.helpers.TimeHelper
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
@@ -62,7 +62,14 @@ class EditEventViewModel @Inject constructor(
     private val _amount = MutableStateFlow("")
     val amount: StateFlow<String> = _amount.asStateFlow()
 
-    val doseInputUnit: String? get() = storedEvent?.displayTracking(inputMode)?.displayUnit
+    private val doseInputTracking
+        get() = storedEvent?.takeUnless {
+            it.reminderType == ReminderType.REFILL || it.reminderType == ReminderType.OUT_OF_STOCK ||
+                it.reminderType == ReminderType.EXPIRATION_DATE
+        }?.displayTracking(inputMode)
+
+    val doseInputUnit: String? get() = doseInputTracking?.displayUnit
+    val amountEditable: Boolean get() = storedEvent?.trackedDose == null || doseInputUnit != null
 
     private val _notes = MutableStateFlow("")
     val notes: StateFlow<String> = _notes.asStateFlow()
@@ -73,8 +80,8 @@ class EditEventViewModel @Inject constructor(
 
     fun setAmount(value: String): Boolean {
         _amount.value = value
-        val tracking = storedEvent?.displayTracking(inputMode)
-        return value == shownAmount || tracking == null || tracking.parseInput(value) != null
+        val tracking = doseInputTracking
+        return value == shownAmount || tracking == null || tracking.parseQuantity(value) != null
     }
 
     fun setNotes(value: String) {
@@ -136,7 +143,8 @@ class EditEventViewModel @Inject constructor(
                     val medicine = event.medicineId?.let { medicineRepository.fetch(it) }
                     inputMode = medicine?.tracking?.mode
                     shownName = medicine?.name ?: event.medicineName
-                    shownAmount = event.trackedDose?.units?.let { event.displayTracking(inputMode)?.formatUnits(it) } ?: event.amount
+                    val tracking = doseInputTracking
+                    shownAmount = if (tracking == null) event.amount else event.trackedDose?.units?.let(tracking::formatInputQuantity).orEmpty()
                     _medicineName.value = shownName
                     _amount.value = shownAmount
                     _notes.value = event.notes
@@ -168,7 +176,9 @@ class EditEventViewModel @Inject constructor(
             val processedTimestamp =
                 computeTimestamp(event.processedTimestamp, _processedMinutes.value, _processedDate.value)
 
-            val doseEdited = if (amount.value != shownAmount) event.withDoseInput(amount.value, inputMode) ?: event else event
+            val doseEdited = if (amountEditable && amount.value != shownAmount) {
+                event.withDoseInput(amount.value, inputMode) ?: event
+            } else event
             val updatedEvent = doseEdited.copy(
                 medicineName = if (medicineName.value == shownName) event.medicineName else medicineName.value,
                 notes = notes.value,

@@ -396,7 +396,10 @@
     <string name="sort_overview_by_taken_time">Ordenar a visão geral por horário da tomada</string>
     <string name="sort_overview_by_taken_time_summary">Usar o horário registrado para as doses tomadas no dia selecionado.</string>
     <string name="tracking_mode">Modo de acompanhamento</string>
-    <string name="tracking_units">Unidades</string>
+    <string name="tracking_medicine_mode">Modo medicamento</string>
+    <string name="tracking_substance_mode">Modo substância</string>
+    <string name="tracking_medicine_unit">Unidade do medicamento</string>
+    <string name="dose">Dose</string>
     <string name="tracking_substance">Substância</string>
     <string name="tracking_measurement_unit">Unidade de medida</string>
     <string name="tracking_strength_per_unit">Quantidade por unidade</string>

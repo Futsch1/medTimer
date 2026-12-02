@@ -2,7 +2,7 @@ package com.futsch1.medtimer.feature.ui.medicine.medicineSettings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -30,6 +30,12 @@ import com.futsch1.medtimer.core.domain.model.TrackingMode
 import com.futsch1.medtimer.core.ui.R
 import java.text.NumberFormat
 import java.text.ParsePosition
+
+internal val TrackingMode.label: Int
+    get() = when (this) {
+        TrackingMode.UNITS -> R.string.tracking_medicine_mode
+        TrackingMode.DOSAGE -> R.string.tracking_substance_mode
+    }
 
 private data class StrengthInput(val name: String = "", val amount: String = "", val measurementUnit: String = "") {
     fun toStrength(): SubstanceStrength? {
@@ -71,23 +77,23 @@ internal fun TrackingSettingsDialog(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
                         selected = mode == TrackingMode.UNITS,
                         onClick = { mode = TrackingMode.UNITS },
-                        label = { Text(stringResource(R.string.tracking_units)) },
+                        label = { Text(stringResource(TrackingMode.UNITS.label)) },
                     )
                     FilterChip(
                         selected = mode == TrackingMode.DOSAGE,
                         onClick = { mode = TrackingMode.DOSAGE },
                         enabled = strengths.size == 1,
-                        label = { Text(stringResource(R.string.dosage)) },
+                        label = { Text(stringResource(TrackingMode.DOSAGE.label)) },
                     )
                 }
                 OutlinedTextField(
                     value = unit,
                     onValueChange = { unit = it },
-                    label = { Text(stringResource(R.string.unit)) },
+                    label = { Text(stringResource(R.string.tracking_medicine_unit)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )

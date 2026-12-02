@@ -56,7 +56,7 @@ class ReminderListRobot(
 
     /** The Compose editor uses a dialog, so the former inline-field/keyboard placement assertion no longer applies. */
     fun assertLastAmountStaysAboveKeyboard() {
-        val amount = hasText(composeUi.getString(R.string.dosage))
+        val amount = hasText(composeUi.getString(R.string.dose))
         screen.await { screen.count(amount) > 0 }
     }
 

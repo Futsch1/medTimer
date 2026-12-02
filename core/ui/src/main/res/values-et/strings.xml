@@ -400,7 +400,10 @@
     <string name="sort_overview_by_taken_time">Sordi ülevaade võtmise aja järgi</string>
     <string name="sort_overview_by_taken_time_summary">Kasuta valitud päeval võetud annuste puhul salvestatud võtmise aega.</string>
     <string name="tracking_mode">Jälgimisrežiim</string>
-    <string name="tracking_units">Ühikud</string>
+    <string name="tracking_medicine_mode">Ravimirežiim</string>
+    <string name="tracking_substance_mode">Ainerežiim</string>
+    <string name="tracking_medicine_unit">Ravimiühik</string>
+    <string name="dose">Annus</string>
     <string name="tracking_substance">Aine</string>
     <string name="tracking_measurement_unit">Mõõtühik</string>
     <string name="tracking_strength_per_unit">Sisaldus ühiku kohta</string>

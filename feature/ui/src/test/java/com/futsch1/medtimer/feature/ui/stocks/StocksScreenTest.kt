@@ -9,7 +9,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.futsch1.medtimer.core.domain.model.Medicine
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.domain.model.Reminder
+import com.futsch1.medtimer.core.domain.model.SubstanceStrength
+import com.futsch1.medtimer.core.domain.model.TrackingMode
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import org.junit.Rule
@@ -77,13 +80,28 @@ class StocksScreenTest {
         compose.runOnIdle { assertEquals(listOf("enable" to medicineA.id), actions) }
     }
 
+    @Test
+    fun `stocks rounds daily use to two decimals and time left to days`() {
+        val tracked = medicineA.copy(
+            tracking = MedicineTracking(TrackingMode.DOSAGE, "pill", listOf(SubstanceStrength("X", 45.0, "mg"))),
+        )
+        showForecasts(listOf(StockForecast(tracked, 10.12345, "mg", 2.46667)))
+
+        compose.onNodeWithText("10.12345 mg").assertIsDisplayed()
+        compose.onNodeWithText("2.47 mg").assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.stocks_days_value, "4")).assertIsDisplayed()
+    }
+
     private fun text(@StringRes res: Int) = context.getString(res)
 
-    private fun show(vararg medicines: Medicine) {
+    private fun show(vararg medicines: Medicine) =
+        showForecasts(medicines.map { StockForecast(it, null, "", null) })
+
+    private fun showForecasts(forecasts: List<StockForecast>) {
         compose.setContent {
             MedTimerTheme {
                 StocksScreen(
-                    forecasts = medicines.map { StockForecast(it, null, "", null) },
+                    forecasts = forecasts,
                     onRefill = { actions += "refill" to it },
                     onConfigureRefill = { actions += "configure" to it },
                     onCreateReminder = { actions += "create" to it.id },

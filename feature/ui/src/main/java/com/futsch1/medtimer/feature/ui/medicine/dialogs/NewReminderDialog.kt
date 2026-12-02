@@ -265,7 +265,7 @@ private fun ScheduledReminderFields(
     onDraftChange: (NewReminderDraft) -> Unit,
 ) {
     EditTextButton(
-        label = stringResource(CoreUiR.string.dosage),
+        label = stringResource(CoreUiR.string.dose),
         value = draft.amount,
         onConfirm = { onDraftChange(draft.copy(amount = it)) },
         modifier = Modifier.fillMaxWidth(),

@@ -58,7 +58,7 @@ fun ReminderTable(
     val columns = persistentListOf(
         SortableTableColumn(title = stringResource(R.string.taken), minWidth = 120.dp),
         SortableTableColumn(title = stringResource(R.string.name), minWidth = 120.dp, fill = true),
-        SortableTableColumn(title = stringResource(R.string.dosage), minWidth = 80.dp),
+        SortableTableColumn(title = stringResource(R.string.dose), minWidth = 80.dp),
         SortableTableColumn(title = stringResource(R.string.reminded), minWidth = 120.dp),
     )
 

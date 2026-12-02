@@ -42,7 +42,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.futsch1.medtimer.core.common.helpers.parseInput
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import com.futsch1.medtimer.core.common.helpers.isNumericQuantityInput
+import com.futsch1.medtimer.core.common.helpers.parseQuantity
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -254,16 +257,16 @@ private fun ColumnScope.DoseStepContent(
         }
 
         ManualDoseStep.AMOUNT -> {
-            SectionLabel(R.string.amount)
+            SectionLabel(R.string.dose)
             OutlinedButton(onClick = { onSelectAmount("") }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.no_amount))
             }
             val tracking = state.selectedMedicine?.medicine?.tracking
             CustomButton(
-                R.string.amount,
+                R.string.dose,
                 Modifier.fillMaxWidth(),
                 unit = tracking?.displayUnit,
-                isValidAmount = tracking?.let { configuration -> { configuration.parseInput(it) != null } },
+                isValidAmount = tracking?.let { configuration -> { configuration.parseQuantity(it) != null } },
                 onEntered = onSelectAmount,
             )
             AmountList(
@@ -321,7 +324,7 @@ private fun Header(state: ManualDoseState, modifier: Modifier = Modifier, onStep
 @Composable
 private fun headerStepLabel(step: ManualDoseStep): String = when (step) {
     ManualDoseStep.MEDICINE -> stringResource(R.string.medicine)
-    ManualDoseStep.AMOUNT -> stringResource(R.string.amount)
+    ManualDoseStep.AMOUNT -> stringResource(R.string.dose)
     ManualDoseStep.TIME -> stringResource(R.string.time)
 }
 
@@ -548,15 +551,22 @@ fun CustomButton(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     OutlinedTextField(
                         value = value,
-                        onValueChange = { value = it; showError = false },
+                        onValueChange = {
+                            if (unit == null || isNumericQuantityInput(it)) {
+                                value = it
+                                showError = false
+                            }
+                        },
                         label = { Text(stringResource(text)) },
                         suffix = unit?.let { { Text(it) } },
+                        keyboardOptions = if (unit == null) KeyboardOptions.Default else KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        singleLine = unit != null,
                         isError = showError,
                         modifier = Modifier.testTag(ManualDoseTestTags.CUSTOM_INPUT),
                     )
                     if (showError) {
                         Text(
-                            text = stringResource(if (isValidAmount == null) R.string.medicine_name_required else R.string.stock_decrement_unreadable),
+                            text = stringResource(if (isValidAmount == null) R.string.medicine_name_required else R.string.invalid_input),
                             color = MaterialTheme.colorScheme.error,
                             modifier = Modifier.testTag(ManualDoseTestTags.CUSTOM_ERROR),
                         )

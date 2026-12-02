@@ -5,6 +5,7 @@
         app:title="@string/tracking_mode" />
     <EditTextPreference
         app:key="amount"
+        app:dialogLayout="@layout/preference_stock_quantity"
         app:title="@string/remaining_stock" />
     <EditTextPreference
         app:key="stock_run_out_date"
@@ -23,6 +24,7 @@
     <PreferenceCategory app:title="@string/refill">
         <EditTextPreference
             app:key="stock_refill_size"
+            app:dialogLayout="@layout/preference_stock_quantity"
             app:title="@string/refill_size" />
         <Preference
             app:icon="@drawable/cart2"

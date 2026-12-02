@@ -53,7 +53,7 @@ class MedicineEditorRobot(
 
     fun rename(name: String) = editValue(R.string.medicine_name, name)
 
-    fun setAmount(amount: String) = editValue(R.string.dosage, amount)
+    fun setAmount(amount: String) = editValue(R.string.dose, amount)
 
     fun assertAmount(expected: String) {
         val editor = editorScope()
@@ -77,14 +77,14 @@ class MedicineEditorRobot(
 
     fun addReminder(amount: String, time: LocalTime? = null) {
         openType(R.string.time_based_reminder)
-        setReminderInput(R.string.dosage, amount)
+        setReminderInput(R.string.dose, amount)
         time?.let { setTime(R.string.time, it) }
         create()
     }
 
     fun addHourlyIntervalReminder(amount: String, interval: Duration) {
         openType(R.string.continuous_interval_reminder)
-        setReminderInput(R.string.dosage, amount)
+        setReminderInput(R.string.dose, amount)
         setIntervalHours(interval)
         create()
     }
@@ -97,7 +97,7 @@ class MedicineEditorRobot(
         interval: Duration,
     ) {
         openType(R.string.windowed_interval_reminder)
-        setReminderInput(R.string.dosage, amount)
+        setReminderInput(R.string.dose, amount)
         setTime(R.string.daily_start_time, windowStart)
         setTime(R.string.daily_end_time, windowEnd)
         setIntervalHours(interval)

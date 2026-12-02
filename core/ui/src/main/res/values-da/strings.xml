@@ -400,7 +400,10 @@
     <string name="sort_overview_by_taken_time">Sortér oversigten efter indtagelsestid</string>
     <string name="sort_overview_by_taken_time_summary">Brug den registrerede indtagelsestid for doser taget på den valgte dag.</string>
     <string name="tracking_mode">Sporingstilstand</string>
-    <string name="tracking_units">Enheder</string>
+    <string name="tracking_medicine_mode">Medicintilstand</string>
+    <string name="tracking_substance_mode">Stoftilstand</string>
+    <string name="tracking_medicine_unit">Medicinenhed</string>
+    <string name="dose">Dosis</string>
     <string name="tracking_substance">Stof</string>
     <string name="tracking_measurement_unit">Måleenhed</string>
     <string name="tracking_strength_per_unit">Styrke pr. enhed</string>

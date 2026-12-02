@@ -400,7 +400,10 @@
     <string name="sort_overview_by_taken_time">Ταξινόμηση της επισκόπησης κατά ώρα λήψης</string>
     <string name="sort_overview_by_taken_time_summary">Χρησιμοποιήστε την καταγεγραμμένη ώρα λήψης για τις δόσεις που ελήφθησαν την επιλεγμένη ημέρα.</string>
     <string name="tracking_mode">Λειτουργία παρακολούθησης</string>
-    <string name="tracking_units">Μονάδες</string>
+    <string name="tracking_medicine_mode">Λειτουργία φαρμάκου</string>
+    <string name="tracking_substance_mode">Λειτουργία ουσίας</string>
+    <string name="tracking_medicine_unit">Μονάδα φαρμάκου</string>
+    <string name="dose">Δόση</string>
     <string name="tracking_substance">Ουσία</string>
     <string name="tracking_measurement_unit">Μονάδα μέτρησης</string>
     <string name="tracking_strength_per_unit">Περιεκτικότητα ανά μονάδα</string>

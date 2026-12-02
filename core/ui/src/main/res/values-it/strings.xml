@@ -406,7 +406,10 @@
     <string name="sort_overview_by_taken_time">Ordina la panoramica per orario di assunzione</string>
     <string name="sort_overview_by_taken_time_summary">Usa l’orario di assunzione registrato per le dosi prese nel giorno selezionato.</string>
     <string name="tracking_mode">Modalità di monitoraggio</string>
-    <string name="tracking_units">Unità</string>
+    <string name="tracking_medicine_mode">Modalità medicinale</string>
+    <string name="tracking_substance_mode">Modalità sostanza</string>
+    <string name="tracking_medicine_unit">Unità del medicinale</string>
+    <string name="dose">Dose</string>
     <string name="tracking_substance">Sostanza</string>
     <string name="tracking_measurement_unit">Unità di misura</string>
     <string name="tracking_strength_per_unit">Quantità per unità</string>

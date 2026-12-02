@@ -1,8 +1,12 @@
 package com.futsch1.medtimer.feature.ui.overview
 
 import androidx.lifecycle.SavedStateHandle
+import com.futsch1.medtimer.core.domain.model.MedicineTracking
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.SubstanceStrength
+import com.futsch1.medtimer.core.domain.model.TrackedDose
+import com.futsch1.medtimer.core.domain.model.TrackingMode
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.core.ui.TimeFormatter
@@ -17,6 +21,8 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.mockito.kotlin.any
@@ -101,6 +107,22 @@ class EditEventViewModelTest {
 
         verify(commandBus).processStockHandling(eq(1.0), eq(MEDICINE_ID), eq(PROCESSED_EPOCH_SECONDS))
         assertEquals(28.0, savedEvent().stockAfter, 0.0)
+    }
+
+    @Test
+    fun `editing a tracked dose prefills its number and keeps the medicine unit separate`() = runTest {
+        val tracking = MedicineTracking(TrackingMode.UNITS, "pill", listOf(SubstanceStrength("X", 45.0, "mg")))
+        val original = takenEvent("1 pill").copy(trackedDose = TrackedDose(tracking, 1.0))
+        val viewModel = viewModelFor(original)
+
+        assertEquals("1", viewModel.amount.value)
+        assertEquals("pill", viewModel.doseInputUnit)
+        assertFalse(viewModel.setAmount("2 pills"))
+        assertTrue(viewModel.setAmount("2"))
+        viewModel.updateEvent()
+
+        verify(commandBus).processStockHandling(eq(1.0), eq(MEDICINE_ID), eq(PROCESSED_EPOCH_SECONDS))
+        assertEquals("2 pills", savedEvent().amount)
     }
 
     @Test

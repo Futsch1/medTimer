@@ -408,7 +408,10 @@
     <string name="sort_overview_by_taken_time">Сортировать обзор по времени приёма</string>
     <string name="sort_overview_by_taken_time_summary">Использовать записанное время приёма для доз, принятых в выбранный день.</string>
     <string name="tracking_mode">Режим учёта</string>
-    <string name="tracking_units">Единицы</string>
+    <string name="tracking_medicine_mode">Режим «Лекарство»</string>
+    <string name="tracking_substance_mode">Режим «Вещество»</string>
+    <string name="tracking_medicine_unit">Единица лекарства</string>
+    <string name="dose">Доза</string>
     <string name="tracking_substance">Вещество</string>
     <string name="tracking_measurement_unit">Единица измерения</string>
     <string name="tracking_strength_per_unit">Содержание в одной единице</string>

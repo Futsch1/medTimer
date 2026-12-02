@@ -88,8 +88,8 @@ A distinct combination of medicine name, linked medicine (if any), and amount fr
 ### Stock and simulation
 
 **Dose amount**:
-The quantity recorded for a medicine dose. With a configured tracking mode, the dose is entered as a physical-unit
-count or as the measured dosage of a single substance. The recorded dose saves the physical-unit count and the
+The quantity recorded for one intake. Medicine mode uses the number of medicine units, such as pills or drops.
+Substance mode uses the measured quantity of a single substance, such as milligrams. The recorded dose saves the physical-unit count and the
 formulation in effect at that time. In legacy tracking, the first number is the stock decrement and any explanatory
 amount is kept as text.
 
@@ -99,7 +99,7 @@ selected tracking mode. Legacy medicines keep the unit inferred from their remin
 
 **Substance strength**:
 The measured amount of one named substance in a physical unit of a medicine. A substance can appear in several
-medicines, and a compound medicine has strengths for several substances. Compound medicines track physical units.
+medicines, and a compound medicine has strengths for several substances. Compound medicines use Medicine mode.
 
 **Stock run-out date**:
 The predicted date a medicine's remaining stock reaches zero, derived from the scheduling simulation.

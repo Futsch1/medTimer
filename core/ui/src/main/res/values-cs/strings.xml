@@ -412,7 +412,10 @@
     <string name="sort_overview_by_taken_time">Řadit přehled podle času užití</string>
     <string name="sort_overview_by_taken_time_summary">U užitých dávek ve vybraném dni použít zaznamenaný čas užití.</string>
     <string name="tracking_mode">Režim sledování</string>
-    <string name="tracking_units">Jednotky</string>
+    <string name="tracking_medicine_mode">Režim léku</string>
+    <string name="tracking_substance_mode">Režim látky</string>
+    <string name="tracking_medicine_unit">Jednotka léku</string>
+    <string name="dose">Dávka</string>
     <string name="tracking_substance">Látka</string>
     <string name="tracking_measurement_unit">Měrná jednotka</string>
     <string name="tracking_strength_per_unit">Obsah v jedné jednotce</string>

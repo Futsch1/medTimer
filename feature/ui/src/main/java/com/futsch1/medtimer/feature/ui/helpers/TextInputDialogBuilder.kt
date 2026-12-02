@@ -2,18 +2,24 @@ package com.futsch1.medtimer.feature.ui.helpers
 
 import android.content.Context
 import android.content.DialogInterface
+import android.text.InputFilter
+import android.text.InputType
+import android.text.method.DigitsKeyListener
 import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.LinearLayout
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.setPadding
 import com.futsch1.medtimer.core.common.helpers.dpToPx
+import com.futsch1.medtimer.core.common.helpers.isNumericQuantityInput
 import com.futsch1.medtimer.core.common.helpers.showSoftKeyboard
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.feature.ui.BuildConfig
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import java.util.Locale
 import kotlin.math.roundToInt
 
 class TextInputDialogBuilder(
@@ -28,6 +34,7 @@ class TextInputDialogBuilder(
     private var textSink: TextSink? = null
     private var cancelCallback: CancelCallback? = null
     private var inputType: Int? = null
+    private var quantityUnit: String? = null
     private var validator: ((String) -> Int?)? = null
 
     fun interface TextSink {
@@ -53,6 +60,8 @@ class TextInputDialogBuilder(
 
     fun inputType(inputType: Int) = apply { this.inputType = inputType }
 
+    fun decimalQuantity(unit: String) = apply { quantityUnit = unit }
+
     fun validate(validator: (String) -> Int?) = apply { this.validator = validator }
 
     fun show() {
@@ -73,6 +82,7 @@ class TextInputDialogBuilder(
             this@TextInputDialogBuilder.hint?.let { setHint(it) }
             this@TextInputDialogBuilder.initialText?.let { setText(it) }
             this@TextInputDialogBuilder.inputType?.let { inputType = it }
+            if (quantityUnit != null) useDecimalInput()
 
             if (!BuildConfig.DEBUG) {
                 postDelayed({
@@ -83,6 +93,7 @@ class TextInputDialogBuilder(
 
         val textInputLayout = createTextInputLayout(context).apply {
             addView(editText)
+            if (quantityUnit != null) suffixText = quantityUnit
         }
 
         return MaterialAlertDialogBuilder(context)
@@ -124,4 +135,20 @@ class TextInputDialogBuilder(
             setPadding(padding)
         }
     }
+}
+
+private val numericQuantityFilter = InputFilter { source, start, end, destination, selectionStart, selectionEnd ->
+    val edited = buildString {
+        append(destination, 0, selectionStart)
+        append(source, start, end)
+        append(destination, selectionEnd, destination.length)
+    }
+    // Reject a pasted amount with a unit instead of silently turning it into a quantity in the fixed unit.
+    if (isNumericQuantityInput(edited)) null else destination.subSequence(selectionStart, selectionEnd)
+}
+
+internal fun EditText.useDecimalInput() {
+    inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+    keyListener = DigitsKeyListener.getInstance(Locale.getDefault(), false, true)
+    if (numericQuantityFilter !in filters) filters += numericQuantityFilter
 }
