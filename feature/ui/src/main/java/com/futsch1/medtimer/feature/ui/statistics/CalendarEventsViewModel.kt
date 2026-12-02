@@ -71,7 +71,7 @@ class CalendarEventsViewModel @Inject constructor(
     }
 
     private fun reminderEventToString(reminderEvent: ReminderEvent): Spanned {
-        val overviewReminderEvent = reminderEventFactory.create(reminderEvent)
+        val overviewReminderEvent = reminderEventFactory.create(reminderEvent, null)
         val builder = SpannableStringBuilder()
         addDividerToSpan(builder)
         addImageToSpan(overviewReminderEvent.state.getImage(), builder, context)
