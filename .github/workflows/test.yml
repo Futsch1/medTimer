@@ -102,6 +102,11 @@ jobs:
         run: ./gradlew assembleDebug
       - name: Validate bundled Help guide and packaged assets
         run: ./gradlew :app:validateHelpGuide
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: medtimer-debug-apks
+          path: app/build/outputs/apk/*/debug/*.apk
+          if-no-files-found: error
 
   # Coverage instrumented run (single config) — gated behind all verification jobs.
   coverage-instrumented:
