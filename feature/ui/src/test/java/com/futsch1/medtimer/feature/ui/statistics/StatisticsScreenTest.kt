@@ -74,7 +74,7 @@ class StatisticsScreenTest {
         // be in the Robolectric viewport but IS in the semantic tree and that's sufficient.
         assertTrue(composeTestRule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty())
         assertTrue(composeTestRule.onAllNodes(hasText("Name")).fetchSemanticsNodes().isNotEmpty())
-        assertTrue(composeTestRule.onAllNodes(hasText("Dosage")).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(composeTestRule.onAllNodes(hasText("Dose")).fetchSemanticsNodes().isNotEmpty())
         assertTrue(composeTestRule.onAllNodes(hasText("Reminded")).fetchSemanticsNodes().isNotEmpty())
     }
 
