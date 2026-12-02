@@ -3,6 +3,7 @@ package com.futsch1.medtimer.feature.ui.overview.model
 import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
+import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.UserPreferences
@@ -121,6 +122,44 @@ class PastReminderEventTest {
         val event = event(amount = "?", status = ReminderEvent.ReminderStatus.RAISED, day = currentDay, stock = 10.0)
 
         assertNull(shownStock(event))
+    }
+
+    @Test
+    fun `taken time can sort events while hidden and keeps scheduled time for skipped or undated doses`() {
+        whenever(preferencesDataSource.preferences).thenReturn(MutableStateFlow(UserPreferences.default().copy(showTakenTimeInOverview = false)))
+        val base = event("1 tablet", ReminderEvent.ReminderStatus.TAKEN, currentDay, 5.0)
+        val early = base.copy(reminderEventId = 1, processedTimestamp = base.remindedTimestamp.plusSeconds(7200))
+        val skipped = base.copy(
+            reminderEventId = 2,
+            remindedTimestamp = base.remindedTimestamp.plusSeconds(3600),
+            processedTimestamp = base.remindedTimestamp.plusSeconds(10800),
+            status = ReminderEvent.ReminderStatus.SKIPPED,
+        )
+        val legacy = base.copy(reminderEventId = 3, processedTimestamp = Instant.EPOCH)
+        val events = listOf(early, skipped, legacy).map {
+            PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, it)
+        }
+
+        assertNull(events.first().content.takenTime)
+        assertEquals(listOf(1, 3, 2), events.sortedForOverview(byTakenTime = false).map { it.id })
+        assertEquals(listOf(3, 2, 1), events.sortedForOverview(byTakenTime = true).map { it.id })
+    }
+
+    @Test
+    fun `current medicine supplies display data while orphaned events keep their snapshot`() {
+        val event = event("1 tablet", ReminderEvent.ReminderStatus.TAKEN, currentDay, 5.0)
+            .copy(medicineName = "Old name (2/5)", iconId = 3, useColor = true, color = 11)
+        val medicine = Medicine.default().copy(name = "New name", iconId = 8, useColor = false)
+        val linked = PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, event, medicine)
+        val orphaned = PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, event)
+
+        assertEquals("New name (2/5)", linked.content.medicineName)
+        assertEquals(8, linked.icon)
+        assertNull(linked.color)
+        assertEquals(event, linked.reminderEvent)
+        assertEquals("Old name (2/5)", orphaned.content.medicineName)
+        assertEquals(3, orphaned.icon)
+        assertEquals(11, orphaned.color)
     }
 
     private fun shownStock(event: ReminderEvent) =

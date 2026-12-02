@@ -57,7 +57,8 @@ data class UserPreferences(
     val automaticBackupDirectory: Uri?,
     // Location based snooze
     val locationBasedSnooze: Boolean,
-    val homeLocation: HomeLocation?
+    val homeLocation: HomeLocation?,
+    val sortOverviewByTakenTime: Boolean = false
 ) {
     companion object {
         fun default(): UserPreferences {

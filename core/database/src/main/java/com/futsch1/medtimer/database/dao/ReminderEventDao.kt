@@ -16,6 +16,12 @@ interface ReminderEventDao {
     @Query("SELECT * FROM ReminderEvent WHERE status IN (:statusValues) AND remindedTimestamp > :fromTimestamp ORDER BY remindedTimestamp DESC")
     fun getAllFlowStartingFrom(fromTimestamp: Long, statusValues: List<ReminderEntityStatus>): Flow<List<ReminderEventEntity>>
 
+    @Query("""
+        SELECT * FROM ReminderEvent
+        WHERE status = :taken AND CASE WHEN processedTimestamp = 0 THEN remindedTimestamp ELSE processedTimestamp END >= :startTimestamp
+    """)
+    fun getTakenSince(startTimestamp: Long, taken: ReminderEntityStatus): Flow<List<ReminderEventEntity>>
+
     @Query("SELECT * FROM ReminderEvent WHERE status IN (:statusValues) AND remindedTimestamp > :fromTimestamp ORDER BY remindedTimestamp")
     suspend fun getAllLimited(fromTimestamp: Long, statusValues: List<ReminderEntityStatus>): List<ReminderEventEntity>
 

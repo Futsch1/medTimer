@@ -22,6 +22,7 @@ import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
 import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.overview.model.sortedForOverview
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -112,7 +113,7 @@ class OverviewViewModel @AssistedInject constructor(
     private fun bringIntoView(reminderEvents: List<ReminderEvent>) {
         val activeFilters = filterState.value.activeFilters
         val anyHidden = reminderEvents.any {
-            !isListedWithFilters(reminderEventFactory.create(it).state, activeFilters) || tagFilterViewModel.filterEvents(listOf(it)).isEmpty()
+            !isListedWithFilters(reminderEventFactory.create(it, null).state, activeFilters) || tagFilterViewModel.filterEvents(listOf(it)).isEmpty()
         }
         if (anyHidden) {
             setFilters(emptySet())
@@ -150,7 +151,7 @@ class OverviewViewModel @AssistedInject constructor(
             tagFilterViewModel.getFilteredEvents(events, tagIds, tags)
         }
 
-    private val liveMedicines = medicineRepository.getAllFlow()
+    private val liveMedicines = medicineRepository.getAllFlow().shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
 
     private val _simulatedReminders = MutableStateFlow<List<SimulatedReminder>>(emptyList())
 
@@ -175,10 +176,12 @@ class OverviewViewModel @AssistedInject constructor(
             reminderEventsByDay,
             simulatedRemindersByDay,
             filterState,
-            preferencesDataSource.preferences
-        ) { eventsByDay, remindersByDay, fs, _ ->
+            preferencesDataSource.preferences,
+            liveMedicines
+        ) { eventsByDay, remindersByDay, fs, preferences, medicines ->
             val day = fs.day.toEpochDay()
-            getFiltered(eventsByDay[day].orEmpty(), remindersByDay[day].orEmpty(), fs)
+            getFiltered(eventsByDay[day].orEmpty(), remindersByDay[day].orEmpty(), fs, medicines)
+                .sortedForOverview(preferences.sortOverviewByTakenTime)
         }.flowOn(defaultDispatcher)
             .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
 
@@ -291,12 +294,17 @@ class OverviewViewModel @AssistedInject constructor(
     private fun getFiltered(
         events: List<ReminderEvent>,
         reminders: List<SimulatedReminder>,
-        filterState: FilterState
+        filterState: FilterState,
+        medicines: List<Medicine>
     ): List<OverviewEvent> {
         val filteredOverviewEvents = mutableListOf<OverviewEvent>()
+        val medicinesByReminder = buildMap {
+            medicines.forEach { medicine -> medicine.reminders.forEach { put(it.id, medicine) } }
+        }
+        val medicinesById = medicines.associateBy { it.id }
 
         for (reminderEvent in events) {
-            val overviewEvent = reminderEventFactory.create(reminderEvent)
+            val overviewEvent = reminderEventFactory.create(reminderEvent, medicinesByReminder[reminderEvent.reminderId])
             if (isOverviewEventVisible(overviewEvent, filterState)) {
                 filteredOverviewEvents.add(overviewEvent)
             }
@@ -307,13 +315,13 @@ class OverviewViewModel @AssistedInject constructor(
         for (simulatedReminder in reminders) {
             val scheduledReminder = simulatedReminder.scheduledReminder
             val slot = scheduledReminder.reminder.id to scheduledReminder.timestamp.epochSecond
-            val overviewEvent = simulatedReminderEventFactory.create(simulatedReminder)
+            val overviewEvent = simulatedReminderEventFactory.create(simulatedReminder, medicinesById[scheduledReminder.medicine.id])
             if (slot !in coveredSlots && isOverviewEventVisible(overviewEvent, filterState)) {
                 filteredOverviewEvents.add(overviewEvent)
             }
         }
 
-        return filteredOverviewEvents.sortedWith(compareBy<OverviewEvent> { it.timestamp }.thenBy { it.id })
+        return filteredOverviewEvents
     }
 
     private fun isOverviewEventVisible(

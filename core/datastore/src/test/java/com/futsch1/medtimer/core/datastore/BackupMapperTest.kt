@@ -45,6 +45,7 @@ class BackupMapperTest {
             bigNotifications = true,
             combineNotifications = true,
             useRelativeDateTime = true,
+            sortOverviewByTakenTime = true,
             showTakenTimeInOverview = false,
             showRemindedTimeInOverview = true,
             showStockChangesInOverview = false,
@@ -81,6 +82,7 @@ class BackupMapperTest {
         assertEquals(true, backup.bigNotifications)
         assertEquals(true, backup.combineNotifications)
         assertEquals(true, backup.useRelativeDateTime)
+        assertEquals(true, backup.sortOverviewByTakenTime)
         assertEquals(false, backup.showTakenTimeInOverview)
         assertEquals(true, backup.showRemindedTimeInOverview)
         assertEquals(false, backup.showStockChangesInOverview)
@@ -122,6 +124,7 @@ class BackupMapperTest {
         assertEquals(false, backup.bigNotifications)
         assertEquals(false, backup.combineNotifications)
         assertEquals(false, backup.useRelativeDateTime)
+        assertEquals(false, backup.sortOverviewByTakenTime)
         assertEquals(true, backup.showTakenTimeInOverview)
         assertEquals(true, backup.showRemindedTimeInOverview)
         assertEquals(true, backup.showStockChangesInOverview)
@@ -251,6 +254,7 @@ class BackupMapperTest {
             bigNotifications = true,
             combineNotifications = true,
             useRelativeDateTime = true,
+            sortOverviewByTakenTime = true,
             showTakenTimeInOverview = false,
             systemLocale = true,
             theme = "ALTERNATIVE",
@@ -287,6 +291,7 @@ class BackupMapperTest {
         assertEquals(true, p.bigNotifications)
         assertEquals(true, p.combineNotifications)
         assertEquals(true, p.useRelativeDateTime)
+        assertEquals(true, p.sortOverviewByTakenTime)
         assertEquals(false, p.showTakenTimeInOverview)
         assertEquals(true, p.systemLocale)
         assertEquals(ThemeSetting.ALTERNATIVE, p.theme)

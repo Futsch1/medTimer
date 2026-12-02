@@ -14,6 +14,15 @@ A reminder that was snoozed past midnight still opens on its original day.
 If the active filters or the tag filter would hide the reminder, they are cleared.
 If the reminder's event was deleted in the meantime, tapping the notification removes it.
 
+## Change the order in Overview
+
+In **Settings → Display settings**, turn on **Sort Overview by taken time** to order taken doses by their recorded time.
+Other entries use their reminder time. Each reminder stays on its original Overview day, even if you took the dose after
+midnight. You can show or hide taken times independently.
+
+Overview uses the current name, icon, and color for entries still linked to a medicine through a reminder. Entries
+without that link, including older entries for deleted reminders and additional doses, use the saved appearance.
+
 ## Correct a recorded event
 
 On **Overview**, tap the event's icon to update its status. To edit event details, tap the event's data to open its

@@ -30,6 +30,10 @@ class ReminderEventRepositoryImpl(
             }
     }
 
+    override fun getTakenSince(startInstant: Instant): Flow<List<ReminderEvent>> =
+        reminderEventDao.getTakenSince(startInstant.epochSecond, ReminderEvent.ReminderStatus.TAKEN.toEntity())
+            .map { events -> events.map { it.toModel() } }
+
     override suspend fun getAllWithoutDeleted(): List<ReminderEvent> {
         return reminderEventDao.getAllLimited(0L, statusValuesWithoutDelete).map { it.toModel() }
     }

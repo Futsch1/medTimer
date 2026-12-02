@@ -187,6 +187,7 @@ class PreferencesDataSource @Inject constructor(
                 USE_RELATIVE_DATE_TIME,
                 default.useRelativeDateTime
             ),
+            sortOverviewByTakenTime = sharedPreferences.getBoolean(SORT_OVERVIEW_BY_TAKEN_TIME, default.sortOverviewByTakenTime),
             showTakenTimeInOverview = sharedPreferences.getBoolean(
                 SHOW_TAKEN_TIME_IN_OVERVIEW,
                 default.showTakenTimeInOverview
@@ -262,6 +263,7 @@ class PreferencesDataSource @Inject constructor(
         const val USE_RELATIVE_DATE_TIME = "use_relative_date_time"
         const val SYSTEM_LOCALE = "system_locale"
         const val COMBINE_NOTIFICATIONS = "combine_notifications"
+        const val SORT_OVERVIEW_BY_TAKEN_TIME = "sort_overview_by_taken_time"
         const val SHOW_TAKEN_TIME_IN_OVERVIEW = "show_taken_time_in_overview"
         const val SHOW_REMINDED_TIME_IN_OVERVIEW = "show_reminded_time_in_overview"
         const val SHOW_STOCK_CHANGES_IN_OVERVIEW = "show_stock_changes_in_overview"

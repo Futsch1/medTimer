@@ -19,6 +19,12 @@
         app:singleLineTitle="false"
         app:key="use_relative_date_time" />
     <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:title="@string/sort_overview_by_taken_time"
+        android:summary="@string/sort_overview_by_taken_time_summary"
+        app:singleLineTitle="false"
+        app:key="sort_overview_by_taken_time" />
+    <SwitchPreferenceCompat
         android:defaultValue="true"
         android:title="@string/show_taken_time_in_overview"
         app:singleLineTitle="false"

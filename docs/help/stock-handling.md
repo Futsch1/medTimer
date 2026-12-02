@@ -23,6 +23,21 @@ MedTimer estimates when stock may run out from the remaining amount and schedule
 not a guarantee. When an estimated run-out date is available, use **Add estimated run-out date to calendar** to create a
 calendar entry for it.
 
+## Compare medicines in Stocks
+
+Open **Stocks** to see all medicines in one table. Each row shows the remaining quantity, estimated daily use, and
+estimated time until the quantity reaches zero. The chart draws a line for each available projection, using a share of
+each medicine's current stock so quantities in different units can be viewed together.
+
+The daily estimate uses upcoming dose reminders from the next 28 calendar days. For variable-dose reminders, it uses
+the average readable amount logged as taken for that reminder during the previous 28 days. It excludes skipped doses,
+stock and expiration alerts, and additional doses without a reminder link. **Unknown** means a projection is unavailable,
+for example when there are no upcoming doses, a variable dose has no usable history, or projected dose units conflict.
+
+Time left divides the remaining stock by the estimated daily use. The lines assume that average use continues and
+that no refills occur. The estimate can differ from the run-out date in a medicine's stock settings, which follows
+the timing of individual scheduled doses.
+
 ## Stock reminders
 
 Add an **Out of stock reminder** to a medicine's reminders and set the stock threshold and frequency. The reminder is

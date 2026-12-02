@@ -134,6 +134,16 @@
     </navigation>
 
     <navigation
+        android:id="@+id/stocksTab"
+        android:label="@string/tab_stocks"
+        app:startDestination="@id/stocksFragment">
+        <fragment
+            android:id="@+id/stocksFragment"
+            android:name="com.futsch1.medtimer.feature.ui.stocks.StocksFragment"
+            android:label="@string/tab_stocks" />
+    </navigation>
+
+    <navigation
         android:id="@+id/statisticsTab"
         android:label="@string/analysis"
         app:startDestination="@id/statisticsFragment">

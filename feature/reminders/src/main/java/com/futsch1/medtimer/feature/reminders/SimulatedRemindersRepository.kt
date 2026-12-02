@@ -65,7 +65,6 @@ class SimulatedRemindersRepository @Inject constructor(
                     )
 
                     runSimulation(endDay)
-                    _simulatedThrough.value = endDay
                 } catch (e: Exception) {
                     Log.e(LogTags.SIMULATION, "Future reminders simulation failed", e)
                 } finally {
@@ -116,6 +115,7 @@ class SimulatedRemindersRepository @Inject constructor(
         val runOutDates = mutableMapOf<Int, LocalDate?>()
         medicines.forEach { runOutDates[it.id] = if (it.isStockManagementActive()) LocalDate.MAX else null }
         val startTime = System.currentTimeMillis()
+        var completedThrough = endDay
 
         SchedulingSimulator(
             medicines,
@@ -123,14 +123,16 @@ class SimulatedRemindersRepository @Inject constructor(
             timeAccess,
             preferencesDataSource
         ).simulate { simulatedReminder, scheduledDate ->
-            if (scheduledDate < endDay) {
-                result.add(simulatedReminder)
-                val medicineId = simulatedReminder.scheduledReminder.medicine.id
-                if (runOutDates[medicineId] == LocalDate.MAX && simulatedReminder.stockAfter == 0.0) {
-                    runOutDates[medicineId] = scheduledDate
-                }
+            if (scheduledDate >= endDay) return@simulate false
+            result.add(simulatedReminder)
+            val medicineId = simulatedReminder.scheduledReminder.medicine.id
+            if (runOutDates[medicineId] == LocalDate.MAX && simulatedReminder.stockAfter == 0.0) {
+                runOutDates[medicineId] = scheduledDate
             }
-            scheduledDate < endDay && System.currentTimeMillis() - startTime < 2_000
+
+            val withinTimeBudget = System.currentTimeMillis() - startTime < 2_000
+            if (!withinTimeBudget) completedThrough = scheduledDate
+            withinTimeBudget
         }
 
         Log.d(
@@ -138,7 +140,9 @@ class SimulatedRemindersRepository @Inject constructor(
             "Future reminders simulation finished after ${System.currentTimeMillis() - startTime} ms"
         )
 
+        if (completedThrough < _simulatedThrough.value) _simulatedThrough.value = completedThrough
         _simulatedReminders.value = result.sortedBy { it.scheduledReminder.timestamp }
         _stockRunOutDates.value = runOutDates
+        _simulatedThrough.value = completedThrough
     }
 }

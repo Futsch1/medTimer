@@ -5,6 +5,7 @@ import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataSource) {
     abstract val id: Int
     abstract val timestamp: Long
+    open val takenTimestamp: Long? get() = null
     abstract val content: OverviewEventContent
     abstract val icon: Int
     abstract val color: Int?
@@ -34,3 +35,6 @@ abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataS
         return result
     }
 }
+
+internal fun List<OverviewEvent>.sortedForOverview(byTakenTime: Boolean): List<OverviewEvent> =
+    sortedWith(compareBy<OverviewEvent> { if (byTakenTime) it.takenTimestamp ?: it.timestamp else it.timestamp }.thenBy { it.id })

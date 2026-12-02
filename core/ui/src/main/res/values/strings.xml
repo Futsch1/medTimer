@@ -248,6 +248,18 @@
     <string name="invalid_input">Invalid input</string>
     <string name="medicine_stock">Medicine stock</string>
     <string name="amount">Amount</string>
+    <string name="tab_stocks">Stocks</string>
+    <string name="stocks_tab_description">Stocks tab</string>
+    <string name="stocks_empty">Add a medicine to view its stock here.</string>
+    <string name="stocks_per_day">Est. use per day</string>
+    <string name="stocks_time_left">Est. time left</string>
+    <string name="stocks_untracked">Untracked</string>
+    <string name="stocks_unknown">Unknown</string>
+    <string name="stocks_depleted">Depleted</string>
+    <string name="stocks_days_value">%1$s d</string>
+    <string name="stocks_today">Today</string>
+    <string name="stocks_chart_title">Projected share of stock remaining</string>
+    <string name="stocks_chart_description">Projected stock from 100 percent to zero over the next %1$d days. See the table for each estimate.</string>
     <string name="remaining_stock">Remaining stock</string>
     <string name="reminder_threshold">Reminder threshold</string>
     <string name="refill_size">Refill amount</string>
@@ -335,6 +347,8 @@
     <string name="reschedule_reminder">Reschedule reminder</string>
     <string name="interval_start_condition">Interval start condition</string>
     <string name="tag_filter_active">Tag filter active. Only data with matching tags will be exported.</string>
+    <string name="sort_overview_by_taken_time">Sort Overview by taken time</string>
+    <string name="sort_overview_by_taken_time_summary">Use the recorded taken time for taken doses on the selected day.</string>
     <string name="show_taken_time_in_overview">Show taken time in overview</string>
     <string name="show_reminded_time_in_overview">Show reminded time in overview</string>
     <string name="show_stock_changes_in_overview">Show stock changes in overview</string>

@@ -26,6 +26,7 @@ fun UserPreferences.toSettingsBackup(): SettingsBackup = SettingsBackup(
     bigNotifications = bigNotifications,
     combineNotifications = combineNotifications,
     useRelativeDateTime = useRelativeDateTime,
+    sortOverviewByTakenTime = sortOverviewByTakenTime,
     showTakenTimeInOverview = showTakenTimeInOverview,
     showRemindedTimeInOverview = showRemindedTimeInOverview,
     showStockChangesInOverview = showStockChangesInOverview,
@@ -70,6 +71,7 @@ fun SettingsBackup.applyTo(preferencesDataSource: PreferencesDataSource) {
     preferencesDataSource.putBoolean(PreferencesDataSource.BIG_NOTIFICATIONS, bigNotifications)
     preferencesDataSource.putBoolean(PreferencesDataSource.COMBINE_NOTIFICATIONS, combineNotifications)
     preferencesDataSource.putBoolean(PreferencesDataSource.USE_RELATIVE_DATE_TIME, useRelativeDateTime)
+    preferencesDataSource.putBoolean(PreferencesDataSource.SORT_OVERVIEW_BY_TAKEN_TIME, sortOverviewByTakenTime ?: false)
     preferencesDataSource.putBoolean(PreferencesDataSource.SHOW_TAKEN_TIME_IN_OVERVIEW, showTakenTimeInOverview)
     preferencesDataSource.putBoolean(
         PreferencesDataSource.SHOW_REMINDED_TIME_IN_OVERVIEW,

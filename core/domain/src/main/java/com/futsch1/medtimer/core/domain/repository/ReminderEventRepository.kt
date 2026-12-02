@@ -11,6 +11,8 @@ interface ReminderEventRepository {
         statusValues: List<ReminderEvent.ReminderStatus>
     ): Flow<List<ReminderEvent>>
 
+    fun getTakenSince(startInstant: Instant): Flow<List<ReminderEvent>>
+
     suspend fun getAllWithoutDeleted(): List<ReminderEvent>
     suspend fun getAllWithoutDeletedAndAcknowledged(): List<ReminderEvent>
     suspend fun getLastDays(days: Int): List<ReminderEvent>
