@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.component.MedicineSwatch
+import com.futsch1.medtimer.core.ui.component.rememberDialogViewModelStoreOwner
 import com.futsch1.medtimer.core.ui.component.ScrollableAlertDialog
 import com.futsch1.medtimer.core.ui.getIcon
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
@@ -58,11 +59,7 @@ fun MedicineDetailsDialog(
     reminderId: Int,
     onDismissRequest: () -> Unit,
     viewModel: MedicineDetailsDialogViewModel = hiltViewModel(
-        viewModelStoreOwner = rememberEventDialogViewModelStoreOwner(
-            EventDialog.MedicineDetails(
-                reminderId
-            )
-        ),
+        viewModelStoreOwner = rememberDialogViewModelStoreOwner(EventDialog.MedicineDetails(reminderId)),
     ) { factory: MedicineDetailsDialogViewModel.Factory -> factory.create(reminderId) },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
