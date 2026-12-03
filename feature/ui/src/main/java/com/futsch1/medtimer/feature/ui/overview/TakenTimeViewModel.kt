@@ -81,6 +81,7 @@ class TakenTimeViewModel @Inject constructor(
         copy(step = TakenTimePickerState.Step.TIME, date = date, dateText = timeFormatter.localDateToString(date), isRetry = false)
     }
 
+    /** Cancel, back or outside tap on the date picker: back to the time picker on the date in effect, with the clock kept. */
     fun cancelDate() = update { copy(step = TakenTimePickerState.Step.TIME, isRetry = false) }
 
     fun confirmTime(time: LocalTime) {
@@ -100,7 +101,7 @@ class TakenTimeViewModel @Inject constructor(
         }
     }
 
-    /** Back or outside tap on either picker, which ends Taken at without taking anything. */
+    /** Back or outside tap on the time picker, which ends Taken at without taking anything. */
     fun cancel() {
         _state.value = null
     }

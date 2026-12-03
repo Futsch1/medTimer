@@ -35,8 +35,8 @@ object PickerTestTags {
 }
 
 /**
- * With [onDismissButtonClick] set, the dismiss button shows [dismissLabel] and hands the time on the dial to
- * [onDismissButtonClick] instead of dismissing; back and outside tap still call [onDismissRequest].
+ * [dismissLabel] labels the dismiss button. With [onDismissButtonClick] set, that button hands the time on the
+ * dial to [onDismissButtonClick] instead of dismissing; back and outside tap still call [onDismissRequest].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

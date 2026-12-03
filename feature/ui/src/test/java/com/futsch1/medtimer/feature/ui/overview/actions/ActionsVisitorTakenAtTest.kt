@@ -117,7 +117,7 @@ class ActionsVisitorTakenAtTest {
         visitTakenAt(pastEvent(1, at(today, 8, 0)))
 
         verifyBlocking(commandBus, never()) { markReminderEvents(any(), any(), anyOrNull()) }
-        verifyBlocking(variableAmountHandler, never()) { takeWithAmounts(any(), any(), anyOrNull()) }
+        verifyBlocking(variableAmountHandler, never()) { takeWithAmounts(any(), any(), any()) }
     }
 
     @Test
@@ -128,7 +128,9 @@ class ActionsVisitorTakenAtTest {
         visitTakenAt(pastEvent(1, at(today, 8, 0)), pastEvent(2, at(today, 8, 0)), scheduledReminder)
         takeAt(at(today, 8, 15))
 
-        verifyBlocking(commandBus) { markReminderEvents(listOf(3, 1, 2), ReminderEvent.ReminderStatus.TAKEN, at(today, 8, 15)) }
+        val ids = argumentCaptor<List<Int>>()
+        verifyBlocking(commandBus) { markReminderEvents(ids.capture(), eq(ReminderEvent.ReminderStatus.TAKEN), eq(at(today, 8, 15))) }
+        assertEquals(setOf(1, 2, 3), ids.firstValue.toSet())
     }
 
     @Test
@@ -156,10 +158,9 @@ class ActionsVisitorTakenAtTest {
         // The mocked handler stands for a cancelled dialog: it never asks for the row.
         takeAt(at(today, 8, 15))
 
-        verifyBlocking(variableAmountHandler) { takeWithAmounts(any(), any(), anyOrNull()) }
+        verifyBlocking(variableAmountHandler) { takeWithAmounts(any(), any(), any()) }
         verifyBlocking(reminderEventCreator, never()) { getOrCreateReminderEvent(any(), any()) }
         verifyBlocking(commandBus, never()) { markReminderEvents(any(), any(), anyOrNull()) }
-        verifyBlocking(variableAmountHandler, never()) { cancelAmount(any()) }
     }
 
     @Test

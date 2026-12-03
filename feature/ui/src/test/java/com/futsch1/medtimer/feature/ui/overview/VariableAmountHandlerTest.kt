@@ -114,10 +114,10 @@ class VariableAmountHandlerTest {
     }
 
     @Test
-    fun `should write the amount before taking the dose at the picked time`() = runTest {
+    fun `should write the amount before taking a reminded dose at the picked time`() = runTest {
         whenever(reminderEventRepository.fetch(EVENT_ID)).thenReturn(event(ReminderEvent.ReminderStatus.RAISED))
 
-        handler.confirmAmount(EVENT_ID, "2", TAKEN_TIME)
+        handlerAnswering("2").takeWithAmounts(activity, listOf(VariableAmountHandler.AmountRequest("Medicine A", "1") { EVENT_ID }), TAKEN_TIME)
 
         val inOrder = inOrder(reminderEventRepository, commandBus)
         inOrder.verify(reminderEventRepository).update(event(ReminderEvent.ReminderStatus.RAISED).copy(amount = "2"))

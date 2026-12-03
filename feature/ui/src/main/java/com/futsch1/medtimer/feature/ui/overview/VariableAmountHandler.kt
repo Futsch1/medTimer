@@ -62,12 +62,12 @@ class VariableAmountHandler @Inject constructor(
     }
 
     /**
-     * Asks for the amount of each request in turn and takes the dose on OK at [takenTime], or at the current time
-     * when it is null. OK takes a Reminded or Skipped dose; a dose that was taken or deleted elsewhere is left alone.
+     * Asks for the amount of each request in turn and takes the dose on OK at [takenTime].
+     * OK takes a Reminded or Skipped dose; a dose that was taken or deleted elsewhere is left alone.
      * A cancelled dialog leaves its dose untouched: an upcoming dose gets no row, and a Reminded or Skipped one keeps
      * its status and processed time, which interval and linked reminders count from.
      */
-    suspend fun takeWithAmounts(activity: FragmentActivity, requests: List<AmountRequest>, takenTime: Instant?) {
+    suspend fun takeWithAmounts(activity: FragmentActivity, requests: List<AmountRequest>, takenTime: Instant) {
         for (request in requests) {
             val amount = askAmount(activity, request.medicineName, request.initialAmount) ?: continue
             val eventId = request.reminderEventId()
@@ -106,14 +106,14 @@ class VariableAmountHandler @Inject constructor(
     /**
      * Each Taken tap on the notification opens its own dialog, so several can be open for one event.
      * The event is re-read here and only an open dose is taken; writing back the copy read when the
-     * dialog opened would reset stockHandled and deduct the stock once per dialog. The amount is
-     * written first, so the stock change deducts it at [takenTime].
+     * dialog opened would reset stockHandled and deduct the stock once per dialog.
      */
-    internal suspend fun confirmAmount(eventId: Int, amount: String, takenTime: Instant? = null) {
+    internal suspend fun confirmAmount(eventId: Int, amount: String) {
         val event = openReminderEvent(eventId) ?: return
-        take(event, amount, takenTime)
+        take(event, amount, null)
     }
 
+    /** Writes the amount first, so the stock change deducts it at [takenTime], or now when it is null. */
     private suspend fun take(event: ReminderEvent, amount: String, takenTime: Instant?) {
         reminderEventRepository.update(event.copy(amount = amount))
         commandBus.markReminderEvents(listOf(event.reminderEventId), ReminderEvent.ReminderStatus.TAKEN, takenTime)

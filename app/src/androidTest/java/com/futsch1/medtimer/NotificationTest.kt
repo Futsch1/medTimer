@@ -14,7 +14,6 @@ import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Test
 import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
@@ -236,7 +235,7 @@ class NotificationTest : MedTimerTestBase() {
         overview.assertEventState(0, R.string.taken)
         overview.assertEventState(1, R.string.taken)
 
-        val takenInstant = LocalDate.now().atTime(takenTime).atZone(ZoneId.systemDefault()).toInstant()
+        val takenInstant = frozenToday().atTime(takenTime).atZone(timeAccess.systemZone()).toInstant()
         val takenTimeString = timeFormatter().toTimeString(takenInstant)
         val takenDateString = timeFormatter().toDateString(takenInstant)
         eventEditor.forEventContaining(TEST_MED) {
@@ -263,7 +262,7 @@ class NotificationTest : MedTimerTestBase() {
         composePickers.pickTime(takenTime)
 
         overview.assertEventState(0, R.string.taken)
-        val takenInstant = LocalDate.now().atTime(takenTime).atZone(ZoneId.systemDefault()).toInstant()
+        val takenInstant = frozenToday().atTime(takenTime).atZone(timeAccess.systemZone()).toInstant()
         eventEditor.forEventContaining(TEST_MED) {
             assertTakenAt(timeFormatter().toTimeString(takenInstant), timeFormatter().toDateString(takenInstant))
         }
