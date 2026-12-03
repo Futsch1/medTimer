@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -73,7 +74,7 @@ fun MedicineDetailsDialog(
             val icon = current.iconId?.let { rememberMedicineIcon(it) }
             ScrollableAlertDialog(
                 onDismissRequest = onDismissRequest,
-                closeLabel = R.string.close,
+                confirmButton = { TextButton(onClick = onDismissRequest) { Text(stringResource(R.string.close)) } },
                 modifier = Modifier.testTag(MedicineDetailsTestTags.DIALOG),
                 icon = icon?.let { { MedicineSwatch(icon = it, color = current.color) } },
                 title = { Text(current.medicineName) },
