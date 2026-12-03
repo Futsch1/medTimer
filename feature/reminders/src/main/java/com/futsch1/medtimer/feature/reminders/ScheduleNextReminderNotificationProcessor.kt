@@ -10,6 +10,7 @@ import com.futsch1.medtimer.feature.reminders.api.notificationData.ReminderNotif
 import com.futsch1.medtimer.feature.reminders.api.scheduling.ReminderScheduler
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.Instant
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -28,10 +29,10 @@ class ScheduleNextReminderNotificationProcessor @Inject constructor(
     suspend fun scheduleNextReminder() {
         simulatedRemindersRepository.triggerCalculation()
         mutex.withLock {
-            var futureReminderScheduled = false
             val medicines = medicineRepository.getAll()
+            val attemptedSchedules = mutableSetOf<Pair<List<Int>, Instant>>()
 
-            while(!futureReminderScheduled) {
+            repeat(MAX_SCHEDULING_ATTEMPTS) {
                 val reminderEvents = reminderEventRepository.getForScheduling(medicines)
                 Log.d(
                     LogTags.REMINDER,
@@ -54,8 +55,22 @@ class ScheduleNextReminderNotificationProcessor @Inject constructor(
                     else listOf(scheduledReminders[0])
                 )
 
-                futureReminderScheduled = alarmProcessor.setNextReminderAlarm(data, reminderNotificationProcessor)
+                val schedule = data.reminderIds.sorted() to data.remindInstant
+                if (!attemptedSchedules.add(schedule)) {
+                    Log.e(LogTags.REMINDER, "Stopping reminder scheduling because $data was already attempted")
+                    return
+                }
+
+                if (alarmProcessor.setNextReminderAlarm(data, reminderNotificationProcessor)) {
+                    return
+                }
             }
+
+            Log.e(LogTags.REMINDER, "Unable to schedule a future reminder after $MAX_SCHEDULING_ATTEMPTS unique attempts")
         }
+    }
+
+    private companion object {
+        const val MAX_SCHEDULING_ATTEMPTS = 100
     }
 }

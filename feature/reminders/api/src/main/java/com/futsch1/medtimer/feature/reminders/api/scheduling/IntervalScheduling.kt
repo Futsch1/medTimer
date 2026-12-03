@@ -30,11 +30,9 @@ open class IntervalScheduling(
     private fun getNextIntervalTimeFromReminderEvent(lastReminderEvent: ReminderEvent): Instant? {
         val instant =
             if (reminder.intervalStartsFromProcessed) {
-                val processedTimestamp = lastReminderEvent.processedTimestamp
-                if (processedTimestamp != Instant.EPOCH) {
-                    // Edited timestamps can be out of order; don't schedule before this event.
-                    maxOf(processedTimestamp, lastReminderEvent.remindedTimestamp)
-                } else null
+                if (lastReminderEvent.processedTimestamp != Instant.EPOCH)
+                    lastReminderEvent.processedTimestamp
+                else null
             } else {
                 lastReminderEvent.remindedTimestamp
             }

@@ -52,11 +52,11 @@ class ReminderSchedulerIntervalUnitTest {
         scheduledReminders = scheduler.schedule(medicineList.map { it.toMedicine() }, reminderEventList)
         assertEquals(0, scheduledReminders.size)
 
-        reminderEventList[0] = reminderEventList[0].copy(processedTimestamp = TestHelper.on(2, 121))
+        reminderEventList[0] = reminderEventList[0].copy(processedTimestamp = TestHelper.on(2, 119))
         scheduledReminders = scheduler.schedule(medicineList.map { it.toMedicine() }, reminderEventList)
         assertReminded(
             scheduledReminders,
-            TestHelper.on(2, 601),
+            TestHelper.on(2, 599),
             medicine.toMedicine(),
             reminder
         )

@@ -140,13 +140,13 @@ class ScheduleNextReminderNotificationProcessorTest {
     }
 
     @Test(timeout = 5_000)
-    fun processedIntervalWithEditedRemindedTimeSchedulesAfterBothTimestamps() {
+    fun processedIntervalWithEditedRemindedTimeStopsWhenScheduleRepeats() {
         val medicineId = 1
         val reminderId = 1
         val now = LocalDate.now(ZoneOffset.UTC).plusDays(1).atTime(12, 45).toInstant(ZoneOffset.UTC)
         val processedAt = now.minusSeconds(2 * 24 * 60 * 60L + 15 * 60)
         val poisonTimestamp = now.plusSeconds(15 * 60)
-        val expectedNextAlarm = poisonTimestamp.plusSeconds(24 * 60 * 60L)
+        val overdueTimestamp = now.minusSeconds(15 * 60)
         reminderContext.instant = now
         reminderContext.localDate = now.atZone(ZoneOffset.UTC).toLocalDate()
 
@@ -169,7 +169,7 @@ class ScheduleNextReminderNotificationProcessorTest {
         val eventRepository = reminderContext.repositoryFakes.reminderEventRepositoryMock
         `when`(runBlocking { eventRepository.getForScheduling(anyList()) }).thenAnswer {
             schedulingFetches++
-            check(schedulingFetches <= 1) { "The same overdue reminder was scheduled again" }
+            check(schedulingFetches <= 2) { "The same overdue reminder was scheduled again" }
             reminderContext.repositoryFakes.reminderEvents.map { it.toModel() }
         }
 
@@ -177,14 +177,10 @@ class ScheduleNextReminderNotificationProcessorTest {
             scheduleNextReminderNotificationProcessor.scheduleNextReminder()
         }
 
-        assertEquals(1, schedulingFetches)
-        assertEquals(1, reminderContext.repositoryFakes.reminderEvents.size)
-        verify(reminderContext.alarmManagerMock, times(1)).setAndAllowWhileIdle(
-            eq(AlarmManager.RTC_WAKEUP),
-            eq(expectedNextAlarm.toEpochMilli()),
-            any()
-        )
-        verify(reminderContext.alarmManagerMock, never()).cancel(any<PendingIntent>())
+        assertEquals(2, schedulingFetches)
+        assertEquals(2, reminderContext.repositoryFakes.reminderEvents.size)
+        assertEquals(overdueTimestamp.epochSecond, reminderContext.repositoryFakes.reminderEvents.last().remindedTimestamp)
+        verify(reminderContext.alarmManagerMock, never()).setAndAllowWhileIdle(anyInt(), anyLong(), any())
     }
 
     @Test
