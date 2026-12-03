@@ -388,6 +388,4 @@
     <string name="out_of_stock">Varud otsas</string>
     <string name="expired">Aegunud</string>
     <string name="reminder">Meeldetuletus</string>
-    <string name="cycle_reminder_summary">Korduv meeldetuletus %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">Esimese tsükli algus: %1$s</string>
 </resources>

@@ -388,6 +388,4 @@
     <string name="out_of_stock">Stok tükendi</string>
     <string name="expired">Süresi doldu</string>
     <string name="reminder">Hatırlatıcı</string>
-    <string name="cycle_reminder_summary">Döngüsel hatırlatıcılar %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">İlk döngü başlangıcı: %1$s</string>
 </resources>

@@ -396,6 +396,4 @@
     <string name="out_of_stock">Запас закончился</string>
     <string name="expired">Просрочено</string>
     <string name="reminder">Напоминание</string>
-    <string name="cycle_reminder_summary">Цикличные напоминания %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">Дата начала цикла: %1$s</string>
 </resources>

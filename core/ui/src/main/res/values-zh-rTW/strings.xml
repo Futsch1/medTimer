@@ -381,6 +381,4 @@
     <string name="out_of_stock">庫存已用完</string>
     <string name="expired">已過期</string>
     <string name="reminder">提醒</string>
-    <string name="cycle_reminder_summary">重複提醒 %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">首次循環開始：%1$s</string>
 </resources>

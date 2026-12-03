@@ -388,6 +388,4 @@
     <string name="out_of_stock">இருப்பு தீர்ந்தது</string>
     <string name="expired">காலாவதியானது</string>
     <string name="reminder">நினைவூட்டல்</string>
-    <string name="cycle_reminder_summary">சுழற்சி நினைவூட்டல்கள் %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">முதல் சுழற்சி தொடக்க: %1$s</string>
 </resources>

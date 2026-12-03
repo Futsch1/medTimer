@@ -400,6 +400,4 @@
     <string name="out_of_stock">Brak zapasu</string>
     <string name="expired">Przeterminowany</string>
     <string name="reminder">Przypomnienie</string>
-    <string name="cycle_reminder_summary">Przypomnienia cykliczne %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">Pierwszy start cyklu: %1$s</string>
 </resources>

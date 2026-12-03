@@ -110,7 +110,7 @@ class MedicineStringFormatter @Inject constructor(
                 .map { linkedReminderSummaryString(medicine, it) })
             addAll(reminders.filter { it.isInterval }.map { intervalBasedReminderString(it) })
             addAll(reminders.filter { it.reminderType == ReminderType.OUT_OF_STOCK }
-                .map { outOfStockReminderString(it, medicine) })
+                .map { outOfStockText(context, it, medicine) })
             addAll(reminders.filter { it.reminderType == ReminderType.EXPIRATION_DATE }
                 .map { context.getString(R.string.expiration_date) })
         }
@@ -119,53 +119,15 @@ class MedicineStringFormatter @Inject constructor(
     }
 
     private fun linkedReminderSummaryString(medicine: Medicine, reminder: Reminder): String {
-        val delays = mutableListOf<String>()
-        var current = reminder
-
-        while (current.reminderType == ReminderType.LINKED) {
-            delays.add(timeFormatter.toTimeString(current.time))
-            val source =
-                medicine.reminders.findLast { it.id == current.linkedReminderId } ?: return "?"
-            current = source
-        }
-
-        val base = timeFormatter.toTimeString(current.time)
-        return if (delays.isEmpty()) base
-        else "$base + ${delays.reversed().joinToString(" + ")}"
+        val chain = reminder.linkedChain { id -> medicine.reminders.findLast { it.id == id } }
+        return linkedChainText(timeFormatter, chain) { it }
     }
 
-    private fun outOfStockReminderString(reminder: Reminder, medicine: Medicine): String {
-        return context.resources.getStringArray(R.array.stock_reminder)[reminder.outOfStockReminderType.ordinal] + " " + MedicineHelper.formatAmount(
-            reminder.outOfStockThreshold,
-            medicine
-        )
-    }
-
-    private fun intervalBasedReminderString(reminder: Reminder): String {
-        val interval = Interval(reminder.time)
-        return context.getString(
-            R.string.every_interval,
-            interval.toTranslatedString(context)
-        ) + ", " + getIntervalTypeSummary(reminder)
-    }
+    private fun intervalBasedReminderString(reminder: Reminder): String =
+        everyIntervalText(context, reminder) + ", " + intervalWindowText(context, timeFormatter, reminder)
 
     private fun timeBasedRemindersSummary(reminders: List<Reminder>): List<String> {
         return reminders.map { r -> r.time }.sorted()
             .map { timeFormatter.toTimeString(it) }
-    }
-
-    fun getIntervalTypeSummary(reminder: Reminder): String {
-        return if (reminder.windowedInterval) {
-            context.getString(
-                R.string.daily_from_to,
-                timeFormatter.toTimeString(reminder.intervalStartTimeOfDay),
-                timeFormatter.toTimeString(reminder.intervalEndTimeOfDay)
-            )
-        } else {
-            context.getString(
-                R.string.continuous_from,
-                timeFormatter.toDateTimeString(reminder.intervalStart)
-            )
-        }
     }
 }

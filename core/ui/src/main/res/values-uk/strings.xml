@@ -400,6 +400,4 @@
     <string name="out_of_stock">Запас закінчився</string>
     <string name="expired">Прострочено</string>
     <string name="reminder">Нагадування</string>
-    <string name="cycle_reminder_summary">Циклічні нагадування %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">Початок першого циклу: %1$s</string>
 </resources>

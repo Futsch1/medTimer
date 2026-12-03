@@ -243,6 +243,4 @@
     <string name="out_of_stock">Birgðir búnar</string>
     <string name="expired">Útrunnið</string>
     <string name="reminder">Áminning</string>
-    <string name="cycle_reminder_summary">Endurteknar áminningar %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">Fyrsta umferð: %1$s</string>
 </resources>

@@ -388,6 +388,4 @@
     <string name="out_of_stock">Beholdning opbrugt</string>
     <string name="expired">Udløbet</string>
     <string name="reminder">Påmindelse</string>
-    <string name="cycle_reminder_summary">Gentagende påmindelse %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">Første cyklusstart: %1$s</string>
 </resources>

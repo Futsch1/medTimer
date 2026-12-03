@@ -1,17 +1,21 @@
 package com.futsch1.medtimer.feature.ui.overview
 
+import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
+import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
+import com.futsch1.medtimer.core.ui.MedicineStringFormatter
+import com.futsch1.medtimer.core.ui.ReminderSummaryFormatter
+import com.futsch1.medtimer.core.ui.TimeFormatter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -20,15 +24,14 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.time.DayOfWeek
-import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalTime
 import kotlin.test.assertEquals
 
 @RunWith(RobolectricTestRunner::class)
@@ -40,6 +43,11 @@ class MedicineDetailsDialogViewModelTest {
 
     private val medicineRepository: MedicineRepository = mock()
     private val reminderRepository: ReminderRepository = mock()
+    private val app = RuntimeEnvironment.getApplication()
+    private val preferencesDataSource: PreferencesDataSource = mock {
+        on { preferences } doReturn MutableStateFlow(UserPreferences.default())
+    }
+    private val timeFormatter = TimeFormatter(app, preferencesDataSource)
 
     private val reminder = Reminder.default().copy(id = 7, medicineRelId = 3)
     private val medicine = Medicine.default().copy(id = 3, name = "Vitamin X 500 mg", notes = "Take with food")
@@ -58,6 +66,8 @@ class MedicineDetailsDialogViewModelTest {
         reminderId = 7,
         medicineRepository = medicineRepository,
         reminderRepository = reminderRepository,
+        reminderSummaryFormatter = ReminderSummaryFormatter(app, reminderRepository, timeFormatter),
+        medicineStringFormatter = MedicineStringFormatter(app, preferencesDataSource, timeFormatter),
         ioDispatcher = testDispatcher,
     )
 
@@ -73,18 +83,14 @@ class MedicineDetailsDialogViewModelTest {
                 medicineName = "Vitamin X 500 mg",
                 iconId = null,
                 color = null,
-                stock = null,
+                stockText = null,
                 isOutOfStock = false,
                 productionDate = null,
                 expirationDate = null,
                 isExpired = false,
                 notes = "Take with food",
-                reminder = ReminderDetails(
-                    type = ReminderType.TIME_BASED,
-                    isActive = true,
-                    instructions = null,
-                    schedule = ReminderSchedule.TimeBased(weekdays = emptyList(), daysOfMonthLimited = false, cycle = null),
-                ),
+                reminderType = ReminderType.TIME_BASED,
+                reminderSummary = listOf("Every day"),
             ),
             viewModel.uiState.value,
         )
@@ -101,7 +107,7 @@ class MedicineDetailsDialogViewModelTest {
         backgroundScope.launch { viewModel.uiState.collect {} }
 
         val state = viewModel.uiState.value as MedicineDetailsDialogUiState.Loaded
-        assertEquals(12.0, state.stock?.amount)
+        assertEquals("12 left", state.stockText)
         assertEquals(LocalDate.of(2025, 1, 31), state.productionDate)
         assertEquals(expirationDate, state.expirationDate)
         assertEquals(true, state.isExpired)
@@ -123,107 +129,22 @@ class MedicineDetailsDialogViewModelTest {
         assertEquals(null, (viewModel.uiState.value as MedicineDetailsDialogUiState.Loaded).color)
     }
 
-    private suspend fun TestScope.detailsOf(shownReminder: Reminder): ReminderDetails {
-        whenever(reminderRepository.getFlow(7)).thenReturn(flowOf(shownReminder))
+    @Test
+    fun showsTheReminderSummaryOneFactPerLine() = runTest(testDispatcher) {
+        val start = Instant.parse("2026-12-01T07:00:00Z")
+        whenever(reminderRepository.getFlow(7)).thenReturn(
+            flowOf(reminder.copy(time = ReminderTime(240, isDuration = true), intervalStart = start, instructions = "Take with water"))
+        )
         whenever(medicineRepository.getFlow(3)).thenReturn(flowOf(medicine))
         val viewModel = createViewModel()
         backgroundScope.launch { viewModel.uiState.collect {} }
-        return (viewModel.uiState.value as MedicineDetailsDialogUiState.Loaded).reminder
-    }
 
-    @Test
-    fun describesAContinuousIntervalByItsParts() = runTest(testDispatcher) {
-        val start = Instant.parse("2026-12-01T07:00:00Z")
-        val details = detailsOf(reminder.copy(time = ReminderTime(240, isDuration = true), intervalStart = start, instructions = "Take with water"))
-
+        val state = viewModel.uiState.value as MedicineDetailsDialogUiState.Loaded
+        assertEquals(ReminderType.CONTINUOUS_INTERVAL, state.reminderType)
         assertEquals(
-            ReminderDetails(
-                type = ReminderType.CONTINUOUS_INTERVAL,
-                isActive = true,
-                instructions = "Take with water",
-                schedule = ReminderSchedule.Interval(everyMinutes = 240, window = IntervalWindow.Continuous(start)),
-            ),
-            details,
+            listOf("Every 4 hours", "Continuous interval starting from ${timeFormatter.toDateTimeString(start)}", "Take with water"),
+            state.reminderSummary,
         )
-    }
-
-    @Test
-    fun describesAPausedWindowedIntervalByItsDailyWindow() = runTest(testDispatcher) {
-        val details = detailsOf(
-            reminder.copy(
-                time = ReminderTime(120, isDuration = true),
-                windowedInterval = true,
-                intervalStartTimeOfDay = LocalTime.of(8, 0),
-                intervalEndTimeOfDay = LocalTime.of(22, 0),
-                active = false,
-            )
-        )
-
-        assertEquals(false, details.isActive)
-        assertEquals(ReminderSchedule.Interval(120, IntervalWindow.Daily(LocalTime.of(8, 0), LocalTime.of(22, 0))), details.schedule)
-    }
-
-    @Test
-    fun describesATimeBasedReminderByItsLimitsAndCycle() = runTest(testDispatcher) {
-        val details = detailsOf(
-            reminder.copy(
-                days = listOf(DayOfWeek.FRIDAY, DayOfWeek.MONDAY),
-                activeDaysOfMonth = listOf(1, 15),
-                consecutiveDays = 21,
-                pauseDays = 7,
-                cycleStartDay = LocalDate.of(2026, 11, 1),
-            )
-        )
-
-        assertEquals(
-            ReminderSchedule.TimeBased(
-                weekdays = listOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY),
-                daysOfMonthLimited = true,
-                cycle = Cycle(consecutiveDays = 21, pauseDays = 7, start = LocalDate.of(2026, 11, 1)),
-            ),
-            details.schedule,
-        )
-    }
-
-    @Test
-    fun allWeekdaysAndAllDaysOfTheMonthAreNoLimit() = runTest(testDispatcher) {
-        val details = detailsOf(reminder.copy(days = DayOfWeek.entries.toList(), activeDaysOfMonth = (1..31).toList()))
-
-        assertEquals(ReminderSchedule.TimeBased(weekdays = emptyList(), daysOfMonthLimited = false, cycle = null), details.schedule)
-    }
-
-    @Test
-    fun describesALinkedChainByTheFirstTimeAndTheDelaysAfterIt() = runTest(testDispatcher) {
-        val first = Reminder.default().copy(id = 1, time = ReminderTime(LocalTime.of(8, 0)))
-        val middle = Reminder.default().copy(id = 2, linkedReminderId = 1, time = ReminderTime(30, isDuration = true))
-        val last = Reminder.default().copy(id = 4, linkedReminderId = 2, time = ReminderTime(90, isDuration = true))
-        whenever(reminderRepository.fetch(1)).thenReturn(first)
-        whenever(reminderRepository.fetch(2)).thenReturn(middle)
-        whenever(reminderRepository.fetch(4)).thenReturn(last)
-
-        val details = detailsOf(reminder.copy(linkedReminderId = 4, time = ReminderTime(15, isDuration = true)))
-
-        assertEquals(ReminderSchedule.Linked(LocalTime.of(8, 0), listOf(Duration.ofMinutes(30), Duration.ofMinutes(90))), details.schedule)
-    }
-
-    @Test
-    fun aLinkedChainWithADeletedReminderHasNoBaseTime() = runTest(testDispatcher) {
-        whenever(reminderRepository.fetch(4)).thenReturn(null)
-
-        val details = detailsOf(reminder.copy(linkedReminderId = 4))
-
-        assertEquals(ReminderSchedule.Linked(baseTime = null, delays = emptyList()), details.schedule)
-    }
-
-    @Test
-    fun describesStockAndExpirationReminders() = runTest(testDispatcher) {
-        val outOfStock = detailsOf(
-            reminder.copy(outOfStockReminderType = Reminder.OutOfStockReminderType.DAILY, outOfStockThreshold = 2.0)
-        )
-        assertEquals(ReminderSchedule.OutOfStock(Reminder.OutOfStockReminderType.DAILY, 2.0, unit = ""), outOfStock.schedule)
-
-        val expiration = detailsOf(reminder.copy(expirationReminderType = Reminder.ExpirationReminderType.ONCE))
-        assertEquals(ReminderSchedule.Expiration(Reminder.ExpirationReminderType.ONCE), expiration.schedule)
     }
 
     @Test

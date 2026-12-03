@@ -384,6 +384,4 @@
     <string name="out_of_stock">Estoque esgotado</string>
     <string name="expired">Vencido</string>
     <string name="reminder">Lembrete</string>
-    <string name="cycle_reminder_summary">Lembrete cíclico %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">Início do primeiro ciclo: %1$s</string>
 </resources>

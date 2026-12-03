@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
@@ -18,20 +19,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.futsch1.medtimer.core.common.helpers.MedicineHelper
-import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.component.MedicineSwatch
@@ -40,17 +36,8 @@ import com.futsch1.medtimer.core.ui.getIcon
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
-import com.futsch1.medtimer.core.ui.time.formatDuration
 import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
-import com.futsch1.medtimer.core.ui.time.rememberFormattedDateTime
-import com.futsch1.medtimer.core.ui.time.rememberFormattedInterval
-import com.futsch1.medtimer.core.ui.time.rememberFormattedTime
-import java.time.DayOfWeek
-import java.time.Duration
-import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalTime
-import java.time.format.TextStyle
 
 object MedicineDetailsTestTags {
     const val DIALOG = "medicine_details_dialog"
@@ -65,9 +52,6 @@ private val TWO_COLUMN_MIN_WIDTH = 480.dp
 // The default vertical padding of 10dp looks tight next to the 16dp outer corners of a segmented group.
 private val ROW_PADDING = PaddingValues(16.dp)
 private val ROW_ICON_SIZE = 20.dp
-
-// The time text for a linked chain with a missing reminder.
-private const val BROKEN_CHAIN_TIME = "?"
 
 @Composable
 fun MedicineDetailsDialog(
@@ -120,20 +104,17 @@ private data class Alert(@param:StringRes val text: Int, @param:DrawableRes val 
 private fun detailGroups(state: MedicineDetailsDialogUiState.Loaded): List<List<DetailRow>> {
     val reminder = listOf(
         DetailRow(
-            state.reminder.type.getIcon(),
+            state.reminderType.getIcon(),
             stringResource(R.string.reminder),
-            reminderText(state.reminder)
+            state.reminderSummary.joinToString("\n")
         ),
     )
-    val stock = state.stock?.let {
+    val stock = state.stockText?.let {
         listOf(
             DetailRow(
                 icon = R.drawable.medication_pill_bottle,
                 label = stringResource(R.string.medicine_stock),
-                value = stringResource(
-                    R.string.medicine_stock_string,
-                    MedicineHelper.formatAmount(it.amount, it.unit)
-                ),
+                value = it,
                 alert = Alert(
                     R.string.out_of_stock,
                     R.drawable.exclamation_triangle_fill
@@ -162,92 +143,6 @@ private fun detailGroups(state: MedicineDetailsDialogUiState.Loaded): List<List<
         listOf(DetailRow(R.drawable.journal_text, stringResource(R.string.notes), it))
     }
     return listOfNotNull(reminder, stock, dates, notes)
-}
-
-/** The reminder text with one line per fact. */
-@Composable
-private fun reminderText(reminder: ReminderDetails): String {
-    val inactive = stringResource(R.string.inactive).takeUnless { reminder.isActive }
-    val schedule = scheduleLines(reminder.schedule)
-    return (listOfNotNull(inactive) + schedule + listOfNotNull(reminder.instructions)).joinToString(
-        "\n"
-    )
-}
-
-@Composable
-private fun scheduleLines(schedule: ReminderSchedule): List<String> = when (schedule) {
-    is ReminderSchedule.Interval -> listOf(
-        stringResource(R.string.every_interval, rememberFormattedInterval(schedule.everyMinutes)),
-        intervalWindowText(schedule.window),
-    )
-
-    is ReminderSchedule.TimeBased -> timeBasedLines(schedule)
-    is ReminderSchedule.Linked -> linkedLines(schedule)
-    // The type is OUT_OF_STOCK or EXPIRATION_DATE only while the frequency is not OFF.
-    // OFF is the only value that the arrays do not contain.
-    is ReminderSchedule.OutOfStock -> listOf(
-        stringArrayResource(R.array.stock_reminder)[schedule.frequency.ordinal],
-        MedicineHelper.formatAmount(schedule.threshold, schedule.unit),
-    )
-
-    is ReminderSchedule.Expiration -> listOf(
-        stringResource(R.string.expiration_date),
-        stringArrayResource(R.array.expiration_reminder)[schedule.frequency.ordinal],
-    )
-
-    ReminderSchedule.Refill -> listOf(stringResource(R.string.refill))
-}
-
-@Composable
-private fun intervalWindowText(window: IntervalWindow): String = when (window) {
-    is IntervalWindow.Continuous -> stringResource(
-        R.string.continuous_from,
-        rememberFormattedDateTime(window.start)
-    )
-
-    is IntervalWindow.Daily -> stringResource(
-        R.string.daily_from_to,
-        rememberFormattedTime(window.start),
-        rememberFormattedTime(window.end),
-    )
-}
-
-@Composable
-private fun timeBasedLines(schedule: ReminderSchedule.TimeBased): List<String> {
-    val everyDay = stringResource(R.string.every_day)
-        .takeIf { schedule.weekdays.isEmpty() && !schedule.daysOfMonthLimited && schedule.cycle == null }
-    val weekdays = rememberWeekdayNames(schedule.weekdays).takeIf { it.isNotEmpty() }
-    val daysOfMonth =
-        stringResource(R.string.day_of_month_limited).takeIf { schedule.daysOfMonthLimited }
-    val cycle = schedule.cycle?.let {
-        listOf(
-            stringResource(R.string.cycle_reminder_summary, it.consecutiveDays, it.pauseDays),
-            stringResource(R.string.cycle_start_date_summary, rememberFormattedDate(it.start)),
-        )
-    }.orEmpty()
-    return listOfNotNull(everyDay, weekdays, daysOfMonth) + cycle
-}
-
-@Composable
-private fun linkedLines(schedule: ReminderSchedule.Linked): List<String> {
-    val baseTime = schedule.baseTime?.let { rememberFormattedTime(it) } ?: BROKEN_CHAIN_TIME
-    val configuration = LocalConfiguration.current
-    val delays = remember(
-        schedule.delays,
-        configuration
-    ) { schedule.delays.joinToString(" ") { "+ ${formatDuration(it)}" } }
-    return listOfNotNull(
-        stringResource(R.string.linked_reminder_summary, baseTime),
-        delays.takeIf { it.isNotEmpty() })
-}
-
-@Composable
-private fun rememberWeekdayNames(weekdays: List<DayOfWeek>): String {
-    val configuration = LocalConfiguration.current
-    return remember(weekdays, configuration) {
-        val locale = configuration.locales[0]
-        weekdays.joinToString(", ") { it.getDisplayName(TextStyle.SHORT, locale) }
-    }
 }
 
 @Composable
@@ -284,22 +179,9 @@ private fun DetailGroups(groups: List<List<DetailRow>>, modifier: Modifier = Mod
 
 @Composable
 private fun DetailListItem(row: DetailRow, index: Int, count: Int) {
-    val colors = if (row.alert != null) {
-        val onErrorContainer = MaterialTheme.colorScheme.onErrorContainer
-        ListItemDefaults.segmentedColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer,
-            contentColor = onErrorContainer,
-            leadingContentColor = onErrorContainer,
-            trailingContentColor = onErrorContainer,
-            overlineContentColor = onErrorContainer,
-            supportingContentColor = onErrorContainer,
-        )
-    } else {
-        ListItemDefaults.segmentedColors()
-    }
     SegmentedListItem(
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
-        colors = colors,
+        colors = if (row.alert != null) alertSegmentedColors() else ListItemDefaults.segmentedColors(),
         // The default alignment changes to top for taller rows.
         // Then the icons of different rows do not align.
         verticalAlignment = Alignment.CenterVertically,
@@ -311,6 +193,19 @@ private fun DetailListItem(row: DetailRow, index: Int, count: Int) {
     ) {
         Text(row.value, style = MaterialTheme.typography.bodyMedium)
     }
+}
+
+@Composable
+private fun alertSegmentedColors(): ListItemColors {
+    val onErrorContainer = MaterialTheme.colorScheme.onErrorContainer
+    return ListItemDefaults.segmentedColors(
+        containerColor = MaterialTheme.colorScheme.errorContainer,
+        contentColor = onErrorContainer,
+        leadingContentColor = onErrorContainer,
+        trailingContentColor = onErrorContainer,
+        overlineContentColor = onErrorContainer,
+        supportingContentColor = onErrorContainer,
+    )
 }
 
 @Composable
@@ -326,104 +221,19 @@ private fun MedicineDetailsContentPreview() {
         medicineName = "Vitamin X 500 mg",
         iconId = null,
         color = null,
-        stock = MedicineStock(amount = 2.0, unit = "pills"),
+        stockText = "2 pills left",
         isOutOfStock = true,
         productionDate = LocalDate.of(2025, 1, 31),
         expirationDate = LocalDate.of(2026, 1, 31),
         isExpired = true,
         notes = "Take with food. Do not combine with Medicine A.",
-        reminder = ReminderDetails(
-            type = ReminderType.CONTINUOUS_INTERVAL,
-            isActive = true,
-            instructions = "Take with water",
-            schedule = ReminderSchedule.Interval(
-                everyMinutes = 240,
-                window = IntervalWindow.Continuous(Instant.parse("2026-12-01T07:00:00Z"))
-            ),
-        ),
+        reminderType = ReminderType.CONTINUOUS_INTERVAL,
+        reminderSummary = listOf("Every 4 hours", "Continuous interval starting from 12/1/26 8:00 AM", "Take with water"),
     )
     MedTimerTheme {
         Surface {
             Column(modifier = Modifier.padding(24.dp)) {
                 MedicineDetailsContent(state)
-            }
-        }
-    }
-}
-
-private val previewReminders = listOf(
-    ReminderDetails(
-        ReminderType.TIME_BASED,
-        isActive = true,
-        instructions = null,
-        ReminderSchedule.TimeBased(emptyList(), false, null)
-    ),
-    ReminderDetails(
-        ReminderType.TIME_BASED,
-        isActive = false,
-        instructions = "Take with food",
-        ReminderSchedule.TimeBased(
-            listOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
-            true,
-            Cycle(21, 7, LocalDate.of(2026, 11, 1))
-        ),
-    ),
-    ReminderDetails(
-        ReminderType.WINDOWED_INTERVAL,
-        isActive = true,
-        instructions = null,
-        ReminderSchedule.Interval(
-            everyMinutes = 120,
-            window = IntervalWindow.Daily(LocalTime.of(8, 0), LocalTime.of(22, 0))
-        ),
-    ),
-    ReminderDetails(
-        ReminderType.LINKED,
-        isActive = true,
-        instructions = null,
-        ReminderSchedule.Linked(
-            LocalTime.of(8, 0),
-            listOf(Duration.ofMinutes(30), Duration.ofMinutes(90))
-        ),
-    ),
-    ReminderDetails(
-        ReminderType.OUT_OF_STOCK,
-        isActive = true,
-        instructions = null,
-        ReminderSchedule.OutOfStock(Reminder.OutOfStockReminderType.ONCE, 2.0, "pills")
-    ),
-    ReminderDetails(
-        ReminderType.EXPIRATION_DATE,
-        isActive = true,
-        instructions = null,
-        ReminderSchedule.Expiration(Reminder.ExpirationReminderType.DAILY)
-    ),
-    ReminderDetails(
-        ReminderType.REFILL,
-        isActive = true,
-        instructions = null,
-        ReminderSchedule.Refill
-    ),
-)
-
-@MedTimerPreview
-@Composable
-private fun ReminderRowsPreview() {
-    MedTimerTheme {
-        Surface {
-            Column(
-                modifier = Modifier.padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(GROUP_GAP)
-            ) {
-                previewReminders.forEach { reminder ->
-                    DetailListItem(
-                        DetailRow(
-                            reminder.type.getIcon(),
-                            stringResource(R.string.reminder),
-                            reminderText(reminder)
-                        ), index = 0, count = 1
-                    )
-                }
             }
         }
     }

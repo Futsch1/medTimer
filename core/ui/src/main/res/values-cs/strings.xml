@@ -400,6 +400,4 @@
     <string name="out_of_stock">Došly zásoby</string>
     <string name="expired">Prošlé</string>
     <string name="reminder">Připomenutí</string>
-    <string name="cycle_reminder_summary">Opakované připomenutí %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">Začátek prvního cyklu: %1$s</string>
 </resources>

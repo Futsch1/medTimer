@@ -394,6 +394,4 @@
     <string name="out_of_stock">אזל מהמלאי</string>
     <string name="expired">פג תוקף</string>
     <string name="reminder">תזכורת</string>
-    <string name="cycle_reminder_summary">תזכורת מחזורית %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">תחילת סבב ראשון: %1$s</string>
 </resources>

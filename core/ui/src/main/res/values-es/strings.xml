@@ -394,6 +394,4 @@
     <string name="out_of_stock">Sin existencias</string>
     <string name="expired">Vencido</string>
     <string name="reminder">Recordatorio</string>
-    <string name="cycle_reminder_summary">Recordatorios cíclicos %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">Inicio del primer ciclo: %1$s</string>
 </resources>

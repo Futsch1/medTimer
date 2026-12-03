@@ -394,6 +394,4 @@
     <string name="out_of_stock">Out of stock</string>
     <string name="expired">Expired</string>
     <string name="reminder">Reminder</string>
-    <string name="cycle_reminder_summary">Cyclic reminder %1$d/%2$d</string>
-    <string name="cycle_start_date_summary">First cycle start: %1$s</string>
 </resources>

@@ -173,4 +173,19 @@ class ReminderSummaryFormatterTest {
             formatter.formatReminderSummary(reminder, medicine)
         )
     }
+
+    @Test
+    fun testFormatReminderSummaryLinesSplitsIntoFacts() = runBlocking {
+        val medicine = Medicine.default()
+        val reminder = Reminder.default().copy(
+            medicineRelId = 1,
+            expirationReminderType = Reminder.ExpirationReminderType.DAILY,
+            instructions = "Take with water",
+        )
+
+        val lines = formatter.formatReminderSummaryLines(reminder, medicine)
+
+        assertEquals(listOf("Expiration date", "Daily", "Take with water"), lines)
+        assertEquals(lines.joinToString(", "), formatter.formatReminderSummary(reminder, medicine))
+    }
 }
