@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.Posture
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.runtime.Composable
@@ -21,7 +22,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass.Companion.BREAKPOINTS_V1
 import androidx.window.core.layout.computeWindowSizeClass
-import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import org.junit.Rule
 import org.junit.Test
@@ -38,20 +38,25 @@ class ScrollableAlertDialogTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun `content taller than the screen scrolls above the close button, which closes the dialog`() {
-        var dismissed = 0
+    fun `content taller than the screen scrolls above the buttons`() {
+        var confirmed = 0
         composeTestRule.setContent {
             MedTimerTheme {
-                ScrollableAlertDialog(onDismissRequest = { dismissed++ }, closeLabel = R.string.close) {
+                ScrollableAlertDialog(
+                    onDismissRequest = {},
+                    confirmButton = { TextButton(onClick = { confirmed++ }) { Text("Save") } },
+                    dismissButton = { TextButton(onClick = {}) { Text("Cancel") } },
+                ) {
                     repeat(60) { Text("Line $it") }
                 }
             }
         }
 
         composeTestRule.onNodeWithText("Line 59").performScrollTo().assertIsDisplayed()
-        composeTestRule.onNodeWithText("Close").assertIsDisplayed().performClick()
+        composeTestRule.onNodeWithText("Cancel").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Save").assertIsDisplayed().performClick()
 
-        assertEquals(1, dismissed)
+        assertEquals(1, confirmed)
     }
 
     @Test
@@ -73,7 +78,7 @@ class ScrollableAlertDialogTest {
     fun `the body can adapt to its width`() {
         composeTestRule.setContent {
             MedTimerTheme {
-                ScrollableAlertDialog(onDismissRequest = {}, closeLabel = R.string.close) {
+                ScrollableAlertDialog(onDismissRequest = {}, confirmButton = CLOSE_BUTTON) {
                     BoxWithConstraints { Text(if (maxWidth > 0.dp) "Measured" else "Unmeasured") }
                 }
             }
@@ -95,7 +100,7 @@ class ScrollableAlertDialogTest {
             MedTimerTheme {
                 ScrollableAlertDialog(
                     onDismissRequest = {},
-                    closeLabel = R.string.close,
+                    confirmButton = CLOSE_BUTTON,
                     modifier = Modifier.testTag(DIALOG),
                     icon = { Box(Modifier.size(24.dp).testTag(ICON)) },
                     title = { Text("Title") },
@@ -113,5 +118,6 @@ class ScrollableAlertDialogTest {
     private companion object {
         const val ICON = "icon"
         const val DIALOG = "dialog"
+        val CLOSE_BUTTON = @Composable { TextButton(onClick = {}) { Text("Close") } }
     }
 }
