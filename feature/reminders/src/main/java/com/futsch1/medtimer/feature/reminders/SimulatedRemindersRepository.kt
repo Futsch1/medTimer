@@ -41,12 +41,16 @@ class SimulatedRemindersRepository @Inject constructor(
     private val _simulatedThrough = MutableStateFlow(LocalDate.MIN)
     override val simulatedThrough: StateFlow<LocalDate> = _simulatedThrough.asStateFlow()
 
-    private val completedCalculations = MutableStateFlow(0)
+    private val completedCalculations = MutableStateFlow(0L)
 
     private val _stockRunOutDates = MutableStateFlow<Map<Int, LocalDate?>>(emptyMap())
     override val stockRunOutDates: StateFlow<Map<Int, LocalDate?>> = _stockRunOutDates.asStateFlow()
 
-    private val triggerChannel = Channel<LocalDate>(Channel.CONFLATED)
+    private data class CalculationRequest(val id: Long, val endDay: LocalDate)
+
+    private val triggerChannel = Channel<CalculationRequest>(Channel.CONFLATED)
+    private val calculationRequestLock = Any()
+    private var requestedCalculationId = 0L
 
     private val consumerWindows = mutableMapOf<String, Long>()
 
@@ -56,20 +60,20 @@ class SimulatedRemindersRepository @Inject constructor(
     init {
         idlingResource.setIdle()
         applicationScope.launch {
-            triggerChannel.consumeEach { endDay ->
+            triggerChannel.consumeEach { request ->
                 try {
                     delay(1000.milliseconds)
                     Log.d(
                         LogTags.SIMULATION,
-                        "Triggering future reminders simulation through $endDay"
+                        "Triggering future reminders simulation through ${request.endDay}"
                     )
 
-                    runSimulation(endDay)
-                    _simulatedThrough.value = endDay
+                    runSimulation(request.endDay)
+                    _simulatedThrough.value = request.endDay
                 } catch (e: Exception) {
                     Log.e(LogTags.SIMULATION, "Future reminders simulation failed", e)
                 } finally {
-                    completedCalculations.value += 1
+                    completedCalculations.value = request.id
                     if (triggerChannel.isEmpty) {
                         idlingResource.setIdle()
                     }
@@ -97,16 +101,20 @@ class SimulatedRemindersRepository @Inject constructor(
 
     fun triggerCalculation(
         endDay: LocalDate = timeAccess.localDate().plusDays(effectiveWindowDays())
-    ) {
-        Log.d(LogTags.SIMULATION, "Queuing future reminders simulation through $endDay")
-        idlingResource.setBusy()
-        triggerChannel.trySend(endDay)
+    ): Long {
+        val request = synchronized(calculationRequestLock) {
+            CalculationRequest(++requestedCalculationId, endDay).also {
+                Log.d(LogTags.SIMULATION, "Queuing future reminders simulation through $endDay")
+                idlingResource.setBusy()
+                triggerChannel.trySend(it)
+            }
+        }
+        return request.id
     }
 
     suspend fun awaitCalculation() {
-        val completedBeforeRequest = completedCalculations.value
-        triggerCalculation()
-        completedCalculations.first { it > completedBeforeRequest }
+        val requestedId = triggerCalculation()
+        completedCalculations.first { it >= requestedId }
     }
 
     private suspend fun runSimulation(endDay: LocalDate) {
