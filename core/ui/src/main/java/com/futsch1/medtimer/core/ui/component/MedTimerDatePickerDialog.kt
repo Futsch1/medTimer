@@ -1,10 +1,12 @@
 package com.futsch1.medtimer.core.ui.component
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DatePickerState
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -22,6 +24,9 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
+// The title padding of a Material 3 date picker.
+private val DATE_PICKER_TITLE_PADDING = PaddingValues(start = 24.dp, end = 12.dp, top = 16.dp)
+
 /** With [maxDate] set, later days cannot be picked. */
 @Composable
 fun MedTimerDatePickerDialog(
@@ -32,38 +37,25 @@ fun MedTimerDatePickerDialog(
     @StringRes title: Int? = null,
     maxDate: LocalDate? = null,
 ) {
-    // DatePickerState works in UTC midnight millis, independent of the device time zone.
-    val state = rememberDatePickerState(
-        initialSelectedDateMillis = initialDate.toUtcMillis(),
-        selectableDates = remember(maxDate) { maxDate?.let(::NotAfter) ?: DatePickerDefaults.AllDates },
-    )
+    val state = rememberUtcDatePickerState(initialDate, maxDate)
 
     DatePickerDialog(
         onDismissRequest = onDismissRequest,
         modifier = modifier.testTag(PickerTestTags.DATE_PICKER),
-        confirmButton = {
-            TextButton(
-                enabled = state.selectedDateMillis != null,
-                onClick = {
-                    state.selectedDateMillis?.let { millis ->
-                        onConfirm(Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate())
-                    }
-                },
-            ) {
-                Text(stringResource(R.string.ok))
-            }
-        },
+        confirmButton = { DatePickerConfirmButton(state, onConfirm) },
         dismissButton = {
             TextButton(onClick = onDismissRequest) {
                 Text(stringResource(R.string.cancel))
             }
         },
     ) {
+        // A custom title slot replaces the padding that DatePicker gives its default title.
+        val titleModifier = Modifier.padding(DATE_PICKER_TITLE_PADDING)
         DatePicker(
             state = state,
             title = title?.let {
-                { Text(stringResource(it), modifier = Modifier.padding(start = 24.dp, end = 12.dp, top = 16.dp)) }
-            } ?: { DatePickerDefaults.DatePickerTitle(displayMode = state.displayMode) },
+                { Text(stringResource(it), modifier = titleModifier) }
+            } ?: { DatePickerDefaults.DatePickerTitle(displayMode = state.displayMode, modifier = titleModifier) },
         )
     }
 }
@@ -77,6 +69,28 @@ internal class NotAfter(private val maxDate: LocalDate) : SelectableDates {
     override fun isSelectableDate(utcTimeMillis: Long): Boolean = utcTimeMillis <= maxDateMillis
 
     override fun isSelectableYear(year: Int): Boolean = year <= maxDate.year
+}
+
+// DatePickerState works in UTC midnight millis, independent of the device time zone.
+@Composable
+private fun rememberUtcDatePickerState(initialDate: LocalDate, maxDate: LocalDate? = null): DatePickerState =
+    rememberDatePickerState(
+        initialSelectedDateMillis = initialDate.toUtcMillis(),
+        selectableDates = remember(maxDate) { maxDate?.let(::NotAfter) ?: DatePickerDefaults.AllDates },
+    )
+
+@Composable
+private fun DatePickerConfirmButton(state: DatePickerState, onConfirm: (LocalDate) -> Unit) {
+    TextButton(
+        enabled = state.selectedDateMillis != null,
+        onClick = {
+            state.selectedDateMillis?.let { millis ->
+                onConfirm(Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate())
+            }
+        },
+    ) {
+        Text(stringResource(R.string.ok))
+    }
 }
 
 @MedTimerPreview
