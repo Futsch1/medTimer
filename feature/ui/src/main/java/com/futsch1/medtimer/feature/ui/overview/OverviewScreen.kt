@@ -263,6 +263,7 @@ fun OverviewScreen(
                 ) { content ->
                     OverviewEventList(
                         events = dayContents[content] ?: persistentListOf(),
+                        relativeTimeMinute = state.relativeTimeMinute,
                         selection = selection,
                         onEventClick = onEventClick,
                         onEnterSelectionMode = onEnterSelectionMode,

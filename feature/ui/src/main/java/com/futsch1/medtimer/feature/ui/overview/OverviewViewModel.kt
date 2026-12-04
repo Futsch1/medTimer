@@ -39,7 +39,10 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -53,7 +56,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
-import kotlin.time.Duration.Companion.seconds
 
 @HiltViewModel(assistedFactory = OverviewViewModel.Factory::class)
 class OverviewViewModel @AssistedInject constructor(
@@ -79,8 +81,7 @@ class OverviewViewModel @AssistedInject constructor(
 
     private data class FilterState(
         val activeFilters: Set<OverviewFilter>,
-        val day: LocalDate,
-        val tick: Long
+        val day: LocalDate
     )
 
     val state: OverviewScreenState
@@ -93,7 +94,14 @@ class OverviewViewModel @AssistedInject constructor(
 
     private var showsRequestedDay = false
 
-    private val filterState = MutableStateFlow(FilterState(emptySet(), LocalDate.now(), 0L))
+    private val filterState = MutableStateFlow(FilterState(emptySet(), LocalDate.now()))
+    private val relativeTimeRefresh = MutableStateFlow(0L)
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val relativeTimeMinuteFlow: Flow<Long?> = preferencesDataSource.preferences
+        .map { it.useRelativeDateTime }
+        .distinctUntilChanged()
+        .flatMapLatest { enabled -> if (enabled) minuteTickerFlow(relativeTimeRefresh) else flowOf(null) }
 
     // Expands from default 6-day window to Instant.EPOCH when user scrolls into past
     private val queryStart = MutableStateFlow(Instant.now().minus(Duration.of(6, ChronoUnit.DAYS)))
@@ -188,6 +196,7 @@ class OverviewViewModel @AssistedInject constructor(
         simulatedRemindersRepository.simulatedThrough.onEach { state.simulatedThrough = it }.launchIn(viewModelScope)
         preferencesDataSource.preferences.onEach { state.combineNotifications = it.combineNotifications }
             .launchIn(viewModelScope)
+        relativeTimeMinuteFlow.onEach { state.relativeTimeMinute = it }.launchIn(viewModelScope)
         combine(preferencesDataSource.preferences, persistentDataDataSource.data) { _, _ -> }
             .onEach { refreshWarnings() }
             .launchIn(viewModelScope)
@@ -225,24 +234,20 @@ class OverviewViewModel @AssistedInject constructor(
             }
         }
 
-        if (preferencesDataSource.preferences.value.useRelativeDateTime) {
-            viewModelScope.launch {
-                while (true) {
-                    delay(60.seconds)
-                    update()
-                }
-            }
-        }
     }
 
     override fun onCleared() {
         simulatedRemindersRepository.releaseWindow("overview")
     }
 
-    fun update() {
-        filterState.update { it.copy(tick = it.tick + 1) }
+    fun refreshRelativeTime() {
+        state.relativeTimeMinute = if (preferencesDataSource.preferences.value.useRelativeDateTime) {
+            System.currentTimeMillis() / MILLIS_PER_MINUTE
+        } else {
+            null
+        }
+        relativeTimeRefresh.update { it + 1 }
     }
-
 
     fun toggleFilter(f: OverviewFilter) {
         setFilters(if (f in state.activeFilters) state.activeFilters - f else state.activeFilters + f)
@@ -323,6 +328,22 @@ class OverviewViewModel @AssistedInject constructor(
 
     private fun Instant.epochDay(): Long = atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
 }
+
+@OptIn(ExperimentalCoroutinesApi::class)
+internal fun minuteTickerFlow(
+    refreshes: Flow<Long>,
+    nowMillis: () -> Long = System::currentTimeMillis,
+): Flow<Long?> = refreshes.flatMapLatest {
+    flow {
+        while (true) {
+            val now = nowMillis()
+            emit(now / MILLIS_PER_MINUTE)
+            delay(MILLIS_PER_MINUTE - now % MILLIS_PER_MINUTE)
+        }
+    }
+}
+
+private const val MILLIS_PER_MINUTE = 60_000L
 
 /** Whether an event in [state] is listed while [activeFilters] are checked; no checked filter lists every event. */
 internal fun isListedWithFilters(state: OverviewState, activeFilters: Set<OverviewFilter>): Boolean =

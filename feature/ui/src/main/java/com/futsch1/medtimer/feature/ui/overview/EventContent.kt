@@ -53,11 +53,22 @@ import com.futsch1.medtimer.core.ui.R as CoreUiR
 private val DETAIL_ICON_SIZE = 16.dp
 
 @Composable
-internal fun EventContent(content: OverviewEventContent, modifier: Modifier = Modifier) {
-    val time = content.time?.let { rememberFormattedTime(it, content.useRelativeTime) }
+internal fun EventContent(
+    content: OverviewEventContent,
+    modifier: Modifier = Modifier,
+    relativeTimeMinute: Long? = null,
+) {
+    val time = content.time?.let {
+        rememberFormattedTime(it, content.useRelativeTime, relativeTimeMinute = relativeTimeMinute)
+    }
     val takenTime =
         content.takenTime?.let {
-            rememberFormattedTime(it, content.useRelativeTime, sameDayAs = content.time ?: it)
+            rememberFormattedTime(
+                it,
+                content.useRelativeTime,
+                sameDayAs = content.time ?: it,
+                relativeTimeMinute = relativeTimeMinute,
+            )
         }
     val expirationDate = content.expirationDate?.let { rememberFormattedDate(it) }
     val interval = content.interval?.let {

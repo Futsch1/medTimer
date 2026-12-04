@@ -92,6 +92,7 @@ fun OverviewEventList(
     modifier: Modifier = Modifier,
     scrollTargetEventIds: ImmutableSet<Int> = persistentSetOf(),
     onScrolledToTarget: () -> Unit = {},
+    relativeTimeMinute: Long? = null,
 ) {
     val railColor = MaterialTheme.colorScheme.primary
     val railAnchors = remember { mutableStateMapOf<Int, Float>() }
@@ -129,6 +130,7 @@ fun OverviewEventList(
             }
             OverviewEventItem(
                 content = event.content,
+                relativeTimeMinute = relativeTimeMinute,
                 state = event.state,
                 color = event.color,
                 icon = rememberMedicineIcon(event.icon),
