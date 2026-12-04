@@ -118,21 +118,21 @@ class ReminderHelperTest {
         assertEquals(result.toString(), resultReminder.toString())
         result = formatter.formatSimulatedReminderForWidget(simulatedReminder, false)
         resultReminder = formatter.formatReminderForWidget(reminderEvent, false)
-        assertEquals("  In 1 hour, 2:00 AM: Test", result.toString())
+        assertEquals("  1/1/70 2:00 AM: Test", result.toString())
         assertEquals(result.toString(), resultReminder.toString())
         result = formatter.formatSimulatedReminderForWidget(simulatedReminder, true)
         resultReminder = formatter.formatReminderForWidget(reminderEvent, true)
-        assertEquals("  In 1 hour: Test", result.toString())
+        assertEquals("  2:00 AM: Test", result.toString())
         assertEquals(result.toString(), resultReminder.toString())
 
         // Widget status
         reminderEvent = reminderEvent.copy(status = ReminderEvent.ReminderStatus.TAKEN)
         resultReminder = formatter.formatReminderForWidget(reminderEvent, false)
-        assertEquals("  In 1 hour, 2:00 AM: Test (Taken)", resultReminder.toString())
+        assertEquals("  1/1/70 2:00 AM: Test (Taken)", resultReminder.toString())
         reminderEvent =
             reminderEvent.copy(status = ReminderEvent.ReminderStatus.SKIPPED, amount = "6")
         resultReminder = formatter.formatReminderForWidget(reminderEvent, false)
-        assertEquals("  In 1 hour, 2:00 AM: Test (6 Skipped)", resultReminder.toString())
+        assertEquals("  1/1/70 2:00 AM: Test (6 Skipped)", resultReminder.toString())
 
         // Test show taken time in overview
         `when`(mockPreferenceDataSource.preferences).thenReturn(
