@@ -131,6 +131,7 @@
     <string name="dismiss_notification_action">Toiminto ilmoitusta hylättäessä</string>
     <string name="skip_reminder">Ohita annos</string>
     <string name="snooze_duration">Torkutuksen kesto</string>
+    <string name="minutes_3">3 minuuttia</string>
     <string name="minutes_5">5 minuuttia</string>
     <string name="minutes_10">10 minuuttia</string>
     <string name="minutes_15">15 minuuttia</string>

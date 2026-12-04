@@ -136,6 +136,7 @@
     <string name="dismiss_notification_action">Acción al rechazar la notificación</string>
     <string name="skip_reminder">Omitir dosis</string>
     <string name="snooze_duration">Duración al posponer</string>
+    <string name="minutes_3">3 minutos</string>
     <string name="minutes_5">5 minutos</string>
     <string name="minutes_10">10 minutos</string>
     <string name="minutes_15">15 minutos</string>

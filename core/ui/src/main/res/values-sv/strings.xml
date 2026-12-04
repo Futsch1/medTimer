@@ -144,6 +144,7 @@
     <string name="dismiss_notification_action">Åtgärd när du avfärdar ett meddelande</string>
     <string name="skip_reminder">Hoppa dos</string>
     <string name="snooze_duration">Snooze-tid</string>
+    <string name="minutes_3">3 minuter</string>
     <string name="minutes_5">5 minuter</string>
     <string name="minutes_10">10 minuter</string>
     <string name="minutes_15">15 minuter</string>

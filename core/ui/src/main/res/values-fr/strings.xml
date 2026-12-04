@@ -136,6 +136,7 @@
     <string name="dismiss_notification_action">Action en cas de rejet d\'une notification</string>
     <string name="skip_reminder">Sauter une dose</string>
     <string name="snooze_duration">Intervalle de répétition</string>
+    <string name="minutes_3">3 minutes</string>
     <string name="minutes_5">5 minutes</string>
     <string name="minutes_10">10 minutes</string>
     <string name="minutes_15">15 minutes</string>

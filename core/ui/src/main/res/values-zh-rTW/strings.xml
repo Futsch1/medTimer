@@ -124,6 +124,7 @@
     <string name="log_additional_dose">記錄額外劑量</string>
     <string name="dismiss_notification_action">關閉通知時的動作</string>
     <string name="skip_reminder">略過劑量</string>
+    <string name="minutes_3">3 分鐘</string>
     <string name="minutes_5">5 分鐘</string>
     <string name="minutes_10">10 分鐘</string>
     <string name="minutes_15">15 分鐘</string>

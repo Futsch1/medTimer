@@ -136,6 +136,7 @@
     <string name="dismiss_notification_action">Azione per chiusura notifica</string>
     <string name="skip_reminder">Salta la dose</string>
     <string name="snooze_duration">Durata del posticipo</string>
+    <string name="minutes_3">3 minuti</string>
     <string name="minutes_5">5 minuti</string>
     <string name="minutes_10">10 minuti</string>
     <string name="minutes_15">15 minuti</string>

@@ -102,6 +102,7 @@
     <string name="generate_test_data">Koosta testandmed</string>
     <string name="skip_reminder">Jäta see annus vahele</string>
     <string name="snooze_duration">Edasilükkamise kestus</string>
+    <string name="minutes_3">3 minutit</string>
     <string name="minutes_5">5 minutit</string>
     <string name="minutes_10">10 minutit</string>
     <string name="minutes_15">15 minutit</string>
