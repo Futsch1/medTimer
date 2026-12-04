@@ -15,6 +15,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.TextUnit
 import androidx.test.core.app.ApplicationProvider
+import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import org.junit.Rule
 import org.junit.Test
@@ -23,7 +24,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZoneOffset
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -120,6 +123,44 @@ class MedTimerPickerDialogsTest {
 
         composeTestRule.onNodeWithText("PM").assertDoesNotExist()
     }
+
+    @Test
+    fun `a custom dismiss button hands over the time on the dial instead of dismissing`() {
+        var dismissButtonTime: LocalTime? = null
+        composeTestRule.setContent {
+            MedTimerTheme {
+                MedTimerTimePickerDialog(
+                    initialTime = LocalTime.of(14, 35),
+                    onConfirm = { pickedTime = it },
+                    onDismissRequest = { dismissed = true },
+                    title = "Taken on 3/29/26",
+                    dismissLabel = R.string.change_date,
+                    onDismissButtonClick = { dismissButtonTime = it },
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText("Taken on 3/29/26").assertExists()
+        composeTestRule.onNodeWithText("Cancel").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Change date").performClick()
+
+        assertEquals(LocalTime.of(14, 35), dismissButtonTime)
+        assertFalse(dismissed)
+        assertNull(pickedTime)
+    }
+
+    @Test
+    fun `the max date and earlier days can be picked, later days cannot`() {
+        val notAfter = NotAfter(LocalDate.of(2026, 3, 29))
+
+        assertTrue(notAfter.isSelectableDate(utcMillis(LocalDate.of(2026, 3, 28))))
+        assertTrue(notAfter.isSelectableDate(utcMillis(LocalDate.of(2026, 3, 29))))
+        assertFalse(notAfter.isSelectableDate(utcMillis(LocalDate.of(2026, 3, 30))))
+        assertTrue(notAfter.isSelectableYear(2026))
+        assertFalse(notAfter.isSelectableYear(2027))
+    }
+
+    private fun utcMillis(date: LocalDate): Long = date.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 
     @Test
     fun `confirming the date picker returns the initial date`() {

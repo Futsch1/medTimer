@@ -94,6 +94,7 @@ class RescheduleTest {
             activity,
             reminderEventCreator,
             commandBus,
+            mock<VariableAmountHandler>(),
             CoroutineScope(testDispatcher),
         )
         actionsVisitor.onRescheduleRequested = viewModel::request

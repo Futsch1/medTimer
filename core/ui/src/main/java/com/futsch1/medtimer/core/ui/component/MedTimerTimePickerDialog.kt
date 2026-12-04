@@ -34,6 +34,10 @@ object PickerTestTags {
     const val DATE_PICKER = "date_picker_dialog"
 }
 
+/**
+ * [dismissLabel] labels the dismiss button. With [onDismissButtonClick] set, that button hands the time on the
+ * dial to [onDismissButtonClick] instead of dismissing; back and outside tap still call [onDismissRequest].
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MedTimerTimePickerDialog(
@@ -41,7 +45,9 @@ fun MedTimerTimePickerDialog(
     onConfirm: (LocalTime) -> Unit,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    @StringRes title: Int? = null,
+    title: String? = null,
+    @StringRes dismissLabel: Int = R.string.cancel,
+    onDismissButtonClick: ((LocalTime) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val is24Hour = remember(context) { DateFormat.is24HourFormat(context.withPrimaryLocale()) }
@@ -55,7 +61,7 @@ fun MedTimerTimePickerDialog(
         modifier = modifier.testTag(PickerTestTags.TIME_PICKER),
         title = {
             if (title != null) {
-                Text(stringResource(title))
+                Text(title)
             } else {
                 TimePickerDialogDefaults.Title(displayMode = displayMode)
             }
@@ -66,8 +72,12 @@ fun MedTimerTimePickerDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
-                Text(stringResource(R.string.cancel))
+            TextButton(
+                onClick = {
+                    if (onDismissButtonClick != null) onDismissButtonClick(LocalTime.of(state.hour, state.minute)) else onDismissRequest()
+                },
+            ) {
+                Text(stringResource(dismissLabel))
             }
         },
         modeToggleButton = {

@@ -216,6 +216,60 @@ class NotificationTest : MedTimerTestBase() {
 
     @Test
     @AllowFlaky(attempts = 3)
+    fun takenAtAsksForTheAmountOfAVariableDose() {
+        val reminderTime = laterToday()
+        seed.medicine(TEST_MED) { reminder("1", reminderTime, variableAmount = true) }
+        seed.medicine(TEST_MED_2) { reminder("1", reminderTime) }
+
+        navigation.toOverview()
+        // Without a combined notification a long click selects one dose, so a tap adds the other one
+        overview.longClickEvent(0)
+        overview.clickEvent(1)
+        overview.assertSelectionCount(2)
+        overview.clickSelectionAction(R.string.taken_at)
+
+        val takenTime = earlierToday()
+        composePickers.pickTime(takenTime)
+        enterVariableAmount(TEST_MED, "10")
+
+        overview.assertEventState(0, R.string.taken)
+        overview.assertEventState(1, R.string.taken)
+
+        val takenInstant = frozenToday().atTime(takenTime).atZone(timeAccess.systemZone()).toInstant()
+        val takenTimeString = timeFormatter().toTimeString(takenInstant)
+        val takenDateString = timeFormatter().toDateString(takenInstant)
+        eventEditor.forEventContaining(TEST_MED) {
+            assertAmount("10")
+            assertTakenAt(takenTimeString, takenDateString)
+        }
+        eventEditor.forEventContaining(TEST_MED_2) {
+            assertTakenAt(takenTimeString, takenDateString)
+        }
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun takenAtPickerSurvivesActivityRecreation() {
+        seed.medicine(TEST_MED) { reminder("1", laterToday()) }
+
+        navigation.toOverview()
+        overview.clickEventState(0)
+        overview.clickAction(R.string.taken_at)
+
+        recreateActivity()
+
+        val takenTime = earlierToday()
+        composePickers.pickTime(takenTime)
+
+        overview.assertEventState(0, R.string.taken)
+        val takenInstant = frozenToday().atTime(takenTime).atZone(timeAccess.systemZone()).toInstant()
+        eventEditor.forEventContaining(TEST_MED) {
+            assertTakenAt(timeFormatter().toTimeString(takenInstant), timeFormatter().toDateString(takenInstant))
+        }
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
     fun setSnoozeDuration() {
         val twoHours = Interval(120).toTranslatedString(InstrumentationRegistry.getInstrumentation().targetContext)
 

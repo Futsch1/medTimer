@@ -66,6 +66,8 @@ class OverviewFragment : Fragment() {
     private val manualDoseViewModel: ManualDoseViewModel by viewModels()
     // The same instance RescheduleDialog gets from hiltViewModel(): both use this fragment as the owner.
     private val rescheduleViewModel: RescheduleViewModel by viewModels()
+    // The same instance TakenTimeDialog gets from hiltViewModel(): both use this fragment as the owner.
+    private val takenTimeViewModel: TakenTimeViewModel by viewModels()
 
     private val appStoppedObserver = object : DefaultLifecycleObserver {
         override fun onStop(owner: LifecycleOwner) {
@@ -78,6 +80,11 @@ class OverviewFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         actionsVisitor.onRescheduleRequested = rescheduleViewModel::request
+        actionsVisitor.onTakenTimeRequested = takenTimeViewModel::request
+        // The view model outlives a recreation, the visitor does not, so each fragment instance takes the doses itself.
+        lifecycleScope.launch {
+            takenTimeViewModel.confirmations.collect { actionsVisitor.takeAt(it.request, it.takenTime) }
+        }
         appOptionsActions = appOptionsActionsFactory.create(this)
         requireActivity().lifecycle.addObserver(appStoppedObserver)
     }
@@ -125,6 +132,7 @@ class OverviewFragment : Fragment() {
                 )
 
                 RescheduleDialog()
+                TakenTimeDialog()
             }
         }
     }
