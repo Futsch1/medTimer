@@ -56,8 +56,9 @@ class MedicinesScreenViewModel @AssistedInject constructor(
     init {
         combine(
             filteredMedicines,
-            simulatedRemindersRepository.stockRunOutDates
-        ) { medicines, stockRunOutDates ->
+            simulatedRemindersRepository.stockRunOutDates,
+            simulatedRemindersRepository.simulatedThrough
+        ) { medicines, stockRunOutDates, simulatedThrough ->
             medicines.map { medicine ->
                 MedicineScreenItem(
                     medicine.id,
@@ -68,10 +69,9 @@ class MedicinesScreenViewModel @AssistedInject constructor(
                             medicine
                         ) else null,
                         medicine.isOutOfStock(),
-                        medicineStringFormatter.getStockRunOutText
-                            (
+                        medicineStringFormatter.getStockRunOutText(
                             stockRunOutDates.getOrDefault(medicine.id, null),
-                            simulatedRemindersRepository.simulatedThrough.value
+                            simulatedThrough
                         )
                     ),
                     if (medicine.iconId != 0) medicineIcons.getIconBitmapUntinted(medicine.iconId) else null,
