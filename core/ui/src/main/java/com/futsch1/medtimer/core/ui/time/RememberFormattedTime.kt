@@ -18,7 +18,13 @@ fun rememberFormattedTime(
     instant: Instant,
     useRelativeTime: Boolean = false,
     sameDayAs: Instant? = null,
-): String = rememberLocalized(instant, useRelativeTime, sameDayAs) { context ->
+    relativeTimeMinute: Long? = null,
+): String = rememberLocalized(
+    instant,
+    useRelativeTime,
+    sameDayAs,
+    relativeTimeMinute.takeIf { useRelativeTime },
+) { context ->
     val zone = ZoneId.systemDefault()
     val withDate = sameDayAs != null && instant.atZone(zone).toLocalDate() != sameDayAs.atZone(zone).toLocalDate()
     when {

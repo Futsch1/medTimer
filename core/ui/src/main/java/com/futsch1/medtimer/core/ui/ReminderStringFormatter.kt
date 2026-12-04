@@ -81,13 +81,9 @@ class ReminderStringFormatter @Inject constructor(
 
     fun formatReminderForWidget(reminderEvent: ReminderEvent, isShort: Boolean): Spanned {
         val takenTime = (if (isShort)
-            timeFormatter.toConfigurableTimeString(
-                reminderEvent.remindedTimestamp, true
-            )
+            timeFormatter.toTimeString(reminderEvent.remindedTimestamp)
         else
-            timeFormatter.toConfigurableDateTimeString(
-                reminderEvent.remindedTimestamp
-            )) + ": "
+            timeFormatter.toDateTimeString(reminderEvent.remindedTimestamp)) + ": "
         val reminderTypeSpan = getReminderTypeSpan(reminderEvent)
 
         val amountStatusString =
@@ -103,13 +99,9 @@ class ReminderStringFormatter @Inject constructor(
         isShort: Boolean
     ): Spanned {
         val scheduledTime = (if (isShort)
-            timeFormatter.toConfigurableTimeString(
-                simulatedReminder.scheduledReminder.timestamp, true
-            )
+            timeFormatter.toTimeString(simulatedReminder.scheduledReminder.timestamp)
         else
-            timeFormatter.toConfigurableDateTimeString(
-                simulatedReminder.scheduledReminder.timestamp
-            )) + ": "
+            timeFormatter.toDateTimeString(simulatedReminder.scheduledReminder.timestamp)) + ": "
         val reminderTypeSpan = getReminderTypeSpan(simulatedReminder.scheduledReminder.reminder.reminderType)
 
         return SpannableStringBuilder().append(reminderTypeSpan).append(scheduledTime)

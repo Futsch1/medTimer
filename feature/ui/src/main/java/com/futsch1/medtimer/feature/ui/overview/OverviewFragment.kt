@@ -150,6 +150,7 @@ class OverviewFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        overviewViewModel.refreshRelativeTime()
         // The battery exemption may have been granted in system settings while we were away.
         overviewViewModel.refreshWarnings()
         if (overviewViewModel.initializedDay != LocalDate.now()) {

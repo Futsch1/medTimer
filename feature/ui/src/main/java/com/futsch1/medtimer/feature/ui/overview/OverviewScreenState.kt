@@ -17,6 +17,7 @@ interface OverviewScreenState {
     val activeFilters: ImmutableSet<OverviewFilter>
     val combineNotifications: Boolean
     val events: ImmutableList<OverviewEvent>
+    val relativeTimeMinute: Long?
     val warnings: OverviewWarnings
 
     /** Events of [day] the list scrolls to once they are listed; empty when there is nothing to scroll to. */
@@ -29,6 +30,7 @@ class MutableOverviewScreenState : OverviewScreenState {
     override var activeFilters by mutableStateOf<ImmutableSet<OverviewFilter>>(persistentSetOf())
     override var combineNotifications by mutableStateOf(false)
     override var events by mutableStateOf<ImmutableList<OverviewEvent>>(persistentListOf())
+    override var relativeTimeMinute by mutableStateOf<Long?>(null)
     override val warnings = MutableOverviewWarnings()
     override var scrollTargetEventIds by mutableStateOf<ImmutableSet<Int>>(persistentSetOf())
 }

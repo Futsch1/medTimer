@@ -76,6 +76,7 @@ fun OverviewEventItem(
     onAction: (Button) -> Unit,
     modifier: Modifier = Modifier,
     onRailAnchor: (Float) -> Unit = {},
+    relativeTimeMinute: Long? = null,
 ) {
     val containerColor = eventContainerColor(isSelected)
 
@@ -114,6 +115,7 @@ fun OverviewEventItem(
             ) {
                 EventContent(
                     content = content,
+                    relativeTimeMinute = relativeTimeMinute,
                     modifier = Modifier
                         .weight(1f)
                         .testTag(OverviewTestTags.EVENT_TEXT),
