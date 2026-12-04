@@ -56,12 +56,14 @@ class UiScope internal constructor(
     fun awaitExists(matcher: SemanticsMatcher, timeoutMillis: Long = DEFAULT_TIMEOUT) =
         awaitAtLeast(matcher, 1, timeoutMillis)
 
+    fun selfExists(): Boolean = rule.onAllNodes(anchor).fetchSemanticsNodes().isNotEmpty()
+
     /** Waits for this scope's anchor itself, rather than for a matching descendant. */
     fun awaitSelfExists(timeoutMillis: Long = DEFAULT_TIMEOUT) =
-        await(timeoutMillis) { rule.onAllNodes(anchor).fetchSemanticsNodes().isNotEmpty() }
+        await(timeoutMillis) { selfExists() }
 
     fun awaitGone(timeoutMillis: Long = DEFAULT_TIMEOUT) =
-        await(timeoutMillis) { rule.onAllNodes(anchor).fetchSemanticsNodes().isEmpty() }
+        await(timeoutMillis) { !selfExists() }
 
     /**
      * Waits for the target before tapping it: menu entries and list items animate in, and the arc

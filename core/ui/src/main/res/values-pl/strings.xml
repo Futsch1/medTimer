@@ -397,4 +397,7 @@
     <string name="manual_dose_logged">Dawka zapisana</string>
     <string name="manual_dose_log_failed">Nie udało się zapisać dawki</string>
     <string name="medicine_name_required">Wpisz nazwę leku</string>
+    <string name="out_of_stock">Brak zapasu</string>
+    <string name="expired">Przeterminowany</string>
+    <string name="reminder">Przypomnienie</string>
 </resources>

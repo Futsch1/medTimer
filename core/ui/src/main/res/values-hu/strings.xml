@@ -385,4 +385,7 @@
     <string name="manual_dose_logged">Adag naplózva</string>
     <string name="manual_dose_log_failed">Nem sikerült naplózni az adagot</string>
     <string name="medicine_name_required">Adja meg a gyógyszer nevét</string>
+    <string name="out_of_stock">Elfogyott</string>
+    <string name="expired">Lejárt</string>
+    <string name="reminder">Emlékeztető</string>
 </resources>

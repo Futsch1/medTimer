@@ -75,7 +75,31 @@ data class Reminder(
     val usesTimeInMinutes: Boolean
         get() = isLinkedOrTimeBased || this.reminderType == ReminderType.EXPIRATION_DATE || this.outOfStockReminderType == OutOfStockReminderType.DAILY
 
+    /** True when the reminder runs on some weekdays only. No weekdays and all weekdays are no limit. */
+    val isWeekdayLimited: Boolean
+        get() = days.isNotEmpty() && days.size != DayOfWeek.entries.size
+
+    /** True when the reminder runs on some days of the month only. No days and all 31 days are no limit. */
+    val isDayOfMonthLimited: Boolean
+        get() = activeDaysOfMonth.isNotEmpty() && activeDaysOfMonth.size != DAYS_IN_LONGEST_MONTH
+
+    /**
+     * Follows the links from this reminder up to the first reminder of its chain.
+     * [lookup] gets a reminder by its id.
+     */
+    inline fun linkedChain(lookup: (id: Int) -> Reminder?): LinkedReminderChain {
+        val links = mutableListOf<Reminder>()
+        var current: Reminder? = this
+        while (current != null && current.reminderType == ReminderType.LINKED) {
+            links.add(current)
+            current = lookup(current.linkedReminderId)
+        }
+        return LinkedReminderChain(current, links.reversed())
+    }
+
     companion object {
+        private const val DAYS_IN_LONGEST_MONTH = 31
+
         fun default(): Reminder = Reminder(
             id = 0,
             medicineRelId = 0,
@@ -106,3 +130,10 @@ data class Reminder(
         )
     }
 }
+
+/**
+ * A chain of linked reminders.
+ * [first] is the reminder that is not linked, or null when a link points to a missing reminder.
+ * [links] are the linked reminders, the one next to [first] first.
+ */
+data class LinkedReminderChain(val first: Reminder?, val links: List<Reminder>)

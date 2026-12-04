@@ -378,4 +378,7 @@
     <string name="manual_dose_logged">劑量已記錄</string>
     <string name="manual_dose_log_failed">無法記錄劑量</string>
     <string name="medicine_name_required">請輸入藥物名稱</string>
+    <string name="out_of_stock">庫存已用完</string>
+    <string name="expired">已過期</string>
+    <string name="reminder">提醒</string>
 </resources>

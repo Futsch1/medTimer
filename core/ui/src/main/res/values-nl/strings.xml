@@ -385,4 +385,7 @@
     <string name="manual_dose_logged">Dosis gelogd</string>
     <string name="manual_dose_log_failed">Dosis kon niet worden gelogd</string>
     <string name="medicine_name_required">Voer een medicijnnaam in</string>
+    <string name="out_of_stock">Voorraad op</string>
+    <string name="expired">Verlopen</string>
+    <string name="reminder">Herinnering</string>
 </resources>

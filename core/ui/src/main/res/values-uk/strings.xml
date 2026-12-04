@@ -397,4 +397,7 @@
     <string name="manual_dose_logged">Дозу записано</string>
     <string name="manual_dose_log_failed">Не вдалося записати дозу</string>
     <string name="medicine_name_required">Введіть назву ліків</string>
+    <string name="out_of_stock">Запас закінчився</string>
+    <string name="expired">Прострочено</string>
+    <string name="reminder">Нагадування</string>
 </resources>

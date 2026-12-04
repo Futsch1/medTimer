@@ -391,4 +391,7 @@
     <string name="manual_dose_logged">Dose enregistrée</string>
     <string name="manual_dose_log_failed">Impossible d’enregistrer la dose</string>
     <string name="medicine_name_required">Saisissez le nom d’un médicament</string>
+    <string name="out_of_stock">Rupture de stock</string>
+    <string name="expired">Expiré</string>
+    <string name="reminder">Rappel</string>
 </resources>

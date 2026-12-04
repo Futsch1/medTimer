@@ -385,4 +385,7 @@
     <string name="manual_dose_logged">Einnahme eingetragen</string>
     <string name="manual_dose_log_failed">Einnahme konnte nicht eingetragen werden</string>
     <string name="medicine_name_required">Medikamentennamen eingeben</string>
+    <string name="out_of_stock">Vorrat aufgebraucht</string>
+    <string name="expired">Abgelaufen</string>
+    <string name="reminder">Erinnerung</string>
 </resources>

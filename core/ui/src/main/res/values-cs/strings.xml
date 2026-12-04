@@ -397,4 +397,7 @@
     <string name="manual_dose_logged">Dávka zaznamenána</string>
     <string name="manual_dose_log_failed">Dávku se nepodařilo zaznamenat</string>
     <string name="medicine_name_required">Zadejte název léku</string>
+    <string name="out_of_stock">Došly zásoby</string>
+    <string name="expired">Prošlé</string>
+    <string name="reminder">Připomenutí</string>
 </resources>

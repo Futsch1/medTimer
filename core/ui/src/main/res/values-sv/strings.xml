@@ -385,4 +385,7 @@
     <string name="manual_dose_logged">Dosen loggades</string>
     <string name="manual_dose_log_failed">Det gick inte att logga dosen</string>
     <string name="medicine_name_required">Ange ett läkemedelsnamn</string>
+    <string name="out_of_stock">Slut i lager</string>
+    <string name="expired">Utgånget</string>
+    <string name="reminder">Påminnelse</string>
 </resources>

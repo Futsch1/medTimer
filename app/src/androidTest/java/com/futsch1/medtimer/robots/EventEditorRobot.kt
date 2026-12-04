@@ -1,26 +1,34 @@
 package com.futsch1.medtimer.robots
 
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.test.espresso.Espresso.pressBack
 import com.adevinta.android.barista.assertion.BaristaVisibilityAssertions.assertContains
 import com.adevinta.android.barista.assertion.BaristaVisibilityAssertions.assertNotContains
 import com.adevinta.android.barista.interaction.BaristaClickInteractions.clickOn
 import com.adevinta.android.barista.interaction.BaristaEditTextInteractions.writeTo
+import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.feature.ui.overview.MedicineDetailsTestTags
 
 /** The editor behind an Overview event: its name, amount, timestamps, state and notes. */
-class EventEditorRobot(private val overview: OverviewRobot) {
+class EventEditorRobot(
+    private val ui: ComposeUi,
+    private val overview: OverviewRobot,
+) {
+    private val details get() = ui.scope(MedicineDetailsTestTags.DIALOG)
 
     /** Opens the event at [index] from the Overview, runs [block] and returns to the Overview. */
     fun forEvent(index: Int, block: EventEditorRobot.() -> Unit) {
         overview.clickEvent(index)
         block()
-        pressBack()
+        close()
     }
 
     /** Opens the event whose text contains [substring], runs [block] and returns to the Overview. */
     fun forEventContaining(substring: String, block: EventEditorRobot.() -> Unit) {
         overview.clickEventContaining(substring)
         block()
-        pressBack()
+        close()
     }
 
     fun assertName(expected: String) = assertContains(NAME, expected)
@@ -31,8 +39,13 @@ class EventEditorRobot(private val overview: OverviewRobot) {
 
     fun assertNotes(expected: String) = assertContains(NOTES, expected)
 
-    fun assertMedicineNotes(expected: String) =
-        assertContains(com.futsch1.medtimer.feature.ui.R.id.medicineNotes, expected)
+    /** For events that open the read-only medicine details instead of the editor. */
+    fun assertMedicineNotes(expected: String) = assertMedicineDetails(expected)
+
+    fun assertMedicineDetails(expected: String) {
+        details.awaitSelfExists()
+        details.assertDisplayed(hasText(expected, substring = true))
+    }
 
     fun assertRemindedAt(time: String, date: String) {
         assertContains(REMINDED_TIME, time)
@@ -60,6 +73,19 @@ class EventEditorRobot(private val overview: OverviewRobot) {
     fun setTakenAt(time: String, date: String) {
         writeTo(TAKEN_TIME, time)
         writeTo(TAKEN_DATE, date)
+    }
+
+    /**
+     * The medicine details are a Compose dialog with a close button.
+     * The editor is a bottom sheet.
+     */
+    private fun close() {
+        if (details.selfExists()) {
+            details.click(hasText(ui.getString(R.string.close)) and hasClickAction())
+            details.awaitGone()
+        } else {
+            pressBack()
+        }
     }
 
     private companion object {

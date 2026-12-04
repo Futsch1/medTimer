@@ -379,4 +379,7 @@
     <string name="manual_dose_logged">剂量已记录</string>
     <string name="manual_dose_log_failed">无法记录剂量</string>
     <string name="medicine_name_required">请输入药物名称</string>
+    <string name="out_of_stock">库存已用完</string>
+    <string name="expired">已过期</string>
+    <string name="reminder">提醒</string>
 </resources>

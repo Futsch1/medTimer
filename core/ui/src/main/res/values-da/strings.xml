@@ -385,4 +385,7 @@
     <string name="manual_dose_logged">Dosis registreret</string>
     <string name="manual_dose_log_failed">Dosis kunne ikke registreres</string>
     <string name="medicine_name_required">Indtast et lægemiddelnavn</string>
+    <string name="out_of_stock">Beholdning opbrugt</string>
+    <string name="expired">Udløbet</string>
+    <string name="reminder">Påmindelse</string>
 </resources>

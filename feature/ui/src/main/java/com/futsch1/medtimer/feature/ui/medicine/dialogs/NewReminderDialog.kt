@@ -34,6 +34,7 @@ import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.Interval
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.core.ui.time.rememberFormattedInterval
 import com.futsch1.medtimer.feature.ui.medicine.EditTextButton
 import com.futsch1.medtimer.feature.ui.medicine.EditValueButton
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderDraft
@@ -279,7 +280,7 @@ private fun ScheduledReminderFields(
                 ?.let { Interval(it, draft.intervalUnit).minutesValue } ?: (12 * 60)
             EditValueButton(
                 label = stringResource(CoreUiR.string.interval),
-                value = Interval(intervalMinutes, maxIntervalMinutes).toTranslatedString(context),
+                value = rememberFormattedInterval(intervalMinutes),
                 onClick = {
                     val reminder = Reminder.default().copy(
                         time = ReminderTime(intervalMinutes, isDuration = true),

@@ -381,4 +381,7 @@
     <string name="reminder_types_help">Saiba mais sobre os tipos de lembrete</string>
     <string name="stock_decrement_preview">O estoque diminuirá em %1$s.</string>
     <string name="stock_decrement_unreadable">Não é possível determinar a redução do estoque porque esta quantidade é inválida.</string>
+    <string name="out_of_stock">Estoque esgotado</string>
+    <string name="expired">Vencido</string>
+    <string name="reminder">Lembrete</string>
 </resources>

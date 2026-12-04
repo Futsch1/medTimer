@@ -385,4 +385,7 @@
     <string name="manual_dose_logged">மருந்தளவு பதிவுசெய்யப்பட்டது</string>
     <string name="manual_dose_log_failed">மருந்தளவைப் பதிவு செய்ய முடியவில்லை</string>
     <string name="medicine_name_required">மருந்தின் பெயரை உள்ளிடவும்</string>
+    <string name="out_of_stock">இருப்பு தீர்ந்தது</string>
+    <string name="expired">காலாவதியானது</string>
+    <string name="reminder">நினைவூட்டல்</string>
 </resources>

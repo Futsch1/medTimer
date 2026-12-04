@@ -3,19 +3,17 @@ package com.futsch1.medtimer.robots
 import androidx.annotation.StringRes
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
-import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
-import androidx.test.espresso.assertion.ViewAssertions
-import androidx.test.espresso.matcher.RootMatchers
-import androidx.test.espresso.matcher.ViewMatchers
-import com.adevinta.android.barista.interaction.BaristaEditTextInteractions.writeTo
 import com.futsch1.medtimer.core.ui.ScreenTestTags
 import com.futsch1.medtimer.feature.ui.medicine.MedicineTestTags
+import com.futsch1.medtimer.feature.ui.medicine.dialogs.AddMedicineTestTags
 import kotlin.test.assertTrue
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 
@@ -23,21 +21,42 @@ import com.futsch1.medtimer.core.ui.R as CoreUiR
 class MedicinesRobot(
     private val ui: ComposeUi,
     private val navigation: NavigationRobot,
-    private val dialogs: DialogRobot,
 ) {
 
     private val screen get() = ui.scope(ScreenTestTags.MEDICINES)
     private val list get() = screen.scope(MedicineTestTags.MEDICINE_LIST)
+    private val addDialog get() = ui.scope(AddMedicineTestTags.DIALOG)
 
     fun create(name: String) {
+        openAddDialog()
+        enterName(name)
+        confirmAddDialog()
+    }
+
+    fun openAddDialog() {
         showList()
         screen.click(ADD_MEDICINE)
-        onView(ViewMatchers.withId(com.futsch1.medtimer.feature.ui.R.id.medicineName))
-            .inRoot(RootMatchers.isDialog())
-            .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
-        writeTo(com.futsch1.medtimer.feature.ui.R.id.medicineName, name)
+        addDialog.awaitSelfExists()
+    }
 
-        dialogs.confirm()
+    fun enterName(name: String) =
+        addDialog.replaceText(hasTestTag(AddMedicineTestTags.NAME_FIELD), name)
+
+    fun assertNameEntered(name: String) {
+        addDialog.awaitSelfExists()
+        addDialog.assertDisplayed(hasTestTag(AddMedicineTestTags.NAME_FIELD) and hasText(name))
+    }
+
+    /**
+     * The field gets focus after the dialog window gets focus.
+     * This function waits for the field focus.
+     */
+    fun awaitNameFieldFocused() =
+        addDialog.awaitExists(hasTestTag(AddMedicineTestTags.NAME_FIELD) and isFocused())
+
+    fun confirmAddDialog() {
+        addDialog.click(hasText(ui.getString(CoreUiR.string.ok)) and hasClickAction())
+        addDialog.awaitGone()
     }
 
     /** A medicine detail screen may sit on the tab's back stack, and a tab tap no longer pops it. */
@@ -69,11 +88,9 @@ class MedicinesRobot(
 
     fun createFromGuidance(name: String) {
         clickAddMedicineFromGuidance()
-        onView(ViewMatchers.withId(com.futsch1.medtimer.feature.ui.R.id.medicineName))
-            .inRoot(RootMatchers.isDialog())
-            .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
-        writeTo(com.futsch1.medtimer.feature.ui.R.id.medicineName, name)
-        dialogs.confirm()
+        addDialog.awaitSelfExists()
+        enterName(name)
+        confirmAddDialog()
     }
 
     fun clickItem(position: Int) {
@@ -141,7 +158,10 @@ class MedicinesRobot(
         list.self().assertExists()
         list.waitForIdle()
         val names = names()
-        assertTrue(names.none { it.contains(text) }, "A medicine name contains '$text' but should not: $names")
+        assertTrue(
+            names.none { it.contains(text) },
+            "A medicine name contains '$text' but should not: $names"
+        )
     }
 
     fun assertListContains(text: String) {
@@ -159,7 +179,8 @@ class MedicinesRobot(
         assertTrue(texts.none { it.contains(text) }, "A medicine card contains '$text': $texts")
     }
 
-    fun assertListDoesNotContain(@StringRes textRes: Int) = assertListDoesNotContain(ui.getString(textRes))
+    fun assertListDoesNotContain(@StringRes textRes: Int) =
+        assertListDoesNotContain(ui.getString(textRes))
 
     private fun names(): List<String> = list.textsUnder(MEDICINE_NAME)
 
