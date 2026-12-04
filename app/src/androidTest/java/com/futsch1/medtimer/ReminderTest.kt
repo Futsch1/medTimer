@@ -275,10 +275,10 @@ class ReminderTest : MedTimerTestBase() {
     @Test
     fun editingTakenTimeReschedulesContinuousIntervalReminder() = runBlocking {
         val interval = 60.minutes
-        val yesterday = timeAccess.now().minusSeconds(24 * 60 * 60)
+        val now = timeAccess.now()
         val medicineId = seed.medicine("Test") { intervalReminder("1", interval) }
         val reminder = reminderRepository.getAll(medicineId).single().copy(
-            intervalStart = yesterday,
+            intervalStart = now,
             intervalStartsFromProcessed = true
         )
         reminderRepository.update(reminder)
@@ -288,13 +288,13 @@ class ReminderTest : MedTimerTestBase() {
                 medicineName = "Test",
                 amount = "1",
                 status = ReminderEvent.ReminderStatus.RAISED,
-                remindedTimestamp = yesterday,
+                remindedTimestamp = now,
                 reminderType = ReminderType.CONTINUOUS_INTERVAL
             )
         )
 
         navigation.toOverview()
-        overview.selectDay(frozenToday().minusDays(1))
+        overview.selectDay(frozenToday())
         overview.clickEventState(0)
         overview.clickAction(R.string.taken)
 
@@ -314,7 +314,7 @@ class ReminderTest : MedTimerTestBase() {
 
         val editedTakenTime = takenEvent.processedTimestamp.minusSeconds(30 * 60)
         navigation.toOverview()
-        overview.selectDay(frozenToday().minusDays(1))
+        overview.selectDay(frozenToday())
         eventEditor.forEvent(0) {
             setTakenAt(timeFormatter().toTimeString(editedTakenTime), timeFormatter().toDateString(editedTakenTime))
         }
