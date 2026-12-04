@@ -132,6 +132,7 @@
     <string name="backup_failed">காப்புப்பிரதி தோல்வியடைந்தது</string>
     <string name="export_failed">ஏற்றுமதி தோல்வியடைந்தது</string>
     <string name="restore_successful">வெற்றிகரமாக மீட்டெடுங்கள்</string>
+    <string name="minutes_3">3 நிமிடங்கள்</string>
     <string name="minutes_5">5 நிமிடங்கள்</string>
     <string name="minutes_10">10 நிமிடங்கள்</string>
     <string name="minutes_15">15 நிமிடங்கள்</string>

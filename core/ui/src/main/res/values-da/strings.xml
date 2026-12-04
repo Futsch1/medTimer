@@ -127,6 +127,7 @@
     <string name="dismiss_notification_action">Handling ved afvisning af notifikation</string>
     <string name="skip_reminder">Spring dosis over</string>
     <string name="snooze_duration">Udsættelsesvarighed</string>
+    <string name="minutes_3">3 minutter</string>
     <string name="minutes_5">5 minutter</string>
     <string name="minutes_10">10 minutter</string>
     <string name="minutes_15">15 minutter</string>

@@ -131,6 +131,7 @@
     <string name="dismiss_notification_action">Действие при затваряне на уведомление</string>
     <string name="skip_reminder">Пропускане на доза</string>
     <string name="snooze_duration">Време на отлагане</string>
+    <string name="minutes_3">3 минути</string>
     <string name="minutes_5">5 минути</string>
     <string name="minutes_10">10 минути</string>
     <string name="minutes_15">15 минути</string>

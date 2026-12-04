@@ -112,6 +112,7 @@
     </string-array>
     <string-array name="time_between_repetitions_entries">
         <item>@string/minutes_1</item>
+        <item>@string/minutes_3</item>
         <item>@string/minutes_5</item>
         <item>@string/minutes_10</item>
         <item>@string/minutes_15</item>
@@ -120,6 +121,7 @@
     </string-array>
     <string-array name="time_between_repetitions_values">
         <item>1</item>
+        <item>3</item>
         <item>5</item>
         <item>10</item>
         <item>15</item>

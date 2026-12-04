@@ -129,6 +129,7 @@
     <string name="dismiss_notification_action">Ação ao descartar notificações</string>
     <string name="skip_reminder">Pular dose</string>
     <string name="snooze_duration">Duração do adiamento</string>
+    <string name="minutes_3">3 minutos</string>
     <string name="minutes_5">5 minutos</string>
     <string name="minutes_30">30 minutos</string>
     <string name="minutes_60">60 minutos</string>

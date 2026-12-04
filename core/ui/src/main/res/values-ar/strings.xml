@@ -169,6 +169,7 @@
     <string name="saturday">السبت</string>
     <string name="sunday">الأحد</string>
     <string name="snooze_duration">مدة الغفوة</string>
+    <string name="minutes_3">3 دقائق</string>
     <string name="minutes_5">5 دقائق</string>
     <string name="minutes_10">10 دقائق</string>
     <string name="minutes_15">15 دقيقة</string>

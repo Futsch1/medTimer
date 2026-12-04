@@ -147,6 +147,7 @@
     <string name="dismiss_notification_action">Działanie przy odrzuceniu powiadomienia</string>
     <string name="skip_reminder">Pomiń dawkę</string>
     <string name="snooze_duration">Czas drzemki</string>
+    <string name="minutes_3">3 minuty</string>
     <string name="minutes_5">5 minut</string>
     <string name="minutes_15">15 minut</string>
     <string name="minutes_30">30 minut</string>

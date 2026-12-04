@@ -126,6 +126,7 @@
     <string name="dismiss_notification_action">忽略通知时的操作</string>
     <string name="skip_reminder">跳过本次服药</string>
     <string name="snooze_duration">稍后提醒时长</string>
+    <string name="minutes_3">3 分钟</string>
     <string name="minutes_5">5 分钟</string>
     <string name="minutes_10">10 分钟</string>
     <string name="minutes_15">15 分钟</string>

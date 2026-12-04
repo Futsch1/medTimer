@@ -106,6 +106,7 @@
     <string name="dismiss_notification_action">Aðgerð þegar þú hunsar tilkynningu</string>
     <string name="skip_reminder">Sleppa skamti</string>
     <string name="snooze_duration">Snooze-tími</string>
+    <string name="minutes_3">3 mínútur</string>
     <string name="minutes_5">5 mínútur</string>
     <string name="minutes_10">10 mínútur</string>
     <string name="minutes_15">15 mínútur</string>

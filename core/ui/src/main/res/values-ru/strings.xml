@@ -137,6 +137,7 @@
     <string name="dismiss_notification_action">Действие при закрытии уведомления</string>
     <string name="skip_reminder">Пропустить дозу</string>
     <string name="snooze_duration">Время, на которое нужно отложить</string>
+    <string name="minutes_3">3 минуты</string>
     <string name="minutes_5">5 минут</string>
     <string name="minutes_10">10 минут</string>
     <string name="minutes_15">15 минут</string>

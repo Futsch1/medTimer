@@ -131,6 +131,7 @@
     <string name="dismiss_notification_action">Actie bij het negeren van een melding</string>
     <string name="skip_reminder">Overslaan</string>
     <string name="snooze_duration">Sluimertijd</string>
+    <string name="minutes_3">3 minuten</string>
     <string name="minutes_5">5 minuten</string>
     <string name="minutes_10">10 minuten</string>
     <string name="minutes_15">15 minuten</string>

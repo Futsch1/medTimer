@@ -131,6 +131,7 @@
     <string name="dismiss_notification_action">Aktion beim Verwerfen einer Benachrichtigung</string>
     <string name="skip_reminder">Überspringen</string>
     <string name="snooze_duration">Schlummern Dauer</string>
+    <string name="minutes_3">3 Minuten</string>
     <string name="minutes_5">5 Minuten</string>
     <string name="minutes_10">10 Minuten</string>
     <string name="minutes_15">15 Minuten</string>
