@@ -245,12 +245,12 @@
     <string name="days_abbr">d</string>
     <string name="weeks_abbr">s</string>
     <string name="intro_welcome_description">O MedTimer é um aplicativo de lembrete de medicamentos gratuito e de código aberto com foco na privacidade.\n\nEle requer permissão de exibir notificações para criar lembretes de medicamentos.</string>
-<string name="intro_setup">Configure seu primeiro lembrete</string>
-<string name="intro_setup_description">Adicione primeiro um medicamento e depois um lembrete para ele. O MedTimer mantém essas informações no seu dispositivo e não envia seus dados de medicação para lugar algum.\n\nPara ver as etapas completas de configuração, leia Primeiros passos.</string>
-<string name="intro_getting_started_link">Primeiros passos</string>
-<string name="intro_overview_orientation_description">A Visão geral mostra os lembretes do dia selecionado. Selecione um dia na linha da semana. O ícone de status ao lado de cada lembrete mostra se ele está pendente, lembrado, tomado, ignorado ou adiado até chegar em casa. Você pode tocá-lo para alterar o status do lembrete.</string>
-<string name="intro_notifications">Permissão de notificações</string>
-<string name="intro_notifications_description">O MedTimer precisa da permissão de notificações para avisar quando um lembrete estiver vencido. Você pode pular a introdução e escolher se deseja permitir notificações; essa opção pode ser alterada mais tarde nas configurações do Android.</string>
+    <string name="intro_setup">Configure seu primeiro lembrete</string>
+    <string name="intro_setup_description">Adicione primeiro um medicamento e depois um lembrete para ele. O MedTimer mantém essas informações no seu dispositivo e não envia seus dados de medicação para lugar algum.\n\nPara ver as etapas completas de configuração, leia Primeiros passos.</string>
+    <string name="intro_getting_started_link">Primeiros passos</string>
+    <string name="intro_overview_orientation_description">A Visão geral mostra os lembretes do dia selecionado. Selecione um dia na linha da semana. O ícone de status ao lado de cada lembrete mostra se ele está pendente, lembrado, tomado, ignorado ou adiado até chegar em casa. Você pode tocá-lo para alterar o status do lembrete.</string>
+    <string name="intro_notifications">Permissão de notificações</string>
+    <string name="intro_notifications_description">O MedTimer precisa da permissão de notificações para avisar quando um lembrete estiver vencido. Você pode pular a introdução e escolher se deseja permitir notificações; essa opção pode ser alterada mais tarde nas configurações do Android.</string>
     <string name="number_of_repetitions">Número de repetições</string>
     <string name="enable_dnd_dialog">Para permitir que os sons de notificação sejam sempre reproduzidos, ative o acesso ao Não perturbe pelo MedTimer no menu a seguir</string>
     <string name="invalid_input">Entrada inválida</string>
@@ -291,6 +291,8 @@
     <string name="reminder_status_summary">Ative um interruptor para definir a primeira ou última data de notificação. Deixe ambos desativados para sem limite de data.</string>
     <string name="further_settings">Configurações adicionais</string>
     <string name="alarm_settings">Configurações de alarme</string>
+    <string name="alarm_volume_ramp">Aumentar gradualmente o volume do alarme</string>
+    <string name="off">Desativado</string>
     <string name="no_alarm_sound_when_silent">Sem som de alarme no modo silencioso</string>
     <string name="no_vibration_when_silent">Sem vibração no modo silencioso</string>
     <string name="alarm_ringtone">Toque do alarme</string>

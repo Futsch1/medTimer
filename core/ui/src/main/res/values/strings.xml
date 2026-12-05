@@ -323,6 +323,8 @@
     <string name="reminder_status_summary">Enable a switch to set the first or last notification date. Leave both off for no date limit.</string>
     <string name="further_settings">Further settings</string>
     <string name="alarm_settings">Alarm settings</string>
+    <string name="alarm_volume_ramp">Gradually increase alarm volume</string>
+    <string name="off">Off</string>
     <string name="no_alarm_sound_when_silent">No alarm sound when silent</string>
     <string name="no_vibration_when_silent">No vibration when silent</string>
     <string name="alarm_ringtone">Alarm ringtone</string>

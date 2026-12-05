@@ -286,6 +286,8 @@
     <string name="reminder_status_summary">Schalter aktivieren, um das erste oder letzte Benachrichtigungsdatum festzulegen. Beide aus lassen für kein Datumslimit.</string>
     <string name="further_settings">Weitere Einstellungen</string>
     <string name="alarm_settings">Alarmeinstellungen</string>
+    <string name="alarm_volume_ramp">Alarmlautstärke langsam erhöhen</string>
+    <string name="off">Aus</string>
     <string name="no_alarm_sound_when_silent">Kein Alarmton im Lautlos-Modus</string>
     <string name="no_vibration_when_silent">Keine Vibration im Lautlos-Modus</string>
     <string name="alarm_ringtone">Alarm-Klingelton</string>

@@ -298,6 +298,8 @@
     <string name="reminder_status_summary">Zapněte přepínač a nastavte první nebo poslední datum oznámení. Nechte oba vypnuté pro neomezené.</string>
     <string name="further_settings">Další nastavení</string>
     <string name="alarm_settings">Nastavení alarmu</string>
+    <string name="alarm_volume_ramp">Postupně zvyšovat hlasitost budíku</string>
+    <string name="off">Vypnuto</string>
     <string name="no_alarm_sound_when_silent">Bez zvuku alarmu v tichém režimu</string>
     <string name="no_vibration_when_silent">Bez vibrace v tichém režimu</string>
     <string name="alarm_ringtone">Zvuk budíku</string>

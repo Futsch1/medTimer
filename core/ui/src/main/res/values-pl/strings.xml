@@ -217,12 +217,12 @@
     <string name="privacy_settings">Prywatność</string>
     <string name="are_you_sure_delete_medicine">Czy na pewno chcesz usunąć ten lek?</string>
     <string name="intro_welcome_description">MedTimer to darmowa i otwartoźródłowa aplikacja przypominająca o zażyciu leków, która kładzie nacisk na prywatność.\n\nWymagane jest zezwolenie na wyświetlanie powiadomień przypominających o lekach.</string>
-<string name="intro_setup">Skonfiguruj swoje pierwsze przypomnienie</string>
-<string name="intro_setup_description">Najpierw dodaj lek, a następnie dodaj dla niego przypomnienie. MedTimer przechowuje te informacje na urządzeniu i nie wysyła danych o lekach w żadne miejsce.\n\nAby poznać wszystkie kroki konfiguracji, przeczytaj sekcję Pierwsze kroki.</string>
-<string name="intro_getting_started_link">Pierwsze kroki</string>
-<string name="intro_overview_orientation_description">Widok przeglądu pokazuje przypomnienia dla wybranego dnia. Wybierz dzień z wiersza tygodnia. Ikona stanu obok każdego przypomnienia pokazuje, czy jest ono oczekujące, przypomniane, przyjęte, pominięte lub odłożone do powrotu do domu. Możesz ją nacisnąć, aby zmienić stan przypomnienia.</string>
-<string name="intro_notifications">Zezwolenie na powiadomienia</string>
-<string name="intro_notifications_description">MedTimer potrzebuje zezwolenia na powiadomienia, aby ostrzegać Cię, gdy nadejdzie pora przypomnienia. Możesz pominąć wprowadzenie i wybrać, czy zezwolić na powiadomienia; później możesz zmienić to w ustawieniach Androida.</string>
+    <string name="intro_setup">Skonfiguruj swoje pierwsze przypomnienie</string>
+    <string name="intro_setup_description">Najpierw dodaj lek, a następnie dodaj dla niego przypomnienie. MedTimer przechowuje te informacje na urządzeniu i nie wysyła danych o lekach w żadne miejsce.\n\nAby poznać wszystkie kroki konfiguracji, przeczytaj sekcję Pierwsze kroki.</string>
+    <string name="intro_getting_started_link">Pierwsze kroki</string>
+    <string name="intro_overview_orientation_description">Widok przeglądu pokazuje przypomnienia dla wybranego dnia. Wybierz dzień z wiersza tygodnia. Ikona stanu obok każdego przypomnienia pokazuje, czy jest ono oczekujące, przypomniane, przyjęte, pominięte lub odłożone do powrotu do domu. Możesz ją nacisnąć, aby zmienić stan przypomnienia.</string>
+    <string name="intro_notifications">Zezwolenie na powiadomienia</string>
+    <string name="intro_notifications_description">MedTimer potrzebuje zezwolenia na powiadomienia, aby ostrzegać Cię, gdy nadejdzie pora przypomnienia. Możesz pominąć wprowadzenie i wybrać, czy zezwolić na powiadomienia; później możesz zmienić to w ustawieniach Androida.</string>
     <string name="clear_events">Wyczyść całą historię</string>
     <string name="exact_reminders">Dokładne przypomnienia</string>
     <string name="hide_med_name">Ukryj nazwę leku w powiadomieniu</string>
@@ -298,6 +298,8 @@
     <string name="reminder_status_summary">Włącz przełącznik, aby ustawić pierwszy lub ostatni dzień powiadomień. Pozostaw oba wyłączone, aby nie ustawiać limitu dat.</string>
     <string name="further_settings">Dalsze ustawienia</string>
     <string name="alarm_settings">Ustawienia alarmu</string>
+    <string name="alarm_volume_ramp">Stopniowe zwiększanie głośności alarmu</string>
+    <string name="off">Wył.</string>
     <string name="no_alarm_sound_when_silent">Bez dźwięku w trybie cichym</string>
     <string name="no_vibration_when_silent">Bez wibracji w trybie cichym</string>
     <string name="alarm_ringtone">Dzwonek alarmu</string>

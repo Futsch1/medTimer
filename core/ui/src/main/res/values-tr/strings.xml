@@ -172,12 +172,12 @@
     <string name="edit_event">Etkinliği düzenle</string>
     <string name="intro_welcome">MedTimer\'a hoş geldiniz!</string>
     <string name="intro_welcome_description">MedTimer, gizliliğe odaklanan ücretsiz ve açık kaynaklı bir ilaç hatırlatma uygulamasıdır.\n\nİlaç hatırlatıcı bildirimlerini gösterebilmesi için izne ihtiyaç duyar.</string>
-<string name="intro_setup">İlk hatırlatıcınızı ayarlayın</string>
-<string name="intro_setup_description">Önce bir ilaç ekleyin, ardından bu ilaç için bir hatırlatıcı ekleyin. MedTimer bu bilgileri cihazınızda tutar ve ilaç verilerinizi hiçbir yere göndermez.\n\nEksiksiz kurulum adımları için Başlangıç bölümünü okuyun.</string>
-<string name="intro_getting_started_link">Başlangıç</string>
-<string name="intro_overview_orientation_description">Genel Bakış, seçilen gün için hatırlatıcıları gösterir. Hafta satırından bir gün seçin. Her hatırlatıcının yanındaki durum simgesi, hatırlatıcının beklemede mi, hatırlatılmış mı, alınmış mı, atlanmış mı yoksa eve gelene kadar ertelenmiş mi olduğunu gösterir. Hatırlatıcı durumunu değiştirmek için simgeye basabilirsiniz.</string>
-<string name="intro_notifications">Bildirim izni</string>
-<string name="intro_notifications_description">MedTimer, bir hatırlatıcının zamanı geldiğinde sizi uyarmak için bildirim iznine ihtiyaç duyar. Tanıtımı atlayabilir ve bildirimlere izin verip vermeyeceğinizi seçebilirsiniz; bunu daha sonra Android ayarlarından değiştirebilirsiniz.</string>
+    <string name="intro_setup">İlk hatırlatıcınızı ayarlayın</string>
+    <string name="intro_setup_description">Önce bir ilaç ekleyin, ardından bu ilaç için bir hatırlatıcı ekleyin. MedTimer bu bilgileri cihazınızda tutar ve ilaç verilerinizi hiçbir yere göndermez.\n\nEksiksiz kurulum adımları için Başlangıç bölümünü okuyun.</string>
+    <string name="intro_getting_started_link">Başlangıç</string>
+    <string name="intro_overview_orientation_description">Genel Bakış, seçilen gün için hatırlatıcıları gösterir. Hafta satırından bir gün seçin. Her hatırlatıcının yanındaki durum simgesi, hatırlatıcının beklemede mi, hatırlatılmış mı, alınmış mı, atlanmış mı yoksa eve gelene kadar ertelenmiş mi olduğunu gösterir. Hatırlatıcı durumunu değiştirmek için simgeye basabilirsiniz.</string>
+    <string name="intro_notifications">Bildirim izni</string>
+    <string name="intro_notifications_description">MedTimer, bir hatırlatıcının zamanı geldiğinde sizi uyarmak için bildirim iznine ihtiyaç duyar. Tanıtımı atlayabilir ve bildirimlere izin verip vermeyeceğinizi seçebilirsiniz; bunu daha sonra Android ayarlarından değiştirebilirsiniz.</string>
     <string name="show_intro">Uygulama tanıtımını göster</string>
     <string name="are_you_sure_delete_reminder_event">Hatırlatıcı etkinliğini silmek istediğinizden emin misiniz?</string>
     <string name="notification_importance">Bildirim önceliği</string>
@@ -286,6 +286,8 @@
     <string name="reminder_status_summary">İlk veya son bildirim tarihini ayarlamak için bir anahtarı etkinleştirin. Tarih sınırı olmadan her ikisini de kapalı bırakın.</string>
     <string name="further_settings">Diğer ayarlar</string>
     <string name="alarm_settings">Alarm ayarları</string>
+    <string name="alarm_volume_ramp">Alarm sesini kademeli olarak artır</string>
+    <string name="off">Kapalı</string>
     <string name="no_alarm_sound_when_silent">Sessiz modda alarm sesi yok</string>
     <string name="no_vibration_when_silent">Sessiz modda titreşim yok</string>
     <string name="alarm_ringtone">Alarm zil sesi</string>

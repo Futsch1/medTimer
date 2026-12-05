@@ -196,12 +196,12 @@
     <string name="edit_event">عدّل الحدث</string>
     <string name="intro_welcome">مرحباً بك في منبه الدواء!</string>
     <string name="intro_welcome_description">منبه الدواء هو تطبيق مجاني ومفتوح المصدر لتذكير الأدوية مع التركيز على الخصوصية.\n\nيتطلب إذنًا لعرض إشعارات تذكيرات الأدوية.</string>
-<string name="intro_setup">إعداد أول تذكير لك</string>
-<string name="intro_setup_description">أضف دواءً أولًا، ثم أضف تذكيرًا له. يحتفظ MedTimer بهذه المعلومات على جهازك ولا يرسل بيانات أدويتك إلى أي مكان.\n\nللاطلاع على خطوات الإعداد الكاملة، اقرأ «بدء الاستخدام».</string>
-<string name="intro_getting_started_link">بدء الاستخدام</string>
-<string name="intro_overview_orientation_description">تعرض «نظرة عامة» التذكيرات لليوم المحدد. اختر يومًا من صف الأسبوع. يوضح رمز الحالة بجانب كل تذكير ما إذا كان قيد الانتظار أو تم التذكير به أو تم تناوله أو تخطيه أو تأجيله حتى تصل إلى المنزل، ويمكنك الضغط عليه لتغيير حالة التذكير.</string>
-<string name="intro_notifications">إذن الإشعارات</string>
-<string name="intro_notifications_description">يحتاج MedTimer إلى إذن الإشعارات لتنبيهك عند حلول موعد التذكير. يمكنك تخطي المقدمة واختيار السماح بالإشعارات من عدمه، ويمكنك تغيير ذلك لاحقًا في إعدادات Android.</string>
+    <string name="intro_setup">إعداد أول تذكير لك</string>
+    <string name="intro_setup_description">أضف دواءً أولًا، ثم أضف تذكيرًا له. يحتفظ MedTimer بهذه المعلومات على جهازك ولا يرسل بيانات أدويتك إلى أي مكان.\n\nللاطلاع على خطوات الإعداد الكاملة، اقرأ «بدء الاستخدام».</string>
+    <string name="intro_getting_started_link">بدء الاستخدام</string>
+    <string name="intro_overview_orientation_description">تعرض «نظرة عامة» التذكيرات لليوم المحدد. اختر يومًا من صف الأسبوع. يوضح رمز الحالة بجانب كل تذكير ما إذا كان قيد الانتظار أو تم التذكير به أو تم تناوله أو تخطيه أو تأجيله حتى تصل إلى المنزل، ويمكنك الضغط عليه لتغيير حالة التذكير.</string>
+    <string name="intro_notifications">إذن الإشعارات</string>
+    <string name="intro_notifications_description">يحتاج MedTimer إلى إذن الإشعارات لتنبيهك عند حلول موعد التذكير. يمكنك تخطي المقدمة واختيار السماح بالإشعارات من عدمه، ويمكنك تغيير ذلك لاحقًا في إعدادات Android.</string>
     <string name="show_intro">اعرض مقدمة التطبيق</string>
     <string name="are_you_sure_delete_reminder_event">هل أنت متأكد من حذف حدث التذكير؟</string>
     <string name="notification_importance">أولوية الإشعار</string>
@@ -310,6 +310,8 @@
     <string name="reminder_status_summary">قم بتفعيل مفتاح لتحديد أول أو آخر تاريخ للإشعار. اترك كليهما معطلاً لعدم وجود حد زمني.</string>
     <string name="further_settings">إعدادات إضافية</string>
     <string name="alarm_settings">إعدادات المنبه</string>
+    <string name="alarm_volume_ramp">زيادة مستوى صوت المنبه تدريجيًا</string>
+    <string name="off">إيقاف</string>
     <string name="no_alarm_sound_when_silent">لا يوجد صوت للمنبه في الوضع الصامت</string>
     <string name="no_vibration_when_silent">لا يوجد اهتزاز في الوضع الصامت</string>
     <string name="alarm_ringtone">نغمة المنبه</string>

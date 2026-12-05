@@ -262,6 +262,8 @@
     <string name="active_date_range_range">%1$s - %2$s</string>
     <string name="further_settings">Täiendavad seadistused</string>
     <string name="alarm_settings">Äratuse seadistused</string>
+    <string name="alarm_volume_ramp">Äratuse helitugevuse järkjärguline suurendamine</string>
+    <string name="off">Väljas</string>
     <string name="no_alarm_sound_when_silent">Vaikses režiimis pole äratuse helisid</string>
     <string name="no_vibration_when_silent">Vaikses režiimis pole värinat</string>
     <string name="alarm_ringtone">Äratuse helin</string>

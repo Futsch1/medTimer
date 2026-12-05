@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="alarm_volume_ramp">逐漸提高鬧鐘音量</string>
+    <string name="off">關閉</string>
     <string name="help">說明</string>
     <string name="help_english_only">說明目前僅提供英文版本。</string>
     <string name="continuous_from">連續間隔，從 %1$s 開始</string>

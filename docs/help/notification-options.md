@@ -26,7 +26,10 @@ to be reminded continuously.
 ## Use alarm presentation
 
 A medicine can use **High + Alarm** priority. Android may require MedTimer to have access to show full-screen alarms.
-The app's **Alarm settings** also include ringtone and silent-mode behavior. Review Android's own access and
+The app's **Alarm settings** include the ringtone, silent-mode behavior, and **Gradually increase alarm volume**. Choose
+**Off** to ring at full volume immediately, or a duration to ramp from silence to the current system alarm volume over
+that time. For full-screen alarms, the notification's own sound is silenced so the alarm screen controls playback. If
+Android blocks the full-screen activity, the notification may therefore be silent. Review Android's own access and
 notification settings on your device; selecting alarm priority alone does not guarantee full-screen presentation or
 delivery.
 

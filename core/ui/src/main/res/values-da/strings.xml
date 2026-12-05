@@ -286,6 +286,8 @@
     <string name="reminder_status_summary">Aktiver en kontakt for at angive den første eller sidste notifikationsdato. Lad begge være slået fra for ingen datobegrænsning.</string>
     <string name="further_settings">Yderligere indstillinger</string>
     <string name="alarm_settings">Alarmindstillinger</string>
+    <string name="alarm_volume_ramp">Øg alarmens lydstyrke gradvist</string>
+    <string name="off">Fra</string>
     <string name="no_alarm_sound_when_silent">Ingen alarmlyd i lydløs tilstand</string>
     <string name="no_vibration_when_silent">Ingen vibration i lydløs tilstand</string>
     <string name="alarm_ringtone">Alarm ringetone</string>

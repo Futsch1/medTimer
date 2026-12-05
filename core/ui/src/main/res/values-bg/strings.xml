@@ -173,12 +173,12 @@
     <string name="edit_event">Промени събитието</string>
     <string name="intro_welcome">Добре дошли в MedTimer!</string>
     <string name="intro_welcome_description">MedTimer е безплатено приложение с отворен код за напомняне за прием на лекарства с фокус върху личното пространство.\n\nТо изисква разрешения, за да показва напомняния за лекарства.</string>
-<string name="intro_setup">Настройте първото си напомняне</string>
-<string name="intro_setup_description">Първо добавете лекарство, след което добавете напомняне за него. MedTimer съхранява тази информация на устройството ви и не изпраща данните за лекарствата ви никъде.\n\nЗа пълните стъпки за настройване прочетете „Първи стъпки“.</string>
-<string name="intro_getting_started_link">Първи стъпки</string>
-<string name="intro_overview_orientation_description">Екранът „Общ преглед“ показва напомнянията за избрания ден. Изберете ден от реда със седмицата. Иконата за състояние до всяко напомняне показва дали то е предстоящо, напомнено, прието, пропуснато или отложено до прибирането у дома, а чрез натискане върху нея можете да промените състоянието на напомнянето.</string>
-<string name="intro_notifications">Разрешение за известия</string>
-<string name="intro_notifications_description">MedTimer се нуждае от разрешение за известия, за да ви уведоми, когато настъпи часът за напомняне. Можете да пропуснете въведението и да изберете дали да разрешите известията; по-късно можете да промените това в настройките на Android.</string>
+    <string name="intro_setup">Настройте първото си напомняне</string>
+    <string name="intro_setup_description">Първо добавете лекарство, след което добавете напомняне за него. MedTimer съхранява тази информация на устройството ви и не изпраща данните за лекарствата ви никъде.\n\nЗа пълните стъпки за настройване прочетете „Първи стъпки“.</string>
+    <string name="intro_getting_started_link">Първи стъпки</string>
+    <string name="intro_overview_orientation_description">Екранът „Общ преглед“ показва напомнянията за избрания ден. Изберете ден от реда със седмицата. Иконата за състояние до всяко напомняне показва дали то е предстоящо, напомнено, прието, пропуснато или отложено до прибирането у дома, а чрез натискане върху нея можете да промените състоянието на напомнянето.</string>
+    <string name="intro_notifications">Разрешение за известия</string>
+    <string name="intro_notifications_description">MedTimer се нуждае от разрешение за известия, за да ви уведоми, когато настъпи часът за напомняне. Можете да пропуснете въведението и да изберете дали да разрешите известията; по-късно можете да промените това в настройките на Android.</string>
     <string name="show_intro">Показване на информация за приложението</string>
     <string name="are_you_sure_delete_reminder_event">Наистина ли искате да изтриете събитието?</string>
     <string name="notification_importance">Приоритет на известието</string>
@@ -286,6 +286,8 @@
     <string name="reminder_status_summary">Активирайте превключвател, за да зададете първата или последната дата на известие. Оставете и двата изключени за неограничено.</string>
     <string name="further_settings">Допълнителни настройки</string>
     <string name="alarm_settings">Настройки на алармата</string>
+    <string name="alarm_volume_ramp">Постепенно увеличаване на силата на звука на алармата</string>
+    <string name="off">Изкл.</string>
     <string name="no_alarm_sound_when_silent">Без звук на алармата в безшумен режим</string>
     <string name="no_vibration_when_silent">Без вибрация в безшумен режим</string>
     <string name="alarm_ringtone">Мелодия на алармата</string>

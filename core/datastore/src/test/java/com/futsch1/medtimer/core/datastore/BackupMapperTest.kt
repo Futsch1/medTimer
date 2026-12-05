@@ -55,6 +55,7 @@ class BackupMapperTest {
             useSecureWindow = true,
             disableWidget = true,
             alarmRingtone = Uri.parse("content://settings/ringtone"),
+            alarmVolumeRampSeconds = 30,
             noAlarmSoundWhenSilent = true,
             noVibrationWhenSilent = true,
             automaticBackupInterval = BackupInterval.WEEKLY,
@@ -91,6 +92,7 @@ class BackupMapperTest {
         assertEquals(true, backup.useSecureWindow)
         assertEquals(true, backup.disableWidget)
         assertEquals("content://settings/ringtone", backup.alarmRingtone)
+        assertEquals(30, backup.alarmVolumeRampSeconds)
         assertEquals(true, backup.noAlarmSoundWhenSilent)
         assertEquals(true, backup.noVibrationWhenSilent)
         assertEquals("WEEKLY", backup.automaticBackupInterval)
@@ -131,6 +133,7 @@ class BackupMapperTest {
         assertEquals(false, backup.appAuthentication)
         assertEquals(false, backup.useSecureWindow)
         assertEquals(false, backup.disableWidget)
+        assertEquals(0, backup.alarmVolumeRampSeconds)
         assertEquals(false, backup.noAlarmSoundWhenSilent)
         assertEquals(false, backup.noVibrationWhenSilent)
         assertEquals("NEVER", backup.automaticBackupInterval)
@@ -266,7 +269,8 @@ class BackupMapperTest {
             locationBasedSnooze = true,
             homeLatitude = 48.137,
             homeLongitude = 11.575,
-            homeRadiusMeters = 200f
+            homeRadiusMeters = 200f,
+            alarmVolumeRampSeconds = 20
         )
         backup.applyTo(ds)
 
@@ -295,6 +299,7 @@ class BackupMapperTest {
         assertEquals(true, p.useSecureWindow)
         assertEquals(true, p.disableWidget)
         assertNotNull(p.alarmRingtone)
+        assertEquals(20, p.alarmVolumeRampSeconds)
         assertEquals(true, p.noAlarmSoundWhenSilent)
         assertEquals(true, p.noVibrationWhenSilent)
         assertEquals(BackupInterval.WEEKLY, p.automaticBackupInterval)
@@ -363,6 +368,7 @@ class BackupMapperTest {
             numberOfRepetitions = 4,
             repeatDelay = 25.minutes,
             snoozeDuration = 10.minutes,
+            alarmVolumeRampSeconds = 15,
             overrideDnd = true,
             stickyOnLockscreen = false,
             dismissNotificationAction = DismissNotificationAction.SNOOZE,
@@ -414,6 +420,7 @@ class BackupMapperTest {
         assertEquals(original.useSecureWindow, result.useSecureWindow)
         assertEquals(original.disableWidget, result.disableWidget)
         assertEquals(original.alarmRingtone, result.alarmRingtone)
+        assertEquals(original.alarmVolumeRampSeconds, result.alarmVolumeRampSeconds)
         assertEquals(original.noAlarmSoundWhenSilent, result.noAlarmSoundWhenSilent)
         assertEquals(original.noVibrationWhenSilent, result.noVibrationWhenSilent)
         assertEquals(original.automaticBackupInterval, result.automaticBackupInterval)

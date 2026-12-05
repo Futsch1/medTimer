@@ -34,5 +34,6 @@ data class SettingsBackup(
     val locationBasedSnooze: Boolean,
     val homeLatitude: Double?,
     val homeLongitude: Double?,
-    val homeRadiusMeters: Float?
+    val homeRadiusMeters: Float?,
+    val alarmVolumeRampSeconds: Int = 0
 )

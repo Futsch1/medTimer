@@ -178,12 +178,12 @@
     <string name="edit_event">Modifica l\'evento</string>
     <string name="intro_welcome">Benvenuto su MedTimer!</string>
     <string name="intro_welcome_description">MedTimer è un\'applicazione gratuita e open-source per i promemoria dei farmaci con particolare attenzione alla privacy.\n\nRichiede il permesso di mostrare le notifiche dei promemoria dei farmaci.</string>
-<string name="intro_setup">Configura il tuo primo promemoria</string>
-<string name="intro_setup_description">Aggiungi prima un medicinale, poi aggiungi un promemoria per esso. MedTimer conserva queste informazioni sul tuo dispositivo e non invia i tuoi dati sui farmaci da nessuna parte.\n\nPer conoscere tutti i passaggi della configurazione, leggi Inizia.</string>
-<string name="intro_getting_started_link">Inizia</string>
-<string name="intro_overview_orientation_description">La panoramica mostra i promemoria del giorno selezionato. Seleziona un giorno dalla riga della settimana. L’icona dello stato accanto a ogni promemoria mostra se è in sospeso, segnalato, assunto, ignorato o posticipato fino al rientro a casa; puoi toccarla per modificare lo stato del promemoria.</string>
-<string name="intro_notifications">Autorizzazione alle notifiche</string>
-<string name="intro_notifications_description">MedTimer ha bisogno dell’autorizzazione alle notifiche per avvisarti quando è il momento di un promemoria. Puoi saltare l’introduzione e scegliere se consentire le notifiche; puoi modificare questa scelta in seguito nelle impostazioni di Android.</string>
+    <string name="intro_setup">Configura il tuo primo promemoria</string>
+    <string name="intro_setup_description">Aggiungi prima un medicinale, poi aggiungi un promemoria per esso. MedTimer conserva queste informazioni sul tuo dispositivo e non invia i tuoi dati sui farmaci da nessuna parte.\n\nPer conoscere tutti i passaggi della configurazione, leggi Inizia.</string>
+    <string name="intro_getting_started_link">Inizia</string>
+    <string name="intro_overview_orientation_description">La panoramica mostra i promemoria del giorno selezionato. Seleziona un giorno dalla riga della settimana. L’icona dello stato accanto a ogni promemoria mostra se è in sospeso, segnalato, assunto, ignorato o posticipato fino al rientro a casa; puoi toccarla per modificare lo stato del promemoria.</string>
+    <string name="intro_notifications">Autorizzazione alle notifiche</string>
+    <string name="intro_notifications_description">MedTimer ha bisogno dell’autorizzazione alle notifiche per avvisarti quando è il momento di un promemoria. Puoi saltare l’introduzione e scegliere se consentire le notifiche; puoi modificare questa scelta in seguito nelle impostazioni di Android.</string>
     <string name="show_intro">Mostra l\'introduzione dell\'app</string>
     <string name="are_you_sure_delete_reminder_event">Vuoi davvero eliminare l\'evento di promemoria?</string>
     <string name="notification_importance">Priorità della notifica</string>
@@ -292,6 +292,8 @@
     <string name="reminder_status_summary">Attiva un interruttore per impostare la prima o l\'ultima data di notifica. Lascia entrambi disattivati per nessun limite di date.</string>
     <string name="further_settings">Impostazioni aggiuntive</string>
     <string name="alarm_settings">Impostazioni di allarme</string>
+    <string name="alarm_volume_ramp">Aumenta gradualmente il volume della sveglia</string>
+    <string name="off">Disattivato</string>
     <string name="no_alarm_sound_when_silent">Nessun suono di allarme in modalità silenziosa</string>
     <string name="no_vibration_when_silent">Nessuna vibrazione in modalità silenziosa</string>
     <string name="alarm_ringtone">Suoneria di allarme</string>

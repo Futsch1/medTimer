@@ -216,6 +216,10 @@ class PreferencesDataSource @Inject constructor(
             disableWidget = sharedPreferences.getBoolean(DISABLE_WIDGET, default.disableWidget),
             alarmRingtone = sharedPreferences.getString(ALARM_RINGTONE, null)?.takeIf { it.isNotEmpty() }?.toUri()
                 ?: default.alarmRingtone,
+            alarmVolumeRampSeconds = sharedPreferences.getString(ALARM_VOLUME_RAMP_SECONDS, "0")
+                ?.toIntOrNull()
+                ?.takeIf(ALARM_VOLUME_RAMP_OPTIONS::contains)
+                ?: default.alarmVolumeRampSeconds,
             noAlarmSoundWhenSilent = sharedPreferences.getBoolean(
                 NO_ALARM_SOUND_WHEN_SILENT,
                 default.noAlarmSoundWhenSilent
@@ -270,6 +274,7 @@ class PreferencesDataSource @Inject constructor(
         const val DISMISS_NOTIFICATION_ACTION = "dismiss_notification_action"
         const val CANNOT_SKIP_REMINDERS = "cannot_skip_reminders"
         const val ALARM_RINGTONE = "alarm_ringtone"
+        const val ALARM_VOLUME_RAMP_SECONDS = "alarm_volume_ramp_seconds"
         const val NO_ALARM_SOUND_WHEN_SILENT = "no_alarm_sound_when_silent"
         const val NO_VIBRATION_WHEN_SILENT = "no_vibration_when_silent"
         const val THEME = "theme"
@@ -279,5 +284,6 @@ class PreferencesDataSource @Inject constructor(
         const val AUTOMATIC_BACKUP_DIRECTORY = "automatic_backup_directory"
         const val LOCATION_SNOOZE_ENABLED = "location_snooze_enabled"
         const val HOME_LOCATION = "home_location"
+        private val ALARM_VOLUME_RAMP_OPTIONS = setOf(0, 5, 10, 15, 20, 30, 60)
     }
 }

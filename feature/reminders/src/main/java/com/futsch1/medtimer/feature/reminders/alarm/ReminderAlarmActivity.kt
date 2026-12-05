@@ -7,6 +7,7 @@ import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.Settings
@@ -21,12 +22,15 @@ import com.futsch1.medtimer.feature.reminders.R
 import com.futsch1.medtimer.feature.reminders.api.notificationData.ReminderNotificationData
 import com.futsch1.medtimer.feature.reminders.api.notificationData.writeTo
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 
 @AndroidEntryPoint
@@ -46,6 +50,10 @@ class ReminderAlarmActivity : AppCompatActivity() {
     lateinit var audioManager: AudioManager
 
     private var mediaPlayer: MediaPlayer? = null
+    private var alarmStartedAtElapsedRealtime: Long? = null
+
+    @Volatile
+    private var rampJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,9 +89,12 @@ class ReminderAlarmActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        rampJob?.cancel()
         super.onDestroy()
-        (alarmExecutor.executor as ExecutorService).awaitTermination(1, TimeUnit.SECONDS)
-        releaseMediaPlayer()
+        val executor = alarmExecutor.executor as ExecutorService
+        executor.execute { releaseMediaPlayer() }
+        executor.shutdown()
+        executor.awaitTermination(1, TimeUnit.SECONDS)
         Log.d(LogTags.ALARM, "Destroyed alarm activity")
     }
 
@@ -151,7 +162,34 @@ class ReminderAlarmActivity : AppCompatActivity() {
     }
 
     private fun playAlarmTone() {
-        mediaPlayer?.start()
+        val player = mediaPlayer ?: return
+        val durationMs = preferencesDataSource.preferences.value.alarmVolumeRampSeconds * 1000L
+        if (durationMs <= 0L) {
+            player.setVolume(1f, 1f)
+            player.start()
+            return
+        }
+
+        val startedAt = alarmStartedAtElapsedRealtime ?: SystemClock.elapsedRealtime().also {
+            alarmStartedAtElapsedRealtime = it
+        }
+        val gain = alarmVolumeGain(SystemClock.elapsedRealtime() - startedAt, durationMs)
+        player.setVolume(gain, gain)
+        player.start()
+
+        if (gain < 1f && rampJob?.isActive != true) {
+            rampJob = lifecycleScope.launch(alarmExecutor) {
+                while (true) {
+                    delay(RAMP_UPDATE_INTERVAL_MS.milliseconds)
+                    val nextGain = alarmVolumeGain(
+                        SystemClock.elapsedRealtime() - startedAt,
+                        durationMs
+                    )
+                    player.setVolume(nextGain, nextGain)
+                    if (nextGain >= 1f) break
+                }
+            }
+        }
     }
 
     private fun shallPlayAlarm(): Boolean {
@@ -163,11 +201,8 @@ class ReminderAlarmActivity : AppCompatActivity() {
     }
 
     private fun combinePreferenceAndRingerMode(preferenceValue: Boolean): Boolean {
-        if (preferenceValue) {
-            // If the silent mode is active, do not ring the alarm
-            return audioManager.ringerMode != AudioManager.RINGER_MODE_SILENT
-        }
-        return true
+        // If the silent mode is active, do not ring the alarm
+        return !preferenceValue || audioManager.ringerMode != AudioManager.RINGER_MODE_SILENT
     }
 
     private fun addAlarmFragment(intent: Intent?) {
@@ -179,6 +214,11 @@ class ReminderAlarmActivity : AppCompatActivity() {
     }
 
     companion object {
+        private const val RAMP_UPDATE_INTERVAL_MS = 100L
+
+        internal fun alarmVolumeGain(elapsedMs: Long, durationMs: Long): Float =
+            if (durationMs <= 0) 1f else (elapsedMs.toDouble() / durationMs).coerceIn(0.0, 1.0).toFloat()
+
         fun getIntent(
             context: Context,
             reminderNotificationData: ReminderNotificationData
