@@ -285,6 +285,8 @@
     <string name="reminder_status_summary">Aktivera en växel för att ange det första eller sista aviseringsdatumet. Lämna båda avaktiverade för ingen datumgräns.</string>
     <string name="further_settings">Ytterligare inställningar</string>
     <string name="alarm_settings">Alarminställningar</string>
+    <string name="alarm_volume_ramp">Öka alarmvolymen gradvis</string>
+    <string name="off">Av</string>
     <string name="no_alarm_sound_when_silent">Inget alarmljud i tyst läge</string>
     <string name="no_vibration_when_silent">Ingen vibration i tyst läge</string>
     <string name="alarm_ringtone">Alarmsignal</string>

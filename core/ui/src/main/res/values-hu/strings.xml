@@ -173,12 +173,12 @@
     <string name="edit_event">Esemény szerkesztése</string>
     <string name="intro_welcome">Üdvözlünk a MedTimerben!</string>
     <string name="intro_welcome_description">A MedTimer egy ingyenes és nyílt forráskódú gyógyszeremlékeztető alkalmazás, amely a magánszféra védelmét helyezi előtérbe.\n\nAz alkalmazásnak engedélyre van szüksége, hogy értesítéseket jeleníthessen meg a gyógyszeremlékeztetőkhöz.</string>
-<string name="intro_setup">Állítsd be az első emlékeztetődet</string>
-<string name="intro_setup_description">Először adj hozzá egy gyógyszert, majd adj hozzá egy hozzá tartozó emlékeztetőt. A MedTimer ezeket az adatokat az eszközödön tárolja, és a gyógyszeradataidat nem küldi sehova.\n\nA teljes beállítási lépésekért olvasd el az Első lépések részt.</string>
-<string name="intro_getting_started_link">Első lépések</string>
-<string name="intro_overview_orientation_description">Az Áttekintés a kiválasztott nap emlékeztetőit jeleníti meg. Válassz ki egy napot a hetek sorából. Az egyes emlékeztetők melletti állapotikon jelzi, hogy az emlékeztető függőben van, jelezve lett, be lett véve, ki lett hagyva vagy hazaérésig el lett halasztva. Az ikon megnyomásával módosíthatod az emlékeztető állapotát.</string>
-<string name="intro_notifications">Értesítési engedély</string>
-<string name="intro_notifications_description">A MedTimernek értesítési engedélyre van szüksége, hogy jelezzen, amikor esedékes egy emlékeztető. Kihagyhatod a bevezetőt, és kiválaszthatod, hogy engedélyezed-e az értesítéseket; ezt később az Android beállításaiban is módosíthatod.</string>
+    <string name="intro_setup">Állítsd be az első emlékeztetődet</string>
+    <string name="intro_setup_description">Először adj hozzá egy gyógyszert, majd adj hozzá egy hozzá tartozó emlékeztetőt. A MedTimer ezeket az adatokat az eszközödön tárolja, és a gyógyszeradataidat nem küldi sehova.\n\nA teljes beállítási lépésekért olvasd el az Első lépések részt.</string>
+    <string name="intro_getting_started_link">Első lépések</string>
+    <string name="intro_overview_orientation_description">Az Áttekintés a kiválasztott nap emlékeztetőit jeleníti meg. Válassz ki egy napot a hetek sorából. Az egyes emlékeztetők melletti állapotikon jelzi, hogy az emlékeztető függőben van, jelezve lett, be lett véve, ki lett hagyva vagy hazaérésig el lett halasztva. Az ikon megnyomásával módosíthatod az emlékeztető állapotát.</string>
+    <string name="intro_notifications">Értesítési engedély</string>
+    <string name="intro_notifications_description">A MedTimernek értesítési engedélyre van szüksége, hogy jelezzen, amikor esedékes egy emlékeztető. Kihagyhatod a bevezetőt, és kiválaszthatod, hogy engedélyezed-e az értesítéseket; ezt később az Android beállításaiban is módosíthatod.</string>
     <string name="show_intro">Alkalmazás bemutatása</string>
     <string name="are_you_sure_delete_reminder_event">Biztosan törölni szeretnéd az emlékeztető eseményt?</string>
     <string name="notification_importance">Értesítési prioritás</string>
@@ -286,6 +286,8 @@
     <string name="reminder_status_summary">Kapcsolj be egy kapcsolót az első vagy utolsó értesítési dátum beállításához. Mindkettőt hagyd kikapcsolva a korlátlan időszakhoz.</string>
     <string name="further_settings">További beállítások</string>
     <string name="alarm_settings">Ébresztő beállításai</string>
+    <string name="alarm_volume_ramp">Az ébresztő hangerejének fokozatos növelése</string>
+    <string name="off">Ki</string>
     <string name="no_alarm_sound_when_silent">Nincs ébresztőhang némításkor</string>
     <string name="no_vibration_when_silent">Nincs rezgés némításkor</string>
     <string name="alarm_ringtone">Ébresztő csengőhangja</string>

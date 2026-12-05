@@ -69,5 +69,6 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.preference.ktx)
     implementation(libs.espresso.idling.resource)
+    testImplementation(libs.junit4)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 }

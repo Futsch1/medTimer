@@ -178,12 +178,12 @@
     <string name="edit_event">Editar evento</string>
     <string name="intro_welcome">¡Bienvenido a MedTimer!</string>
     <string name="intro_welcome_description">MedTimer es una aplicación de recordatorio de medicación gratuita y de código abierto centrada en la privacidad.\n\nRequiere permiso para mostrar notificaciones de recordatorios de medicación.</string>
-<string name="intro_setup">Configura tu primer recordatorio</string>
-<string name="intro_setup_description">Añade primero un medicamento y después un recordatorio para él. MedTimer guarda esta información en tu dispositivo y no envía tus datos de medicación a ningún sitio.\n\nPara consultar todos los pasos de configuración, lee «Primeros pasos».</string>
-<string name="intro_getting_started_link">Primeros pasos</string>
-<string name="intro_overview_orientation_description">La vista general muestra los recordatorios del día seleccionado. Selecciona un día en la fila de la semana. El icono de estado junto a cada recordatorio indica si está pendiente, si ya se ha avisado, si se ha tomado, si se ha omitido o si se ha pospuesto hasta llegar a casa. Puedes pulsarlo para cambiar el estado del recordatorio.</string>
-<string name="intro_notifications">Permiso de notificaciones</string>
-<string name="intro_notifications_description">MedTimer necesita permiso para enviar notificaciones y avisarte cuando llegue la hora de un recordatorio. Puedes omitir la introducción y elegir si quieres permitir las notificaciones; puedes cambiar esta opción más tarde en los ajustes de Android.</string>
+    <string name="intro_setup">Configura tu primer recordatorio</string>
+    <string name="intro_setup_description">Añade primero un medicamento y después un recordatorio para él. MedTimer guarda esta información en tu dispositivo y no envía tus datos de medicación a ningún sitio.\n\nPara consultar todos los pasos de configuración, lee «Primeros pasos».</string>
+    <string name="intro_getting_started_link">Primeros pasos</string>
+    <string name="intro_overview_orientation_description">La vista general muestra los recordatorios del día seleccionado. Selecciona un día en la fila de la semana. El icono de estado junto a cada recordatorio indica si está pendiente, si ya se ha avisado, si se ha tomado, si se ha omitido o si se ha pospuesto hasta llegar a casa. Puedes pulsarlo para cambiar el estado del recordatorio.</string>
+    <string name="intro_notifications">Permiso de notificaciones</string>
+    <string name="intro_notifications_description">MedTimer necesita permiso para enviar notificaciones y avisarte cuando llegue la hora de un recordatorio. Puedes omitir la introducción y elegir si quieres permitir las notificaciones; puedes cambiar esta opción más tarde en los ajustes de Android.</string>
     <string name="show_intro">Mostrar introducción de la aplicación</string>
     <string name="are_you_sure_delete_reminder_event">¿Está seguro de eliminar el recordatorio?</string>
     <string name="notification_importance">Prioridad de notificación</string>
@@ -292,6 +292,8 @@
     <string name="reminder_status_summary">Activa un interruptor para definir la primera o última fecha de notificación. Deja ambos desactivados para no tener límite de fecha.</string>
     <string name="further_settings">Más ajustes</string>
     <string name="alarm_settings">Ajustes de la alarma</string>
+    <string name="alarm_volume_ramp">Aumentar gradualmente el volumen de la alarma</string>
+    <string name="off">Desactivado</string>
     <string name="no_alarm_sound_when_silent">No sonar la alarma en modo silencio</string>
     <string name="no_vibration_when_silent">No vibrar en modo silencio</string>
     <string name="alarm_ringtone">Tono de la alarma</string>

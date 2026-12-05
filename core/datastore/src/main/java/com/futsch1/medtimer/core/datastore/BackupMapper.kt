@@ -44,6 +44,7 @@ fun UserPreferences.toSettingsBackup(): SettingsBackup = SettingsBackup(
     homeLatitude = homeLocation?.latitude,
     homeLongitude = homeLocation?.longitude,
     homeRadiusMeters = homeLocation?.radiusMeters,
+    alarmVolumeRampSeconds = alarmVolumeRampSeconds,
 )
 
 fun SettingsBackup.applyTo(preferencesDataSource: PreferencesDataSource) {
@@ -91,6 +92,10 @@ fun SettingsBackup.applyTo(preferencesDataSource: PreferencesDataSource) {
     preferencesDataSource.putString(PreferencesDataSource.ALARM_RINGTONE, alarmRingtone)
     preferencesDataSource.putBoolean(PreferencesDataSource.NO_ALARM_SOUND_WHEN_SILENT, noAlarmSoundWhenSilent)
     preferencesDataSource.putBoolean(PreferencesDataSource.NO_VIBRATION_WHEN_SILENT, noVibrationWhenSilent)
+    preferencesDataSource.putString(
+        PreferencesDataSource.ALARM_VOLUME_RAMP_SECONDS,
+        alarmVolumeRampSeconds.toString()
+    )
     preferencesDataSource.setAutomaticBackupInterval(BackupInterval.valueOf(automaticBackupInterval))
     automaticBackupDirectory?.let { preferencesDataSource.setAutomaticBackupDirectory(it.toUri()) }
     preferencesDataSource.putBoolean(PreferencesDataSource.LOCATION_SNOOZE_ENABLED, locationBasedSnooze)

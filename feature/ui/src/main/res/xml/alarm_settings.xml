@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<androidx.preference.PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
     <SwitchPreferenceCompat
         android:defaultValue="false"
@@ -9,6 +10,13 @@
         android:defaultValue="false"
         android:key="no_vibration_when_silent"
         android:title="@string/no_vibration_when_silent" />
+    <ListPreference
+        android:defaultValue="0"
+        android:entries="@array/alarm_volume_ramp_entries"
+        android:entryValues="@array/alarm_volume_ramp_values"
+        android:key="alarm_volume_ramp_seconds"
+        android:title="@string/alarm_volume_ramp"
+        app:useSimpleSummaryProvider="true" />
     <com.futsch1.medtimer.feature.ui.preferences.RingtonePreference
         android:defaultValue="content://settings/system/alarm_alert"
         android:key="alarm_ringtone"
