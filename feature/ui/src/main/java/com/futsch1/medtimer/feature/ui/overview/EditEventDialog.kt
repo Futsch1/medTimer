@@ -39,12 +39,12 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.futsch1.medtimer.core.domain.model.ReminderEvent.ReminderStatus
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.component.EditValueField
 import com.futsch1.medtimer.core.ui.component.FullScreenDialog
 import com.futsch1.medtimer.core.ui.component.MedTimerDatePickerDialog
 import com.futsch1.medtimer.core.ui.component.MedTimerDockedDatePicker
 import com.futsch1.medtimer.core.ui.component.MedTimerDockedTimePicker
 import com.futsch1.medtimer.core.ui.component.MedTimerTimePickerDialog
-import com.futsch1.medtimer.core.ui.component.PickerTextField
 import com.futsch1.medtimer.core.ui.component.SaveChangesDialog
 import com.futsch1.medtimer.core.ui.component.ScrollableAlertDialog
 import com.futsch1.medtimer.core.ui.component.SeededTextField
@@ -354,7 +354,7 @@ private fun TimestampSection(
             )
         }
         val dateField: @Composable (Modifier) -> Unit = { fieldModifier ->
-            PickerTextField(
+            EditValueField(
                 rememberFormattedDate(date),
                 stringResource(R.string.date),
                 onPickDate,
@@ -364,7 +364,7 @@ private fun TimestampSection(
             )
         }
         val timeField: @Composable (Modifier) -> Unit = { fieldModifier ->
-            PickerTextField(
+            EditValueField(
                 rememberFormattedTime(time),
                 stringResource(R.string.time),
                 onPickTime,
