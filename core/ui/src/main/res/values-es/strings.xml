@@ -402,4 +402,6 @@
     <string name="out_of_stock">Sin existencias</string>
     <string name="expired">Vencido</string>
     <string name="reminder">Recordatorio</string>
+    <string name="switch_to_text_input">Cambiar a entrada de texto</string>
+    <string name="switch_to_calendar">Cambiar a calendario</string>
 </resources>

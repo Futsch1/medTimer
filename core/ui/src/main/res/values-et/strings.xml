@@ -395,4 +395,6 @@
     <string name="out_of_stock">Varud otsas</string>
     <string name="expired">Aegunud</string>
     <string name="reminder">Meeldetuletus</string>
+    <string name="switch_to_text_input">Lülitu tekstisisestusele</string>
+    <string name="switch_to_calendar">Lülitu kalendrile</string>
 </resources>

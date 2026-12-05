@@ -396,4 +396,6 @@
     <string name="out_of_stock">Stok tükendi</string>
     <string name="expired">Süresi doldu</string>
     <string name="reminder">Hatırlatıcı</string>
+    <string name="switch_to_text_input">Metin girişine geç</string>
+    <string name="switch_to_calendar">Takvime geç</string>
 </resources>

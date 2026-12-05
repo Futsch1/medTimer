@@ -408,4 +408,6 @@
     <string name="out_of_stock">Brak zapasu</string>
     <string name="expired">Przeterminowany</string>
     <string name="reminder">Przypomnienie</string>
+    <string name="switch_to_text_input">Przełącz na wprowadzanie tekstu</string>
+    <string name="switch_to_calendar">Przełącz na kalendarz</string>
 </resources>

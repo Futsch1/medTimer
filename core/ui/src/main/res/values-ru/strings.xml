@@ -404,4 +404,6 @@
     <string name="out_of_stock">Запас закончился</string>
     <string name="expired">Просрочено</string>
     <string name="reminder">Напоминание</string>
+    <string name="switch_to_text_input">Переключиться на ввод текста</string>
+    <string name="switch_to_calendar">Переключиться на календарь</string>
 </resources>

@@ -396,4 +396,6 @@
     <string name="out_of_stock">Loppunut</string>
     <string name="expired">Vanhentunut</string>
     <string name="reminder">Muistutus</string>
+    <string name="switch_to_text_input">Vaihda tekstinsyöttöön</string>
+    <string name="switch_to_calendar">Vaihda kalenteriin</string>
 </resources>
