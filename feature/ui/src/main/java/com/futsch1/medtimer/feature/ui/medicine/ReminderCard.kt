@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.component.EditValueField
 import com.futsch1.medtimer.core.ui.getHelp
 import com.futsch1.medtimer.core.ui.getIcon
 import com.futsch1.medtimer.core.ui.getTitle
@@ -111,7 +112,7 @@ private fun ReminderTimeField(
 ) {
     val context = LocalContext.current
     val minutes = reminder.timeMinutesOfDay
-    EditValueButton(
+    EditValueField(
         label = stringResource(reminder.timeLabel),
         value = reminder.timeText,
         onClick = {

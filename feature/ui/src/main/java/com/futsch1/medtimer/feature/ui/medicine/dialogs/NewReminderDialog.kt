@@ -32,11 +32,11 @@ import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.Interval
+import com.futsch1.medtimer.core.ui.component.EditValueField
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedInterval
 import com.futsch1.medtimer.feature.ui.medicine.EditTextButton
-import com.futsch1.medtimer.feature.ui.medicine.EditValueButton
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderDraft
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderExpirationReminderType
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderState
@@ -278,7 +278,7 @@ private fun ScheduledReminderFields(
                 if (type == ReminderType.WINDOWED_INTERVAL) 24 * 60 else Interval.MAX_INTERVAL_MINUTES
             val intervalMinutes = draft.interval.toIntOrNull()
                 ?.let { Interval(it, draft.intervalUnit).minutesValue } ?: (12 * 60)
-            EditValueButton(
+            EditValueField(
                 label = stringResource(CoreUiR.string.interval),
                 value = rememberFormattedInterval(intervalMinutes),
                 onClick = {
@@ -299,7 +299,7 @@ private fun ScheduledReminderFields(
                 modifier = Modifier.fillMaxWidth(),
             )
             if (type == ReminderType.CONTINUOUS_INTERVAL) {
-                EditValueButton(
+                EditValueField(
                     label = stringResource(CoreUiR.string.interval_start_time),
                     value = state.intervalStartText,
                     onClick = {
@@ -338,7 +338,7 @@ private fun ScheduledReminderFields(
 @Composable
 private fun TimeField(label: Int, time: LocalTime, displayValue: String, onValueChange: (LocalTime) -> Unit) {
     val context = LocalContext.current
-    EditValueButton(
+    EditValueField(
         label = stringResource(label),
         value = displayValue,
         onClick = { showMaterialTimePicker(context, time, onTimeSelected = onValueChange) },

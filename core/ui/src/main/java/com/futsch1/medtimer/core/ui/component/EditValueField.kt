@@ -27,14 +27,14 @@ import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 
 /**
- * A read-only text field that opens a picker or an editor.
- * Only the picker changes [value].
+ * A read-only text field that opens an editor for [value] on a tap: a picker, a docked picker or a text dialog.
+ * Only that editor changes [value].
  * A trailing pencil marks the field as editable.
  * [leadingIcon] names the kind of value.
  * [anchoredContent] shows in the layout of the field, so a [DockedPickerPopup] there anchors to the field.
  */
 @Composable
-fun PickerTextField(
+fun EditValueField(
     value: String,
     label: String,
     onClick: () -> Unit,
@@ -85,13 +85,13 @@ private fun labelCutoutPadding(): Dp =
 
 @MedTimerPreview
 @Composable
-private fun PickerTextFieldPreview() {
+private fun EditValueFieldPreview() {
     MedTimerTheme {
         Surface {
             Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PickerTextField(value = "08:05", label = "Time", onClick = {}, leadingIcon = R.drawable.clock)
-                PickerTextField(value = "1/8/2026", label = "Date", onClick = {}, leadingIcon = R.drawable.calendar3)
-                PickerTextField(value = "1 tablet", label = "Dosage", onClick = {})
+                EditValueField(value = "08:05", label = "Time", onClick = {}, leadingIcon = R.drawable.clock)
+                EditValueField(value = "1/8/2026", label = "Date", onClick = {}, leadingIcon = R.drawable.calendar3)
+                EditValueField(value = "1 tablet", label = "Dosage", onClick = {})
             }
         }
     }
