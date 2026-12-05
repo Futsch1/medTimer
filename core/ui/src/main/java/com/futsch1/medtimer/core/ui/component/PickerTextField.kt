@@ -1,11 +1,14 @@
 package com.futsch1.medtimer.core.ui.component
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -15,15 +18,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 
 /**
- * A read-only text field that opens a picker.
+ * A read-only text field that opens a picker or an editor.
  * Only the picker changes [value].
+ * A trailing pencil marks the field as editable.
+ * [leadingIcon] names the kind of value.
  * [anchoredContent] shows in the layout of the field, so a [DockedPickerPopup] there anchors to the field.
  */
 @Composable
@@ -32,6 +39,7 @@ fun PickerTextField(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    @DrawableRes leadingIcon: Int? = null,
     anchoredContent: @Composable () -> Unit = {},
 ) {
     Box(modifier = modifier) {
@@ -39,8 +47,11 @@ fun PickerTextField(
             value = value,
             onValueChange = {},
             readOnly = true,
+            singleLine = true,
             modifier = Modifier.fillMaxWidth(),
             label = { Text(label) },
+            leadingIcon = leadingIcon?.let { { FieldIcon(it) } },
+            trailingIcon = { FieldIcon(R.drawable.pencil) },
         )
         // A read-only text field still takes focus and consumes taps, so an overlay gets the click.
         // The overlay covers only the outline, so the press and hover states match the outline shape.
@@ -54,6 +65,14 @@ fun PickerTextField(
         anchoredContent()
     }
 }
+
+@Composable
+private fun FieldIcon(@DrawableRes icon: Int) {
+    Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(FIELD_ICON_SIZE))
+}
+
+// Bootstrap icons fill their whole frame, so the field draws them below the Material 3 icon size of 24dp.
+private val FIELD_ICON_SIZE = 20.dp
 
 /**
  * The space above the outline of an [OutlinedTextField] with a label.
@@ -70,8 +89,9 @@ private fun PickerTextFieldPreview() {
     MedTimerTheme {
         Surface {
             Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PickerTextField(value = "08:05", label = "Time", onClick = {})
-                PickerTextField(value = "1/8/2026", label = "Date", onClick = {})
+                PickerTextField(value = "08:05", label = "Time", onClick = {}, leadingIcon = R.drawable.clock)
+                PickerTextField(value = "1/8/2026", label = "Date", onClick = {}, leadingIcon = R.drawable.calendar3)
+                PickerTextField(value = "1 tablet", label = "Dosage", onClick = {})
             }
         }
     }
