@@ -398,4 +398,5 @@
     <string name="save_changes_question">Kas salvestada muudatused?</string>
     <string name="switch_to_text_input">Lülitu tekstisisestusele</string>
     <string name="switch_to_calendar">Lülitu kalendrile</string>
+    <string name="event_saved">Sündmus salvestatud</string>
 </resources>

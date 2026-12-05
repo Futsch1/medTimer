@@ -398,4 +398,5 @@
     <string name="save_changes_question">Wijzigingen opslaan?</string>
     <string name="switch_to_text_input">Overschakelen naar tekstinvoer</string>
     <string name="switch_to_calendar">Overschakelen naar kalender</string>
+    <string name="event_saved">Gebeurtenis opgeslagen</string>
 </resources>

@@ -391,4 +391,5 @@
     <string name="save_changes_question">要儲存變更嗎？</string>
     <string name="switch_to_text_input">切換至文字輸入</string>
     <string name="switch_to_calendar">切換至日曆</string>
+    <string name="event_saved">事件已儲存</string>
 </resources>

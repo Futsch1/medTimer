@@ -398,4 +398,5 @@
     <string name="save_changes_question">Spara ändringarna?</string>
     <string name="switch_to_text_input">Byt till textinmatning</string>
     <string name="switch_to_calendar">Byt till kalender</string>
+    <string name="event_saved">Händelsen sparades</string>
 </resources>

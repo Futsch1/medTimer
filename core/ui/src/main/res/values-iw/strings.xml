@@ -404,4 +404,5 @@
     <string name="save_changes_question">לשמור את השינויים?</string>
     <string name="switch_to_text_input">מעבר להזנת טקסט</string>
     <string name="switch_to_calendar">מעבר ללוח שנה</string>
+    <string name="event_saved">האירוע נשמר</string>
 </resources>

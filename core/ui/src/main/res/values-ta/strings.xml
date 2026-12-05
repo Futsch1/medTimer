@@ -398,4 +398,5 @@
     <string name="save_changes_question">மாற்றங்களைச் சேமிக்கவா?</string>
     <string name="switch_to_text_input">உரை உள்ளீட்டுக்கு மாறு</string>
     <string name="switch_to_calendar">நாள்காட்டிக்கு மாறு</string>
+    <string name="event_saved">நிகழ்வு சேமிக்கப்பட்டது</string>
 </resources>
