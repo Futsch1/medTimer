@@ -1,20 +1,29 @@
 package com.futsch1.medtimer.core.ui.component
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DatePickerState
+import androidx.compose.material3.DisplayMode
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.ui.R
@@ -26,6 +35,9 @@ import java.time.ZoneOffset
 
 // The title padding of a Material 3 date picker.
 private val DATE_PICKER_TITLE_PADDING = PaddingValues(start = 24.dp, end = 12.dp, top = 16.dp)
+
+// The container width of a Material 3 docked date picker.
+private val DOCKED_DATE_PICKER_WIDTH = 360.dp
 
 /** With [maxDate] set, later days cannot be picked. */
 @Composable
@@ -43,11 +55,7 @@ fun MedTimerDatePickerDialog(
         onDismissRequest = onDismissRequest,
         modifier = modifier.testTag(PickerTestTags.DATE_PICKER),
         confirmButton = { DatePickerConfirmButton(state, onConfirm) },
-        dismissButton = {
-            TextButton(onClick = onDismissRequest) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
+        dismissButton = { PickerCancelButton(onDismissRequest) },
     ) {
         // A custom title slot replaces the padding that DatePicker gives its default title.
         val titleModifier = Modifier.padding(DATE_PICKER_TITLE_PADDING)
@@ -71,6 +79,63 @@ internal class NotAfter(private val maxDate: LocalDate) : SelectableDates {
     override fun isSelectableYear(year: Int): Boolean = year <= maxDate.year
 }
 
+/**
+ * A date picker in a popup anchored to its field, as the Material 3 docked date picker.
+ * Call it inside the layout of the field. See [DockedPickerPopup].
+ * The calendar has no title and no headline, because the field names the date.
+ * The mode toggle sits in the button row, as in the docked time picker.
+ */
+@Composable
+fun MedTimerDockedDatePicker(
+    expanded: Boolean,
+    initialDate: LocalDate,
+    onConfirm: (LocalDate) -> Unit,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    DockedPickerPopup(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
+        modifier = modifier
+            .testTag(PickerTestTags.DATE_PICKER)
+            .requiredWidth(DOCKED_DATE_PICKER_WIDTH),
+    ) {
+        val state = rememberUtcDatePickerState(initialDate)
+        Column {
+            // The calendar shrinks before the buttons do.
+            Box(Modifier.weight(1f, fill = false)) {
+                // A new DatePicker per mode skips the mode-switch animation, which moves the popup while the size animates.
+                key(state.displayMode) {
+                    DatePicker(
+                        state = state,
+                        title = null,
+                        headline = null,
+                        showModeToggle = false,
+                        colors = DatePickerDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                    )
+                }
+            }
+            DockedPickerActions(
+                modeToggle = { DatePickerModeToggle(state) },
+                onCancel = onDismissRequest,
+                confirmButton = { DatePickerConfirmButton(state, onConfirm) },
+                modifier = Modifier.padding(start = 12.dp, end = 6.dp, bottom = 8.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DatePickerModeToggle(state: DatePickerState) {
+    val pickerMode = state.displayMode == DisplayMode.Picker
+    IconButton(onClick = { state.displayMode = if (pickerMode) DisplayMode.Input else DisplayMode.Picker }) {
+        Icon(
+            painter = painterResource(if (pickerMode) R.drawable.keyboard else R.drawable.calendar3),
+            contentDescription = stringResource(if (pickerMode) R.string.switch_to_text_input else R.string.switch_to_calendar),
+        )
+    }
+}
+
 // DatePickerState works in UTC midnight millis, independent of the device time zone.
 @Composable
 private fun rememberUtcDatePickerState(initialDate: LocalDate, maxDate: LocalDate? = null): DatePickerState =
@@ -82,6 +147,7 @@ private fun rememberUtcDatePickerState(initialDate: LocalDate, maxDate: LocalDat
 @Composable
 private fun DatePickerConfirmButton(state: DatePickerState, onConfirm: (LocalDate) -> Unit) {
     TextButton(
+        modifier = Modifier.testTag(PickerTestTags.CONFIRM),
         enabled = state.selectedDateMillis != null,
         onClick = {
             state.selectedDateMillis?.let { millis ->

@@ -396,4 +396,6 @@
     <string name="out_of_stock">Estoque esgotado</string>
     <string name="expired">Vencido</string>
     <string name="reminder">Lembrete</string>
+    <string name="switch_to_text_input">Mudar para introdução de texto</string>
+    <string name="switch_to_calendar">Mudar para calendário</string>
 </resources>

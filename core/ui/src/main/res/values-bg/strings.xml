@@ -393,4 +393,6 @@
     <string name="out_of_stock">Изчерпан запас</string>
     <string name="expired">Изтекъл срок</string>
     <string name="reminder">Напомняне</string>
+    <string name="switch_to_text_input">Превключване към въвеждане на текст</string>
+    <string name="switch_to_calendar">Превключване към календар</string>
 </resources>

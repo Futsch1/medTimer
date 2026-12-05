@@ -387,4 +387,6 @@
     <string name="out_of_stock">库存已用完</string>
     <string name="expired">已过期</string>
     <string name="reminder">提醒</string>
+    <string name="switch_to_text_input">切换到文本输入</string>
+    <string name="switch_to_calendar">切换到日历</string>
 </resources>
