@@ -401,4 +401,5 @@
     <string name="save_changes_question">Änderungen speichern?</string>
     <string name="switch_to_text_input">Zur Texteingabe wechseln</string>
     <string name="switch_to_calendar">Zum Kalender wechseln</string>
+    <string name="event_saved">Ereignis gespeichert</string>
 </resources>

@@ -401,4 +401,5 @@
     <string name="save_changes_question">Да се запазят ли промените?</string>
     <string name="switch_to_text_input">Превключване към въвеждане на текст</string>
     <string name="switch_to_calendar">Превключване към календар</string>
+    <string name="event_saved">Събитието е запазено</string>
 </resources>

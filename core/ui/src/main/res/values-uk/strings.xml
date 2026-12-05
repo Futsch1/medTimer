@@ -413,4 +413,5 @@
     <string name="save_changes_question">Зберегти зміни?</string>
     <string name="switch_to_text_input">Перейти до введення тексту</string>
     <string name="switch_to_calendar">Перейти до календаря</string>
+    <string name="event_saved">Подію збережено</string>
 </resources>

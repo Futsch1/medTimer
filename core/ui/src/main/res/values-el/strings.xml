@@ -401,4 +401,5 @@
     <string name="save_changes_question">Αποθήκευση αλλαγών;</string>
     <string name="switch_to_text_input">Εναλλαγή σε εισαγωγή κειμένου</string>
     <string name="switch_to_calendar">Εναλλαγή σε ημερολόγιο</string>
+    <string name="event_saved">Το συμβάν αποθηκεύτηκε</string>
 </resources>

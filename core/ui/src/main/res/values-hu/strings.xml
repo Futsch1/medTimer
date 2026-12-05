@@ -401,4 +401,5 @@
     <string name="save_changes_question">Menti a módosításokat?</string>
     <string name="switch_to_text_input">Váltás szövegbevitelre</string>
     <string name="switch_to_calendar">Váltás naptárra</string>
+    <string name="event_saved">Esemény mentve</string>
 </resources>

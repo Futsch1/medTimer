@@ -401,4 +401,5 @@
     <string name="save_changes_question">Değişiklikler kaydedilsin mi?</string>
     <string name="switch_to_text_input">Metin girişine geç</string>
     <string name="switch_to_calendar">Takvime geç</string>
+    <string name="event_saved">Olay kaydedildi</string>
 </resources>

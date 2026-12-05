@@ -119,4 +119,5 @@
     <string name="save_changes_question">Lagre endringene?</string>
     <string name="switch_to_text_input">Bytt til tekstinndata</string>
     <string name="switch_to_calendar">Bytt til kalender</string>
+    <string name="event_saved">Hendelse lagret</string>
 </resources>

@@ -407,4 +407,5 @@
     <string name="save_changes_question">Save changes?</string>
     <string name="switch_to_text_input">Switch to text input</string>
     <string name="switch_to_calendar">Switch to calendar</string>
+    <string name="event_saved">Event saved</string>
 </resources>

@@ -401,4 +401,5 @@
     <string name="save_changes_question">Tallennetaanko muutokset?</string>
     <string name="switch_to_text_input">Vaihda tekstinsyöttöön</string>
     <string name="switch_to_calendar">Vaihda kalenteriin</string>
+    <string name="event_saved">Tapahtuma tallennettu</string>
 </resources>
