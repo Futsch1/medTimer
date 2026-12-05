@@ -27,10 +27,12 @@ to be reminded continuously.
 
 A medicine can use **High + Alarm** priority. Android may require MedTimer to have access to show full-screen alarms.
 The app's **Alarm settings** include the ringtone, silent-mode behavior, and **Gradually increase alarm volume**. Choose
-**Off** to ring at full volume immediately, or a duration to ramp from silence to the current system alarm volume over
-that time. For full-screen alarms, the notification's own sound is silenced so the alarm screen controls playback. If
-Android blocks the full-screen activity, the notification may therefore be silent. Review Android's own access and
-notification settings on your device; selecting alarm priority alone does not guarantee full-screen presentation or
-delivery.
+**Off** to play the alarm-screen ringtone at full volume immediately, or a duration to ramp it from silence to the current
+system alarm volume over that time. This setting affects only the ringtone played by the alarm screen; Android may also
+play the notification channel's sound, which is controlled separately in **Notification settings** and is not ramped.
+When the device is unlocked, Android may show a heads-up notification instead of opening the full-screen activity, so
+the notification sound can be the only audible alert. If both play, their sounds may overlap. Review Android's own access
+and notification settings on your device; selecting alarm priority alone does not guarantee full-screen presentation
+or delivery.
 
 [Notifications missing or late](notifications-missing-or-late.md) · [More tasks](more-tasks.md) · [Help contents](index.md)
