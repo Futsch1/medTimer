@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ButtonGroupDefaults
@@ -121,6 +122,7 @@ fun EditEventDialog(
             anchoredPicker = { field ->
                 EditEventPickerView(field.target(loaded, viewModel), docked = true, onClose = closePicker, expanded = !fullScreen && picker == field)
             },
+            stackTimestampFields = fullScreen,
         )
     }
 
@@ -239,6 +241,7 @@ private fun EditEventContent(
     onNotesChange: (String) -> Unit,
     onPick: (EditEventPicker) -> Unit,
     anchoredPicker: @Composable (EditEventPicker) -> Unit = {},
+    stackTimestampFields: Boolean = false,
 ) {
     if (state.canToggleStatus) {
         StatusToggle(state.status, onStatusChange)
@@ -258,6 +261,7 @@ private fun EditEventContent(
         date = state.remindedDate,
         onPickTime = { onPick(EditEventPicker.REMINDED_TIME) },
         onPickDate = { onPick(EditEventPicker.REMINDED_DATE) },
+        stacked = stackTimestampFields,
         anchoredTimePicker = { anchoredPicker(EditEventPicker.REMINDED_TIME) },
         anchoredDatePicker = { anchoredPicker(EditEventPicker.REMINDED_DATE) },
         modifier = Modifier.testTag(EditEventTestTags.REMINDED),
@@ -269,6 +273,7 @@ private fun EditEventContent(
             date = state.processedDate,
             onPickTime = { onPick(EditEventPicker.TAKEN_TIME) },
             onPickDate = { onPick(EditEventPicker.TAKEN_DATE) },
+            stacked = stackTimestampFields,
             anchoredTimePicker = { anchoredPicker(EditEventPicker.TAKEN_TIME) },
             anchoredDatePicker = { anchoredPicker(EditEventPicker.TAKEN_DATE) },
             modifier = Modifier.testTag(EditEventTestTags.TAKEN),
@@ -335,6 +340,7 @@ private fun TimestampSection(
     date: LocalDate,
     onPickTime: () -> Unit,
     onPickDate: () -> Unit,
+    stacked: Boolean,
     modifier: Modifier = Modifier,
     anchoredTimePicker: @Composable () -> Unit = {},
     anchoredDatePicker: @Composable () -> Unit = {},
@@ -347,25 +353,37 @@ private fun TimestampSection(
                 modifier = Modifier.padding(top = 8.dp),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        val dateField: @Composable (Modifier) -> Unit = { fieldModifier ->
             PickerTextField(
                 rememberFormattedDate(date),
                 stringResource(R.string.date),
                 onPickDate,
-                Modifier
-                    .weight(1f)
-                    .testTag(EditEventTestTags.DATE),
-                anchoredDatePicker,
+                fieldModifier.testTag(EditEventTestTags.DATE),
+                leadingIcon = R.drawable.calendar3,
+                anchoredContent = anchoredDatePicker,
             )
+        }
+        val timeField: @Composable (Modifier) -> Unit = { fieldModifier ->
             PickerTextField(
                 rememberFormattedTime(time),
                 stringResource(R.string.time),
                 onPickTime,
-                Modifier
-                    .weight(1f)
-                    .testTag(EditEventTestTags.TIME),
-                anchoredTimePicker,
+                fieldModifier.testTag(EditEventTestTags.TIME),
+                leadingIcon = R.drawable.clock,
+                anchoredContent = anchoredTimePicker,
             )
+        }
+        // In a phone-wide editor, a field beside another field cuts off a date between its two icons.
+        if (stacked) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                dateField(Modifier.fillMaxWidth())
+                timeField(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                dateField(Modifier.weight(1f))
+                timeField(Modifier.weight(1f))
+            }
         }
     }
 }
