@@ -100,6 +100,9 @@
     <string name="out_of_stock">Beholdning tom</string>
     <string name="expired">Utløpt</string>
     <string name="reminder">Påminnelse</string>
+    <string name="save">Lagre</string>
+    <string name="discard">Forkast</string>
+    <string name="save_changes_question">Lagre endringene?</string>
     <string name="switch_to_text_input">Bytt til tekstinndata</string>
     <string name="switch_to_calendar">Bytt til kalender</string>
 </resources>

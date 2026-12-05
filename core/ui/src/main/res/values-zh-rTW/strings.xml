@@ -386,6 +386,9 @@
     <string name="out_of_stock">庫存已用完</string>
     <string name="expired">已過期</string>
     <string name="reminder">提醒</string>
+    <string name="save">儲存</string>
+    <string name="discard">捨棄</string>
+    <string name="save_changes_question">要儲存變更嗎？</string>
     <string name="switch_to_text_input">切換至文字輸入</string>
     <string name="switch_to_calendar">切換至日曆</string>
 </resources>

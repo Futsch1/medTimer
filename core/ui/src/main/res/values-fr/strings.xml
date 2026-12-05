@@ -399,6 +399,9 @@
     <string name="out_of_stock">Rupture de stock</string>
     <string name="expired">Expiré</string>
     <string name="reminder">Rappel</string>
+    <string name="save">Enregistrer</string>
+    <string name="discard">Ignorer</string>
+    <string name="save_changes_question">Enregistrer les modifications ?</string>
     <string name="switch_to_text_input">Passer à la saisie de texte</string>
     <string name="switch_to_calendar">Passer au calendrier</string>
 </resources>

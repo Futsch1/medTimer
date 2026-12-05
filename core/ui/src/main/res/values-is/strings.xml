@@ -248,6 +248,9 @@
     <string name="out_of_stock">Birgðir búnar</string>
     <string name="expired">Útrunnið</string>
     <string name="reminder">Áminning</string>
+    <string name="save">Vista</string>
+    <string name="discard">Henda</string>
+    <string name="save_changes_question">Vista breytingar?</string>
     <string name="switch_to_text_input">Skipta yfir í textainnslátt</string>
     <string name="switch_to_calendar">Skipta yfir í dagatal</string>
 </resources>

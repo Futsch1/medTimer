@@ -399,6 +399,9 @@
     <string name="out_of_stock">Out of stock</string>
     <string name="expired">Expired</string>
     <string name="reminder">Reminder</string>
+    <string name="save">Save</string>
+    <string name="discard">Discard</string>
+    <string name="save_changes_question">Save changes?</string>
     <string name="switch_to_text_input">Switch to text input</string>
     <string name="switch_to_calendar">Switch to calendar</string>
 </resources>

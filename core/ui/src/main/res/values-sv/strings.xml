@@ -393,6 +393,9 @@
     <string name="out_of_stock">Slut i lager</string>
     <string name="expired">Utgånget</string>
     <string name="reminder">Påminnelse</string>
+    <string name="save">Spara</string>
+    <string name="discard">Förkasta</string>
+    <string name="save_changes_question">Spara ändringarna?</string>
     <string name="switch_to_text_input">Byt till textinmatning</string>
     <string name="switch_to_calendar">Byt till kalender</string>
 </resources>

@@ -405,6 +405,9 @@
     <string name="out_of_stock">Došly zásoby</string>
     <string name="expired">Prošlé</string>
     <string name="reminder">Připomenutí</string>
+    <string name="save">Uložit</string>
+    <string name="discard">Zahodit</string>
+    <string name="save_changes_question">Uložit změny?</string>
     <string name="switch_to_text_input">Přepnout na zadání textu</string>
     <string name="switch_to_calendar">Přepnout na kalendář</string>
 </resources>
