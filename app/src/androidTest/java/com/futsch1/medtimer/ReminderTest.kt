@@ -224,8 +224,8 @@ class ReminderTest : MedTimerTestBase() {
             markTaken()
             assertNotes("Test notes")
 
-            setRemindedAt(timeFormatter().toTimeString(newReminded), timeFormatter().toDateString(newReminded))
-            setTakenAt(timeFormatter().toTimeString(newTaken), timeFormatter().toDateString(newTaken))
+            setRemindedAt(newReminded)
+            setTakenAt(newTaken)
         }
 
         navigation.toAnalysis()
@@ -316,7 +316,7 @@ class ReminderTest : MedTimerTestBase() {
         navigation.toOverview()
         overview.selectDay(frozenToday())
         eventEditor.forEvent(0) {
-            setTakenAt(timeFormatter().toTimeString(editedTakenTime), timeFormatter().toDateString(editedTakenTime))
+            setTakenAt(editedTakenTime)
         }
 
         val updatedEvent = withTimeout(15.seconds) {
@@ -330,7 +330,7 @@ class ReminderTest : MedTimerTestBase() {
             simulatedRemindersRepository.simulatedReminders.first { reminders ->
                 reminders.any {
                     it.scheduledReminder.reminder.id == reminder.id &&
-                        it.scheduledReminder.timestamp == expectedRescheduledTime
+                            it.scheduledReminder.timestamp == expectedRescheduledTime
                 }
             }
         }
@@ -461,13 +461,52 @@ class ReminderTest : MedTimerTestBase() {
     @AllowFlaky(attempts = 3)
     fun eventDialogsSurviveActivityRecreation() {
         seed.medicine(TEST_MED) { reminder("1", laterToday()) }
+        seed.manualDose(TEST_MED, "12")
 
         navigation.toOverview()
         eventEditor.forEvent(0) {
+            setNotes("Kept across rotation")
+            recreateActivity()
+            assertNotes("Kept across rotation")
+        }
+        eventEditor.forEvent(0) { assertNotes("Kept across rotation") }
+
+        eventEditor.forEvent(1) {
             assertMedicineDetails(TEST_MED)
             recreateActivity()
             assertMedicineDetails(TEST_MED)
         }
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun eventEditorAsksToSaveEditsOnBack() {
+        seed.medicine(TEST_MED)
+        seed.manualDose(TEST_MED, "12")
+
+        navigation.toOverview()
+        eventEditor.openEvent(0) {
+            setNotes("Discarded")
+            pressBackInEditor()
+            assertAsksToSave()
+            discardFromPrompt()
+            assertEditorClosed()
+        }
+        eventEditor.forEvent(0) { assertNotes("") }
+
+        eventEditor.openEvent(0) {
+            setNotes("Saved from prompt")
+            pressBackInEditor()
+            saveFromPrompt()
+            assertEditorClosed()
+        }
+        eventEditor.forEvent(0) { assertNotes("Saved from prompt") }
+
+        eventEditor.openEvent(0) {
+            setNotes("Cancelled")
+            cancel()
+        }
+        eventEditor.forEvent(0) { assertNotes("Saved from prompt") }
     }
 
     @Test

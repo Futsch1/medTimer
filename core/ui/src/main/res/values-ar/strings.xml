@@ -417,4 +417,10 @@
     <string name="out_of_stock">نفد المخزون</string>
     <string name="expired">منتهي الصلاحية</string>
     <string name="reminder">تذكير</string>
+    <string name="save">احفظ</string>
+    <string name="discard">تجاهل</string>
+    <string name="save_changes_question">هل تريد حفظ التغييرات؟</string>
+    <string name="switch_to_text_input">التبديل إلى الإدخال النصي</string>
+    <string name="switch_to_calendar">التبديل إلى التقويم</string>
+    <string name="event_saved">تم حفظ الحدث</string>
 </resources>

@@ -393,4 +393,10 @@
     <string name="out_of_stock">Voorraad op</string>
     <string name="expired">Verlopen</string>
     <string name="reminder">Herinnering</string>
+    <string name="save">Opslaan</string>
+    <string name="discard">Negeren</string>
+    <string name="save_changes_question">Wijzigingen opslaan?</string>
+    <string name="switch_to_text_input">Overschakelen naar tekstinvoer</string>
+    <string name="switch_to_calendar">Overschakelen naar kalender</string>
+    <string name="event_saved">Gebeurtenis opgeslagen</string>
 </resources>

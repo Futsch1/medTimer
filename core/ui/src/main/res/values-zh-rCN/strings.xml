@@ -387,4 +387,10 @@
     <string name="out_of_stock">库存已用完</string>
     <string name="expired">已过期</string>
     <string name="reminder">提醒</string>
+    <string name="save">保存</string>
+    <string name="discard">舍弃</string>
+    <string name="save_changes_question">保存更改？</string>
+    <string name="switch_to_text_input">切换到文本输入</string>
+    <string name="switch_to_calendar">切换到日历</string>
+    <string name="event_saved">事件已保存</string>
 </resources>
