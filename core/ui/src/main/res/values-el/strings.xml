@@ -396,6 +396,9 @@
     <string name="out_of_stock">Εξαντλήθηκε το απόθεμα</string>
     <string name="expired">Έληξε</string>
     <string name="reminder">Υπενθύμιση</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="discard">Απόρριψη</string>
+    <string name="save_changes_question">Αποθήκευση αλλαγών;</string>
     <string name="switch_to_text_input">Εναλλαγή σε εισαγωγή κειμένου</string>
     <string name="switch_to_calendar">Εναλλαγή σε ημερολόγιο</string>
 </resources>

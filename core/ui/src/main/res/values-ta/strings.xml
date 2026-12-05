@@ -396,6 +396,9 @@
     <string name="out_of_stock">இருப்பு தீர்ந்தது</string>
     <string name="expired">காலாவதியானது</string>
     <string name="reminder">நினைவூட்டல்</string>
+    <string name="save">சேமி</string>
+    <string name="discard">நிராகரி</string>
+    <string name="save_changes_question">மாற்றங்களைச் சேமிக்கவா?</string>
     <string name="switch_to_text_input">உரை உள்ளீட்டுக்கு மாறு</string>
     <string name="switch_to_calendar">நாள்காட்டிக்கு மாறு</string>
 </resources>
