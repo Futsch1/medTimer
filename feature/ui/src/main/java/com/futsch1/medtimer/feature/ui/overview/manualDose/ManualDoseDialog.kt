@@ -1,7 +1,7 @@
 package com.futsch1.medtimer.feature.ui.overview.manualDose
 
-import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -76,6 +76,11 @@ object ManualDoseTestTags {
     const val QUICK_LOG_LABEL = "manual_dose_quick_log_label"
     const val CANCEL = "manual_dose_cancel"
     const val BACK = "manual_dose_back"
+}
+
+object ManualDoseConstants {
+    /** About as many medicines as the list shows before it scrolls; below that a search field is just clutter. */
+    const val SEARCH_MIN_MEDICINES = 4
 }
 
 @Composable
@@ -238,7 +243,7 @@ private fun ColumnScope.DoseStepContent(
                     )
                 }
                 SectionLabel(R.string.choose_medicine)
-                if (state.showSearch) MedicineSearchField(searchQuery, onSearch)
+                if (state.totalEntries > ManualDoseConstants.SEARCH_MIN_MEDICINES) MedicineSearchField(searchQuery, onSearch)
                 CustomButton(
                     R.string.medicine_name,
                     Modifier.fillMaxWidth(),
@@ -273,13 +278,17 @@ private fun ColumnScope.DoseStepContent(
             )
             SelectedDoseSummary(state)
             Button(
-                modifier = Modifier.fillMaxWidth().testTag(ManualDoseTestTags.LOG_CURRENT_TIME),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(ManualDoseTestTags.LOG_CURRENT_TIME),
                 onClick = { onLogManualDose(null) },
             ) {
                 Text(stringResource(R.string.log_at_current_time, state.selectedDateTime.orEmpty()))
             }
             OutlinedButton(
-                modifier = Modifier.fillMaxWidth().testTag(ManualDoseTestTags.ENTER_TIME),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(ManualDoseTestTags.ENTER_TIME),
                 onClick = onEnterTime,
             ) {
                 Text(stringResource(R.string.log_at_another_time))
@@ -320,7 +329,9 @@ private fun headerStepLabel(step: ManualDoseStep): String = when (step) {
 @Composable
 private fun GuidedSteps(state: ManualDoseState, onStepBack: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(bottom=4.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
