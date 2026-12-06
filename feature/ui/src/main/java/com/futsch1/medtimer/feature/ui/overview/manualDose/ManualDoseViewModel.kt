@@ -60,7 +60,7 @@ class ManualDoseViewModel @Inject constructor(
         searchQuery = query
     }
 
-    private data class MedicineChoices(val entries: List<ManualDoseMedicineEntry>, val showSearch: Boolean)
+    private data class MedicineChoices(val entries: List<ManualDoseMedicineEntry>, val totalEntries: Int)
 
     private val manualDoseMedicines: Flow<MedicineChoices> =
         combine(
@@ -77,7 +77,7 @@ class ManualDoseViewModel @Inject constructor(
             }
             MedicineChoices(
                 entries = entries.filter { it.label.contains(query, ignoreCase = true) },
-                showSearch = entries.size > SEARCH_MIN_MEDICINES,
+                totalEntries = entries.size,
             )
         }
 
@@ -156,7 +156,7 @@ class ManualDoseViewModel @Inject constructor(
     ) { medicines, amounts, medicineList, persistentData ->
         ManualDoseState(
             medicineEntries = medicines.entries.toImmutableList(),
-            showSearch = medicines.showSearch,
+            totalEntries = medicines.totalEntries,
             amounts = amounts.toImmutableList(),
             lastCustomDoses = persistentData.lastManualDoses.doses.mapNotNull { dose ->
                 dose.medicineLabel?.takeIf(String::isNotBlank)?.let { label ->
@@ -271,8 +271,7 @@ class ManualDoseViewModel @Inject constructor(
         step.value = ManualDoseStep.MEDICINE
     }
 
-    private companion object {
-        /** About as many medicines as the list shows before it scrolls; below that a search field is just clutter. */
-        const val SEARCH_MIN_MEDICINES = 4
+    fun deleteRecentDose(entry: ManualDoseMedicineWithAmountEntry) {
+        persistentDataDataSource.removeManualDose(ManualDose(entry.label, entry.medicine?.id, entry.amount))
     }
 }

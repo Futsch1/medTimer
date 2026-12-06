@@ -33,6 +33,10 @@ class ManualDoses(encodedString: String, val maxDoses: Int = 3) {
         }
     }
 
+    fun removeDose(dose: ManualDose) {
+        doses.remove(dose)
+    }
+
     fun encode(): String {
         return Gson().toJson(doses)
     }
