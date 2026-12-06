@@ -20,8 +20,8 @@ android {
         applicationId = "com.futsch1.medtimer"
         minSdk = 28
         targetSdk = 36
-        versionCode = 194
-        versionName = "1.26.7"
+        versionCode = 195
+        versionName = "1.26.8"
         base.archivesName = "MedTimer"
         // Use this deprecated setting because Android Lint will not pick up androidResources.localeFilters correctly
         @Suppress("DEPRECATION")
