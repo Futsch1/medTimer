@@ -270,4 +270,8 @@ class ManualDoseViewModel @Inject constructor(
         selectedManualDoseAmount.value = ""
         step.value = ManualDoseStep.MEDICINE
     }
+
+    fun deleteRecentDose(entry: ManualDoseMedicineWithAmountEntry) {
+        persistentDataDataSource.removeManualDose(ManualDose(entry.label, entry.medicine?.id, entry.amount))
+    }
 }

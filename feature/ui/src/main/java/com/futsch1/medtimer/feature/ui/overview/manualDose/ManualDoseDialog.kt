@@ -22,6 +22,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -107,7 +108,8 @@ fun ManualDoseDialog(
             onSelectMedicineEntry = { viewModel.selectMedicineEntry(it) },
             onSelectAmount = viewModel::selectAmount,
             onLogManualDose = onLogManualDose,
-            onLogRecentDose = { dose -> viewModel.logRecentDose(dose, onLogged) },
+            onLogRecentDose = { viewModel.logRecentDose(it, onLogged) },
+            onDeleteRecentDose = { viewModel.deleteRecentDose(it) },
             onEnterTime = { showTimePicker = true },
             onStepBack = viewModel::goOneStepBack,
             onDismissDialog = onDismissDialog,
@@ -135,6 +137,7 @@ private fun DialogContent(
     onSelectAmount: (String) -> Unit,
     onLogManualDose: (LocalTime?) -> Unit,
     onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
+    onDeleteRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
     onEnterTime: () -> Unit,
     onStepBack: () -> Unit,
     onDismissDialog: () -> Unit,
@@ -186,6 +189,7 @@ private fun DialogContent(
                     onSelectAmount = onSelectAmount,
                     onLogManualDose = onLogManualDose,
                     onLogRecentDose = onLogRecentDose,
+                    onDeleteRecentDose = onDeleteRecentDose,
                     onEnterTime = onEnterTime,
                 )
             }
@@ -226,6 +230,7 @@ private fun ColumnScope.DoseStepContent(
     onSelectAmount: (String) -> Unit,
     onLogManualDose: (LocalTime?) -> Unit,
     onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
+    onDeleteRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
     onEnterTime: () -> Unit,
 ) {
     when (state.step) {
@@ -236,6 +241,7 @@ private fun ColumnScope.DoseStepContent(
                         doses = state.lastCustomDoses,
                         selectedDateTime = state.selectedDateTime.orEmpty(),
                         onLogRecentDose = onLogRecentDose,
+                        onDeleteRecentDose = onDeleteRecentDose
                     )
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 6.dp),
@@ -252,7 +258,7 @@ private fun ColumnScope.DoseStepContent(
                 MedicineList(
                     medicineEntries = state.medicineEntries,
                     modifier = Modifier.heightIn(max = 300.dp),
-                    onSelectMedicineEntry = onSelectMedicineEntry,
+                    onSelectMedicineEntry = onSelectMedicineEntry
                 )
             }
         }
@@ -482,7 +488,8 @@ private fun SectionLabel(@StringRes label: Int) {
 private fun RecentDoses(
     doses: ImmutableList<ManualDoseMedicineWithAmountEntry>,
     selectedDateTime: String,
-    onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit
+    onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
+    onDeleteRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
@@ -492,33 +499,47 @@ private fun RecentDoses(
             color = MaterialTheme.colorScheme.primary,
         )
         doses.forEach { dose ->
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag(ManualDoseTestTags.RECENT_DOSE),
-                onClick = { onLogRecentDose(dose) },
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.secondaryContainer,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag(ManualDoseTestTags.RECENT_DOSE),
+                    onClick = { onLogRecentDose(dose) },
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
                 ) {
-                    Text(
-                        text = dose.label,
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
-                    if (dose.amount.isNotBlank()) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(
-                            text = dose.amount,
-                            modifier = Modifier.padding(start = 12.dp),
-                            style = MaterialTheme.typography.bodyMedium,
+                            text = dose.label,
+                            modifier = Modifier.weight(1f),
+                            style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                         )
+                        if (dose.amount.isNotBlank()) {
+                            Text(
+                                text = dose.amount,
+                                modifier = Modifier.padding(start = 12.dp),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            )
+                        }
                     }
+                }
+                IconButton(onClick = { onDeleteRecentDose(dose) }) {
+                    Icon(
+                        painter = painterResource(R.drawable.trash),
+                        contentDescription = stringResource(R.string.delete),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp),
+                    )
                 }
             }
         }
@@ -605,7 +626,7 @@ private fun MedicineSearchField(query: String, onSearch: (String) -> Unit) {
 fun MedicineList(
     medicineEntries: ImmutableList<ManualDoseMedicineEntry>,
     modifier: Modifier = Modifier,
-    onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit,
+    onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit
 ) {
     LazyColumn(
         modifier = modifier
@@ -684,9 +705,9 @@ fun AmountList(
 
 fun previewState(step: ManualDoseStep): ManualDoseState = ManualDoseState(
     medicineEntries = listOf(
+        ManualDoseMedicineEntry("Last dose", Medicine.default().copy(id = 3)),
         ManualDoseMedicineEntry("Vitamin X 500 mg", Medicine.default().copy(id = 1, useColor = true)),
         ManualDoseMedicineEntry("Medicine A", Medicine.default().copy(id = 2)),
-        ManualDoseMedicineEntry("Medicine B", Medicine.default().copy(id = 3)),
     ).toImmutableList(),
     lastCustomDoses = listOf(ManualDoseMedicineWithAmountEntry("Medicine C", null, "5 mg")).toImmutableList(),
     amounts = listOf("1 tablet", "2 tablets").toImmutableList(),
@@ -726,6 +747,7 @@ private fun ManualDosePreview(step: ManualDoseStep) {
                 onSelectAmount = {},
                 onLogManualDose = {},
                 onLogRecentDose = {},
+                onDeleteRecentDose = {},
                 onEnterTime = {},
                 onStepBack = {},
                 onDismissDialog = {},
