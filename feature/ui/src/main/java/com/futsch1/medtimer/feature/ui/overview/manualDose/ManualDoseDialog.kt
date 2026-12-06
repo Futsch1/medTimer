@@ -601,7 +601,9 @@ fun MedicineList(
             .testTag(ManualDoseTestTags.MEDICINE_LIST),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        items(medicineEntries, key = { entry -> entry.medicine?.id ?: entry.label }) { entry ->
+        items(medicineEntries, key = { entry ->
+            entry.medicine?.let { "medicine:${it.id}:${entry.label}" } ?: "label:${entry.label}"
+        }) { entry ->
             OutlinedCard(
                 modifier = Modifier
                     .fillMaxWidth()
