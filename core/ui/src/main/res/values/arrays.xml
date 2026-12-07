@@ -38,6 +38,7 @@
         <item>@string/skip_reminder</item>
         <item>@string/snooze</item>
         <item>@string/taken</item>
+        <item>@string/no_action</item>
     </string-array>
     <string-array name="snooze_duration">
         <item>@string/minutes_5</item>
