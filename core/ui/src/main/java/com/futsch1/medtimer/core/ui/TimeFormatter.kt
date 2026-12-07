@@ -128,7 +128,10 @@ class TimeFormatter @Inject constructor(
      */
     fun stringToLocalDate(dateString: String): LocalDate? {
         try {
-            return LocalDate.parse(dateString, DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(getLocale()))
+            return LocalDate.parse(
+                dateString,
+                DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(getLocale())
+            )
         } catch (_: DateTimeParseException) {
             val date = SystemDateTimeFormat.parseDate(context, dateString)
             if (date != null) {
@@ -147,10 +150,6 @@ class TimeFormatter @Inject constructor(
         return date.toInstant().atOffset(epochOffset).toLocalTime().toSecondOfDay() / 60
     }
 
-    /**
-     * @param dateTimeString String containing date and time
-     * @return Seconds since epoch of date/time
-     */
     fun stringToInstant(dateTimeString: String): Instant? {
         val dateTimeComponents = dateTimeString.split(" ".toRegex(), limit = 2).toTypedArray()
         if (dateTimeComponents.size != 2) {
@@ -163,7 +162,7 @@ class TimeFormatter @Inject constructor(
             return null
         }
 
-        return TimeHelper.changeInstantDate(TimeHelper.instantFromDateAndMinutes(minutes, LocalDate.now()), date)
+        return TimeHelper.instantFromDateAndMinutes(minutes, date)
     }
 
     private fun getLocale(): Locale {
