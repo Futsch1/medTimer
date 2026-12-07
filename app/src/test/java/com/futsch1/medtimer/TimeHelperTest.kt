@@ -125,10 +125,19 @@ class TimeHelperTest {
         val preferences = MutableStateFlow(UserPreferences.default())
         Mockito.`when`(mockPreferenceDataSource.preferences).thenReturn(preferences)
         val timeFormatter = TimeFormatter(context, mockPreferenceDataSource)
-        val original = LocalDateTime.of(2026, 11, 18, 14, 35)
+        var original = LocalDateTime.of(2026, 11, 18, 14, 35)
 
-        val formatted = timeFormatter.toDateTimeString(original)
-        val parsed = timeFormatter.stringToInstant(formatted)
+        var formatted = timeFormatter.toDateTimeString(original)
+        var parsed = timeFormatter.stringToInstant(formatted)
+
+        assertEquals(original, parsed?.atZone(ZoneId.systemDefault())?.toLocalDateTime())
+
+        context.resources.configuration.setLocales(LocaleList(Locale.US, Locale.GERMAN))
+
+        original = LocalDateTime.of(2026, 11, 18, 14, 35)
+
+        formatted = timeFormatter.toDateTimeString(original)
+        parsed = timeFormatter.stringToInstant(formatted)
 
         assertEquals(original, parsed?.atZone(ZoneId.systemDefault())?.toLocalDateTime())
     }
