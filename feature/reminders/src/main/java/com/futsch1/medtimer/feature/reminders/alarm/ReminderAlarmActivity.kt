@@ -8,6 +8,7 @@ import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.Settings
@@ -157,8 +158,20 @@ class ReminderAlarmActivity : AppCompatActivity() {
         Log.d(LogTags.ALARM, "Released media player")
     }
 
+    @SuppressWarnings("kotlin:S1874")
     private fun vibrate() {
-        vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(500, 500), 0))
+        val effect = VibrationEffect.createWaveform(longArrayOf(500, 500), 0)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val attributes = VibrationAttributes.Builder()
+                .setUsage(VibrationAttributes.USAGE_ALARM)
+                .build()
+            vibrator.vibrate(effect, attributes)
+        } else {
+            val attributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ALARM)
+                .build()
+            vibrator.vibrate(effect, attributes)
+        }
     }
 
     private fun playAlarmTone() {
@@ -193,16 +206,14 @@ class ReminderAlarmActivity : AppCompatActivity() {
     }
 
     private fun shallPlayAlarm(): Boolean {
-        return combinePreferenceAndRingerMode(preferencesDataSource.preferences.value.noAlarmSoundWhenSilent)
+        val isSilentOrVibrate =
+            audioManager.ringerMode == AudioManager.RINGER_MODE_SILENT || audioManager.ringerMode == AudioManager.RINGER_MODE_VIBRATE
+        return !isSilentOrVibrate || !preferencesDataSource.preferences.value.noAlarmSoundWhenSilent
     }
 
     private fun shallVibrate(): Boolean {
-        return combinePreferenceAndRingerMode(preferencesDataSource.preferences.value.noVibrationWhenSilent)
-    }
-
-    private fun combinePreferenceAndRingerMode(preferenceValue: Boolean): Boolean {
-        // If the silent mode is active, do not ring the alarm
-        return !preferenceValue || audioManager.ringerMode != AudioManager.RINGER_MODE_SILENT
+        val isVibrate = audioManager.ringerMode != AudioManager.RINGER_MODE_SILENT
+        return !preferencesDataSource.preferences.value.noVibrationWhenSilent || isVibrate
     }
 
     private fun addAlarmFragment(intent: Intent?) {
