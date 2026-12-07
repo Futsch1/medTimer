@@ -93,7 +93,10 @@ class ReminderAlarmActivity : AppCompatActivity() {
         rampJob?.cancel()
         super.onDestroy()
         val executor = alarmExecutor.executor as ExecutorService
-        executor.execute { releaseMediaPlayer() }
+        executor.execute {
+            vibrator.cancel()
+            releaseMediaPlayer()
+        }
         executor.shutdown()
         executor.awaitTermination(1, TimeUnit.SECONDS)
         Log.d(LogTags.ALARM, "Destroyed alarm activity")
