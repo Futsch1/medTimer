@@ -166,6 +166,7 @@
     <string name="log_additional_dose">سجِّل جرعة إضافية</string>
     <string name="dismiss_notification_action">الإجراء عند تجاهل الإشعار</string>
     <string name="skip_reminder">تخطي الجرعة</string>
+    <string name="no_action">لا إجراء</string>
     <string name="saturday">السبت</string>
     <string name="sunday">الأحد</string>
     <string name="snooze_duration">مدة الغفوة</string>

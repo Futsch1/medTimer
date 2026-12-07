@@ -140,6 +140,7 @@
     <string name="log_additional_dose">Zaznamenat mimořádnou dávku</string>
     <string name="dismiss_notification_action">Akce při zrušení notifikace</string>
     <string name="skip_reminder">Přeskočit dávku</string>
+    <string name="no_action">Žádná akce</string>
     <string name="snooze_duration">Doba odložení</string>
     <string name="minutes_3">3 minuty</string>
     <string name="minutes_5">5 minut</string>

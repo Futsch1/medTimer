@@ -130,6 +130,7 @@
     <string name="log_additional_dose">Ek doz kaydet</string>
     <string name="dismiss_notification_action">Bildirim reddedildiğinde yapılacak işlem</string>
     <string name="skip_reminder">Dozu atla</string>
+    <string name="no_action">İşlem yok</string>
     <string name="snooze_duration">Erteleme süresi</string>
     <string name="minutes_3">3 dakika</string>
     <string name="minutes_5">5 dakika</string>

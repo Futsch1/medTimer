@@ -8,7 +8,7 @@ import kotlin.time.DurationUnit
 import kotlin.time.toDuration
 
 enum class DismissNotificationAction {
-    SKIP, SNOOZE, TAKE
+    SKIP, SNOOZE, TAKE, NO_ACTION
 }
 
 enum class ThemeSetting {

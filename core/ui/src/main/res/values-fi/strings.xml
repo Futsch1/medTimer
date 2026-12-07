@@ -130,6 +130,7 @@
     <string name="log_additional_dose">Kirjaa lisäannos</string>
     <string name="dismiss_notification_action">Toiminto ilmoitusta hylättäessä</string>
     <string name="skip_reminder">Ohita annos</string>
+    <string name="no_action">Ei toimintoa</string>
     <string name="snooze_duration">Torkutuksen kesto</string>
     <string name="minutes_3">3 minuuttia</string>
     <string name="minutes_5">5 minuuttia</string>

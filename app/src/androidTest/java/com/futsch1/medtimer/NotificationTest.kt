@@ -125,6 +125,26 @@ class NotificationTest : MedTimerTestBase() {
         // Check overview and next reminders
         navigation.toOverview()
         overview.assertEventState(0, R.string.taken)
+
+        // Dismiss without changing the reminder state; explicit actions remain available.
+        settings.inSection(R.string.notification_reminder_settings) {
+            preferences.click(R.string.dismiss_notification_action)
+            dialogs.clickItem(R.string.no_action)
+        }
+        menus.clickAppOption(R.string.clear_events)
+        dialogs.confirm()
+
+        navigation.toAnalysis()
+        notifications.inShade {
+            assertShows(TEST_MED)
+            assertShowsAction(TEST_MED, R.string.taken)
+            assertShowsAction(TEST_MED, R.string.skipped)
+            assertShowsAction(TEST_MED, R.string.snooze)
+            dismiss(TEST_MED)
+        }
+
+        navigation.toOverview()
+        overview.assertEventState(0, R.string.reminded)
     }
 
     @Test
