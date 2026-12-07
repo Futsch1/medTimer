@@ -130,6 +130,7 @@
     <string name="log_additional_dose">Zusätzliche Einnahme eintragen</string>
     <string name="dismiss_notification_action">Aktion beim Verwerfen einer Benachrichtigung</string>
     <string name="skip_reminder">Überspringen</string>
+    <string name="no_action">Keine Aktion</string>
     <string name="snooze_duration">Schlummern Dauer</string>
     <string name="minutes_3">3 Minuten</string>
     <string name="minutes_5">5 Minuten</string>

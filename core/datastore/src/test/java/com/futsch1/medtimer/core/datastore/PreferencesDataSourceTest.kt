@@ -188,6 +188,7 @@ class PreferencesDataSourceTest {
             Case("0", DismissNotificationAction.SKIP),
             Case("1", DismissNotificationAction.SNOOZE),
             Case("2", DismissNotificationAction.TAKE),
+            Case("3", DismissNotificationAction.NO_ACTION),
             Case("invalid", DismissNotificationAction.TAKE),
         ).forEach { (input, expected) ->
             sharedPreferences.edit().putString(PreferencesDataSource.DISMISS_NOTIFICATION_ACTION, input).commit()

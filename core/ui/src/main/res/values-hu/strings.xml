@@ -130,6 +130,7 @@
     <string name="log_additional_dose">Extra adag rögzítése</string>
     <string name="dismiss_notification_action">Művelet az értesítés elvetésekor</string>
     <string name="skip_reminder">Adag kihagyása</string>
+    <string name="no_action">Nincs művelet</string>
     <string name="snooze_duration">Újraemlékeztetés késleltetése</string>
     <string name="minutes_3">3 perc</string>
     <string name="minutes_5">5 perc</string>

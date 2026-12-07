@@ -130,6 +130,7 @@
     <string name="log_additional_dose">Запазване на допълнителна доза</string>
     <string name="dismiss_notification_action">Действие при затваряне на уведомление</string>
     <string name="skip_reminder">Пропускане на доза</string>
+    <string name="no_action">Без действие</string>
     <string name="snooze_duration">Време на отлагане</string>
     <string name="minutes_3">3 минути</string>
     <string name="minutes_5">5 минути</string>

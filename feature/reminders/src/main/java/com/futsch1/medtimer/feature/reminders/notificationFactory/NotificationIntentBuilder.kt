@@ -116,19 +116,12 @@ class NotificationIntentBuilder @AssistedInject constructor(
         )
     }
 
-    private fun getDismissPendingIntent(): PendingIntent {
+    private fun getDismissPendingIntent(): PendingIntent? {
         return when (preferencesDataSource.preferences.value.dismissNotificationAction) {
-            DismissNotificationAction.SKIP -> {
-                pendingSkipped ?: pendingSnooze
-            }
-
-            DismissNotificationAction.SNOOZE -> {
-                pendingSnooze
-            }
-
-            else -> {
-                pendingTaken
-            }
+            DismissNotificationAction.SKIP -> pendingSkipped ?: pendingSnooze
+            DismissNotificationAction.SNOOZE -> pendingSnooze
+            DismissNotificationAction.TAKE -> pendingTaken
+            DismissNotificationAction.NO_ACTION -> null
         }
     }
 

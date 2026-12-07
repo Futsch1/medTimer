@@ -130,6 +130,7 @@
     <string name="log_additional_dose">Καταχώρηση επιπρόσθετης δόσης</string>
     <string name="dismiss_notification_action">Ενέργεια κατά την παράλειψη μίας ειδοποίησης</string>
     <string name="skip_reminder">Παράλειψη δόσης</string>
+    <string name="no_action">Καμία ενέργεια</string>
     <string name="snooze_duration">Διάρκεια αναβολής</string>
     <string name="minutes_3">3 λεπτά</string>
     <string name="minutes_5">5 λεπτά</string>

@@ -135,6 +135,7 @@
     <string name="log_additional_dose">רשום מינון נוסף</string>
     <string name="dismiss_notification_action">פעולה בזמן סגירת התראה</string>
     <string name="skip_reminder">דלגו על מינון</string>
+    <string name="no_action">אין פעולה</string>
     <string name="snooze_duration">משך זמן הדחייה</string>
     <string name="minutes_3">3 דקות</string>
     <string name="minutes_5">5 דקות</string>
