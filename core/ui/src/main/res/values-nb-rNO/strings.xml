@@ -114,4 +114,10 @@
     <string name="next_week">Neste uke</string>
     <string name="repeat_reminders">Gjenta påminnelser</string>
     <string name="minutes_1">1 minutt</string>
+    <string name="save">Lagre</string>
+    <string name="discard">Forkast</string>
+    <string name="save_changes_question">Lagre endringene?</string>
+    <string name="switch_to_text_input">Bytt til tekstinndata</string>
+    <string name="switch_to_calendar">Bytt til kalender</string>
+    <string name="event_saved">Hendelse lagret</string>
 </resources>

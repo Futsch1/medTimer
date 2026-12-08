@@ -396,4 +396,10 @@
     <string name="out_of_stock">Изчерпан запас</string>
     <string name="expired">Изтекъл срок</string>
     <string name="reminder">Напомняне</string>
+    <string name="save">Запази</string>
+    <string name="discard">Отхвърли</string>
+    <string name="save_changes_question">Да се запазят ли промените?</string>
+    <string name="switch_to_text_input">Превключване към въвеждане на текст</string>
+    <string name="switch_to_calendar">Превключване към календар</string>
+    <string name="event_saved">Събитието е запазено</string>
 </resources>

@@ -402,4 +402,10 @@
     <string name="out_of_stock">אזל מהמלאי</string>
     <string name="expired">פג תוקף</string>
     <string name="reminder">תזכורת</string>
+    <string name="save">שמור</string>
+    <string name="discard">בטל שינויים</string>
+    <string name="save_changes_question">לשמור את השינויים?</string>
+    <string name="switch_to_text_input">מעבר להזנת טקסט</string>
+    <string name="switch_to_calendar">מעבר ללוח שנה</string>
+    <string name="event_saved">האירוע נשמר</string>
 </resources>

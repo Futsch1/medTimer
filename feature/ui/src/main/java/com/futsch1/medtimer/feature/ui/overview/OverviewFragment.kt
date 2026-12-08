@@ -64,6 +64,7 @@ class OverviewFragment : Fragment() {
 
     // The same instance ManualDoseDialog gets from hiltViewModel(): both use this fragment as the owner.
     private val manualDoseViewModel: ManualDoseViewModel by viewModels()
+
     // The same instance RescheduleDialog gets from hiltViewModel(): both use this fragment as the owner.
     private val rescheduleViewModel: RescheduleViewModel by viewModels()
     // The same instance TakenTimeDialog gets from hiltViewModel(): both use this fragment as the owner.
@@ -175,9 +176,7 @@ class OverviewFragment : Fragment() {
                 event.state != OverviewState.PENDING &&
                 event.state != OverviewState.LOCATION
         if (editable) {
-            EditEventSheetDialogFragment
-                .newInstance(event.reminderEvent.reminderEventId)
-                .show(parentFragmentManager, "EditEventDialog")
+            openDialog(EventDialog.EditEvent(event.reminderEvent.reminderEventId))
         } else {
             openDialog(EventDialog.MedicineDetails(event.reminderId))
         }
