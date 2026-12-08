@@ -92,7 +92,6 @@
     <string name="pk_unit_conflict">%1$s vises ikke fordi dosene bruker ulike enheter: %2$s. Endre mengdene slik at alle bruker samme enhet.</string>
     <string name="pk_no_unit">ingen enhet</string>
     <string name="custom_range">Egendefinert</string>
-
     <string name="intro_setup">Konfigurer din første påminnelse</string>
     <string name="intro_setup_description">Legg først til en medisin, og legg deretter til en påminnelse for den. MedTimer lagrer denne informasjonen på enheten din og sender ikke medisinopplysningene dine noe sted.\n\nLes Kom i gang for å se alle trinnene i oppsettet.</string>
     <string name="intro_getting_started_link">Kom i gang</string>
@@ -102,4 +101,17 @@
     <string name="out_of_stock">Beholdning tom</string>
     <string name="expired">Utløpt</string>
     <string name="reminder">Påminnelse</string>
+    <string name="minutes_3">3 minutter</string>
+    <string name="number_of_repetitions">Antall repetisjoner</string>
+    <string name="time_between_repetitions">Tid mellom repetisjoner</string>
+    <string name="on_day_of_month">På den %s i måneden</string>
+    <string name="never">Aldri</string>
+    <string name="medicines_tab_description">Medisinfane</string>
+    <string name="overview_tab_description">Oversiktsfane</string>
+    <string name="previous_month">Forrige måned</string>
+    <string name="next_month">Neste måned</string>
+    <string name="previous_week">Forrige uke</string>
+    <string name="next_week">Neste uke</string>
+    <string name="repeat_reminders">Gjenta påminnelser</string>
+    <string name="minutes_1">1 minutt</string>
 </resources>
