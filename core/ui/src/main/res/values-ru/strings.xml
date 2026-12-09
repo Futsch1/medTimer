@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:ns0="http://schemas.android.com/tools">
     <string name="help">Справка</string>
     <string name="help_english_only">Справка в настоящее время доступна только на английском языке.</string>
@@ -34,16 +34,19 @@
         <item quantity="one" ns0:ignore="ImpliedQuantity">день</item>
         <item quantity="few">дня</item>
         <item quantity="many">дней</item>
+        <item quantity="other">дней</item>
     </plurals>
     <plurals name="hours">
         <item quantity="one" ns0:ignore="ImpliedQuantity">час</item>
         <item quantity="few">часа</item>
         <item quantity="many">часов</item>
+        <item quantity="other">часов</item>
     </plurals>
     <plurals name="minutes">
         <item quantity="one" ns0:ignore="ImpliedQuantity">минута</item>
         <item quantity="few">минуты</item>
         <item quantity="many">минут</item>
+        <item quantity="other">минут</item>
     </plurals>
     <plurals name="sum_reminders">
         <item quantity="one">%1$d напоминание</item>
@@ -55,6 +58,7 @@
         <item quantity="one" ns0:ignore="ImpliedQuantity">неделя</item>
         <item quantity="few">недели</item>
         <item quantity="many">недель</item>
+        <item quantity="other">недель</item>
     </plurals>
     <string name="once">Один раз</string>
     <string name="daily">Ежедневно</string>
@@ -205,8 +209,8 @@
     <string name="every_day_of_month">Каждый день месяца</string>
     <string name="on_day_of_month">В %s числа месяца</string>
     <string name="never">Никогда</string>
-    <string name="medicines_tab_description">Вкладка "Лекарства</string>
-    <string name="overview_tab_description">Вкладка "Обзор</string>
+    <string name="medicines_tab_description">Вкладка \"Лекарства</string>
+    <string name="overview_tab_description">Вкладка \"Обзор</string>
     <string name="statistics_tab_description">Вкладка Статистика</string>
     <string name="previous_month">Предыдущий месяц</string>
     <string name="next_month">Следующий месяц</string>
@@ -248,7 +252,7 @@
     <string name="unlimited">Неограниченное количество</string>
     <string name="override_dnd">Всегда воспроизводите звук уведомления</string>
     <string name="override_dnd_summary">Воспроизводит звук уведомлений, если включена только вибрация или не беспокоить без вибрации или отключения звука</string>
-    <string name="enable_dnd_dialog">Чтобы разрешить постоянное воспроизведение звуков уведомлений, включите доступ &amp;quot;Не беспокоить&amp;quot; для MedTimer в следующем меню</string>
+    <string name="enable_dnd_dialog">Чтобы разрешить постоянное воспроизведение звуков уведомлений, включите доступ "Не беспокоить" для MedTimer в следующем меню</string>
     <string name="app_authentication">Требуйте аутентификации для открытия приложения</string>
     <string name="login">Вход в MedTimer с помощью биометрической аутентификации</string>
     <string name="privacy_settings">Настройки конфиденциальности</string>
@@ -410,4 +414,10 @@
     <string name="switch_to_text_input">Переключиться на ввод текста</string>
     <string name="switch_to_calendar">Переключиться на календарь</string>
     <string name="event_saved">Событие сохранено</string>
+    <string name="more_tags" translatable="false"></string>
+    <string name="audio_playback_attribution" translatable="false"></string>
+    <string name="preview_latest_reminders_widget_line" translatable="false"></string>
+    <string name="preview_next_reminders_widget_line" translatable="false"></string>
+    <string name="app_name" translatable="false"></string>
+    <string name="generate_test_data_and_events" translatable="false"></string>
 </resources>
