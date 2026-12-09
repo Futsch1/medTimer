@@ -132,10 +132,13 @@ class MedicineEditorRobot(
     fun selectReminderType(@StringRes type: Int) = dialogScope().click(hasText(ui.getString(type)))
 
     fun setReminderInput(@StringRes label: Int, value: String) {
-        dialogScope().click(hasText(ui.getString(label)))
-        val editor = ui.scope(EditMedicineTestTags.EDIT_VALUE_DIALOG)
-        editor.replaceText(hasTestTag(EditMedicineTestTags.EDIT_VALUE_INPUT), value)
-        editor.click(hasText(ui.getString(R.string.ok)))
+        val tag = when (label) {
+            R.string.dosage -> NewReminderTestTags.AMOUNT
+            R.string.reminder_threshold -> NewReminderTestTags.THRESHOLD
+            R.string.remind_days_before_expiration -> NewReminderTestTags.EXPIRATION_DAYS
+            else -> error("Unsupported new-reminder input label: $label")
+        }
+        dialogScope().replaceText(hasTestTag(tag), value)
     }
 
     fun clickCreateReminder() = dialogScope().click(hasText(ui.getString(R.string.create_reminder)))
