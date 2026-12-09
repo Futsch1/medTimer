@@ -262,6 +262,8 @@ class ManualDoseViewModel @Inject constructor(
                     }
                 }
             }
+            // Manual dose might reset intervals, so reschedule
+            commandBus.scheduleNextNotification()
         }
     }
 
