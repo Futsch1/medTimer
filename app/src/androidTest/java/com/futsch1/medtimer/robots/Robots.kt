@@ -30,7 +30,7 @@ class Robots(rule: ComposeTestRule) {
     private val iconPicker = IconColorPickerRobot()
     val medicineEditor = MedicineEditorRobot(ui, menus, preferences, pickers, iconPicker)
     val medicineSettings = MedicineSettingsRobot(menus, preferences, iconPicker)
-    val eventEditor = EventEditorRobot(ui, overview)
+    val eventEditor = EventEditorRobot(ui, overview, composePickers)
     val manualDose = ManualDoseRobot(ui, overview, composePickers)
     val tags = TagsRobot(menus, dialogs)
     val notes = MedicineNotesRobot(menus, ui)

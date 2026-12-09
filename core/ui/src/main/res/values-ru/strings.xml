@@ -136,6 +136,7 @@
     <string name="log_additional_dose">Записать дополнительную дозу</string>
     <string name="dismiss_notification_action">Действие при закрытии уведомления</string>
     <string name="skip_reminder">Пропустить дозу</string>
+    <string name="no_action">Без действия</string>
     <string name="snooze_duration">Время, на которое нужно отложить</string>
     <string name="minutes_3">3 минуты</string>
     <string name="minutes_5">5 минут</string>
@@ -404,4 +405,10 @@
     <string name="out_of_stock">Запас закончился</string>
     <string name="expired">Просрочено</string>
     <string name="reminder">Напоминание</string>
+    <string name="save">Сохранить</string>
+    <string name="discard">Отменить изменения</string>
+    <string name="save_changes_question">Сохранить изменения?</string>
+    <string name="switch_to_text_input">Переключиться на ввод текста</string>
+    <string name="switch_to_calendar">Переключиться на календарь</string>
+    <string name="event_saved">Событие сохранено</string>
 </resources>

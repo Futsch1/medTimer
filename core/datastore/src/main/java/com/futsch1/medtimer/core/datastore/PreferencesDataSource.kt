@@ -169,6 +169,7 @@ class PreferencesDataSource @Inject constructor(
             )) {
                 "0" -> DismissNotificationAction.SKIP
                 "1" -> DismissNotificationAction.SNOOZE
+                "3" -> DismissNotificationAction.NO_ACTION
                 else -> DismissNotificationAction.TAKE
             },
             cannotSkipReminders = sharedPreferences.getBoolean(

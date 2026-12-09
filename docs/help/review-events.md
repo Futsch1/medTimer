@@ -20,9 +20,15 @@ If you took a dose but log it later, tap the event's icon on **Overview** and ch
 
 ## Correct a recorded event
 
-On **Overview**, tap the event's icon to update its status. To edit event details, tap the event's data to open its
-editor. Available fields depend on the event; an additional dose can also have its date changed. Check the edited entry
-after saving.
+On **Overview**, tap the event's icon to update its status.
+To edit event details, tap the event's data to open its editor.
+Available fields depend on the event; an additional dose can also have its date changed.
+To change a time or a date, tap it and select the new value in the picker.
+To keep the changes, tap **Save**.
+On a tablet, tap **Cancel** to discard the changes.
+If you go back, tap outside the editor, or tap the close icon with unsaved changes,
+the editor asks whether to save them.
+Check the edited entry after saving.
 
 ## Record an additional dose
 

@@ -143,6 +143,7 @@
     <string name="log_additional_dose">Logga ytterligare dos</string>
     <string name="dismiss_notification_action">Åtgärd när du avfärdar ett meddelande</string>
     <string name="skip_reminder">Hoppa dos</string>
+    <string name="no_action">Ingen åtgärd</string>
     <string name="snooze_duration">Snooze-tid</string>
     <string name="minutes_3">3 minuter</string>
     <string name="minutes_5">5 minuter</string>
@@ -396,4 +397,10 @@
     <string name="out_of_stock">Slut i lager</string>
     <string name="expired">Utgånget</string>
     <string name="reminder">Påminnelse</string>
+    <string name="save">Spara</string>
+    <string name="discard">Förkasta</string>
+    <string name="save_changes_question">Spara ändringarna?</string>
+    <string name="switch_to_text_input">Byt till textinmatning</string>
+    <string name="switch_to_calendar">Byt till kalender</string>
+    <string name="event_saved">Händelsen sparades</string>
 </resources>

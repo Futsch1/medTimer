@@ -392,4 +392,10 @@
     <string name="out_of_stock">Estoque esgotado</string>
     <string name="expired">Vencido</string>
     <string name="reminder">Lembrete</string>
+    <string name="save">Salvar</string>
+    <string name="discard">Descartar</string>
+    <string name="save_changes_question">Salvar as alterações?</string>
+    <string name="switch_to_text_input">Mudar para entrada de texto</string>
+    <string name="switch_to_calendar">Mudar para calendário</string>
+    <string name="event_saved">Evento salvo</string>
 </resources>

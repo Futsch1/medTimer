@@ -76,6 +76,7 @@
     <string name="log_additional_dose">கூடுதல் டோச் பதிவு</string>
     <string name="dismiss_notification_action">அறிவிப்பை நிராகரிக்கும் போது நடவடிக்கை</string>
     <string name="skip_reminder">கப்பல்கள் டோச்</string>
+    <string name="no_action">செயலில்லை</string>
     <string name="snooze_duration">உறக்கநிலை காலம்</string>
     <string name="delay">சுணக்கம்</string>
     <string name="tab_settings">அமைப்புகள்</string>
@@ -396,4 +397,10 @@
     <string name="out_of_stock">இருப்பு தீர்ந்தது</string>
     <string name="expired">காலாவதியானது</string>
     <string name="reminder">நினைவூட்டல்</string>
+    <string name="save">சேமி</string>
+    <string name="discard">நிராகரி</string>
+    <string name="save_changes_question">மாற்றங்களைச் சேமிக்கவா?</string>
+    <string name="switch_to_text_input">உரை உள்ளீட்டுக்கு மாறு</string>
+    <string name="switch_to_calendar">நாள்காட்டிக்கு மாறு</string>
+    <string name="event_saved">நிகழ்வு சேமிக்கப்பட்டது</string>
 </resources>

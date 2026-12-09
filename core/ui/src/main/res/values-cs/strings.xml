@@ -140,6 +140,7 @@
     <string name="log_additional_dose">Zaznamenat mimořádnou dávku</string>
     <string name="dismiss_notification_action">Akce při zrušení notifikace</string>
     <string name="skip_reminder">Přeskočit dávku</string>
+    <string name="no_action">Žádná akce</string>
     <string name="snooze_duration">Doba odložení</string>
     <string name="minutes_3">3 minuty</string>
     <string name="minutes_5">5 minut</string>
@@ -408,4 +409,10 @@
     <string name="out_of_stock">Došly zásoby</string>
     <string name="expired">Prošlé</string>
     <string name="reminder">Připomenutí</string>
+    <string name="save">Uložit</string>
+    <string name="discard">Zahodit</string>
+    <string name="save_changes_question">Uložit změny?</string>
+    <string name="switch_to_text_input">Přepnout na zadání textu</string>
+    <string name="switch_to_calendar">Přepnout na kalendář</string>
+    <string name="event_saved">Událost uložena</string>
 </resources>

@@ -130,6 +130,7 @@
     <string name="log_additional_dose">Extra inname toevoegen</string>
     <string name="dismiss_notification_action">Actie bij het negeren van een melding</string>
     <string name="skip_reminder">Overslaan</string>
+    <string name="no_action">Geen actie</string>
     <string name="snooze_duration">Sluimertijd</string>
     <string name="minutes_3">3 minuten</string>
     <string name="minutes_5">5 minuten</string>
@@ -396,4 +397,10 @@
     <string name="out_of_stock">Voorraad op</string>
     <string name="expired">Verlopen</string>
     <string name="reminder">Herinnering</string>
+    <string name="save">Opslaan</string>
+    <string name="discard">Negeren</string>
+    <string name="save_changes_question">Wijzigingen opslaan?</string>
+    <string name="switch_to_text_input">Overschakelen naar tekstinvoer</string>
+    <string name="switch_to_calendar">Overschakelen naar kalender</string>
+    <string name="event_saved">Gebeurtenis opgeslagen</string>
 </resources>

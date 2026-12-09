@@ -20,7 +20,9 @@ import com.futsch1.medtimer.feature.ui.AppOptionsActionsFactory
 import com.futsch1.medtimer.feature.ui.AppOptionsMenuHost
 import com.futsch1.medtimer.feature.ui.AppOptionsViewModel
 import com.futsch1.medtimer.feature.ui.TagFilterViewModel
-import com.futsch1.medtimer.feature.ui.overview.EditEventSheetDialogFragment
+import com.futsch1.medtimer.feature.ui.overview.EventDialog
+import com.futsch1.medtimer.feature.ui.overview.EventDialogHost
+import com.futsch1.medtimer.feature.ui.overview.rememberEventDialogState
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import com.futsch1.medtimer.core.ui.R as CoreUiR
@@ -49,6 +51,8 @@ class StatisticsFragment : Fragment() {
     ): View = ComposeView(requireContext()).apply {
         setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         setContent {
+            val eventDialog = rememberEventDialogState()
+
             MedTimerTheme {
                 Column(Modifier.testTag(ScreenTestTags.STATISTICS)) {
                     MedTimerTopAppBar(
@@ -65,16 +69,16 @@ class StatisticsFragment : Fragment() {
                     )
                     StatisticsScreen(
                         viewModel = viewModel,
-                        onEditEvent = ::onEditEvent,
+                        onEditEvent = { eventDialog.value = EventDialog.EditEvent(it) },
                     )
                 }
+
+                EventDialogHost(
+                    dialog = eventDialog.value,
+                    onClose = { eventDialog.value = null },
+                )
             }
         }
-    }
-
-    private fun onEditEvent(reminderEventId: Int) {
-        EditEventSheetDialogFragment.newInstance(reminderEventId)
-            .show(parentFragmentManager, "EditEventDialog")
     }
 
     override fun onDestroy() {

@@ -108,6 +108,7 @@
     <string name="restore_start">Це замінить усі налаштування ліків та/або подій нагадувань.\n\nПродовжити?</string>
     <string name="log_additional_dose">Записати додаткову дозу</string>
     <string name="skip_reminder">Пропустити дозу</string>
+    <string name="no_action">Без дії</string>
     <string name="add_medicine">Додати ліки</string>
     <string name="cancel">Скасувати</string>
     <string name="are_you_sure_delete_medicine">Певнені, що хочете видалити ліки?</string>
@@ -408,4 +409,10 @@
     <string name="out_of_stock">Запас закінчився</string>
     <string name="expired">Прострочено</string>
     <string name="reminder">Нагадування</string>
+    <string name="save">Зберегти</string>
+    <string name="discard">Відхилити</string>
+    <string name="save_changes_question">Зберегти зміни?</string>
+    <string name="switch_to_text_input">Перейти до введення тексту</string>
+    <string name="switch_to_calendar">Перейти до календаря</string>
+    <string name="event_saved">Подію збережено</string>
 </resources>

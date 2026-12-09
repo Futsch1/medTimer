@@ -10,12 +10,14 @@ import com.futsch1.medtimer.core.ui.component.dialogViewModelStores
 /** An event dialog that can be open on the Overview. */
 sealed interface EventDialog {
     data class MedicineDetails(val reminderId: Int) : EventDialog
+    data class EditEvent(val reminderEventId: Int) : EventDialog
 }
 
 private val EventDialogSaver = Saver<MutableState<EventDialog?>, List<Int>>(
     save = { state ->
         when (val dialog = state.value) {
             is EventDialog.MedicineDetails -> listOf(MEDICINE_DETAILS, dialog.reminderId)
+            is EventDialog.EditEvent -> listOf(EDIT_EVENT, dialog.reminderEventId)
             null -> emptyList()
         }
     },
@@ -23,6 +25,7 @@ private val EventDialogSaver = Saver<MutableState<EventDialog?>, List<Int>>(
         mutableStateOf(
             when (saved.firstOrNull()) {
                 MEDICINE_DETAILS -> EventDialog.MedicineDetails(saved[1])
+                EDIT_EVENT -> EventDialog.EditEvent(saved[1])
                 else -> null
             }
         )
@@ -30,6 +33,7 @@ private val EventDialogSaver = Saver<MutableState<EventDialog?>, List<Int>>(
 )
 
 private const val MEDICINE_DETAILS = 0
+private const val EDIT_EVENT = 1
 
 @Composable
 fun rememberEventDialogState(): MutableState<EventDialog?> =
@@ -49,6 +53,10 @@ fun EventDialogHost(
     when (dialog) {
         is EventDialog.MedicineDetails -> MedicineDetailsDialog(
             reminderId = dialog.reminderId,
+            onDismissRequest = { close(dialog) })
+
+        is EventDialog.EditEvent -> EditEventDialog(
+            reminderEventId = dialog.reminderEventId,
             onDismissRequest = { close(dialog) })
 
         null -> Unit

@@ -4,6 +4,7 @@ import android.text.format.DateFormat
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.platform.app.InstrumentationRegistry
@@ -54,14 +55,18 @@ class ComposePickers(private val ui: ComposeUi) {
 
     fun pickDate(date: LocalDate) {
         datePicker.awaitSelfExists()
-        datePicker.click(hasContentDescription(ui.getString(M3R.string.m3c_date_picker_switch_to_input_mode)))
+        // The picker dialog shows the Material mode toggle, the docked picker its own toggle in the button row.
+        datePicker.click(
+            hasContentDescription(ui.getString(M3R.string.m3c_date_picker_switch_to_input_mode)) or
+                hasContentDescription(ui.getString(R.string.switch_to_text_input))
+        )
         datePicker.awaitExists(hasSetTextAction())
         datePicker.node(hasSetTextAction()).performTextReplacement(dateInputDigits(date))
         confirm(datePicker)
     }
 
     private fun confirm(picker: UiScope = timePicker) {
-        picker.click(hasText(ui.getString(R.string.ok)) and hasClickAction())
+        picker.click(hasTestTag(PickerTestTags.CONFIRM))
         picker.awaitGone()
     }
 
