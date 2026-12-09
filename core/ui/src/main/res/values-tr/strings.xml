@@ -221,6 +221,7 @@
     <string name="weeks_abbr">h</string>
     <string name="create_reminder">Hatırlatma oluşturun</string>
     <string name="interval">Aralık</string>
+    <string name="reset_interval">Aralığı sıfırla</string>
     <string name="interval_start_time">Aralık başlangıç zamanı</string>
     <string name="interval_start_reminded">Hatırlatıldığında aralık başlar</string>
     <string name="interval_start_processed">Aralık, alındığında veya atlandığında başlar</string>

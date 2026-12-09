@@ -218,6 +218,7 @@
     <string name="weeks_abbr">週</string>
     <string name="create_reminder">建立提醒</string>
     <string name="interval">間隔</string>
+    <string name="reset_interval">重設間隔</string>
     <string name="interval_start_time">間隔開始時間</string>
     <string name="interval_start_reminded">在提醒發出時開始</string>
     <string name="interval_start_processed">在已服用或路過時時開始</string>

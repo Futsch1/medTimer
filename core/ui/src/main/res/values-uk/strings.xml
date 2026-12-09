@@ -227,6 +227,7 @@
     <string name="weeks_abbr">т</string>
     <string name="create_reminder">Створити нагадування</string>
     <string name="interval">Інтервал</string>
+    <string name="reset_interval">Скинути інтервал</string>
     <string name="interval_start_time">Початок інтервалу</string>
     <string name="interval_start_reminded">Відлік починається після нагадування</string>
     <string name="interval_start_processed">Відлік починається після прийому чи пропуску</string>

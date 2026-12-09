@@ -227,6 +227,7 @@
     <string name="weeks_abbr">s</string>
     <string name="create_reminder">Créer un rappel</string>
     <string name="interval">Intervalle</string>
+    <string name="reset_interval">Réinitialiser l’intervalle</string>
     <string name="interval_start_time">Heure de début de l\'intervalle</string>
     <string name="interval_start_reminded">Intervalle commence lorsqu\'il est rappelé</string>
     <string name="interval_start_processed">Intervalle commence lorsqu\'il est pris ou sauté</string>

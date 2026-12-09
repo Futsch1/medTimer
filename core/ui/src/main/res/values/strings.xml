@@ -247,6 +247,7 @@
     <string name="weeks_abbr">w</string>
     <string name="create_reminder">Create reminder</string>
     <string name="interval">Interval</string>
+    <string name="reset_interval">Reset interval</string>
     <string name="interval_start_time">Interval start time</string>
     <string name="interval_start_reminded">Interval starts when reminded</string>
     <string name="interval_start_processed">Interval starts when taken or skipped</string>

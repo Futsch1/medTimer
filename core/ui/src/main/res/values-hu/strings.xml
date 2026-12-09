@@ -222,6 +222,7 @@
     <string name="weeks_abbr">h</string>
     <string name="create_reminder">Emlékeztető létrehozása</string>
     <string name="interval">Ismétlési idő</string>
+    <string name="reset_interval">Intervallum visszaállítása</string>
     <string name="interval_start_time">Ismétlés kezdete</string>
     <string name="interval_start_reminded">Az idő az előző emlékeztetőtől számolva</string>
     <string name="interval_start_processed">Az idő a gyógyszer bevételétől vagy kihagyásától számolva</string>

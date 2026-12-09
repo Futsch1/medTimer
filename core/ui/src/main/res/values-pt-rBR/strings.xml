@@ -232,6 +232,7 @@
     <string name="use_relative_date_time_summary">Mostrar data/hora relativa para lembretes</string>
     <string name="every_day_of_month">Todos os dias do mês</string>
     <string name="delete_re_raise_event">Deseja excluir este evento e reativar a notificação?</string>
+    <string name="reset_interval">Redefinir intervalo</string>
     <string name="interval_start_time">Hora de início do intervalo</string>
     <string name="unlimited">Ilimitado</string>
     <string name="privacy_settings">Configurações de privacidade</string>

@@ -206,6 +206,7 @@
     <string name="weeks_abbr">nd</string>
     <string name="create_reminder">Lisa meeldetuletus</string>
     <string name="interval">Välp</string>
+    <string name="reset_interval">Lähtesta intervall</string>
     <string name="interval_start_time">Välba algusaeg</string>
     <string name="invalid_input">Vigane sisend</string>
     <string name="medicine_stock">Ravimivarud</string>

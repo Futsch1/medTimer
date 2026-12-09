@@ -200,6 +200,7 @@
     <string name="weeks_abbr">v</string>
     <string name="create_reminder">Búa til áminningu</string>
     <string name="interval">Tímabil</string>
+    <string name="reset_interval">Endurstilla tímabil</string>
     <string name="interval_start_time">Byrjun tímabils</string>
     <string name="interval_start_reminded">Tímabil byrjar við áminningu</string>
     <string name="interval_start_processed">Tímabil hefst þegar tekið eða sleppt</string>

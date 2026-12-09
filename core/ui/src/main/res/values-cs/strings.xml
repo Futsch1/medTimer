@@ -234,6 +234,7 @@
     <string name="weeks_abbr">t</string>
     <string name="create_reminder">Vytvořit připomenutí</string>
     <string name="interval">Interval</string>
+    <string name="reset_interval">Resetovat interval</string>
     <string name="interval_start_time">Čas začátku intervalu</string>
     <string name="interval_start_reminded">Interval začne v době připomenutí</string>
     <string name="interval_start_processed">Interval začne v době užití nebo přeskočení</string>
