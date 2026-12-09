@@ -20,6 +20,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -74,6 +79,8 @@ object ManualDoseTestTags {
     const val SELECTED_DOSE_SUMMARY = "manual_dose_selected_summary"
     const val ENTER_TIME = "manual_dose_enter_time"
     const val LOG_CURRENT_TIME = "manual_dose_log_current_time"
+    const val INTERVAL_RESET_PICKER = "manual_dose_interval_reset_picker"
+    const val INTERVAL_RESET_MENU = "manual_dose_interval_reset_menu"
     const val QUICK_LOG_LABEL = "manual_dose_quick_log_label"
     const val CANCEL = "manual_dose_cancel"
     const val BACK = "manual_dose_back"
@@ -92,7 +99,16 @@ fun ManualDoseDialog(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle(initialValue = ManualDoseState())
     var showTimePicker by rememberSaveable { mutableStateOf(false) }
-    val onLogManualDose: (LocalTime?) -> Unit = { time -> viewModel.selectTimeAndLog(time, onLogged) }
+    var selectedResetIntervalReminderId by rememberSaveable(
+        state.selectedMedicine?.medicine?.id,
+        state.selectedMedicine?.label,
+    ) { mutableStateOf<Int?>(null) }
+    val selectedResetIntervalReminder = state.manualDoseIntervalReminders.firstOrNull {
+        it.id == selectedResetIntervalReminderId
+    }
+    val onLogManualDose: (LocalTime?) -> Unit = { time ->
+        viewModel.selectTimeAndLog(time, selectedResetIntervalReminder?.id, onLogged)
+    }
 
     Dialog(
         onDismissRequest = onDismissDialog,
@@ -107,6 +123,8 @@ fun ManualDoseDialog(
             onSearch = viewModel::search,
             onSelectMedicineEntry = { viewModel.selectMedicineEntry(it) },
             onSelectAmount = viewModel::selectAmount,
+            selectedResetIntervalReminderId = selectedResetIntervalReminder?.id,
+            onSelectResetIntervalReminder = { selectedResetIntervalReminderId = it },
             onLogManualDose = onLogManualDose,
             onLogRecentDose = { viewModel.logRecentDose(it, onLogged) },
             onDeleteRecentDose = { viewModel.deleteRecentDose(it) },
@@ -135,6 +153,8 @@ private fun DialogContent(
     onSearch: (String) -> Unit,
     onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit,
     onSelectAmount: (String) -> Unit,
+    selectedResetIntervalReminderId: Int?,
+    onSelectResetIntervalReminder: (Int?) -> Unit,
     onLogManualDose: (LocalTime?) -> Unit,
     onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
     onDeleteRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
@@ -187,6 +207,8 @@ private fun DialogContent(
                     onSearch = onSearch,
                     onSelectMedicineEntry = onSelectMedicineEntry,
                     onSelectAmount = onSelectAmount,
+                    selectedResetIntervalReminderId = selectedResetIntervalReminderId,
+                    onSelectResetIntervalReminder = onSelectResetIntervalReminder,
                     onLogManualDose = onLogManualDose,
                     onLogRecentDose = onLogRecentDose,
                     onDeleteRecentDose = onDeleteRecentDose,
@@ -228,6 +250,8 @@ private fun ColumnScope.DoseStepContent(
     onSearch: (String) -> Unit,
     onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit,
     onSelectAmount: (String) -> Unit,
+    selectedResetIntervalReminderId: Int?,
+    onSelectResetIntervalReminder: (Int?) -> Unit,
     onLogManualDose: (LocalTime?) -> Unit,
     onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
     onDeleteRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
@@ -249,7 +273,10 @@ private fun ColumnScope.DoseStepContent(
                     )
                 }
                 SectionLabel(R.string.choose_medicine)
-                if (state.totalEntries > ManualDoseConstants.SEARCH_MIN_MEDICINES) MedicineSearchField(searchQuery, onSearch)
+                if (state.totalEntries > ManualDoseConstants.SEARCH_MIN_MEDICINES) MedicineSearchField(
+                    searchQuery,
+                    onSearch
+                )
                 CustomButton(
                     R.string.medicine_name,
                     Modifier.fillMaxWidth(),
@@ -283,6 +310,13 @@ private fun ColumnScope.DoseStepContent(
                 fontWeight = FontWeight.SemiBold,
             )
             SelectedDoseSummary(state)
+            if (state.manualDoseIntervalReminders.isNotEmpty()) {
+                IntervalResetPicker(
+                    reminders = state.manualDoseIntervalReminders,
+                    selectedReminderId = selectedResetIntervalReminderId,
+                    onSelectReminder = onSelectResetIntervalReminder,
+                )
+            }
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -298,6 +332,56 @@ private fun ColumnScope.DoseStepContent(
                 onClick = onEnterTime,
             ) {
                 Text(stringResource(R.string.log_at_another_time))
+            }
+        }
+    }
+}
+
+@Composable
+private fun IntervalResetPicker(
+    reminders: ImmutableList<ManualDoseIntervalReminder>,
+    selectedReminderId: Int?,
+    onSelectReminder: (Int?) -> Unit,
+) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val selectedReminder = reminders.firstOrNull { it.id == selectedReminderId }
+
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = it },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        OutlinedTextField(
+            value = selectedReminder?.summary ?: stringResource(R.string.off),
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(stringResource(R.string.reset_interval)) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                .testTag(ManualDoseTestTags.INTERVAL_RESET_PICKER),
+        )
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.testTag(ManualDoseTestTags.INTERVAL_RESET_MENU),
+        ) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.off)) },
+                onClick = {
+                    onSelectReminder(null)
+                    expanded = false
+                },
+            )
+            reminders.forEach { reminder ->
+                DropdownMenuItem(
+                    text = { Text(reminder.summary) },
+                    onClick = {
+                        onSelectReminder(reminder.id)
+                        expanded = false
+                    },
+                )
             }
         }
     }
@@ -713,6 +797,12 @@ fun previewState(step: ManualDoseStep): ManualDoseState = ManualDoseState(
     ).toImmutableList(),
     lastCustomDoses = listOf(ManualDoseMedicineWithAmountEntry("Medicine C", null, "5 mg")).toImmutableList(),
     amounts = listOf("1 tablet", "2 tablets").toImmutableList(),
+    manualDoseIntervalReminders = listOf(
+        ManualDoseIntervalReminder(
+            "Every 6 hours, continuous interval",
+            4
+        )
+    ).toImmutableList(),
     selectedMedicine = ManualDoseMedicineEntry("Vitamin X 500 mg", Medicine.default().copy(id = 1)),
     selectedAmount = "1 tablet",
     selectedDateTime = "08/01/2026 11:30 AM",
@@ -747,6 +837,8 @@ private fun ManualDosePreview(step: ManualDoseStep) {
                 onSearch = {},
                 onSelectMedicineEntry = {},
                 onSelectAmount = {},
+                selectedResetIntervalReminderId = null,
+                onSelectResetIntervalReminder = {},
                 onLogManualDose = {},
                 onLogRecentDose = {},
                 onDeleteRecentDose = {},

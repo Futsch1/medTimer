@@ -223,6 +223,7 @@
     <string name="weeks_abbr">v</string>
     <string name="create_reminder">Luo muistutus</string>
     <string name="interval">Väliaika</string>
+    <string name="reset_interval">Nollaa aikaväli</string>
     <string name="interval_start_time">Väliajan aloitusaika</string>
     <string name="interval_start_reminded">Väliaika alkaa muistuttaessa</string>
     <string name="interval_start_processed">Aikaväli alkaa ottaessa tai ohittaessa</string>

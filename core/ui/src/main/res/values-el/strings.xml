@@ -222,6 +222,7 @@
     <string name="weeks_abbr">ε</string>
     <string name="create_reminder">Δημιουργία υπενθύμισης</string>
     <string name="interval">Χρονικό διάστημα</string>
+    <string name="reset_interval">Επαναφορά διαστήματος</string>
     <string name="interval_start_time">Ώρα έναρξης χρονικού διαστήματος</string>
     <string name="interval_start_reminded">Το χρονικό διάστημα ξεκινά με την ενεργοποίηση της υπενθύμισης</string>
     <string name="interval_start_processed">Το χρονικό διάστημα ξεκίνα όταν επισημανθεί ότι η αγωγή λήφθηκε ή παραλήφθηκε</string>

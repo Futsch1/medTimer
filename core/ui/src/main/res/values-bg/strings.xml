@@ -223,6 +223,7 @@
     <string name="weeks_abbr">с</string>
     <string name="create_reminder">Създаване на напомняне</string>
     <string name="interval">Интервал</string>
+    <string name="reset_interval">Нулиране на интервала</string>
     <string name="interval_start_time">Начало на интервала</string>
     <string name="interval_start_reminded">Интервала започва с момента на напомнянето</string>
     <string name="interval_start_processed">Интервала започва при взимане или изпускане</string>

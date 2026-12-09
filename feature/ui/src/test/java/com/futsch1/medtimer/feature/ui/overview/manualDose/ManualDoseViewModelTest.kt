@@ -5,9 +5,12 @@ import com.futsch1.medtimer.core.domain.model.ManualDose
 import com.futsch1.medtimer.core.domain.model.ManualDoses
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.PersistentData
+import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
+import com.futsch1.medtimer.core.domain.repository.ReminderRepository
+import com.futsch1.medtimer.core.ui.ReminderSummaryFormatter
 import com.futsch1.medtimer.core.ui.TimeFormatter
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import kotlinx.coroutines.CompletableDeferred
@@ -36,6 +39,7 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.stubbing
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import java.time.Instant
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
@@ -79,6 +83,7 @@ class ManualDoseViewModelTest {
             persistentDataDataSource = persistentDataDataSource,
             commandBus = mock<ReminderCommandBus>(),
             timeFormatter = mock<TimeFormatter>(),
+            reminderSummaryFormatter = mock(),
         )
 
         val dose = viewModel.state.first().lastCustomDoses.single()
@@ -112,12 +117,13 @@ class ManualDoseViewModelTest {
             persistentDataDataSource = persistentDataDataSource,
             commandBus = mock<ReminderCommandBus>(),
             timeFormatter = mock<TimeFormatter>(),
+            reminderSummaryFormatter = mock(),
         )
         viewModel.selectMedicineEntry(ManualDoseMedicineEntry(MEDICINE_A, null))
         viewModel.selectAmount(TWO_TABLETS)
 
         var result: ManualDoseSaveResult? = null
-        viewModel.selectTimeAndLog(LocalTime.now()) { result = it }
+        viewModel.selectTimeAndLog(LocalTime.now(), null) { result = it }
 
         verify(persistentDataDataSource, never()).addManualDose(any())
         createGate.complete(ReminderEvent.default())
@@ -141,11 +147,12 @@ class ManualDoseViewModelTest {
             persistentDataDataSource = persistentDataDataSource,
             commandBus = commandBus,
             timeFormatter = mock<TimeFormatter>(),
+            reminderSummaryFormatter = mock(),
         )
         viewModel.selectMedicineEntry(ManualDoseMedicineEntry(MEDICINE_A, medicine))
         viewModel.selectAmount(TWO_TABLETS)
         var result: ManualDoseSaveResult? = null
-        viewModel.selectTimeAndLog(LocalTime.now()) { result = it }
+        viewModel.selectTimeAndLog(LocalTime.now(), null) { result = it }
 
         assertNotNull(result?.event)
         verify(commandBus).processStockHandling(any(), any(), any())
@@ -166,6 +173,7 @@ class ManualDoseViewModelTest {
             persistentDataDataSource = persistentDataDataSource,
             commandBus = mock<ReminderCommandBus>(),
             timeFormatter = mock<TimeFormatter>(),
+            reminderSummaryFormatter = mock(),
         )
         val selectedDateTime = LocalDateTime.of(2025, 3, 8, 9, 15)
         viewModel.setSelectedDateTime(selectedDateTime)
@@ -174,7 +182,7 @@ class ManualDoseViewModelTest {
         assertTrue(viewModel.selectMedicineEntry(ManualDoseMedicineEntry(MEDICINE_A, null)))
         viewModel.selectAmount("  $TWO_TABLETS  ")
         var result: ManualDoseSaveResult? = null
-        viewModel.selectTimeAndLog(null) { result = it }
+        viewModel.selectTimeAndLog(null, null) { result = it }
 
         val eventCaptor = argumentCaptor<ReminderEvent>()
         verify(reminderEventRepository).create(eventCaptor.capture())
@@ -193,6 +201,37 @@ class ManualDoseViewModelTest {
     }
 
     @Test
+    fun `selected interval reminder ID is saved with the manual dose`() = runTest {
+        val medicine = Medicine.default().copy(id = 42, name = MEDICINE_A)
+        val intervalReminder = Reminder.default().copy(id = 17, medicineRelId = medicine.id, intervalStart = Instant.EPOCH.plusSeconds(1))
+        val reminderRepository = mock<ReminderRepository>().also {
+            whenever(it.getAll(medicine.id)).thenReturn(listOf(intervalReminder))
+        }
+        val reminderSummaryFormatter = mock<ReminderSummaryFormatter>().also {
+            whenever(it.formatReminderSummary(intervalReminder, medicine)).thenReturn("Every 6 hours")
+        }
+        val viewModel = ManualDoseViewModel(
+            medicineRepository = mock<MedicineRepository>().also {
+                whenever(it.getAllFlow()).thenReturn(flowOf(emptyList()))
+            },
+            reminderRepository = reminderRepository,
+            reminderEventRepository = reminderEventRepository,
+            persistentDataDataSource = persistentDataDataSource,
+            commandBus = mock<ReminderCommandBus>(),
+            timeFormatter = mock<TimeFormatter>(),
+            reminderSummaryFormatter = reminderSummaryFormatter,
+        )
+        viewModel.selectMedicineEntry(ManualDoseMedicineEntry(MEDICINE_A, medicine))
+        viewModel.selectAmount(TWO_TABLETS)
+        assertEquals(listOf(ManualDoseIntervalReminder("Every 6 hours", 17)), viewModel.state.first().manualDoseIntervalReminders)
+
+        viewModel.selectTimeAndLog(null, 17) {}
+
+        val event = argumentCaptor<ReminderEvent>().also { verify(reminderEventRepository).create(it.capture()) }.firstValue
+        assertEquals(17, event.reminderId)
+    }
+
+    @Test
     fun `alternate time keeps the date captured when the dialog opened`() = runTest {
         val viewModel = ManualDoseViewModel(
             medicineRepository = mock<MedicineRepository>().also {
@@ -203,6 +242,7 @@ class ManualDoseViewModelTest {
             persistentDataDataSource = persistentDataDataSource,
             commandBus = mock<ReminderCommandBus>(),
             timeFormatter = mock<TimeFormatter>(),
+            reminderSummaryFormatter = mock(),
         )
         val selectedDateTime = LocalDateTime.of(2025, 3, 8, 9, 15)
         val selectedTime = LocalTime.of(14, 30)
@@ -210,7 +250,7 @@ class ManualDoseViewModelTest {
         viewModel.selectMedicineEntry(ManualDoseMedicineEntry(MEDICINE_A, null))
 
         var result: ManualDoseSaveResult? = null
-        viewModel.selectTimeAndLog(selectedTime) { result = it }
+        viewModel.selectTimeAndLog(selectedTime, null) { result = it }
 
         val event = argumentCaptor<ReminderEvent>().also { verify(reminderEventRepository).create(it.capture()) }.firstValue
         val expectedDateTime = selectedDateTime.with(selectedTime)

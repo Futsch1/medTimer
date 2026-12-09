@@ -6,12 +6,9 @@ import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.StatisticFragment
 import com.futsch1.medtimer.core.ui.R
-import com.futsch1.medtimer.feature.reminders.SimulatedRemindersRepository
+import com.futsch1.medtimer.core.ui.ReminderSummaryFormatter
 import dagger.hilt.android.testing.HiltAndroidTest
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeout
-import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.text.DateFormat
 import java.time.Instant
@@ -22,13 +19,12 @@ import java.util.Locale
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 
 
 @HiltAndroidTest
 class ReminderTest : MedTimerTestBase() {
     @Inject
-    lateinit var simulatedRemindersRepository: SimulatedRemindersRepository
+    lateinit var reminderSummaryFormatter: ReminderSummaryFormatter
 
     @Test
     @AllowFlaky(attempts = 3)
@@ -273,7 +269,8 @@ class ReminderTest : MedTimerTestBase() {
     }
 
     @Test
-    fun editingTakenTimeReschedulesContinuousIntervalReminder() = runBlocking {
+    @AllowFlaky(attempts = 1)
+    fun editingTakenTimeAndManualDoseRescheduleContinuousIntervalReminder() = runBlocking {
         val interval = 60.minutes
         val now = timeAccess.now()
         val medicineId = seed.medicine("Test") { intervalReminder("1", interval) }
@@ -282,7 +279,7 @@ class ReminderTest : MedTimerTestBase() {
             intervalStartsFromProcessed = true
         )
         reminderRepository.update(reminder)
-        val raisedEvent = reminderEventRepository.create(
+        reminderEventRepository.create(
             ReminderEvent.default().copy(
                 reminderId = reminder.id,
                 medicineName = "Test",
@@ -296,50 +293,34 @@ class ReminderTest : MedTimerTestBase() {
         navigation.toOverview()
         overview.selectDay(frozenToday())
         overview.clickEventState(0)
-        overview.clickAction(R.string.taken)
+        overview.clickAction(R.string.taken_at)
+        val initialTakenAt = now.atZone(timeAccess.systemZone()).withSecond(0).withNano(0)
+        composePickers.pickTime(initialTakenAt.toLocalTime())
+        overview.assertEventState(0, R.string.taken)
+        assertReminderShownAt(initialTakenAt.toInstant().plusSeconds(interval.inWholeSeconds))
 
-        val takenEvent = withTimeout(15.seconds) {
-            reminderEventRepository.getFlow(raisedEvent.reminderEventId).first {
-                it?.status == ReminderEvent.ReminderStatus.TAKEN
-            }!!
-        }
-        simulatedRemindersRepository.awaitCalculation()
-        val nextAfterTaking = takenEvent.processedTimestamp.plusSeconds(interval.inWholeSeconds)
-        assertEquals(
-            nextAfterTaking,
-            simulatedRemindersRepository.simulatedReminders.value
-                .filter { it.scheduledReminder.reminder.id == reminder.id }
-                .minOf { it.scheduledReminder.timestamp }
-        )
-
-        val editedTakenTime = takenEvent.processedTimestamp.minusSeconds(30 * 60)
+        val editedTakenTime = now.minusSeconds(30 * 60)
         navigation.toOverview()
         overview.selectDay(frozenToday())
         eventEditor.forEvent(0) {
             setTakenAt(editedTakenTime)
         }
+        val expectedRescheduledTime = editedTakenTime.plusSeconds(interval.inWholeSeconds)
+        assertReminderShownAt(expectedRescheduledTime)
 
-        val updatedEvent = withTimeout(15.seconds) {
-            reminderEventRepository.getFlow(raisedEvent.reminderEventId).first {
-                it != null && it.processedTimestamp != takenEvent.processedTimestamp
-            }!!
-        }
-        assertEquals(editedTakenTime, updatedEvent.processedTimestamp)
-        val expectedRescheduledTime = updatedEvent.processedTimestamp.plusSeconds(interval.inWholeSeconds)
-        withTimeout(15.seconds) {
-            simulatedRemindersRepository.simulatedReminders.first { reminders ->
-                reminders.any {
-                    it.scheduledReminder.reminder.id == reminder.id &&
-                            it.scheduledReminder.timestamp == expectedRescheduledTime
-                }
-            }
-        }
-        assertEquals(
-            expectedRescheduledTime,
-            simulatedRemindersRepository.simulatedReminders.value
-                .filter { it.scheduledReminder.reminder.id == reminder.id }
-                .minOf { it.scheduledReminder.timestamp }
-        )
+        val medicine = medicineRepository.fetch(medicineId)!!
+        val intervalSummary = reminderSummaryFormatter.formatReminderSummary(reminder, medicine)
+        val manualDoseTakenAt = now.atZone(timeAccess.systemZone()).withSecond(0).withNano(0).plusMinutes(1)
+        navigation.toOverview()
+        overview.selectDay(manualDoseTakenAt.toLocalDate())
+        manualDose.log("Test", "1", intervalSummary, manualDoseTakenAt.toLocalTime())
+        val manualDoseInstant = manualDoseTakenAt.toInstant()
+        assertReminderShownAt(manualDoseInstant.plusSeconds(interval.inWholeSeconds))
+    }
+
+    private fun assertReminderShownAt(time: Instant) {
+        overview.selectDay(time.atZone(timeAccess.systemZone()).toLocalDate())
+        overview.assertEventAtTime("Test (1)", timeFormatter().toTimeString(time))
     }
 
     @Test
@@ -523,7 +504,10 @@ class ReminderTest : MedTimerTestBase() {
         val rescheduleTime = laterToday(offset = 3.hours)
         composePickers.pickTime(rescheduleTime)
 
-        overview.assertEventTextContains(0, timeFormatter().minutesToTimeString(rescheduleTime.hour * 60 + rescheduleTime.minute))
+        overview.assertEventTextContains(
+            0,
+            timeFormatter().minutesToTimeString(rescheduleTime.hour * 60 + rescheduleTime.minute)
+        )
     }
 
     private class CyclicReminderInfo(

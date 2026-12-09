@@ -217,6 +217,7 @@
     <string name="weeks_abbr">周</string>
     <string name="create_reminder">创建提醒</string>
     <string name="interval">间隔</string>
+    <string name="reset_interval">重置间隔</string>
     <string name="interval_start_time">间隔提醒起始时间</string>
     <string name="interval_start_reminded">提醒后即计时下次间隔</string>
     <string name="interval_start_processed">服药或跳过后才计时下次间隔</string>

@@ -228,6 +228,7 @@
     <string name="weeks_abbr">s</string>
     <string name="create_reminder">Crea il promemoria</string>
     <string name="interval">Intervallo</string>
+    <string name="reset_interval">Reimposta intervallo</string>
     <string name="interval_start_time">Orario di inizio dell\'intervallo</string>
     <string name="interval_start_reminded">L\'intervallo inizia quando il farmaco viene ricordato</string>
     <string name="interval_start_processed">L\'intervallo inizia quando il farmaco viene preso o saltato</string>
