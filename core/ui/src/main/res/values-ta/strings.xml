@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="help">உதவி</string>
     <string name="help_english_only">உதவி தற்போது ஆங்கிலத்தில் மட்டுமே கிடைக்கிறது.</string>
@@ -294,7 +294,7 @@
     <string name="alarm_ringtone">அலார ரிங்டோன்</string>
     <string name="system_locale">தேதி/நேர வடிவத்திற்கு கணினி அமைப்பைப் பயன்படுத்தவும்</string>
     <string name="system_locale_summary">முடக்கப்பட்டால், பயன்பாட்டிற்காக அமைக்கப்பட்ட மொழியுடன் பொருந்தக்கூடிய அமைப்பைப் பயன்பாடு பயன்படுத்துகிறது.</string>
-    <string name="raised"> எழுப்பப்பட்டது</string>
+    <string name="raised">எழுப்பப்பட்டது</string>
     <string name="scheduled">திட்டமிடப்பட்டது</string>
     <string name="no_calendar_app">கேலெண்டர் செயலி எதுவும் இல்லை</string>
     <string name="combine_notifications">அதே நேர அறிவிப்புகளை இணை</string>
@@ -402,4 +402,10 @@
     <string name="switch_to_text_input">உரை உள்ளீட்டுக்கு மாறு</string>
     <string name="switch_to_calendar">நாள்காட்டிக்கு மாறு</string>
     <string name="event_saved">நிகழ்வு சேமிக்கப்பட்டது</string>
+    <string name="more_tags" translatable="false"></string>
+    <string name="audio_playback_attribution" translatable="false"></string>
+    <string name="preview_latest_reminders_widget_line" translatable="false"></string>
+    <string name="preview_next_reminders_widget_line" translatable="false"></string>
+    <string name="app_name" translatable="false"></string>
+    <string name="generate_test_data_and_events" translatable="false"></string>
 </resources>
