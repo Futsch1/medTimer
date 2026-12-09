@@ -33,15 +33,16 @@ import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.Interval
 import com.futsch1.medtimer.core.ui.component.EditValueField
+import com.futsch1.medtimer.core.ui.component.SeededTextField
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedInterval
-import com.futsch1.medtimer.feature.ui.medicine.EditTextButton
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderDraft
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderExpirationReminderType
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderState
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderStockReminderType
 import com.futsch1.medtimer.feature.ui.medicine.PreviewNewReminderState
+import com.futsch1.medtimer.feature.ui.medicine.StockEffectText
 import com.futsch1.medtimer.feature.ui.medicine.advancedReminderPreferences.EditIntervalDialog
 import com.futsch1.medtimer.feature.ui.medicine.showMaterialDatePicker
 import com.futsch1.medtimer.feature.ui.medicine.showMaterialTimePicker
@@ -52,6 +53,9 @@ import com.futsch1.medtimer.core.ui.R as CoreUiR
 object NewReminderTestTags {
     const val DIALOG = "new_reminder_dialog"
     const val HELP_BUTTON = "new_reminder_help_button"
+    const val AMOUNT = "new_reminder_amount"
+    const val THRESHOLD = "new_reminder_threshold"
+    const val EXPIRATION_DAYS = "new_reminder_expiration_days"
 }
 
 private val creationTypes = listOf(
@@ -192,12 +196,19 @@ private fun StockReminderFields(
     draft: NewReminderDraft,
     onDraftChange: (NewReminderDraft) -> Unit,
 ) {
-    EditTextButton(
-        label = stringResource(CoreUiR.string.reminder_threshold),
-        value = "${draft.threshold} $medicineUnit",
-        onConfirm = { onDraftChange(draft.copy(threshold = it)) },
-        modifier = Modifier.fillMaxWidth(),
-    )
+    Row(
+        Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        SeededTextField(
+            initial = draft.threshold,
+            onValueChange = { onDraftChange(draft.copy(threshold = it)) },
+            modifier = Modifier.weight(1f).testTag(NewReminderTestTags.THRESHOLD),
+            label = stringResource(CoreUiR.string.reminder_threshold),
+        )
+        Text(medicineUnit, style = MaterialTheme.typography.bodyMedium)
+    }
     RadioChoiceGroup {
         RadioChoice(
             stringResource(CoreUiR.string.once_below_threshold),
@@ -229,11 +240,11 @@ private fun ExpirationReminderFields(
     draft: NewReminderDraft,
     onDraftChange: (NewReminderDraft) -> Unit,
 ) {
-    EditTextButton(
+    SeededTextField(
+        initial = draft.expirationDays,
+        onValueChange = { onDraftChange(draft.copy(expirationDays = it)) },
+        modifier = Modifier.testTag(NewReminderTestTags.EXPIRATION_DAYS),
         label = stringResource(CoreUiR.string.remind_days_before_expiration),
-        value = draft.expirationDays,
-        onConfirm = { onDraftChange(draft.copy(expirationDays = it)) },
-        modifier = Modifier.fillMaxWidth(),
     )
     RadioChoiceGroup {
         RadioChoice(
@@ -260,13 +271,13 @@ private fun ScheduledReminderFields(
     draft: NewReminderDraft,
     onDraftChange: (NewReminderDraft) -> Unit,
 ) {
-    EditTextButton(
+    SeededTextField(
+        initial = draft.amount,
+        onValueChange = { onDraftChange(draft.copy(amount = it)) },
+        modifier = Modifier.testTag(NewReminderTestTags.AMOUNT),
         label = stringResource(CoreUiR.string.dosage),
-        value = draft.amount,
-        onConfirm = { onDraftChange(draft.copy(amount = it)) },
-        modifier = Modifier.fillMaxWidth(),
-        showStockEffect = showStockEffect,
     )
+    if (showStockEffect) StockEffectText(draft.amount)
     when (type) {
         ReminderType.TIME_BASED -> TimeField(CoreUiR.string.time, draft.time, state.timeText) {
             onDraftChange(draft.copy(time = it))

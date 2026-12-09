@@ -65,7 +65,7 @@ private fun EditTextDialog(
 }
 
 @Composable
-private fun StockEffectText(dosage: String) {
+internal fun StockEffectText(dosage: String) {
     val dose = DoseAmountParser.parse(dosage)
     Text(
         text = if (dose == null) {

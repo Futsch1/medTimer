@@ -127,5 +127,7 @@ Full detail is in [`docs/guidelines/`](docs/guidelines/README.md). The one-liner
 - Prefer `#<issue-number> <short description>` for issue-linked work; sentence-case otherwise.
   Match the surrounding branch history.
 - Branches typically follow `<issue-number>-<kebab-description>` when tied to an issue.
-- For **substantial** AI contributions (a full feature, function, or the bulk of a change), add a `Co-Authored-By: Claude <noreply@anthropic.com>` trailer.
+- For **substantial** AI contributions (a full feature, function, or the bulk of a change), add your contribution as
+  `Co-Authored-By: ...` trailer, filling your identity as actual harness and/or LLM used (e.g.
+  `Co-Authored-By: Pi (OpenAI gpt-6-luna)`).
   Trivial completions don't need attribution; the human is always the primary author.
