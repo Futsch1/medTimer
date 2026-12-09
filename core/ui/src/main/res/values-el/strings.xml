@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">Βοήθεια</string>
     <string name="help_english_only">Η βοήθεια είναι προς το παρόν διαθέσιμη μόνο στα Αγγλικά.</string>
@@ -402,4 +402,10 @@
     <string name="switch_to_text_input">Εναλλαγή σε εισαγωγή κειμένου</string>
     <string name="switch_to_calendar">Εναλλαγή σε ημερολόγιο</string>
     <string name="event_saved">Το συμβάν αποθηκεύτηκε</string>
+    <string name="more_tags" translatable="false"></string>
+    <string name="audio_playback_attribution" translatable="false"></string>
+    <string name="preview_latest_reminders_widget_line" translatable="false"></string>
+    <string name="preview_next_reminders_widget_line" translatable="false"></string>
+    <string name="app_name" translatable="false"></string>
+    <string name="generate_test_data_and_events" translatable="false"></string>
 </resources>
