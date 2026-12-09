@@ -80,6 +80,7 @@ object ManualDoseTestTags {
     const val ENTER_TIME = "manual_dose_enter_time"
     const val LOG_CURRENT_TIME = "manual_dose_log_current_time"
     const val INTERVAL_RESET_PICKER = "manual_dose_interval_reset_picker"
+    const val INTERVAL_RESET_MENU = "manual_dose_interval_reset_menu"
     const val QUICK_LOG_LABEL = "manual_dose_quick_log_label"
     const val CANCEL = "manual_dose_cancel"
     const val BACK = "manual_dose_back"
@@ -361,7 +362,11 @@ private fun IntervalResetPicker(
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                 .testTag(ManualDoseTestTags.INTERVAL_RESET_PICKER),
         )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.testTag(ManualDoseTestTags.INTERVAL_RESET_MENU),
+        ) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.off)) },
                 onClick = {
