@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseTestTags
+import java.time.LocalTime
 
 /** Drives the Compose manual-dose dialog while keeping the test-facing picker vocabulary. */
 class ManualDoseRobot(
@@ -24,10 +25,19 @@ class ManualDoseRobot(
         block()
     }
 
-    fun log(name: String, amount: String) = inPicker {
+    fun log(name: String, amount: String, resetIntervalSummary: String? = null, time: LocalTime? = null) = inPicker {
         selectMedicine(name)
         selectAmount(amount)
-        confirmTime()
+        resetIntervalSummary?.let { summary ->
+            dialog.click(hasTestTag(ManualDoseTestTags.INTERVAL_RESET_PICKER))
+            ui.scope(ManualDoseTestTags.INTERVAL_RESET_MENU).click(hasText(summary))
+            dialog.assertDisplayed(hasTestTag(ManualDoseTestTags.INTERVAL_RESET_PICKER) and hasText(summary))
+        }
+        if (time == null) confirmTime() else {
+            openTimePicker()
+            pickers.pickTime(time)
+        }
+        dialog.awaitGone()
     }
 
     /** Logs a custom medicine dose at the displayed dialog time, leaving the amount blank. */

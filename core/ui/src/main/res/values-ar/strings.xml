@@ -246,6 +246,7 @@
     <string name="weeks_abbr">أ</string>
     <string name="create_reminder">أنشئ تذكير</string>
     <string name="interval">الفاصل الزمني</string>
+    <string name="reset_interval">إعادة ضبط الفاصل الزمني</string>
     <string name="interval_start_time">وقت بداية الفاصل الزمني</string>
     <string name="interval_start_reminded">يبدأ الفاصل الزمني عند التذكير</string>
     <string name="interval_start_processed">يبدأ الفاصل الزمني عند أخذه أو تخطيه</string>

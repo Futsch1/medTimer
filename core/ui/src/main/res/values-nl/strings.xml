@@ -222,6 +222,7 @@
     <string name="weeks_abbr">w</string>
     <string name="create_reminder">Herinnering maken</string>
     <string name="interval">Interval</string>
+    <string name="reset_interval">Interval resetten</string>
     <string name="interval_start_time">Starttijd interval</string>
     <string name="interval_start_reminded">Interval begint wanneer eraan wordt herinnerd</string>
     <string name="interval_start_processed">Interval begint wanneer genomen of overgeslagen</string>

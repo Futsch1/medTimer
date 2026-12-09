@@ -100,6 +100,7 @@
     <string name="intro_notifications_description">MedTimer trenger tillatelse til å sende varsler for å varsle deg når en påminnelse forfaller. Du kan hoppe over introduksjonen og velge om du vil tillate varsler. Dette kan endres senere i Android-innstillingene.</string>
     <string name="out_of_stock">Beholdning tom</string>
     <string name="expired">Utløpt</string>
+    <string name="reset_interval">Tilbakestill intervall</string>
     <string name="reminder">Påminnelse</string>
     <string name="minutes_3">3 minutter</string>
     <string name="number_of_repetitions">Antall repetisjoner</string>

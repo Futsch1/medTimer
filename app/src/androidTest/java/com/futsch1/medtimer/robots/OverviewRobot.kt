@@ -89,6 +89,18 @@ class OverviewRobot(private val ui: ComposeUi) {
         list.await { allEventTexts().any { it.contains(substring) } }
     }
 
+    fun assertEventAtTime(eventText: String, time: String) {
+        list.scrollToIndex(0)
+        var visibleTexts = emptyList<String>()
+        val found = runCatching {
+            list.await(LONG_TIMEOUT) {
+                visibleTexts = eventTexts()
+                visibleTexts.any { it.contains(eventText) && it.contains(time) }
+            }
+        }.isSuccess
+        assertTrue(found, "No Overview event contains '$eventText' at '$time': $visibleTexts")
+    }
+
     /** Unlike [assertEventContains], does not scroll the list: the event has to be in view where the list stands. */
     fun assertEventInView(substring: String) = list.assertDisplayed(hasText(substring, substring = true))
 

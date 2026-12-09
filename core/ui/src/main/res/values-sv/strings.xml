@@ -225,6 +225,7 @@
     <string name="weeks_abbr">v</string>
     <string name="create_reminder">Skapa påminnelse</string>
     <string name="interval">Intervall</string>
+    <string name="reset_interval">Återställ intervall</string>
     <string name="interval_start_time">Starttid för intervall</string>
     <string name="interval_start_reminded">Intervallen startar när du blir påmind</string>
     <string name="interval_start_processed">Intervall startar när dosen tas eller hoppas över</string>

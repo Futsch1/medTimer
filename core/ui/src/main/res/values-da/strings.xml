@@ -219,6 +219,7 @@
     <string name="weeks_abbr">u</string>
     <string name="create_reminder">Opret påmindelse</string>
     <string name="interval">Interval</string>
+    <string name="reset_interval">Nulstil interval</string>
     <string name="interval_start_time">Interval starttid</string>
     <string name="interval_start_reminded">Interval starter ved påmindelse</string>
     <string name="interval_start_processed">Interval starter ved taget eller sprunget over</string>

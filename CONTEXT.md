@@ -89,6 +89,9 @@ filters by a single selected medicine instead.
 **Recent dose**:
 A distinct combination of medicine name, linked medicine (if any), and amount from a previously logged additional dose. The medicine name is required; the amount may be blank.
 
+**Interval-reset target**:
+The single interval reminder a manually logged dose is explicitly associated with when that dose should restart the reminder's interval. A manual dose without a target does not reset an interval.
+
 ### Stock and simulation
 
 **Dose amount**:

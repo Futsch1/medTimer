@@ -23,7 +23,7 @@ class ManualDoseSearchTest {
         )
         val persistentDataDataSource: PersistentDataDataSource = mock()
         whenever(persistentDataDataSource.data).thenReturn(MutableStateFlow(PersistentData.default()))
-        return ManualDoseViewModel(medicineRepository, mock(), mock(), persistentDataDataSource, mock(), mock())
+        return ManualDoseViewModel(medicineRepository, mock(), mock(), persistentDataDataSource, mock(), mock(), mock())
     }
 
     private val manyMedicines =
@@ -68,7 +68,7 @@ class ManualDoseSearchTest {
             )
         )
         val viewModel =
-            ManualDoseViewModel(medicineRepository, mock(), mock(), persistentDataDataSource, mock(), mock())
+            ManualDoseViewModel(medicineRepository, mock(), mock(), persistentDataDataSource, mock(), mock(), mock())
 
         assertEquals(listOf("Medicine A", "Medicine B"), viewModel.labels())
         viewModel.selectMedicineEntry(viewModel.state.first().medicineEntries.last())
