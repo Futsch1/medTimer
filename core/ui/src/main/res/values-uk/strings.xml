@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:ns0="http://schemas.android.com/tools">
     <string name="help">Довідка</string>
     <string name="help_english_only">Довідка наразі доступна лише англійською мовою.</string>
@@ -355,7 +355,7 @@
     <string name="set_home_location_confirm">Встановити домашнє місцезнаходження:\n%1$s, %2$s?</string>
     <string name="home_location_error">Не вдалося визначити ваше поточне місцезнаходження</string>
     <string name="exact_reminders_warning_title">Точні нагадування вимкнено</string>
-    <string name="exact_reminders_warning_summary">Нагадування можуть з&amp;apos;являтися на кілька хвилин пізніше за розкладом. Якщо вам потрібні точні нагадування (ціною незначного збільшення споживання заряду батареї), увімкніть це в налаштуваннях сповіщень.</string>
+    <string name="exact_reminders_warning_summary">Нагадування можуть з'являтися на кілька хвилин пізніше за розкладом. Якщо вам потрібні точні нагадування (ціною незначного збільшення споживання заряду батареї), увімкніть це в налаштуваннях сповіщень.</string>
     <string name="enable">Увімкнути</string>
     <string name="medicine_settings">Налаштування ліків</string>
     <string name="medicine_cannot_be_skipped">Ліки не можна пропустити</string>
@@ -414,4 +414,10 @@
     <string name="switch_to_text_input">Перейти до введення тексту</string>
     <string name="switch_to_calendar">Перейти до календаря</string>
     <string name="event_saved">Подію збережено</string>
+    <string name="more_tags" translatable="false"></string>
+    <string name="audio_playback_attribution" translatable="false"></string>
+    <string name="preview_latest_reminders_widget_line" translatable="false"></string>
+    <string name="preview_next_reminders_widget_line" translatable="false"></string>
+    <string name="app_name" translatable="false"></string>
+    <string name="generate_test_data_and_events" translatable="false"></string>
 </resources>
