@@ -397,21 +397,4 @@
     <string name="switch_to_text_input">Mudar para entrada de texto</string>
     <string name="switch_to_calendar">Mudar para calendário</string>
     <string name="event_saved">Evento salvo</string>
-    <string name="medicine_name_required"></string>
-    <string name="choose_medicine"></string>
-    <string name="quick_log"></string>
-    <string name="more_tags" translatable="false"></string>
-    <string name="audio_playback_attribution" translatable="false"></string>
-    <string name="notifications_missing_or_late"></string>
-    <string name="log_at_current_time"></string>
-    <string name="no_action"></string>
-    <string name="manual_dose_logged"></string>
-    <string name="log_at_another_time"></string>
-    <string name="no_amount"></string>
-    <string name="inconclusive_dose_units_warning"></string>
-    <string name="manual_dose_log_failed"></string>
-    <string name="preview_latest_reminders_widget_line" translatable="false"></string>
-    <string name="preview_next_reminders_widget_line" translatable="false"></string>
-    <string name="app_name" translatable="false"></string>
-    <string name="generate_test_data_and_events" translatable="false"></string>
 </resources>

@@ -414,10 +414,4 @@
     <string name="switch_to_text_input">Przełącz na wprowadzanie tekstu</string>
     <string name="switch_to_calendar">Przełącz na kalendarz</string>
     <string name="event_saved">Zdarzenie zapisane</string>
-    <string name="more_tags" translatable="false"></string>
-    <string name="audio_playback_attribution" translatable="false"></string>
-    <string name="preview_latest_reminders_widget_line" translatable="false"></string>
-    <string name="preview_next_reminders_widget_line" translatable="false"></string>
-    <string name="app_name" translatable="false"></string>
-    <string name="generate_test_data_and_events" translatable="false"></string>
 </resources>
