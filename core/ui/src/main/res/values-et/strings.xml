@@ -407,4 +407,5 @@
     <string name="preview_next_reminders_widget_line" translatable="false"></string>
     <string name="app_name" translatable="false"></string>
     <string name="generate_test_data_and_events" translatable="false"></string>
+    <string name="no_action">Tegevust pole</string>
 </resources>
