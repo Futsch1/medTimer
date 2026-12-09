@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="help">Ohje</string>
     <string name="help_english_only">Ohje on tällä hetkellä saatavilla vain englanniksi.</string>
@@ -402,4 +402,10 @@
     <string name="switch_to_text_input">Vaihda tekstinsyöttöön</string>
     <string name="switch_to_calendar">Vaihda kalenteriin</string>
     <string name="event_saved">Tapahtuma tallennettu</string>
+    <string name="more_tags" translatable="false"></string>
+    <string name="audio_playback_attribution" translatable="false"></string>
+    <string name="preview_latest_reminders_widget_line" translatable="false"></string>
+    <string name="preview_next_reminders_widget_line" translatable="false"></string>
+    <string name="app_name" translatable="false"></string>
+    <string name="generate_test_data_and_events" translatable="false"></string>
 </resources>
