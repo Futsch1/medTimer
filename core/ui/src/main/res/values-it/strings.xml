@@ -71,7 +71,7 @@
     <string name="notification_title">Promemoria farmaco</string>
     <string name="refill_amount">Ricarica (%s)</string>
     <string name="out_of_stock_notification">Restano solo %2$s di %1$s!\nRipristina presto la scorta del farmaco.</string>
-    <string name="expiration_date_notification">Il farmavo %1$s scade il %2$s\nValuta la possibilità di sostituirlo.</string>
+    <string name="expiration_date_notification">Il farmaco %1$s scade il %2$s\nValuta la possibilità di sostituirlo.</string>
     <string name="widget_disabled_privacy">Widget disabilitati per la privacy — apri l\'app per visualizzare i promemoria</string>
     <string name="recent_events">Eventi recenti</string>
     <string name="next_reminders">Prossimi promemoria</string>
@@ -90,7 +90,7 @@
     <string name="cancel">Annulla</string>
     <string name="confirm">Conferma</string>
     <string name="taken_at">Preso alle…</string>
-    <string name="taken_time_in_future">L’ora di assunzione non può essere nel futuro</string>
+    <string name="taken_time_in_future">L\'ora di assunzione non può essere nel futuro</string>
     <string name="taken_on_date">Preso il %1$s</string>
     <string name="change_date">Cambia data</string>
     <string name="are_you_sure_delete_medicine">Vuoi davvero eliminare il farmaco?</string>
@@ -182,9 +182,9 @@
     <string name="intro_setup">Configura il tuo primo promemoria</string>
     <string name="intro_setup_description">Aggiungi prima un farmaco, poi aggiungi un promemoria per esso. MedTimer conserva queste informazioni sul tuo dispositivo e non invia i tuoi dati sui farmaci da nessuna parte.\n\nPer conoscere tutti i passaggi della configurazione, leggi Inizia.</string>
     <string name="intro_getting_started_link">Inizia</string>
-    <string name="intro_overview_orientation_description">La panoramica mostra i promemoria del giorno selezionato. Seleziona un giorno dalla riga della settimana. L’icona dello stato accanto a ogni promemoria mostra se è in sospeso, segnalato, assunto, ignorato o posticipato fino al rientro a casa; puoi toccarla per modificare lo stato del promemoria.</string>
+    <string name="intro_overview_orientation_description">La panoramica mostra i promemoria del giorno selezionato. Seleziona un giorno dalla riga della settimana. L\'icona dello stato accanto a ogni promemoria mostra se è in sospeso, segnalato, assunto, ignorato o posticipato fino al rientro a casa; puoi toccarla per modificare lo stato del promemoria.</string>
     <string name="intro_notifications">Autorizzazione alle notifiche</string>
-    <string name="intro_notifications_description">MedTimer ha bisogno dell’autorizzazione alle notifiche per avvisarti quando è il momento di un promemoria. Puoi saltare l’introduzione e scegliere se consentire le notifiche; puoi modificare questa scelta in seguito nelle impostazioni di Android.</string>
+    <string name="intro_notifications_description">MedTimer ha bisogno dell\'autorizzazione alle notifiche per avvisarti quando è il momento di un promemoria. Puoi saltare l\'introduzione e scegliere se consentire le notifiche; puoi modificare questa scelta in seguito nelle impostazioni di Android.</string>
     <string name="show_intro">Mostra l\'introduzione dell\'app</string>
     <string name="are_you_sure_delete_reminder_event">Vuoi davvero eliminare l\'evento di promemoria?</string>
     <string name="notification_importance">Priorità della notifica</string>
@@ -337,7 +337,7 @@
     <string name="backup_successful_to">Backup automatico riuscito: %s</string>
     <string name="automatic_backup_directory_required">I backup automatici richiedono l\'accesso a una cartella. Seleziona una cartella nella finestra di dialogo successiva per continuare.</string>
     <string name="location_snooze">Posticipo basato sulla posizione</string>
-    <string name="location_snooze_summary">Rinotifica al rientro a casa dopo aver posticipato</string>
+    <string name="location_snooze_summary">Notifica nuovamente al rientro a casa dopo aver posticipato</string>
     <string name="location_snooze_no_play_services">Il posticipo basato sulla posizione richiede Google Play Services, che non è disponibile su questo dispositivo</string>
     <string name="location_snooze_background_permission">Per ricevere notifiche al rientro a casa, consenti a MedTimer di accedere alla posizione in background</string>
     <string name="location_snooze_permission_disclosure">MedTimer richiede l\'accesso alla tua posizione per consentire il posticipo basato sulla posizione. Quando la funzione è attiva, MedTimer usa la tua posizione in background per notificarti nuovamente quando arrivi alla posizione di casa salvata. MedTimer non condivide la tua posizione.</string>
