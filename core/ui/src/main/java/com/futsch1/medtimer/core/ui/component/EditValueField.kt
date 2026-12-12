@@ -15,8 +15,13 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -32,6 +37,7 @@ import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
  * A trailing pencil marks the field as editable.
  * [leadingIcon] names the kind of value.
  * [onLongClick], described by [onLongClickLabel] for accessibility services, runs on a long press.
+ * It gets the anchor for a text toolbar, in root coordinates: the line of [value], at the horizontal center of the field.
  * [anchoredContent] shows in the layout of the field, so a [DockedPickerPopup] there anchors to the field.
  */
 @Composable
@@ -41,10 +47,12 @@ fun EditValueField(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     @DrawableRes leadingIcon: Int? = null,
-    onLongClick: (() -> Unit)? = null,
+    onLongClick: ((anchor: Rect) -> Unit)? = null,
     onLongClickLabel: String? = null,
     anchoredContent: @Composable () -> Unit = {},
 ) {
+    val anchor = remember { ToolbarAnchor() }
+    val lineHeight = with(LocalDensity.current) { MaterialTheme.typography.bodyLarge.lineHeight.toPx() }
     Box(modifier = modifier) {
         OutlinedTextField(
             value = value,
@@ -63,15 +71,30 @@ fun EditValueField(
                 .matchParentSize()
                 .padding(top = labelCutoutPadding())
                 .clip(OutlinedTextFieldDefaults.shape)
+                .onGloballyPositioned { anchor.coordinates = it }
                 .combinedClickable(
                     role = Role.Button,
                     onClickLabel = label,
-                    onLongClick = onLongClick,
+                    onLongClick = onLongClick?.let { { it(anchor.rect(lineHeight)) } },
                     onLongClickLabel = onLongClickLabel,
                     onClick = onClick,
                 ),
         )
         anchoredContent()
+    }
+}
+
+private class ToolbarAnchor {
+    var coordinates: LayoutCoordinates? = null
+
+    // A zero-width rect of lineHeight at the center of the outline, where the single-line value sits.
+    fun rect(lineHeight: Float): Rect {
+        val coordinates = coordinates?.takeIf { it.isAttached } ?: return Rect.Zero
+        val center = Offset(coordinates.size.width / 2f, coordinates.size.height / 2f)
+        return Rect(
+            coordinates.localToRoot(center.copy(y = center.y - lineHeight / 2)),
+            coordinates.localToRoot(center.copy(y = center.y + lineHeight / 2)),
+        )
     }
 }
 

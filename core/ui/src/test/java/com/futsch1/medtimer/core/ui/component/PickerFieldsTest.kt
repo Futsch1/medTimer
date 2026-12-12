@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalTextToolbar
 import androidx.compose.ui.platform.TextToolbar
@@ -315,6 +316,20 @@ class PickerFieldsTest {
         assertTrue(pickerShown(PickerTestTags.TIME_PICKER))
     }
 
+    @Test
+    fun `the menu shows on the line of the value, centered on the field`() {
+        show(COMPACT) { TimeField(it) }
+
+        composeTestRule.onNodeWithTag(FIELD).performTouchInput { longClick(Offset(width * 0.25f, centerY)) }
+        composeTestRule.waitForIdle()
+
+        val field = boundsOf(FIELD)
+        val rect = textToolbar.rect!!
+        assertEquals(field.center.x, rect.center.x, absoluteTolerance = 1f)
+        assertTrue(rect.top > field.top && rect.bottom < field.bottom)
+        assertTrue(rect.height < field.height / 2)
+    }
+
     @Composable
     private fun TwoTimeFields() {
         Column {
@@ -335,10 +350,10 @@ class PickerFieldsTest {
         show(COMPACT) { TwoTimeFields() }
 
         longClick(FIELD_A)
-        assertEquals(boundsOf(FIELD_A), textToolbar.rect)
+        assertTrue(boundsOf(FIELD_A).contains(textToolbar.rect!!.center))
         longClick(FIELD_B)
 
-        assertEquals(boundsOf(FIELD_B), textToolbar.rect)
+        assertTrue(boundsOf(FIELD_B).contains(textToolbar.rect!!.center))
         assertEquals(1, textToolbar.hideCount)
         runMenuAction(textToolbar.onCopy)
         assertEquals(OTHER_TIME, SystemDateTimeFormat.parseLocalTime(context, clipboardText()!!))

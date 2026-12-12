@@ -31,7 +31,7 @@ import java.util.WeakHashMap
 
 /**
  * The platform Copy/Paste text toolbar for the value of a read-only field.
- * Put [modifier] on the field, so the toolbar shows above it, call [show] on a long press of the field and [dismiss] on a tap of the field.
+ * Put [modifier] on the field, call [show] with the anchor of the toolbar on a long press of the field and [dismiss] on a tap of the field.
  * A move of the field, such as a scroll, hides the toolbar of the field.
  */
 internal class CopyPasteMenu<T : Any>(
@@ -59,12 +59,12 @@ internal class CopyPasteMenu<T : Any>(
     private val ownsToolbar: Boolean
         get() = owners[textToolbar] === this && textToolbar.status == TextToolbarStatus.Shown
 
-    fun show() {
+    fun show(anchor: Rect) {
         // An open toolbar only refreshes its items on showMenu and keeps its old position.
         dismiss()
         owners[textToolbar] = this
         textToolbar.showMenu(
-            rect = bounds,
+            rect = anchor,
             onCopyRequested = ::copy,
             onPasteRequested = if (clipboardHasText()) ::paste else null,
         )
