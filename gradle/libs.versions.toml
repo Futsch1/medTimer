@@ -1,13 +1,13 @@
 [versions]
 # Plugins
 android-gradle-plugin = "9.5.3"
-hilt = "2.60.1"
+hilt = "2.61"
 navigation-safe-args = "2.10.2"
 hilt-navigation-compose = "1.4.0"
 room-plugin = "2.8.5"
 triplet-play = "4.1.2"
 sonarqube = "7.3.0.8198"
-ksp = "2.3.14"
+ksp = "2.3.15"
 
 # AndroidX
 appcompat = "1.8.0"
@@ -58,7 +58,7 @@ documentfile = "1.1.0"
 kotlinx-coroutines = "1.11.0"
 
 # Compose
-compose-bom = "2026.11.01"
+compose-bom = "2026.12.00"
 vico = "3.4.0"
 kotlinx-collections-immutable = "0.5.2"
 # Compose Compiler Gradle plugin — must match the Kotlin compiler used by the build.
