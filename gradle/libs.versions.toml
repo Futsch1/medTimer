@@ -58,7 +58,7 @@ documentfile = "1.1.0"
 kotlinx-coroutines = "1.11.0"
 
 # Compose
-compose-bom = "2026.11.01"
+compose-bom = "2026.12.00"
 vico = "3.4.0"
 kotlinx-collections-immutable = "0.5.2"
 # Compose Compiler Gradle plugin — must match the Kotlin compiler used by the build.
