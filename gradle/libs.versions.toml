@@ -62,7 +62,7 @@ compose-bom = "2026.11.01"
 vico = "3.4.0"
 kotlinx-collections-immutable = "0.5.2"
 # Compose Compiler Gradle plugin — must match the Kotlin compiler used by the build.
-kotlin-compose-compiler = "2.4.21"
+kotlin-compose-compiler = "2.5.0"
 
 [libraries]
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin-compose-compiler" }
