@@ -403,4 +403,8 @@
     <string name="switch_to_text_input">Overschakelen naar tekstinvoer</string>
     <string name="switch_to_calendar">Overschakelen naar kalender</string>
     <string name="event_saved">Gebeurtenis opgeslagen</string>
+    <string name="copy_or_paste">Kopiëren of plakken</string>
+    <string name="copied">Gekopieerd</string>
+    <string name="paste_no_time">Tijd kon niet worden geplakt</string>
+    <string name="paste_no_date">Datum kon niet worden geplakt</string>
 </resources>

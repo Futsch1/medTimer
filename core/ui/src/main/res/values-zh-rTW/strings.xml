@@ -395,4 +395,8 @@
     <string name="switch_to_text_input">切換至文字輸入</string>
     <string name="switch_to_calendar">切換至日曆</string>
     <string name="event_saved">事件已儲存</string>
+    <string name="copy_or_paste">複製或貼上</string>
+    <string name="copied">已複製</string>
+    <string name="paste_no_time">無法貼上時間</string>
+    <string name="paste_no_date">無法貼上日期</string>
 </resources>

@@ -1,7 +1,7 @@
 package com.futsch1.medtimer.core.ui.component
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,9 +28,10 @@ import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 
 /**
  * A read-only text field that opens an editor for [value] on a tap: a picker, a docked picker or a text dialog.
- * Only that editor changes [value].
+ * Only that editor, or an action that [onLongClick] offers, changes [value].
  * A trailing pencil marks the field as editable.
  * [leadingIcon] names the kind of value.
+ * [onLongClick], described by [onLongClickLabel] for accessibility services, runs on a long press.
  * [anchoredContent] shows in the layout of the field, so a [DockedPickerPopup] there anchors to the field.
  */
 @Composable
@@ -40,6 +41,8 @@ fun EditValueField(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     @DrawableRes leadingIcon: Int? = null,
+    onLongClick: (() -> Unit)? = null,
+    onLongClickLabel: String? = null,
     anchoredContent: @Composable () -> Unit = {},
 ) {
     Box(modifier = modifier) {
@@ -60,7 +63,13 @@ fun EditValueField(
                 .matchParentSize()
                 .padding(top = labelCutoutPadding())
                 .clip(OutlinedTextFieldDefaults.shape)
-                .clickable(role = Role.Button, onClickLabel = label, onClick = onClick),
+                .combinedClickable(
+                    role = Role.Button,
+                    onClickLabel = label,
+                    onLongClick = onLongClick,
+                    onLongClickLabel = onLongClickLabel,
+                    onClick = onClick,
+                ),
         )
         anchoredContent()
     }

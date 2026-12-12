@@ -415,4 +415,8 @@
     <string name="switch_to_text_input">Přepnout na zadání textu</string>
     <string name="switch_to_calendar">Přepnout na kalendář</string>
     <string name="event_saved">Událost uložena</string>
+    <string name="copy_or_paste">Kopírovat nebo vložit</string>
+    <string name="copied">Zkopírováno</string>
+    <string name="paste_no_time">Čas se nepodařilo vložit</string>
+    <string name="paste_no_date">Datum se nepodařilo vložit</string>
 </resources>

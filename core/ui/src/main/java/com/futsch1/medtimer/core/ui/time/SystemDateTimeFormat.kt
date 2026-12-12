@@ -7,6 +7,7 @@ import com.futsch1.medtimer.core.common.helpers.withPrimaryLocale
 import java.text.ParseException
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.util.Date
 
@@ -58,5 +59,15 @@ object SystemDateTimeFormat {
         DateFormat.getTimeFormat(context.withPrimaryLocale()).parse(text)
     } catch (_: ParseException) {
         null
+    }
+
+    /** The inverse of [time]: the time of day in [text], or null. */
+    fun parseLocalTime(context: Context, text: String): LocalTime? =
+        parseLocalTime(text, DateFormat.getTimeFormat(context.withPrimaryLocale()))
+
+    /** The inverse of [date]: the date in [text], or null. Also accepts the short localized date format. */
+    fun parseLocalDate(context: Context, text: String): LocalDate? {
+        val primaryLocaleContext = context.withPrimaryLocale()
+        return parseLocalDate(text, DateFormat.getDateFormat(primaryLocaleContext), primaryLocaleContext.resources.configuration.locales[0])
     }
 }

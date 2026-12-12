@@ -415,4 +415,8 @@
     <string name="switch_to_text_input">Перейти до введення тексту</string>
     <string name="switch_to_calendar">Перейти до календаря</string>
     <string name="event_saved">Подію збережено</string>
+    <string name="copy_or_paste">Копіювати або вставити</string>
+    <string name="copied">Скопійовано</string>
+    <string name="paste_no_time">Не вдалося вставити час</string>
+    <string name="paste_no_date">Не вдалося вставити дату</string>
 </resources>

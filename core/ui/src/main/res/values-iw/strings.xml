@@ -409,4 +409,8 @@
     <string name="switch_to_text_input">מעבר להזנת טקסט</string>
     <string name="switch_to_calendar">מעבר ללוח שנה</string>
     <string name="event_saved">האירוע נשמר</string>
+    <string name="copy_or_paste">העתקה או הדבקה</string>
+    <string name="copied">הועתק</string>
+    <string name="paste_no_time">לא ניתן להדביק את השעה</string>
+    <string name="paste_no_date">לא ניתן להדביק את התאריך</string>
 </resources>

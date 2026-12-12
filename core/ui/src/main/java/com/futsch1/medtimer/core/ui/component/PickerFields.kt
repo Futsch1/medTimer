@@ -13,10 +13,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.core.ui.time.SystemDateTimeFormat
 import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
 import com.futsch1.medtimer.core.ui.time.rememberFormattedTime
 import java.time.LocalDate
@@ -27,6 +29,7 @@ import java.time.LocalTime
  * a window that prefers full-screen dialogs (see prefersFullScreenDialog) shows a picker dialog,
  * a larger window a picker docked to the field.
  * The open picker survives a configuration change. A picked value closes the picker.
+ * A long press offers to copy the value or to paste a value of the same kind.
  */
 
 /**
@@ -50,12 +53,18 @@ fun TimePickerField(
         onTimeChange(it)
         close()
     }
+    val copyPasteMenu = rememberCopyPasteMenu(label, value, SystemDateTimeFormat::parseLocalTime, onTimeChange, R.string.paste_no_time)
     EditValueField(
         value = value,
         label = label,
-        onClick = { open = true },
-        modifier = modifier,
+        onClick = {
+            copyPasteMenu.dismiss()
+            open = true
+        },
+        modifier = modifier.then(copyPasteMenu.modifier),
         leadingIcon = leadingIcon,
+        onLongClick = copyPasteMenu::show,
+        onLongClickLabel = stringResource(R.string.copy_or_paste),
         anchoredContent = {
             if (docked) MedTimerDockedTimePicker(open, time, onConfirm, close)
         },
@@ -86,12 +95,18 @@ fun DatePickerField(
         onDateChange(it)
         close()
     }
+    val copyPasteMenu = rememberCopyPasteMenu(label, value, SystemDateTimeFormat::parseLocalDate, onDateChange, R.string.paste_no_date)
     EditValueField(
         value = value,
         label = label,
-        onClick = { open = true },
-        modifier = modifier,
+        onClick = {
+            copyPasteMenu.dismiss()
+            open = true
+        },
+        modifier = modifier.then(copyPasteMenu.modifier),
         leadingIcon = leadingIcon,
+        onLongClick = copyPasteMenu::show,
+        onLongClickLabel = stringResource(R.string.copy_or_paste),
         anchoredContent = {
             if (docked) MedTimerDockedDatePicker(open, date, onConfirm, close)
         },

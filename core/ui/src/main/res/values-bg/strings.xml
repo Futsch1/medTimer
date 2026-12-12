@@ -403,4 +403,8 @@
     <string name="switch_to_text_input">Превключване към въвеждане на текст</string>
     <string name="switch_to_calendar">Превключване към календар</string>
     <string name="event_saved">Събитието е запазено</string>
+    <string name="copy_or_paste">Копиране или поставяне</string>
+    <string name="copied">Копирано</string>
+    <string name="paste_no_time">Часът не можа да бъде поставен</string>
+    <string name="paste_no_date">Датата не можа да бъде поставена</string>
 </resources>
