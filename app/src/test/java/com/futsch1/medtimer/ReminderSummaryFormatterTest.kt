@@ -7,6 +7,7 @@ import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.domain.model.UserPreferences
+import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.core.ui.ReminderSummaryFormatter
 import com.futsch1.medtimer.core.ui.TimeFormatter
@@ -49,6 +50,7 @@ class ReminderSummaryFormatterTest {
     val mockPreferenceDataSource: PreferencesDataSource = mock()
 
     private lateinit var mockReminderRepository: ReminderRepository
+    private lateinit var mockMedicineRepository: MedicineRepository
     private lateinit var formatter: ReminderSummaryFormatter
     private lateinit var timeFormatter: TimeFormatter
 
@@ -56,11 +58,12 @@ class ReminderSummaryFormatterTest {
     fun setUp() {
         hiltRule.inject()
         mockReminderRepository = mock()
+        mockMedicineRepository = mock()
         val app = RuntimeEnvironment.getApplication()
         val preferences = MutableStateFlow(UserPreferences.default())
         `when`(mockPreferenceDataSource.preferences).thenReturn(preferences)
         timeFormatter = TimeFormatter(app, mockPreferenceDataSource)
-        formatter = ReminderSummaryFormatter(app, mockReminderRepository, timeFormatter)
+        formatter = ReminderSummaryFormatter(app, mockReminderRepository, mockMedicineRepository, timeFormatter)
     }
 
     @Test
@@ -148,6 +151,28 @@ class ReminderSummaryFormatterTest {
         runBlocking {
             assertEquals("After reminder at 8:00 AM + 0:03", formatter.formatReminderSummary(reminder, medicine))
         }
+    }
+
+    @Test
+    fun testFormatReminderSummaryLinkedLabelsMedicineTransitions() = runBlocking {
+        val medicineA = Medicine.default().copy(id = 1, name = "Medicine A")
+        val medicineB = Medicine.default().copy(id = 2, name = "Medicine B")
+        val root = Reminder.default().copy(id = 1, medicineRelId = medicineA.id)
+        val linkedInB = Reminder.default().copy(
+            id = 2,
+            medicineRelId = medicineB.id,
+            linkedReminderId = root.id,
+            time = ReminderTime(120, isDuration = true),
+        )
+        val reminder = Reminder.default().copy(id = 3, medicineRelId = medicineB.id, linkedReminderId = linkedInB.id)
+        `when`(mockReminderRepository.fetch(linkedInB.id)).thenReturn(linkedInB)
+        `when`(mockReminderRepository.fetch(root.id)).thenReturn(root)
+        `when`(mockMedicineRepository.fetch(medicineA.id)).thenReturn(medicineA)
+
+        assertEquals(
+            "After reminder at 8:00 AM (Medicine A) + 2:00 (Medicine B)",
+            formatter.formatReminderSummary(reminder, medicineB),
+        )
     }
 
     @Test

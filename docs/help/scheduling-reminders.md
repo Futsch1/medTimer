@@ -36,10 +36,12 @@ On selected days, weekend mode postpones reminders scheduled within the interval
 including) the end time. Reminders in that interval are moved to the end time. For example, if the interval is 1:00 to
 9:00, a reminder scheduled for 8:00 is postponed to 9:00, but a reminder at 0:30 is still raised at 0:30.
 
-## Add a reminder linked to another
+## Add a linked reminder
 
-In Advanced settings, choose **Add reminder for following dose** to add a linked reminder. Its timing is relative to the
-earlier reminder event being processed. Linked reminders can be chained, and each delay is limited to 24 hours. Review
-the resulting schedule after changing the earlier reminder or its processing status.
+In Advanced settings, choose **Add reminder for following dose**. In the form, choose the medicine that will own the new
+reminder, optionally enter its dose amount, and set the delay. The target defaults to the current medicine, but you can
+choose any medicine. The reminder is scheduled relative to the earlier reminder event being processed; links can cross
+medicines and can be chained. Each delay is limited to 23 hours and 59 minutes. Review the resulting schedule after
+changing an earlier reminder or its processing status.
 
 [More tasks](more-tasks.md) · [Help contents](index.md)

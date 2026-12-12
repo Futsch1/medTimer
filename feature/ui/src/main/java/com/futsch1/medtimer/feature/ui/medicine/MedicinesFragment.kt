@@ -19,6 +19,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation.findNavController
+import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.ui.ScreenTestTags
 import com.futsch1.medtimer.core.ui.component.MedTimerTopAppBar
@@ -140,7 +141,10 @@ class MedicinesFragment : Fragment() {
 
     private fun addMedicine(name: String) {
         viewLifecycleOwner.lifecycleScope.launch {
-            navigateToMedicineId(medicinesScreenViewModel.addMedicine(name))
+            val medicine = Medicine.default()
+                .copy(name = name, sortOrder = medicineRepository.getHighestSortOrder())
+            val id = medicineRepository.create(medicine)
+            navigateToMedicineId(id)
         }
     }
 

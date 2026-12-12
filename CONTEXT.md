@@ -84,6 +84,12 @@ _Avoid_: processed time (in user-facing text), log time.
 A global filter on medicines by tag. The Reminder Table respects it; Charts do not; the Calendar
 filters by a single selected medicine instead.
 
+### Reminder schedules
+
+**Linked reminder**:
+A follow-up reminder scheduled relative to a preceding reminder being processed. It can belong to a different medicine than its trigger, and linked reminders can be chained.
+_Avoid_: same-medicine-only reminder.
+
 ### Manual dosing
 
 **Recent dose**:

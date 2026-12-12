@@ -102,12 +102,14 @@ class MedicineStringFormatter @Inject constructor(
         }
     }
 
-    fun getReminderTimes(medicine: Medicine): List<String> {
+    fun getReminderTimes(medicine: Medicine, allMedicines: List<Medicine> = listOf(medicine)): List<String> {
+        val medicinesById = (allMedicines + medicine).associateBy { it.id }
+        val remindersById = medicinesById.values.flatMap { it.reminders }.associateBy { it.id }
         val reminders = medicine.reminders.filter { it.active }
         val reminderTimes = buildList {
             addAll(timeBasedRemindersSummary(reminders.filter { it.reminderType == ReminderType.TIME_BASED }))
             addAll(reminders.filter { it.reminderType == ReminderType.LINKED }
-                .map { linkedReminderSummaryString(medicine, it) })
+                .map { linkedReminderSummaryString(it, remindersById, medicinesById) })
             addAll(reminders.filter { it.isInterval }.map { intervalBasedReminderString(it) })
             addAll(reminders.filter { it.reminderType == ReminderType.OUT_OF_STOCK }
                 .map { outOfStockText(context, it, medicine) })
@@ -118,9 +120,13 @@ class MedicineStringFormatter @Inject constructor(
         return reminderTimes
     }
 
-    private fun linkedReminderSummaryString(medicine: Medicine, reminder: Reminder): String {
-        val chain = reminder.linkedChain { id -> medicine.reminders.findLast { it.id == id } }
-        return linkedChainText(timeFormatter, chain) { it }
+    private fun linkedReminderSummaryString(
+        reminder: Reminder,
+        remindersById: Map<Int, Reminder>,
+        medicinesById: Map<Int, Medicine>,
+    ): String {
+        val chain = reminder.linkedChain { remindersById[it] }
+        return linkedChainText(timeFormatter, chain, medicineName = { medicinesById[it.medicineRelId]?.name }) { it }
     }
 
     private fun intervalBasedReminderString(reminder: Reminder): String =

@@ -12,13 +12,23 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -28,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.futsch1.medtimer.core.common.helpers.TimeHelper
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.domain.model.ReminderType
@@ -39,6 +50,7 @@ import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedInterval
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderDraft
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderExpirationReminderType
+import com.futsch1.medtimer.feature.ui.medicine.NewReminderMedicine
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderState
 import com.futsch1.medtimer.feature.ui.medicine.NewReminderStockReminderType
 import com.futsch1.medtimer.feature.ui.medicine.PreviewNewReminderState
@@ -56,6 +68,8 @@ object NewReminderTestTags {
     const val AMOUNT = "new_reminder_amount"
     const val THRESHOLD = "new_reminder_threshold"
     const val EXPIRATION_DAYS = "new_reminder_expiration_days"
+    const val TARGET_MEDICINE = "new_reminder_target_medicine"
+    const val LINKED_DELAY = "new_reminder_linked_delay"
 }
 
 private val creationTypes = listOf(
@@ -82,7 +96,11 @@ fun NewReminderFlowDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
-        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+        ) {
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -184,6 +202,7 @@ private fun ReminderDetailsFields(
     when (type) {
         ReminderType.OUT_OF_STOCK -> StockReminderFields(medicineUnit, state, draft, onDraftChange)
         ReminderType.EXPIRATION_DATE -> ExpirationReminderFields(state, draft, onDraftChange)
+        ReminderType.LINKED -> LinkedReminderFields(state, draft, onDraftChange)
         else -> ScheduledReminderFields(type, showStockEffect, state, draft, onDraftChange)
     }
     if (state.invalid) Text(stringResource(CoreUiR.string.invalid_input), color = MaterialTheme.colorScheme.error)
@@ -204,7 +223,9 @@ private fun StockReminderFields(
         SeededTextField(
             initial = draft.threshold,
             onValueChange = { onDraftChange(draft.copy(threshold = it)) },
-            modifier = Modifier.weight(1f).testTag(NewReminderTestTags.THRESHOLD),
+            modifier = Modifier
+                .weight(1f)
+                .testTag(NewReminderTestTags.THRESHOLD),
             label = stringResource(CoreUiR.string.reminder_threshold),
         )
         Text(medicineUnit, style = MaterialTheme.typography.bodyMedium)
@@ -231,6 +252,78 @@ private fun StockReminderFields(
     }
     if (draft.stockReminderType == NewReminderStockReminderType.DAILY) {
         TimeField(CoreUiR.string.time, draft.time, state.timeText) { onDraftChange(draft.copy(time = it)) }
+    }
+}
+
+@Composable
+private fun LinkedReminderFields(
+    state: NewReminderState,
+    draft: NewReminderDraft,
+    onDraftChange: (NewReminderDraft) -> Unit,
+) {
+    val selectedMedicine = state.availableMedicines.firstOrNull { it.id == draft.targetMedicineId }
+    val context = LocalContext.current
+    MedicineDropdown(
+        medicines = state.availableMedicines,
+        selectedMedicine = selectedMedicine,
+        onSelect = { onDraftChange(draft.copy(targetMedicineId = it.id)) },
+    )
+    ScheduledReminderFields(
+        type = ReminderType.LINKED,
+        showStockEffect = selectedMedicine?.stockTrackingActive == true,
+        state = state,
+        draft = draft,
+        onDraftChange = onDraftChange,
+    )
+    EditValueField(
+        label = stringResource(CoreUiR.string.linked_reminder_delay),
+        value = TimeHelper.minutesToDurationString(draft.time.hour * 60 + draft.time.minute),
+        onClick = {
+            showMaterialTimePicker(context, draft.time, force24Hour = true) { onDraftChange(draft.copy(time = it)) }
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(NewReminderTestTags.LINKED_DELAY),
+    )
+}
+
+@Composable
+private fun MedicineDropdown(
+    medicines: List<NewReminderMedicine>,
+    selectedMedicine: NewReminderMedicine?,
+    onSelect: (NewReminderMedicine) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = it },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        OutlinedTextField(
+            value = selectedMedicine?.name.orEmpty(),
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(stringResource(CoreUiR.string.medicine)) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                .testTag(NewReminderTestTags.TARGET_MEDICINE),
+        )
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+        ) {
+            medicines.forEach { medicine ->
+                DropdownMenuItem(
+                    text = { Text(medicine.name) },
+                    onClick = {
+                        onSelect(medicine)
+                        expanded = false
+                    },
+                )
+            }
+        }
     }
 }
 
@@ -393,6 +486,7 @@ private fun titleFor(type: ReminderType) = when (type) {
     ReminderType.WINDOWED_INTERVAL -> CoreUiR.string.windowed_interval_reminder
     ReminderType.OUT_OF_STOCK -> CoreUiR.string.out_of_stock_reminder
     ReminderType.EXPIRATION_DATE -> CoreUiR.string.expiration_reminder
+    ReminderType.LINKED -> CoreUiR.string.add_linked_reminder
     else -> CoreUiR.string.add_reminder
 }
 

@@ -5,6 +5,7 @@ import com.futsch1.medtimer.core.common.helpers.isReminderActive
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderType
+import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
@@ -15,6 +16,7 @@ import javax.inject.Singleton
 class ReminderSummaryFormatter @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val reminderRepository: ReminderRepository,
+    private val medicineRepository: MedicineRepository,
     private val timeFormatter: TimeFormatter
 ) {
     suspend fun formatExportReminderSummary(reminder: Reminder, medicine: Medicine): String {
@@ -36,7 +38,7 @@ class ReminderSummaryFormatter @Inject constructor(
             add(context.getString(R.string.inactive))
         }
         when (reminder.reminderType) {
-            ReminderType.LINKED -> add(linkedReminderString(reminder))
+            ReminderType.LINKED -> add(linkedReminderString(reminder, medicine))
             ReminderType.CONTINUOUS_INTERVAL, ReminderType.WINDOWED_INTERVAL -> {
                 add(everyIntervalText(context, reminder))
                 add(getIntervalTypeSummary(reminder))
@@ -57,10 +59,19 @@ class ReminderSummaryFormatter @Inject constructor(
     fun getIntervalTypeSummary(reminder: Reminder): String = intervalWindowText(context, timeFormatter, reminder)
 
     /** The time of the first reminder of the chain, followed by the delays of the links before [reminder]. */
-    private suspend fun linkedReminderString(reminder: Reminder): String {
+    private suspend fun linkedReminderString(reminder: Reminder, medicine: Medicine): String {
         val previous = reminderRepository.fetch(reminder.linkedReminderId) ?: return BROKEN_CHAIN_TEXT
         val chain = previous.linkedChain { reminderRepository.fetch(it) }
-        return linkedChainText(timeFormatter, chain) { context.getString(R.string.linked_reminder_summary, it) }
+        val names = (listOfNotNull(chain.first) + chain.links + reminder)
+            .map { it.medicineRelId }
+            .distinct()
+            .associateWith { id -> if (id == medicine.id) medicine.name else medicineRepository.fetch(id)?.name }
+        return linkedChainText(
+            timeFormatter,
+            chain,
+            medicineName = { names[it.medicineRelId] },
+            followingReminder = reminder,
+        ) { context.getString(R.string.linked_reminder_summary, it) }
     }
 
     private fun timeBasedReminderLines(reminder: Reminder): List<String> = buildList {

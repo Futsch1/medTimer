@@ -55,8 +55,10 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideMedicineRepository(
-        medicineDao: MedicineDao
-    ): MedicineRepository = MedicineRepositoryImpl(medicineDao)
+        medicineDao: MedicineDao,
+        reminderDao: ReminderDao,
+        database: MedicineRoomDatabase,
+    ): MedicineRepository = MedicineRepositoryImpl(medicineDao, reminderDao, database)
 
     @Provides
     @Singleton
