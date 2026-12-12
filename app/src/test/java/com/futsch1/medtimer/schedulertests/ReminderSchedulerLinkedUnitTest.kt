@@ -91,6 +91,32 @@ class ReminderSchedulerLinkedUnitTest {
     }
 
     @Test
+    fun scheduleLinkedReminderForAnotherMedicine() {
+        val scheduler = ReminderSchedulerUnitTest.getScheduler(0)
+        val sourceMedicine = TestHelper.buildTestMedicine(1, "Source")
+        val targetMedicine = TestHelper.buildTestMedicine(2, "Target")
+        val source = TestHelper.buildReminder(1, 1, "1", 480, 1)
+        val linked = TestHelper.buildReminder(2, 2, "1", 60, 1).copy(linkedReminderId = source.id)
+        sourceMedicine.reminders.add(source)
+        targetMedicine.reminders.add(linked)
+        val reminderEvent = TestHelper.buildReminderEvent(source.id, TestHelper.on(1, 480))
+            .copy(processedTimestamp = TestHelper.on(1, 481))
+
+        val scheduled = scheduler.schedule(
+            listOf(sourceMedicine.toMedicine(), targetMedicine.toMedicine()),
+            listOf(reminderEvent),
+        )
+
+        assertRemindedAtIndex(
+            scheduled,
+            TestHelper.on(1, 541),
+            targetMedicine.toMedicine(),
+            linked,
+            0,
+        )
+    }
+
+    @Test
     fun scheduleTwoLinkedReminders() {
         val scheduler = ReminderSchedulerUnitTest.getScheduler(1)
 

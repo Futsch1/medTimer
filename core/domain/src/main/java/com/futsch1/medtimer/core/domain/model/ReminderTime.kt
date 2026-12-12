@@ -7,8 +7,7 @@ data class ReminderTime(val minutes: Int, val isDuration: Boolean = false) : Com
         get() = minutes * 60L
 
     constructor(localTime: LocalTime) : this(localTime.hour * 60 + localTime.minute)
-
-
+    
     fun getLocalTime(): LocalTime {
         return LocalTime.of((minutes / 60) % 24, minutes % 60)
     }

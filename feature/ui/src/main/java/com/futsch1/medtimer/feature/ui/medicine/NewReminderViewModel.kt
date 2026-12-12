@@ -3,13 +3,16 @@ package com.futsch1.medtimer.feature.ui.medicine
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
+import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.domain.model.ReminderType
+import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.core.ui.Interval
 import com.futsch1.medtimer.core.ui.TimeFormatter
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
@@ -20,6 +23,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class NewReminderViewModel @Inject constructor(
+    private val medicineRepository: MedicineRepository,
     private val reminderRepository: ReminderRepository,
     timeFormatter: TimeFormatter,
 ) : ViewModel() {
@@ -27,6 +31,9 @@ class NewReminderViewModel @Inject constructor(
     val state: NewReminderState = mutableState
 
     private var medicineId: Int = 0
+    private var linkedReminderId: Int? = null
+    val hasActiveLinkedReminder: Boolean
+        get() = linkedReminderId != null && !mutableState.created
 
     fun startNewReminder(
         medicineId: Int,
@@ -38,10 +45,27 @@ class NewReminderViewModel @Inject constructor(
         mutableState.draft = NewReminderDraft(
             time = defaultTime,
             intervalStart = defaultDateTime,
-            threshold = amount.toInt().toString()
+            threshold = amount.toInt().toString(),
+            targetMedicineId = medicineId
         )
         mutableState.created = false
         mutableState.invalid = false
+    }
+
+    fun startNewLinkedReminder(source: Reminder) {
+        medicineId = source.medicineRelId
+        linkedReminderId = source.id
+        mutableState.draft = NewReminderDraft(
+            selectedType = ReminderType.LINKED,
+            targetMedicineId = source.medicineRelId,
+            time = LocalTime.MIDNIGHT,
+        )
+        mutableState.created = false
+        mutableState.invalid = false
+        viewModelScope.launch {
+            mutableState.availableMedicines = medicineRepository.getAll().map { it.toNewReminderMedicine() }
+                .toImmutableList()
+        }
     }
 
     fun updateDraft(draft: NewReminderDraft) {
@@ -50,7 +74,7 @@ class NewReminderViewModel @Inject constructor(
     }
 
     fun createReminder(): Boolean {
-        val reminder = mutableState.draft.toReminder(medicineId)
+        val reminder = mutableState.draft.toReminder(mutableState.draft.targetMedicineId, linkedReminderId ?: 0)
         if (reminder == null) {
             mutableState.invalid = true
             return false
@@ -64,7 +88,13 @@ class NewReminderViewModel @Inject constructor(
     }
 }
 
-internal fun NewReminderDraft.toReminder(medicineId: Int): Reminder? = runCatching {
+private fun Medicine.toNewReminderMedicine() = NewReminderMedicine(
+    id = id,
+    name = name,
+    stockTrackingActive = isStockManagementActive(),
+)
+
+internal fun NewReminderDraft.toReminder(medicineId: Int, linkedReminderId: Int = 0): Reminder? = runCatching {
     val type = checkNotNull(selectedType)
     val timeMinutes = time.hour * 60 + time.minute
     val base = Reminder.default().copy(
@@ -110,7 +140,13 @@ internal fun NewReminderDraft.toReminder(medicineId: Int): Reminder? = runCatchi
             periodStart = LocalDate.ofEpochDay(expirationDays.toLong()),
         )
 
-        ReminderType.LINKED, ReminderType.REFILL -> error("Unsupported new reminder type: $type")
+        ReminderType.LINKED -> base.copy(
+            amount = amount.trim(),
+            time = ReminderTime(timeMinutes, isDuration = true),
+            linkedReminderId = linkedReminderId,
+        )
+
+        ReminderType.REFILL -> error("Unsupported new reminder type: $type")
     }
 }.getOrNull()
 

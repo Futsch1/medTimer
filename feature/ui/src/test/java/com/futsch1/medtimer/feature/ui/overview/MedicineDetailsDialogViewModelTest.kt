@@ -66,7 +66,7 @@ class MedicineDetailsDialogViewModelTest {
         reminderId = 7,
         medicineRepository = medicineRepository,
         reminderRepository = reminderRepository,
-        reminderSummaryFormatter = ReminderSummaryFormatter(app, reminderRepository, timeFormatter),
+        reminderSummaryFormatter = ReminderSummaryFormatter(app, reminderRepository, medicineRepository, timeFormatter),
         medicineStringFormatter = MedicineStringFormatter(app, preferencesDataSource, timeFormatter),
         ioDispatcher = testDispatcher,
     )

@@ -10,6 +10,7 @@ import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.domain.model.UserPreferences
+import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.core.ui.ReminderSummaryFormatter
 import com.futsch1.medtimer.core.ui.TimeFormatter
@@ -71,7 +72,12 @@ class CSVExportUnitTest {
         val preferences = MutableStateFlow(UserPreferences.default())
         `when`(mockPreferenceDataSource.preferences).thenReturn(preferences)
         timeFormatter = TimeFormatter(context, mockPreferenceDataSource)
-        reminderSummaryFormatter = ReminderSummaryFormatter(context, mockReminderRepository, timeFormatter)
+        reminderSummaryFormatter = ReminderSummaryFormatter(
+            context,
+            mockReminderRepository,
+            mock<MedicineRepository>(),
+            timeFormatter
+        )
     }
 
     // create CSV file with correct headers and data for a list of ReminderEvents
