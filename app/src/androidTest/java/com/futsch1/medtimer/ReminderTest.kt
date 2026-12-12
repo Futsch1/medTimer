@@ -119,15 +119,20 @@ class ReminderTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun deleteLinkedReminderTest() {
-        medicines.create("Test med")
+        medicines.create("Source med")
         medicineEditor.addReminder("1", earlierToday())
+        medicines.create("Target med")
 
-        reminders.addLinkedReminder(0, minutes = 1)
-        reminders.addLinkedReminder(1, minutes = 2)
+        medicines.clickNamed("Source med")
+        reminders.addLinkedReminder(0, amount = "1", minutes = 1, targetMedicine = "Target med")
+        medicines.clickNamed("Target med")
+        reminders.assertCount(1)
 
+        medicines.clickNamed("Source med")
         reminders.delete(0)
+        reminders.assertCount(0)
 
-        // Check that the reminder list is empty
+        medicines.clickNamed("Target med")
         reminders.assertCount(0)
     }
 
