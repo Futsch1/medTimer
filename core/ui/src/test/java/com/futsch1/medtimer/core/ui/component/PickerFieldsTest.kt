@@ -43,6 +43,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowToast
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -65,6 +66,7 @@ class PickerFieldsTest {
     private var date by mutableStateOf(DATE)
     private var pickedTime: LocalTime? = null
     private var pickedDate: LocalDate? = null
+    private var pickedDateTime: LocalDateTime? = null
 
     @Before
     fun setUp() {
@@ -93,6 +95,11 @@ class PickerFieldsTest {
             pickedDate = it
             date = it
         }, "Date", Modifier.testTag(FIELD), windowAdaptiveInfo = adaptiveInfo)
+    }
+
+    @Composable
+    private fun DateTimeField(adaptiveInfo: WindowAdaptiveInfo) {
+        DateTimePickerField(LocalDateTime.of(DATE, TIME), { pickedDateTime = it }, "Start", "start", Modifier.testTag(FIELD), windowAdaptiveInfo = adaptiveInfo)
     }
 
     private fun clickField() = composeTestRule.onNodeWithTag(FIELD).performClick()
@@ -193,6 +200,22 @@ class PickerFieldsTest {
         assertTrue(pickerShown(PickerTestTags.TIME_PICKER))
         confirm(PickerTestTags.TIME_PICKER)
         assertEquals(TIME, pickedTime)
+    }
+
+    @Test
+    fun `the date-time field asks for the date and then the time`() {
+        show(COMPACT) { DateTimeField(it) }
+
+        clickField()
+        assertTrue(pickerShown(PickerTestTags.DATE_PICKER))
+        confirm(PickerTestTags.DATE_PICKER)
+
+        assertTrue(pickerShown(PickerTestTags.TIME_PICKER))
+        assertNull(pickedDateTime)
+        confirm(PickerTestTags.TIME_PICKER)
+
+        assertEquals(LocalDateTime.of(DATE, TIME), pickedDateTime)
+        assertFalse(pickerShown(PickerTestTags.TIME_PICKER))
     }
 
     @Test

@@ -21,7 +21,7 @@ class MedicineEditorRobot(
     private val ui: ComposeUi,
     private val menus: MenuRobot,
     private val preferences: PreferenceScreenRobot,
-    private val pickers: MaterialPickers,
+    private val pickers: ComposePickers,
     private val iconPicker: IconColorPickerRobot,
 ) {
 

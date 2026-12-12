@@ -20,6 +20,7 @@ class ReminderSettingsRobot(
     private val ui: ComposeUi,
     private val preferences: PreferenceScreenRobot,
     private val pickers: MaterialPickers,
+    private val composePickers: ComposePickers,
     private val dialogs: DialogRobot,
 ) {
 
@@ -50,7 +51,7 @@ class ReminderSettingsRobot(
         }
         amount?.let { dialog.replaceText(hasTestTag(NewReminderTestTags.AMOUNT), it) }
         dialog.click(hasTestTag(NewReminderTestTags.LINKED_DELAY))
-        pickers.pickDuration(hours, minutes)
+        composePickers.pickDuration(hours, minutes)
         dialog.click(hasText(ui.getString(CoreUiR.string.create_reminder)))
         dialog.awaitGone()
     }
