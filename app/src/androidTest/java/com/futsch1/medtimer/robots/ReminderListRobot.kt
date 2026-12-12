@@ -39,9 +39,15 @@ class ReminderListRobot(
 
     fun reopenSettings(position: Int) = inSettingsOf(position) {}
 
-    fun addLinkedReminder(position: Int, amount: String? = null, hours: Int = 0, minutes: Int) {
+    fun addLinkedReminder(
+        position: Int,
+        amount: String? = null,
+        hours: Int = 0,
+        minutes: Int,
+        targetMedicine: String? = null,
+    ) {
         openSettings(position)
-        settings.addLinkedReminder(amount, hours, minutes)
+        settings.addLinkedReminder(amount, hours, minutes, targetMedicine)
     }
 
     fun delete(position: Int) {

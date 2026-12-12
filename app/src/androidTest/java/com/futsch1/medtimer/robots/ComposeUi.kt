@@ -1,6 +1,7 @@
 package com.futsch1.medtimer.robots
 
 import androidx.annotation.StringRes
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.test.espresso.Espresso.onIdle
@@ -19,6 +20,9 @@ class ComposeUi(private val rule: ComposeTestRule) {
         InstrumentationRegistry.getInstrumentation().targetContext.getString(textRes)
 
     fun scope(tag: String): UiScope = UiScope(rule, hasTestTag(tag))
+
+    /** Anchors directly on a unique semantic element rendered in its own popup window. */
+    fun scope(matcher: SemanticsMatcher): UiScope = UiScope(rule, matcher)
 
     fun settle() {
         rule.waitForIdle()

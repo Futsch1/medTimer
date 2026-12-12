@@ -1,10 +1,20 @@
 package com.futsch1.medtimer.feature.ui.medicine.advancedReminderPreferences
 
 import android.app.NotificationManager
+import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.FragmentActivity
-import androidx.lifecycle.lifecycleScope
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.futsch1.medtimer.core.common.helpers.DatePickerDialogFactory
@@ -14,8 +24,10 @@ import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.Interval
 import com.futsch1.medtimer.core.ui.ReminderSummaryFormatter
 import com.futsch1.medtimer.core.ui.TimeFormatter
+import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.R
-import com.futsch1.medtimer.feature.ui.medicine.LinkedReminderHandling
+import com.futsch1.medtimer.feature.ui.medicine.NewReminderViewModel
+import com.futsch1.medtimer.feature.ui.medicine.dialogs.NewReminderFlowDialog
 import com.futsch1.medtimer.feature.ui.showEnableFullScreenIntentDialog
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.LocalDate
@@ -59,9 +71,6 @@ class AdvancedReminderPreferencesRootFragment : AdvancedReminderPreferencesFragm
     lateinit var settingsActionsFactory: AdvancedReminderSettingsActions.Factory
 
     @Inject
-    lateinit var linkedReminderHandlingFactory: LinkedReminderHandling.Factory
-
-    @Inject
     lateinit var timePickerDialogFactory: TimePickerDialogFactory
 
     @Inject
@@ -76,15 +85,49 @@ class AdvancedReminderPreferencesRootFragment : AdvancedReminderPreferencesFragm
     @Inject
     lateinit var notificationManager: NotificationManager
 
+    private val newReminderViewModel: NewReminderViewModel by viewModels()
+    private var showLinkedReminderDialog by mutableStateOf(false)
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        showLinkedReminderDialog = newReminderViewModel.hasActiveLinkedReminder
+        (view as ViewGroup).addView(
+            ComposeView(requireContext()).apply {
+                setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+                setContent {
+                    MedTimerTheme {
+                        LaunchedEffect(newReminderViewModel.state.created) {
+                            if (newReminderViewModel.state.created) {
+                                showLinkedReminderDialog = false
+                                findNavController().navigateUp()
+                            }
+                        }
+                        if (showLinkedReminderDialog) {
+                            NewReminderFlowDialog(
+                                state = newReminderViewModel.state,
+                                medicineUnit = "",
+                                onCreate = { newReminderViewModel.createReminder() },
+                                onDraftChange = newReminderViewModel::updateDraft,
+                                onDismiss = {
+                                    showLinkedReminderDialog = false
+                                },
+                                onOpenHelp = {},
+                            )
+                        }
+                    }
+                }
+            },
+            ViewGroup.LayoutParams(0, 0)
+        )
+    }
+
     @Suppress("kotlin:S6530") // False positive
     override val customOnClick: Map<String, (FragmentActivity, Preference) -> Unit>
         get() = mapOf(
-            "add_linked_reminder" to { activity, preference ->
+            "add_linked_reminder" to { _, preference ->
                 val reminderDataStore = preference.preferenceDataStore as ReminderDataStore
-                linkedReminderHandlingFactory.create(
-                    reminderDataStore.modelData,
-                    activity.lifecycleScope
-                ).addLinkedReminder(activity)
+                newReminderViewModel.startNewLinkedReminder(reminderDataStore.modelData)
+                showLinkedReminderDialog = true
             },
             "interval_start_time" to { activity, preference ->
                 showDateTimeEdit(
@@ -212,14 +255,17 @@ class AdvancedReminderPreferencesRootFragment : AdvancedReminderPreferencesFragm
                 timeFormatter.localDateToString(modelData.periodStart),
                 timeFormatter.localDateToString(modelData.periodEnd)
             )
+
             hasStart -> requireContext().getString(
                 com.futsch1.medtimer.core.ui.R.string.active_date_range_from,
                 timeFormatter.localDateToString(modelData.periodStart)
             )
+
             hasEnd -> requireContext().getString(
                 com.futsch1.medtimer.core.ui.R.string.active_date_range_until,
                 timeFormatter.localDateToString(modelData.periodEnd)
             )
+
             else -> requireContext().getString(com.futsch1.medtimer.core.ui.R.string.active_date_range_no_limit)
         }
     }

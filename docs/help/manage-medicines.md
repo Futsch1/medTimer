@@ -6,6 +6,12 @@ Open **Medicine**, select the medicine, and use its options menu to choose **Dea
 settings remain saved, but those reminders are inactive. Use **Activate all reminders** from the same menu to resume
 them.
 
+## Delete medicines or reminders
+
+Deleting a reminder also deletes linked reminders that follow it, including ones owned by other medicines. Deleting a
+medicine removes its reminders and their linked descendants across medicines. The confirmation warns you before this
+happens.
+
 ## Track stock
 
 Open the medicine and choose **Medicine stock**. Enter the current stock amount and unit. You can also set a refill size

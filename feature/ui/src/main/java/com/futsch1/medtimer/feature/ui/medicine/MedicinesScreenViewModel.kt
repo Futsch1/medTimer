@@ -21,9 +21,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.withContext
 
 
 @HiltViewModel(assistedFactory = MedicinesScreenViewModel.Factory::class)
@@ -32,7 +32,7 @@ class MedicinesScreenViewModel @AssistedInject constructor(
     @Assisted val tagFilterViewModel: TagFilterViewModel,
     private val medicineIcons: MedicineIcons,
     private val medicineStringFormatter: MedicineStringFormatter,
-    private val simulatedRemindersRepository: SimulatedReminders,
+    simulatedRemindersRepository: SimulatedReminders,
     @Dispatcher(MedTimerDispatchers.IO) private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
@@ -44,11 +44,12 @@ class MedicinesScreenViewModel @AssistedInject constructor(
     private val liveMedicines = medicineRepository.getAllFlow()
     private val filteredMedicines =
         combine(liveMedicines, tagFilterViewModel.validTagIds) { medicines, tagIds ->
-            tagFilterViewModel.getFiltered(medicines, tagIds ?: emptySet())
+            medicines to tagFilterViewModel.getFiltered(medicines, tagIds ?: emptySet())
         }
 
-    val medicines: StateFlow<List<Medicine>> =
-        filteredMedicines.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val medicines: StateFlow<List<Medicine>> = filteredMedicines
+        .map { it.second }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val state: MedicineScreenState
         field = MutableMedicineScreenState()
@@ -58,12 +59,13 @@ class MedicinesScreenViewModel @AssistedInject constructor(
             filteredMedicines,
             simulatedRemindersRepository.stockRunOutDates,
             simulatedRemindersRepository.simulatedThrough
-        ) { medicines, stockRunOutDates, simulatedThrough ->
-            medicines.map { medicine ->
+        ) { medicineLists, stockRunOutDates, simulatedThrough ->
+            val allMedicines = medicineLists.first
+            medicineLists.second.map { medicine ->
                 MedicineScreenItem(
                     medicine.id,
                     medicine.name,
-                    medicineStringFormatter.getReminderTimes(medicine).toImmutableList(),
+                    medicineStringFormatter.getReminderTimes(medicine, allMedicines).toImmutableList(),
                     StockState(
                         if (medicine.isStockManagementActive()) medicineStringFormatter.getStockText(
                             medicine
@@ -84,12 +86,5 @@ class MedicinesScreenViewModel @AssistedInject constructor(
             state.medicines = medicines.toImmutableList()
             state.isLoaded = true
         }.launchIn(viewModelScope)
-    }
-
-    /** Creates a medicine with [name] at the highest sort order and returns the medicine id. */
-    suspend fun addMedicine(name: String): Int = withContext(ioDispatcher) {
-        val medicine = Medicine.default()
-            .copy(name = name, sortOrder = medicineRepository.getHighestSortOrder())
-        medicineRepository.create(medicine)
     }
 }
