@@ -21,14 +21,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.R
-import com.futsch1.medtimer.core.ui.component.EditValueField
+import com.futsch1.medtimer.core.ui.component.TimePickerField
 import com.futsch1.medtimer.core.ui.getHelp
 import com.futsch1.medtimer.core.ui.getIcon
 import com.futsch1.medtimer.core.ui.getTitle
@@ -104,28 +103,24 @@ private fun ReminderTypeHelpDialog(reminder: ReminderItem, onDismiss: () -> Unit
     )
 }
 
+/** A linked reminder edits its delay, so its picker has a hint as title and a 24-hour clock. */
 @Composable
 private fun ReminderTimeField(
     reminder: ReminderItem,
     onEditTime: (id: Int, timeMinutesOfDay: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
     val minutes = reminder.timeMinutesOfDay
-    EditValueField(
-        label = stringResource(reminder.timeLabel),
-        value = reminder.timeText,
-        onClick = {
-            showMaterialTimePicker(
-                context = context,
-                time = LocalTime.of(minutes / 60, minutes % 60),
-                titleText = reminder.timeHint,
-                force24Hour = reminder.timeHint != null,
-            ) { selectedTime ->
-                val selectedMinutes = selectedTime.hour * 60 + selectedTime.minute
-                if (selectedMinutes != minutes) onEditTime(reminder.id, selectedMinutes)
-            }
+    TimePickerField(
+        time = LocalTime.of(minutes / 60, minutes % 60),
+        onTimeChange = { selectedTime ->
+            val selectedMinutes = selectedTime.hour * 60 + selectedTime.minute
+            if (selectedMinutes != minutes) onEditTime(reminder.id, selectedMinutes)
         },
+        label = stringResource(reminder.timeLabel),
         modifier = modifier,
+        value = reminder.timeText,
+        pickerTitle = reminder.timeHint?.let { stringResource(it) },
+        is24Hour = if (reminder.timeHint != null) true else null,
     )
 }

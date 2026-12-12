@@ -53,6 +53,7 @@ private val TIME_PICKER_WIDTH = 328.dp
 /**
  * [dismissLabel] labels the dismiss button. With [onDismissButtonClick] set, that button hands the time on the
  * dial to [onDismissButtonClick] instead of dismissing; back and outside tap still call [onDismissRequest].
+ * [is24Hour] overrides the system 12- or 24-hour setting when set.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,8 +65,9 @@ fun MedTimerTimePickerDialog(
     title: String? = null,
     @StringRes dismissLabel: Int = R.string.cancel,
     onDismissButtonClick: ((LocalTime) -> Unit)? = null,
+    is24Hour: Boolean? = null,
 ) {
-    val picker = rememberTimePickerModeState(initialTime)
+    val picker = rememberTimePickerModeState(initialTime, is24Hour)
 
     TimePickerDialog(
         onDismissRequest = onDismissRequest,
@@ -98,6 +100,7 @@ fun MedTimerTimePickerDialog(
  * Material 3 has no docked time picker, so this one uses the content and the actions of the time picker dialog.
  * Call it inside the layout of the field. See [DockedPickerPopup].
  * The picker has no title, because the field names the time.
+ * [is24Hour] overrides the system 12- or 24-hour setting when set.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -107,9 +110,10 @@ fun MedTimerDockedTimePicker(
     onConfirm: (LocalTime) -> Unit,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
+    is24Hour: Boolean? = null,
 ) {
     DockedPickerPopup(expanded = expanded, onDismissRequest = onDismissRequest, modifier = modifier.testTag(PickerTestTags.TIME_PICKER)) {
-        val picker = rememberTimePickerModeState(initialTime)
+        val picker = rememberTimePickerModeState(initialTime, is24Hour)
         Column(
             modifier = Modifier
                 .width(TIME_PICKER_WIDTH)
@@ -135,9 +139,10 @@ private class TimePickerModeState(val state: TimePickerState, pickerMode: Mutabl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun rememberTimePickerModeState(initialTime: LocalTime): TimePickerModeState {
+private fun rememberTimePickerModeState(initialTime: LocalTime, is24HourOverride: Boolean?): TimePickerModeState {
     val context = LocalContext.current
-    val is24Hour = remember(context) { DateFormat.is24HourFormat(context.withPrimaryLocale()) }
+    val systemIs24Hour = remember(context) { DateFormat.is24HourFormat(context.withPrimaryLocale()) }
+    val is24Hour = is24HourOverride ?: systemIs24Hour
     val state = rememberTimePickerState(initialHour = initialTime.hour, initialMinute = initialTime.minute, is24Hour = is24Hour)
     val pickerMode = rememberSaveable { mutableStateOf(true) }
     val dialFits = LocalWindowInfo.current.containerDpSize.height > TimePickerDialogDefaults.MinHeightForTimePicker
