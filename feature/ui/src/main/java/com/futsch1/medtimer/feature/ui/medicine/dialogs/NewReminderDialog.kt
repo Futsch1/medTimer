@@ -32,8 +32,10 @@ import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderTime
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.Interval
+import com.futsch1.medtimer.core.ui.component.DateTimePickerField
 import com.futsch1.medtimer.core.ui.component.EditValueField
 import com.futsch1.medtimer.core.ui.component.SeededTextField
+import com.futsch1.medtimer.core.ui.component.TimePickerField
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedInterval
@@ -44,9 +46,6 @@ import com.futsch1.medtimer.feature.ui.medicine.NewReminderStockReminderType
 import com.futsch1.medtimer.feature.ui.medicine.PreviewNewReminderState
 import com.futsch1.medtimer.feature.ui.medicine.StockEffectText
 import com.futsch1.medtimer.feature.ui.medicine.advancedReminderPreferences.EditIntervalDialog
-import com.futsch1.medtimer.feature.ui.medicine.showMaterialDatePicker
-import com.futsch1.medtimer.feature.ui.medicine.showMaterialTimePicker
-import java.time.LocalDateTime
 import java.time.LocalTime
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 
@@ -310,16 +309,11 @@ private fun ScheduledReminderFields(
                 modifier = Modifier.fillMaxWidth(),
             )
             if (type == ReminderType.CONTINUOUS_INTERVAL) {
-                EditValueField(
+                DateTimePickerField(
+                    dateTime = draft.intervalStart,
+                    onDateTimeChange = { onDraftChange(draft.copy(intervalStart = it)) },
                     label = stringResource(CoreUiR.string.interval_start_time),
                     value = state.intervalStartText,
-                    onClick = {
-                        showMaterialDatePicker(context, draft.intervalStart.toLocalDate()) { selectedDate ->
-                            showMaterialTimePicker(context, draft.intervalStart.toLocalTime()) { selectedTime ->
-                                onDraftChange(draft.copy(intervalStart = LocalDateTime.of(selectedDate, selectedTime)))
-                            }
-                        }
-                    },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 RadioChoiceGroup {
@@ -348,12 +342,12 @@ private fun ScheduledReminderFields(
 
 @Composable
 private fun TimeField(label: Int, time: LocalTime, displayValue: String, onValueChange: (LocalTime) -> Unit) {
-    val context = LocalContext.current
-    EditValueField(
+    TimePickerField(
+        time = time,
+        onTimeChange = onValueChange,
         label = stringResource(label),
-        value = displayValue,
-        onClick = { showMaterialTimePicker(context, time, onTimeSelected = onValueChange) },
         modifier = Modifier.fillMaxWidth(),
+        value = displayValue,
     )
 }
 

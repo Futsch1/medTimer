@@ -20,7 +20,7 @@ import java.util.Locale
 import androidx.compose.material3.R as M3R
 
 /**
- * The Compose time and date picker dialogs; [MaterialPickers] drives the View-based ones.
+ * The Compose time and date pickers, as dialogs or docked to their fields; [MaterialPickers] drives the View-based ones.
  * Values are typed in keyboard mode so neither the dial layout nor the locale's clock face matters.
  */
 class ComposePickers(private val ui: ComposeUi) {

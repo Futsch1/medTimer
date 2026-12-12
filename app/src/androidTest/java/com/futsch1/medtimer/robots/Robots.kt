@@ -28,7 +28,7 @@ class Robots(rule: ComposeTestRule) {
     val reminderSettings = ReminderSettingsRobot(ui, preferences, pickers, dialogs)
     val reminders = ReminderListRobot(ui, reminderSettings)
     private val iconPicker = IconColorPickerRobot()
-    val medicineEditor = MedicineEditorRobot(ui, menus, preferences, pickers, iconPicker)
+    val medicineEditor = MedicineEditorRobot(ui, menus, preferences, composePickers, iconPicker)
     val medicineSettings = MedicineSettingsRobot(menus, preferences, iconPicker)
     val eventEditor = EventEditorRobot(ui, overview, composePickers)
     val manualDose = ManualDoseRobot(ui, overview, composePickers)
