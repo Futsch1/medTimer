@@ -416,9 +416,9 @@ class ReminderTest : MedTimerTestBase() {
         seed.medicine(TEST_MED) { intervalReminder("1", intervalWithinToday()) }
 
         navigation.toOverview()
-        overview.assertEventCountAtLeast(2)
-        overview.longClickEvent(0)
-        overview.clickEvent(1)
+        overview.assertEventCountAtLeast(3)
+        overview.longClickEvent(1)
+        overview.clickEvent(2)
 
         overview.clickSelectionAction(R.string.reschedule_reminder)
 
@@ -426,21 +426,21 @@ class ReminderTest : MedTimerTestBase() {
         composePickers.pickTime(rescheduleTime)
 
         val timeString = timeFormatter().minutesToTimeString(rescheduleTime.hour * 60 + rescheduleTime.minute)
-        overview.assertEventState(0, R.string.please_wait)
-        overview.assertEventTextContains(0, timeString)
-
+        // The group header is attached to its first row, so leave that row composed before asserting its time.
+        overview.assertEventState(2, R.string.please_wait)
         overview.assertEventState(1, R.string.please_wait)
-        overview.assertEventTextContains(1, timeString)
+        overview.assertGroupCount(1)
+        overview.assertGroupTimeContains(1, timeString)
 
-        overview.longClickEvent(0)
+        overview.longClickEvent(1)
         overview.assertSelectionCount(2)
         overview.clickSelectionAction(R.string.taken)
 
-        overview.assertEventState(0, R.string.taken)
-        overview.assertEventTextContains(0, timeString)
-
         overview.assertEventState(1, R.string.taken)
         overview.assertEventTextContains(1, timeString)
+
+        overview.assertEventState(2, R.string.taken)
+        overview.assertEventTextContains(2, timeString)
     }
 
     @Test

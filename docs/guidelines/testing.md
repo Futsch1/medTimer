@@ -126,8 +126,10 @@ Conventions:
   suite no longer pins one. `MedTimerTestHarness` fails any test started outside 03:00–21:00, which is what gives those helpers room to reach forwards and
   backwards inside the same day. Reaching a day outside the week on screen goes through `OverviewRobot.selectDay`, not `clickDay`.
 - **Run a new or changed instrumented test locally before pushing** (e.g.
-  `./gradlew :app:connectedFullDebugAndroidTest --tests com.futsch1.medtimer.DeleteTest.shouldDeleteMedicineAndReminder`) — this catches obvious failures
-  without burning a CI cycle. **Do not run the full suite locally**; CI covers the broader matrix (`instrumentedTests.yml`, `test.yml`).
+  `./gradlew :app:connectedFullDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.futsch1.medtimer.DeleteTest#shouldDeleteMedicineAndReminder`) — this catches obvious failures
+  without burning a CI cycle. This task filters through the AndroidJUnitRunner `class` argument; Gradle's `--tests` option is not supported.
+  For a focused diagnostic rerun of a test annotated with `@AllowFlaky`, temporarily set only that test's `attempts` to `1`, then restore its original value immediately after the run; do not keep this diagnostic-only edit.
+  **Do not run the full suite locally**; CI covers the broader matrix (`instrumentedTests.yml`, `test.yml`).
 - **Method names must not contain spaces.** DEX 040 (which permits spaces in `SimpleName`) requires `minSdk = 30`, and this project's `minSdk = 28`. Use
   `camelCase` for instrumented test functions (e.g. `shouldDeleteMedicineAndReminder`); the backtick form is reserved for JVM unit tests only.
 

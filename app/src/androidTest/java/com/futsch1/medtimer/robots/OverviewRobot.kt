@@ -52,11 +52,23 @@ class OverviewRobot(private val ui: ComposeUi) {
         list.await { groupCount() == expected }
     }
 
-    /**
-     * Taps `Confirm all` in the header of the group at [index], the absolute group index that counts
-     * the one-event groups without a header too. The group has to be composed already.
-     */
-    fun confirmAll(index: Int) = list.scope(OverviewTestTags.group(index)).click(GROUP_CONFIRM_ALL)
+    /** Opens the group at [index]'s overflow and confirms all its events. */
+    fun confirmAll(index: Int) {
+        list.scope(OverviewTestTags.group(index)).click(GROUP_MENU)
+        clickAction(CoreUiR.string.taken)
+    }
+
+    fun assertGroupTimeContains(index: Int, substring: String) {
+        val group = list.scope(OverviewTestTags.group(index))
+        var times = emptyList<String>()
+        val found = runCatching {
+            group.await {
+                times = group.textsUnder(GROUP_TIME)
+                times.any { it.contains(substring) }
+            }
+        }.isSuccess
+        assertTrue(found, "Group $index has no time containing '$substring': $times")
+    }
 
     fun clickEventState(index: Int) {
         scrollToEvent(index)
@@ -271,7 +283,7 @@ class OverviewRobot(private val ui: ComposeUi) {
         val EVENT_STATE_BUTTON = hasTestTag(OverviewTestTags.EVENT_STATE_BUTTON)
         val EVENT_TEXT = hasTestTag(OverviewTestTags.EVENT_TEXT)
         val GROUP_TIME = hasTestTag(OverviewTestTags.GROUP_TIME)
-        val GROUP_CONFIRM_ALL = hasTestTag(OverviewTestTags.GROUP_CONFIRM_ALL)
+        val GROUP_MENU = hasTestTag(OverviewTestTags.GROUP_MENU)
         val SELECTION_BAR = hasTestTag(OverviewTestTags.SELECTION_BAR)
         const val LONG_TIMEOUT = 20_000L
 
