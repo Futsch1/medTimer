@@ -16,7 +16,10 @@ class OverviewGroupTest {
         val groups = groupOverviewEvents(listOf(nine, nineToo, ten), groupByReminderTime = true)
 
         assertEquals(listOf(32_400L, 36_000L), groups.map { it.timestamp })
-        assertEquals(listOf(listOf(1, 2), listOf(3)), groups.map { group -> group.events.map { it.id } })
+        assertEquals(
+            listOf(listOf("test:1", "test:2"), listOf("test:3")),
+            groups.map { group -> group.events.map { it.stableKey } },
+        )
     }
 
     @Test
@@ -24,7 +27,10 @@ class OverviewGroupTest {
         val groups = groupOverviewEvents(listOf(nine, nineToo, ten), groupByReminderTime = false)
 
         assertEquals(listOf(32_400L, 32_400L, 36_000L), groups.map { it.timestamp })
-        assertEquals(listOf(listOf(1), listOf(2), listOf(3)), groups.map { group -> group.events.map { it.id } })
+        assertEquals(
+            listOf(listOf("test:1"), listOf("test:2"), listOf("test:3")),
+            groups.map { group -> group.events.map { it.stableKey } },
+        )
     }
 
     @Test
@@ -44,14 +50,14 @@ class OverviewGroupTest {
     }
 
     @Test
-    fun `should order events of the same reminder and time by id`() {
+    fun `should order events of the same reminder and time by stable key`() {
         val later = TestOverviewEvent(id = 7, timestamp = 32_400, medicineName = "A", reminderId = 1)
         val earlier = TestOverviewEvent(id = 5, timestamp = 32_400, medicineName = "A", reminderId = 1)
         val sooner = TestOverviewEvent(id = 9, timestamp = 28_800, medicineName = "B", reminderId = 2)
 
         val sorted = listOf(later, earlier, sooner).sortedWith(overviewEventOrder)
 
-        assertEquals(listOf(9, 5, 7), sorted.map { it.id })
+        assertEquals(listOf("test:9", "test:5", "test:7"), sorted.map { it.stableKey })
     }
 
     @Test

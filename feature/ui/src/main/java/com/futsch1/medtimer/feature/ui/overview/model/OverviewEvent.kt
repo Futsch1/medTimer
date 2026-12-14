@@ -3,7 +3,7 @@ package com.futsch1.medtimer.feature.ui.overview.model
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 
 abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataSource) {
-    abstract val id: Int
+    abstract val stableKey: String
     abstract val timestamp: Long
     abstract val content: OverviewEventContent
     abstract val icon: Int
@@ -19,11 +19,11 @@ abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataS
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
         other as OverviewEvent
-        return id == other.id && timestamp == other.timestamp && content == other.content && icon == other.icon && color == other.color && state == other.state
+        return stableKey == other.stableKey && timestamp == other.timestamp && content == other.content && icon == other.icon && color == other.color && state == other.state
     }
 
     override fun hashCode(): Int {
-        var result = id
+        var result = stableKey.hashCode()
         result = 31 * result + timestamp.hashCode()
         result = 31 * result + content.hashCode()
         result = 31 * result + icon

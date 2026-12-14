@@ -37,8 +37,8 @@ class PastReminderEvent @AssistedInject constructor(
         useRelativeTime = preferences.useRelativeDateTime,
     )
 
-    override val id: Int
-        get() = reminderEvent.reminderEventId
+    override val stableKey: String
+        get() = "past:${reminderEvent.reminderEventId}"
     override val timestamp: Long
         get() = reminderEvent.remindedTimestamp.epochSecond
     override val icon: Int

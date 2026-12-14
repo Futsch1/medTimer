@@ -34,11 +34,8 @@ class SimulatedReminderEvent @AssistedInject constructor(
             .takeIf { scheduledReminder.reminder.reminderType == ReminderType.EXPIRATION_DATE },
         useRelativeTime = preferencesDataSource.preferences.value.useRelativeDateTime,
     )
-
-    override val id: Int = java.util.Objects.hash(
-        scheduledReminder.reminder.id,
-        scheduledReminder.timestamp.epochSecond
-    )
+    override val stableKey: String =
+        "scheduled:${scheduledReminder.reminder.id}:${scheduledReminder.timestamp.epochSecond}"
 
     override val timestamp: Long
         get() = scheduledReminder.timestamp.epochSecond

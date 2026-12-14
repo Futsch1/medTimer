@@ -13,12 +13,13 @@ import java.time.Instant
 
 /** A minimal [OverviewEvent] for tests that only care about its time, its name and its state. */
 internal class TestOverviewEvent(
-    override val id: Int,
+    id: Int,
     override val timestamp: Long,
     medicineName: String,
     override val state: OverviewState = OverviewState.PENDING,
     override val reminderId: Int = id,
 ) : OverviewEvent(testPreferencesDataSource()) {
+    override val stableKey = "test:$id"
     override val content = OverviewEventContent(
         reminderType = ReminderType.TIME_BASED,
         time = Instant.ofEpochSecond(timestamp),

@@ -17,7 +17,11 @@ import androidx.test.core.app.ApplicationProvider
 import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
+import com.futsch1.medtimer.core.domain.model.Medicine
+import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.ScheduledReminder
+import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
@@ -26,6 +30,7 @@ import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
 import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
@@ -40,6 +45,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
@@ -61,7 +67,7 @@ class OverviewEventListGroupTest {
             MedTimerTheme {
                 OverviewEventList(
                     groups = groupOverviewEvents(events, groupByReminderTime = groupByReminderTime),
-                    selection = SelectionListController { it.id },
+                    selection = SelectionListController { it.stableKey },
                     onEventClick = {},
                     onEnterSelectionMode = {},
                     onAction = onAction,
@@ -155,7 +161,8 @@ class OverviewEventListGroupTest {
 
         composeTestRule.onAllNodesWithTag(OverviewTestTags.EVENT_CARD).assertCountEquals(2)
         composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_TIME, useUnmergedTree = true).assertCountEquals(0)
-        composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_CONFIRM_ALL, useUnmergedTree = true).assertCountEquals(0)
+        composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_CONFIRM_ALL, useUnmergedTree = true)
+            .assertCountEquals(0)
         composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_MENU, useUnmergedTree = true).assertCountEquals(0)
     }
 
@@ -167,6 +174,18 @@ class OverviewEventListGroupTest {
         composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_MENU, useUnmergedTree = true).assertCountEquals(0)
         composeTestRule.onAllNodesWithTag(OverviewTestTags.EVENT_CARD).assertCountEquals(1)
         assertEquals(8.dp, bounds(OverviewTestTags.event(0)).top, "A lone event gets the standard top spacing")
+    }
+
+    @Test
+    fun `simulated events with colliding hashes render as separate rows`() {
+        val first = simulatedEvent(reminderId = 1, timestamp = nine)
+        val second = simulatedEvent(reminderId = 61, timestamp = nine - 31 * 60L)
+        assertEquals(java.util.Objects.hash(1, nine), java.util.Objects.hash(61, nine - 31 * 60L))
+        assertNotEquals(first.stableKey, second.stableKey)
+
+        setList(listOf(first, second))
+
+        composeTestRule.onAllNodesWithTag(OverviewTestTags.EVENT_CARD).assertCountEquals(2)
     }
 
     @Test
@@ -183,6 +202,21 @@ class OverviewEventListGroupTest {
         assertTrue(isStruckThrough("Two"), "A skipped row strikes its medicine name through")
         assertFalse(isStruckThrough("Three"), "An open row keeps its medicine name plain")
     }
+
+    private fun simulatedEvent(reminderId: Int, timestamp: Long) = SimulatedReminderEvent(
+        mock<PreferencesDataSource>().also {
+            whenever(it.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
+        },
+        SimulatedReminder(
+            ScheduledReminder(
+                Medicine.default(),
+                Reminder.default().copy(id = reminderId),
+                Instant.ofEpochSecond(timestamp),
+            ),
+            stockBefore = 0.0,
+            stockAfter = 0.0,
+        ),
+    )
 
     private fun pastEvent(id: Int, timestamp: Long): PastReminderEvent {
         val preferences: PreferencesDataSource = mock()
@@ -213,7 +247,8 @@ class OverviewEventListGroupTest {
             .any { it.item.textDecoration == TextDecoration.LineThrough }
 
     private fun assertHeaderTime(groupIndex: Int, timestamp: Long) {
-        val expected = SystemDateTimeFormat.time(ApplicationProvider.getApplicationContext(), Instant.ofEpochSecond(timestamp))
+        val expected =
+            SystemDateTimeFormat.time(ApplicationProvider.getApplicationContext(), Instant.ofEpochSecond(timestamp))
         composeTestRule.onNode(groupChild(groupIndex, OverviewTestTags.GROUP_TIME)).assertTextEquals(expected)
     }
 

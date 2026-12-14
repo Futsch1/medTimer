@@ -57,6 +57,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel(assistedFactory = OverviewViewModel.Factory::class)
 class OverviewViewModel @AssistedInject constructor(
@@ -89,7 +90,7 @@ class OverviewViewModel @AssistedInject constructor(
         field = MutableOverviewScreenState()
 
     /** Selection state for the multi-select contextual bar. */
-    val selection = SelectionListController<OverviewEvent> { it.id }
+    val selection = SelectionListController<OverviewEvent> { it.stableKey }
 
     var initializedDay: LocalDate = LocalDate.now()
 
@@ -121,7 +122,10 @@ class OverviewViewModel @AssistedInject constructor(
     private fun bringIntoView(reminderEvents: List<ReminderEvent>) {
         val activeFilters = filterState.value.activeFilters
         val anyHidden = reminderEvents.any {
-            !isListedWithFilters(reminderEventFactory.create(it).state, activeFilters) || tagFilterViewModel.filterEvents(listOf(it)).isEmpty()
+            !isListedWithFilters(
+                reminderEventFactory.create(it).state,
+                activeFilters
+            ) || tagFilterViewModel.filterEvents(listOf(it)).isEmpty()
         }
         if (anyHidden) {
             setFilters(emptySet())
@@ -265,7 +269,7 @@ class OverviewViewModel @AssistedInject constructor(
 
     /** Long-pressing one event selects every event of its group, so the selection matches the card on screen. */
     fun selectSameTimeEvents(event: OverviewEvent) {
-        state.groups.firstOrNull { group -> group.events.any { it.id == event.id } }
+        state.groups.firstOrNull { group -> group.events.any { it.stableKey == event.stableKey } }
             ?.events?.forEach(selection::toggleSelection)
     }
 
@@ -343,7 +347,7 @@ internal fun minuteTickerFlow(
         while (true) {
             val now = nowMillis()
             emit(now / MILLIS_PER_MINUTE)
-            delay(MILLIS_PER_MINUTE - now % MILLIS_PER_MINUTE)
+            delay((MILLIS_PER_MINUTE - now % MILLIS_PER_MINUTE).milliseconds)
         }
     }
 }
