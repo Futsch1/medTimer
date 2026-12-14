@@ -406,4 +406,5 @@
     <string name="copied">Kopeeritud</string>
     <string name="paste_no_time">Aja kleepimine ei õnnestunud</string>
     <string name="paste_no_date">Kuupäeva kleepimine ei õnnestunud</string>
+    <string name="no_action">Tegevust pole</string>
 </resources>

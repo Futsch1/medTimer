@@ -1,9 +1,9 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">Aiuto</string>
     <string name="help_english_only">La guida è attualmente disponibile solo in inglese.</string>
     <string name="continuous_from">Intervallo continuo a partire da %1$s</string>
-    <string name="continuous_interval_reminder">Promemoria continuo a intervalli</string>
+    <string name="continuous_interval_reminder">Promemoria a intervalli continui</string>
     <string name="continuous_interval_reminder_help">Ripeti dopo una durata fissa a partire da un momento iniziale, ad esempio ogni 6 ore.</string>
     <string name="cycle_reminder">Promemoria ciclico</string>
     <string name="cycle_start_date">Inizio del primo ciclo</string>
@@ -12,7 +12,7 @@
     <string name="every_day">Ogni giorno</string>
     <string name="every_interval">Ogni %s</string>
     <string name="expiration_date">Data di scadenza</string>
-    <string name="expiration_date_reminder_help">Ricorda quando la data di scadenza del medicinale è raggiunta o un tempo configurabile prima di tale data.</string>
+    <string name="expiration_date_reminder_help">Ricorda quando la data di scadenza del farmaco è raggiunta o un tempo configurabile prima di tale data.</string>
     <string name="inactive">Inattivo</string>
     <string name="interval_time">Intervallo %s</string>
     <string name="linked_reminder">Promemoria collegato</string>
@@ -20,7 +20,7 @@
     <string name="linked_reminder_summary">Dopo il promemoria a %1$s</string>
     <string name="medicine_stock_string">%1$s rimaste</string>
     <string name="out_of_stock_reminder">Promemoria di esaurimento delle scorte</string>
-    <string name="out_of_stock_reminder_help">Ricorda quando il medicinale è esaurito, dopo ogni promemoria, una volta o una volta al giorno.</string>
+    <string name="out_of_stock_reminder_help">Ricorda quando il farmaco è esaurito, dopo ogni promemoria, una volta o una volta al giorno.</string>
     <string name="production_date">Data di produzione</string>
     <string name="refill">Rifornimento scorte</string>
     <string name="skipped">Saltato</string>
@@ -67,11 +67,11 @@
     <string name="snooze">Posticipa</string>
     <string name="expiration_reminder">Promemoria di scadenza</string>
     <string name="medicine_name">Nome del farmaco</string>
-    <string name="please_wait">Attendere prego…</string>
+    <string name="please_wait">Attendi…</string>
     <string name="notification_title">Promemoria farmaco</string>
     <string name="refill_amount">Ricarica (%s)</string>
-    <string name="out_of_stock_notification">È rimasto solo il %2$s di %1$s!\nRicordati di effettuare presto una ricarica del farmaco.</string>
-    <string name="expiration_date_notification">Il medicinale %1$s scade il %2$s\nValuta la possibilità di sostituirlo.</string>
+    <string name="out_of_stock_notification">Restano solo %2$s di %1$s!\nRipristina presto la scorta del farmaco.</string>
+    <string name="expiration_date_notification">Il farmaco %1$s scade il %2$s\nValuta la possibilità di sostituirlo.</string>
     <string name="widget_disabled_privacy">Widget disabilitati per la privacy — apri l\'app per visualizzare i promemoria</string>
     <string name="recent_events">Eventi recenti</string>
     <string name="next_reminders">Prossimi promemoria</string>
@@ -90,7 +90,7 @@
     <string name="cancel">Annulla</string>
     <string name="confirm">Conferma</string>
     <string name="taken_at">Preso alle…</string>
-    <string name="taken_time_in_future">L’ora di assunzione non può essere nel futuro</string>
+    <string name="taken_time_in_future">L\'ora di assunzione non può essere nel futuro</string>
     <string name="taken_on_date">Preso il %1$s</string>
     <string name="change_date">Cambia data</string>
     <string name="are_you_sure_delete_medicine">Vuoi davvero eliminare il farmaco?</string>
@@ -180,11 +180,11 @@
     <string name="intro_welcome">Benvenuto su MedTimer!</string>
     <string name="intro_welcome_description">MedTimer è un\'applicazione gratuita e open-source per i promemoria dei farmaci con particolare attenzione alla privacy.\n\nRichiede il permesso di mostrare le notifiche dei promemoria dei farmaci.</string>
     <string name="intro_setup">Configura il tuo primo promemoria</string>
-    <string name="intro_setup_description">Aggiungi prima un medicinale, poi aggiungi un promemoria per esso. MedTimer conserva queste informazioni sul tuo dispositivo e non invia i tuoi dati sui farmaci da nessuna parte.\n\nPer conoscere tutti i passaggi della configurazione, leggi Inizia.</string>
+    <string name="intro_setup_description">Aggiungi prima un farmaco, poi aggiungi un promemoria per esso. MedTimer conserva queste informazioni sul tuo dispositivo e non invia i tuoi dati sui farmaci da nessuna parte.\n\nPer conoscere tutti i passaggi della configurazione, leggi Inizia.</string>
     <string name="intro_getting_started_link">Inizia</string>
-    <string name="intro_overview_orientation_description">La panoramica mostra i promemoria del giorno selezionato. Seleziona un giorno dalla riga della settimana. L’icona dello stato accanto a ogni promemoria mostra se è in sospeso, segnalato, assunto, ignorato o posticipato fino al rientro a casa; puoi toccarla per modificare lo stato del promemoria.</string>
+    <string name="intro_overview_orientation_description">La panoramica mostra i promemoria del giorno selezionato. Seleziona un giorno dalla riga della settimana. L\'icona dello stato accanto a ogni promemoria mostra se è in sospeso, segnalato, assunto, ignorato o posticipato fino al rientro a casa; puoi toccarla per modificare lo stato del promemoria.</string>
     <string name="intro_notifications">Autorizzazione alle notifiche</string>
-    <string name="intro_notifications_description">MedTimer ha bisogno dell’autorizzazione alle notifiche per avvisarti quando è il momento di un promemoria. Puoi saltare l’introduzione e scegliere se consentire le notifiche; puoi modificare questa scelta in seguito nelle impostazioni di Android.</string>
+    <string name="intro_notifications_description">MedTimer ha bisogno dell\'autorizzazione alle notifiche per avvisarti quando è il momento di un promemoria. Puoi saltare l\'introduzione e scegliere se consentire le notifiche; puoi modificare questa scelta in seguito nelle impostazioni di Android.</string>
     <string name="show_intro">Mostra l\'introduzione dell\'app</string>
     <string name="are_you_sure_delete_reminder_event">Vuoi davvero eliminare l\'evento di promemoria?</string>
     <string name="notification_importance">Priorità della notifica</string>
@@ -317,8 +317,8 @@
     <string name="show_stock_changes_in_overview">Mostra nella panoramica le variazioni delle scorte</string>
     <string name="expiration_settings">Impostazioni di scadenza</string>
     <string name="remind_days_before_expiration">Promemoria giorni prima della scadenza</string>
-    <string name="medicine_stock_settings">Impostazioni scorte medicinali</string>
-    <string name="edit_medicine_stock_settings">Modifica impostazioni scorte medicinali</string>
+    <string name="medicine_stock_settings">Impostazioni scorte dei farmaci</string>
+    <string name="edit_medicine_stock_settings">Modifica impostazioni scorte dei farmaci</string>
     <string name="clear_dates">Cancella date</string>
     <string name="acknowledged">Confermato</string>
     <string name="select_all">Seleziona tutto</string>
@@ -337,7 +337,7 @@
     <string name="backup_successful_to">Backup automatico riuscito: %s</string>
     <string name="automatic_backup_directory_required">I backup automatici richiedono l\'accesso a una cartella. Seleziona una cartella nella finestra di dialogo successiva per continuare.</string>
     <string name="location_snooze">Posticipo basato sulla posizione</string>
-    <string name="location_snooze_summary">Rinotifica al rientro a casa dopo aver posticipato</string>
+    <string name="location_snooze_summary">Notifica nuovamente al rientro a casa dopo aver posticipato</string>
     <string name="location_snooze_no_play_services">Il posticipo basato sulla posizione richiede Google Play Services, che non è disponibile su questo dispositivo</string>
     <string name="location_snooze_background_permission">Per ricevere notifiche al rientro a casa, consenti a MedTimer di accedere alla posizione in background</string>
     <string name="location_snooze_permission_disclosure">MedTimer richiede l\'accesso alla tua posizione per consentire il posticipo basato sulla posizione. Quando la funzione è attiva, MedTimer usa la tua posizione in background per notificarti nuovamente quando arrivi alla posizione di casa salvata. MedTimer non condivide la tua posizione.</string>
@@ -357,11 +357,11 @@
     <string name="medicine_cannot_be_skipped_summary">Se abilitato, tutti i promemoria per questo farmaco possono essere eliminati solo contrassegnando il farmaco come assunto.</string>
     <string name="reminders_cannot_be_skipped">I promemoria non possono essere saltati</string>
     <string name="reminders_cannot_be_skipped_summary">Se abilitato, i promemoria possono essere eliminati solo contrassegnandoli come assunti. Questo può essere abilitato anche singolarmente per ogni farmaco.</string>
-    <string name="same_as_medicine">Come per la medicina</string>
+    <string name="same_as_medicine">Come per il farmaco</string>
     <string name="previous_week">Settimana precedente</string>
     <string name="next_week">Settimana successiva</string>
     <string name="stock_after_simulation_end">Dopo %s</string>
-    <string name="move_medicine">Sposta medicinale</string>
+    <string name="move_medicine">Sposta farmaco</string>
     <string name="navigate_up" tools:ignore="MissingTranslation">Naviga su</string>
     <string name="close" tools:ignore="MissingTranslation">Chiudi</string>
     <string name="more_options" tools:ignore="MissingTranslation">Altre opzioni</string>
@@ -386,10 +386,10 @@
     <string name="inconclusive_dose_units_warning">Le unità delle dosi non sono chiare: %1$s. Il tracciamento delle scorte e la stima del livello potrebbero essere imprecisi.</string>
     <string name="pk_no_unit">nessuna unità</string>
     <string name="custom_range">Personalizzato</string>
-    <string name="setup_no_medicines_guidance">Aggiungi prima un medicinale e poi un promemoria. Un medicinale da solo non pianifica notifiche.</string>
-    <string name="setup_no_reminders_guidance">Un medicinale da solo non pianifica notifiche. Aggiungi un promemoria per pianificare le notifiche.</string>
+    <string name="setup_no_medicines_guidance">Aggiungi prima un farmaco e poi un promemoria. Un farmaco da solo non pianifica notifiche.</string>
+    <string name="setup_no_reminders_guidance">Un farmaco da solo non pianifica notifiche. Aggiungi un promemoria per pianificare le notifiche.</string>
     <string name="setup_guidance_getting_started">Per iniziare</string>
-    <string name="reminder_types_help">Scopri di più sui tipi di promemoria</string>
+    <string name="reminder_types_help">Scopri altro sui tipi di promemoria</string>
     <string name="stock_decrement_preview">Le scorte diminuiranno di %1$s.</string>
     <string name="stock_decrement_unreadable">Impossibile determinare la riduzione delle scorte perché questa quantità non è valida.</string>
     <string name="quick_log">Registrazione rapida a %1$s</string>

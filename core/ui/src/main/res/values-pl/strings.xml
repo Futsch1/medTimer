@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">Pomoc</string>
     <string name="help_english_only">Pomoc jest obecnie dostępna tylko w języku angielskim.</string>

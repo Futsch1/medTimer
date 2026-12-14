@@ -127,6 +127,7 @@ class MedicinesRobot(
         list.nodes(dragHandle(), useUnmergedTree = true)[index]
 
     fun clickNamed(name: String) {
+        showList()
         list.await { names().any { it.startsWith(name) } }
         clickItem(names().indexOfFirst { it.startsWith(name) })
     }

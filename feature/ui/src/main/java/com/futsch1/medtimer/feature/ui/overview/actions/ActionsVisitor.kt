@@ -63,15 +63,21 @@ class ActionsVisitor @Inject constructor(
     }
 
     private suspend fun complete(button: Button) {
-        if (button == Button.RESCHEDULE) {
-            requestReschedule()
-        } else if (button == Button.TAKEN_AT) {
-            requestTakenTime()
-        } else {
-            for (visitedEvent in visitedEvents) {
-                when (visitedEvent) {
-                    is VisitedEvent.Scheduled -> processScheduledReminder(visitedEvent.scheduledReminder, button)
-                    is VisitedEvent.Past -> processPastReminderEvent(visitedEvent.pastReminderEvent, button)
+        when (button) {
+            Button.RESCHEDULE -> {
+                requestReschedule()
+            }
+
+            Button.TAKEN_AT -> {
+                requestTakenTime()
+            }
+
+            else -> {
+                for (visitedEvent in visitedEvents) {
+                    when (visitedEvent) {
+                        is VisitedEvent.Scheduled -> processScheduledReminder(visitedEvent.scheduledReminder, button)
+                        is VisitedEvent.Past -> processPastReminderEvent(visitedEvent.pastReminderEvent, button)
+                    }
                 }
             }
         }
@@ -136,7 +142,7 @@ class ActionsVisitor @Inject constructor(
     }
 
     /**
-     * Marks the doses that don't ask for the dosage at once, so a cancelled amount dialog does not lose [takenTime]
+     * Marks the doses that don't ask for the dosage at once, so a canceled amount dialog does not lose [takenTime]
      * for them. Then each dose that asks gets its amount dialog in screen order. An upcoming one gets its row only
      * on OK: a left-over RAISED row would keep the scheduler from ever notifying it.
      */
@@ -151,7 +157,11 @@ class ActionsVisitor @Inject constructor(
             }
         }
         if (askingEvents.isNotEmpty()) {
-            variableAmountHandler.takeWithAmounts(fragmentActivity, askingEvents.map { it.toAmountRequest() }, takenTime)
+            variableAmountHandler.takeWithAmounts(
+                fragmentActivity,
+                askingEvents.map { it.toAmountRequest() },
+                takenTime
+            )
         }
     }
 
@@ -165,12 +175,18 @@ class ActionsVisitor @Inject constructor(
     }
 
     private fun VisitedEvent.toAmountRequest(): VariableAmountHandler.AmountRequest = when (this) {
-        is VisitedEvent.Scheduled -> VariableAmountHandler.AmountRequest(scheduledReminder.medicine.name, scheduledReminder.reminder.amount) {
+        is VisitedEvent.Scheduled -> VariableAmountHandler.AmountRequest(
+            scheduledReminder.medicine.name,
+            scheduledReminder.reminder.amount
+        ) {
             createReminderEvent(scheduledReminder).reminderEventId
         }
 
         is VisitedEvent.Past -> pastReminderEvent.reminderEvent.let { reminderEvent ->
-            VariableAmountHandler.AmountRequest(reminderEvent.medicineName, reminderEvent.amount) { reminderEvent.reminderEventId }
+            VariableAmountHandler.AmountRequest(
+                reminderEvent.medicineName,
+                reminderEvent.amount
+            ) { reminderEvent.reminderEventId }
         }
     }
 

@@ -30,8 +30,23 @@ internal fun outOfStockText(context: Context, reminder: Reminder, medicine: Medi
             MedicineHelper.formatAmount(reminder.outOfStockThreshold, medicine)
 
 /** [firstText] followed by the delay of each link, such as "8:00 + 0:30 + 1:30". */
-internal fun linkedChainText(timeFormatter: TimeFormatter, chain: LinkedReminderChain, firstText: (String) -> String): String {
+internal fun linkedChainText(
+    timeFormatter: TimeFormatter,
+    chain: LinkedReminderChain,
+    medicineName: (Reminder) -> String? = { null },
+    followingReminder: Reminder? = null,
+    firstText: (String) -> String,
+): String {
     val first = chain.first ?: return BROKEN_CHAIN_TEXT
-    return (listOf(firstText(timeFormatter.toTimeString(first.time))) + chain.links.map { timeFormatter.toTimeString(it.time) })
-        .joinToString(" + ")
+    val reminders = listOf(first) + chain.links
+    return reminders.mapIndexed { index, reminder ->
+        val previous = reminders.getOrNull(index - 1)
+        val next = reminders.getOrNull(index + 1) ?: followingReminder
+        val crossesMedicine = previous?.medicineRelId?.let { it != reminder.medicineRelId } == true ||
+                next?.medicineRelId?.let { it != reminder.medicineRelId } == true
+        val time = if (index == 0) firstText(timeFormatter.toTimeString(reminder.time))
+        else timeFormatter.toTimeString(reminder.time)
+        val name = if (crossesMedicine) medicineName(reminder) else null
+        if (name.isNullOrBlank()) time else "$time ($name)"
+    }.joinToString(" + ")
 }

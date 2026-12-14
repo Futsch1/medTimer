@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.IntervalUnit
 import com.futsch1.medtimer.core.ui.TimeFormatter
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -16,6 +18,7 @@ enum class NewReminderExpirationReminderType { ONCE, DAILY }
 data class NewReminderDraft(
     val selectedType: ReminderType? = null,
     val amount: String = "",
+    val targetMedicineId: Int = 0,
     val time: LocalTime = LocalTime.of(8, 0),
     val interval: String = "12",
     val intervalUnit: IntervalUnit = IntervalUnit.HOURS,
@@ -29,8 +32,15 @@ data class NewReminderDraft(
     val expirationReminderType: NewReminderExpirationReminderType = NewReminderExpirationReminderType.ONCE,
 )
 
+data class NewReminderMedicine(
+    val id: Int,
+    val name: String,
+    val stockTrackingActive: Boolean,
+)
+
 interface NewReminderState {
     val draft: NewReminderDraft
+    val availableMedicines: ImmutableList<NewReminderMedicine>
     val invalid: Boolean
     val created: Boolean
     val timeText: String
@@ -41,6 +51,7 @@ interface NewReminderState {
 
 class MutableNewReminderState(private val timeFormatter: TimeFormatter) : NewReminderState {
     override var draft by mutableStateOf(NewReminderDraft())
+    override var availableMedicines: ImmutableList<NewReminderMedicine> by mutableStateOf(persistentListOf())
     override var invalid by mutableStateOf(false)
     override var created by mutableStateOf(false)
 
@@ -63,6 +74,7 @@ class MutableNewReminderState(private val timeFormatter: TimeFormatter) : NewRem
 
 class PreviewNewReminderState : NewReminderState {
     override var draft by mutableStateOf(NewReminderDraft())
+    override val availableMedicines = persistentListOf<NewReminderMedicine>()
     override var invalid by mutableStateOf(false)
     override val created by mutableStateOf(false)
 
