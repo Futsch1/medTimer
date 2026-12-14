@@ -1,6 +1,8 @@
 package com.futsch1.medtimer.core.ui.component
 
+import android.content.Context
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -32,72 +34,80 @@ import java.time.LocalTime
  * A long press offers to copy the value or to paste a value of the same kind.
  */
 
-/**
- * An [EditValueField] that edits [time] with a time picker.
- * [value] is the text of the field.
- */
+/** An [EditValueField] that edits [time] with a time picker. */
 @Composable
 fun TimePickerField(
     time: LocalTime,
     onTimeChange: (LocalTime) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
-    value: String = rememberFormattedTime(time),
     @DrawableRes leadingIcon: Int? = null,
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
 ) {
-    var open by rememberSaveable { mutableStateOf(false) }
-    val docked = !windowAdaptiveInfo.prefersFullScreenDialog()
-    val close = { open = false }
-    val onConfirm: (LocalTime) -> Unit = {
-        onTimeChange(it)
-        close()
-    }
-    val copyPasteMenu = rememberCopyPasteMenu(label, value, SystemDateTimeFormat::parseLocalTime, onTimeChange, R.string.paste_no_time)
-    EditValueField(
-        value = value,
+    PickerField(
+        value = time,
+        onValueChange = onTimeChange,
+        text = rememberFormattedTime(time),
         label = label,
-        onClick = {
-            copyPasteMenu.dismiss()
-            open = true
-        },
-        modifier = modifier.then(copyPasteMenu.modifier),
+        modifier = modifier,
         leadingIcon = leadingIcon,
-        onLongClick = copyPasteMenu::show,
-        onLongClickLabel = stringResource(R.string.copy_or_paste),
-        anchoredContent = {
-            if (docked) MedTimerDockedTimePicker(open, time, onConfirm, close)
-        },
+        windowAdaptiveInfo = windowAdaptiveInfo,
+        parse = SystemDateTimeFormat::parseLocalTime,
+        pasteFailedMessage = R.string.paste_no_time,
+        dockedPicker = { open, onConfirm, close -> MedTimerDockedTimePicker(open, time, onConfirm, close) },
+        pickerDialog = { onConfirm, close -> MedTimerTimePickerDialog(time, onConfirm, close) },
     )
-    if (!docked && open) {
-        MedTimerTimePickerDialog(time, onConfirm, close)
-    }
 }
 
-/**
- * An [EditValueField] that edits [date] with a date picker.
- * [value] is the text of the field.
- */
+/** An [EditValueField] that edits [date] with a date picker. */
 @Composable
 fun DatePickerField(
     date: LocalDate,
     onDateChange: (LocalDate) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
-    value: String = rememberFormattedDate(date),
     @DrawableRes leadingIcon: Int? = null,
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
+) {
+    PickerField(
+        value = date,
+        onValueChange = onDateChange,
+        text = rememberFormattedDate(date),
+        label = label,
+        modifier = modifier,
+        leadingIcon = leadingIcon,
+        windowAdaptiveInfo = windowAdaptiveInfo,
+        parse = SystemDateTimeFormat::parseLocalDate,
+        pasteFailedMessage = R.string.paste_no_date,
+        dockedPicker = { open, onConfirm, close -> MedTimerDockedDatePicker(open, date, onConfirm, close) },
+        pickerDialog = { onConfirm, close -> MedTimerDatePickerDialog(date, onConfirm, close) },
+    )
+}
+
+@Composable
+private fun <T : Any> PickerField(
+    value: T,
+    onValueChange: (T) -> Unit,
+    text: String,
+    label: String,
+    modifier: Modifier,
+    @DrawableRes leadingIcon: Int?,
+    windowAdaptiveInfo: WindowAdaptiveInfo,
+    parse: (Context, String) -> T?,
+    @StringRes pasteFailedMessage: Int,
+    dockedPicker: @Composable (open: Boolean, onConfirm: (T) -> Unit, close: () -> Unit) -> Unit,
+    pickerDialog: @Composable (onConfirm: (T) -> Unit, close: () -> Unit) -> Unit,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
     val docked = !windowAdaptiveInfo.prefersFullScreenDialog()
     val close = { open = false }
-    val onConfirm: (LocalDate) -> Unit = {
-        onDateChange(it)
+    val onConfirm: (T) -> Unit = {
+        onValueChange(it)
         close()
     }
-    val copyPasteMenu = rememberCopyPasteMenu(label, value, SystemDateTimeFormat::parseLocalDate, onDateChange, R.string.paste_no_date)
+    val copyPasteMenu = rememberCopyPasteMenu(label, text, parse, onValueChange, pasteFailedMessage)
     EditValueField(
-        value = value,
+        value = text,
         label = label,
         onClick = {
             copyPasteMenu.dismiss()
@@ -108,11 +118,11 @@ fun DatePickerField(
         onLongClick = copyPasteMenu::show,
         onLongClickLabel = stringResource(R.string.copy_or_paste),
         anchoredContent = {
-            if (docked) MedTimerDockedDatePicker(open, date, onConfirm, close)
+            if (docked) dockedPicker(open, onConfirm, close)
         },
     )
     if (!docked && open) {
-        MedTimerDatePickerDialog(date, onConfirm, close)
+        pickerDialog(onConfirm, close)
     }
 }
 
