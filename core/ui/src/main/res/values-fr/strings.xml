@@ -310,7 +310,7 @@
     <string name="battery_optimization_warning_summary">Si vous rencontrez des problèmes avec des notifications manquées, veuillez désactiver l\'optimisation de la batterie pour cette application dans les paramètres de notification.</string>
     <string name="ignore_battery_optimization">Ignorer l\'optimisation de la batterie</string>
     <string name="reschedule_reminder">Reporter le rappel</string>
-    <string name="interval_start_condition">Condition de démarrage de l'intervalle</string>
+    <string name="interval_start_condition">Condition de démarrage de l\'intervalle</string>
     <string name="tag_filter_active">Filtre de balises actif. Seules les données comportant des balises correspondantes seront exportées.</string>
     <string name="show_taken_time_in_overview">Afficher l\'heure de prise dans l\'aperçu</string>
     <string name="show_reminded_time_in_overview">Afficher l\'heure du rappel dans l\'aperçu</string>
@@ -350,7 +350,7 @@
     <string name="set_home_location_confirm">Définir la position du domicile à\n%1$s, %2$s ?</string>
     <string name="home_location_error">Impossible de déterminer votre position actuelle</string>
     <string name="exact_reminders_warning_title">Les rappels exacts sont désactivés</string>
-    <string name="exact_reminders_warning_summary">Les rappels peuvent être déclenchés quelques minutes après l'heure prévue. Si vous avez besoin de rappels exacts (au prix d'une légère augmentation de la consommation de batterie), activez cette option dans les paramètres de notification.</string>
+    <string name="exact_reminders_warning_summary">Les rappels peuvent être déclenchés quelques minutes après l\'heure prévue. Si vous avez besoin de rappels exacts (au prix d\'une légère augmentation de la consommation de batterie), activez cette option dans les paramètres de notification.</string>
     <string name="enable">Activer</string>
     <string name="medicine_settings">Paramètres du médicament</string>
     <string name="medicine_cannot_be_skipped">Le médicament ne peut pas être ignoré</string>
