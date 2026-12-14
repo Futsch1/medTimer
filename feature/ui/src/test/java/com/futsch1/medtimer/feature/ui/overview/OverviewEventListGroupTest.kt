@@ -14,16 +14,25 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
+import com.futsch1.medtimer.core.common.time.TimeAccess
+import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
+import com.futsch1.medtimer.core.datastore.PreferencesDataSource
+import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.SystemDateTimeFormat
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
+import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.Instant
@@ -62,32 +71,10 @@ class OverviewEventListGroupTest {
     }
 
     @Test
-    fun `Confirm all marks every event of its group taken with one tap`() {
-        val actions = mutableListOf<Pair<Button, List<Int>>>()
-        setList(
-            listOf(
-                TestOverviewEvent(id = 1, timestamp = nine, medicineName = "One"),
-                TestOverviewEvent(id = 2, timestamp = nine, medicineName = "Two"),
-                TestOverviewEvent(id = 3, timestamp = ten, medicineName = "Three"),
-            ),
-            onAction = { button, events -> actions += button to events.map { it.id } },
-        )
-
-        composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_CONFIRM_ALL).assertCountEquals(1)
-        composeTestRule.onNode(groupChild(0, OverviewTestTags.GROUP_CONFIRM_ALL)).performClick()
-
-        assertEquals(listOf(Button.TAKEN to listOf(1, 2)), actions)
-    }
-
-    @Test
     fun `the overflow opens the action menu for the whole group`() {
-        setList(
-            listOf(
-                TestOverviewEvent(id = 1, timestamp = nine, medicineName = "One"),
-                TestOverviewEvent(id = 2, timestamp = nine, medicineName = "Two"),
-            ),
-        )
+        setList(listOf(pastEvent(id = 1, timestamp = nine), pastEvent(id = 2, timestamp = nine)))
 
+        composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_CONFIRM_ALL).assertCountEquals(0)
         composeTestRule.onNode(groupChild(0, OverviewTestTags.GROUP_MENU)).performClick()
 
         composeTestRule.onNodeWithTag(OverviewTestTags.ACTION_MENU).assertExists()
@@ -189,6 +176,26 @@ class OverviewEventListGroupTest {
         assertTrue(isStruckThrough("One"), "A taken row strikes its medicine name through")
         assertTrue(isStruckThrough("Two"), "A skipped row strikes its medicine name through")
         assertFalse(isStruckThrough("Three"), "An open row keeps its medicine name plain")
+    }
+
+    private fun pastEvent(id: Int, timestamp: Long): PastReminderEvent {
+        val preferences: PreferencesDataSource = mock()
+        val persistentData: PersistentDataDataSource = mock()
+        val timeAccess: TimeAccess = mock()
+        whenever(preferences.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
+        whenever(persistentData.getPendingLocationSnoozes()).thenReturn(emptyList())
+        whenever(timeAccess.now()).thenReturn(Instant.ofEpochSecond(timestamp + 60))
+        return PastReminderEvent(
+            preferences,
+            persistentData,
+            timeAccess,
+            ReminderEvent.default().copy(
+                reminderEventId = id,
+                reminderId = id,
+                medicineName = "Medicine $id",
+                remindedTimestamp = Instant.ofEpochSecond(timestamp),
+            ),
+        )
     }
 
     private fun isStruckThrough(medicineName: String): Boolean =

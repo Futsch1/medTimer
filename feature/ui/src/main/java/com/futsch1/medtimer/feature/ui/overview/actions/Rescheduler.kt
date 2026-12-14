@@ -8,6 +8,7 @@ import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import com.futsch1.medtimer.feature.reminders.api.notificationData.ReminderNotificationData
+import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -15,17 +16,15 @@ import java.time.LocalTime
 import java.time.ZoneId
 import javax.inject.Inject
 
-/** The events to move to a time the user has yet to pick; all of them land on the day of the first one. */
+/** The events to move to a time the user has yet to pick; all of them land on the day of [remindedInstant]. */
 class RescheduleRequest(
-    val scheduledReminders: List<ScheduledReminder>
+    val scheduledReminders: List<ScheduledReminder>,
+    val pastReminderEvents: List<PastReminderEvent>,
+    val remindedInstant: Instant,
 ) {
     init {
-        require(scheduledReminders.isNotEmpty())
+        require(scheduledReminders.isNotEmpty() || pastReminderEvents.isNotEmpty())
     }
-
-    val remindedInstant: Instant = Instant.ofEpochSecond(
-        scheduledReminders.first().timestamp.epochSecond
-    )
 
     val initialTime: LocalTime get() = remindedInstant.atZone(ZoneId.systemDefault()).toLocalTime()
 }
@@ -42,6 +41,8 @@ class Rescheduler @Inject constructor(
 
         val pendingReminderEvents = request.scheduledReminders.map { scheduledReminder ->
             reminderEventCreator.resolvePending(scheduledReminder, newReminderTime.epochSecond)
+        } + request.pastReminderEvents.map { pastReminderEvent ->
+            pastReminderEvent.reminderEvent.copy(remindedTimestamp = newReminderTime)
         }
         val newReminderEvents = reminderEventRepository.upsertMany(pendingReminderEvents)
 

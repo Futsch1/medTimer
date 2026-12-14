@@ -109,7 +109,7 @@ private fun OverviewSelectionTopBar(
                 AnimatedVisibility(visible = selectionActions?.visibleButtons?.contains(button) == true) {
                     IconButton(onClick = { onSelectionAction(button) }) {
                         Icon(
-                            painter = painterResource(button.iconRes),
+                            painter = painterResource(button.intention.iconRes),
                             contentDescription = stringResource(button.labelRes),
                         )
                     }

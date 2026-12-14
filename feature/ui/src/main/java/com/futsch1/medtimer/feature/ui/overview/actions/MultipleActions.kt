@@ -4,30 +4,29 @@ import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 
 class MultipleActions(
     val events: List<OverviewEvent>
-) : Actions {
+) : Actions() {
 
-    val allActions = events.map { ActionsFactory().createActions(it) }
+    val allActions = events.mapNotNull { ActionsFactory().createActions(it) }
     override suspend fun buttonClicked(visitor: ActionsVisitor) {
         for (action in allActions) {
-            action?.buttonClicked(visitor)
+            action.buttonClicked(visitor)
         }
     }
 
-    override val visibleButtons: MutableList<Button> = mutableListOf()
+    override fun supportsIntention(intention: Intention): Boolean {
+        return (allActions.any { it.supportsIntention(intention) })
+    }
 
-    init {
-        for (action in allActions) {
-            for (button in Button.entries) {
-                if (action?.visibleButtons?.contains(button) == true && !visibleButtons.contains(button)) {
-                    visibleButtons.add(button)
-                }
-            }
-        }
-        if (Button.ACKNOWLEDGED in visibleButtons && Button.TAKEN in visibleButtons) {
-            visibleButtons.remove(Button.ACKNOWLEDGED)
-        }
-        if (Button.RESCHEDULE in visibleButtons && Button.RERAISE in visibleButtons) {
-            visibleButtons.remove(Button.RERAISE)
+    override fun buttonFor(intention: Intention): Button {
+        return when (intention) {
+            Intention.CONFIRM -> if (allActions.map { it.visibleButtons.contains(Button.TAKEN) }
+                    .any()) Button.TAKEN else Button.ACKNOWLEDGED
+
+            Intention.SKIP -> Button.SKIPPED
+            Intention.RESCHEDULE -> Button.RESCHEDULE
+            Intention.SET_TIME -> Button.TAKEN_AT
+            Intention.RERAISE -> Button.RERAISE
+            Intention.DELETE -> Button.DELETE
         }
     }
 }

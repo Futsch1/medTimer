@@ -3,28 +3,41 @@ package com.futsch1.medtimer.feature.ui.overview.actions
 import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 
 class ScheduledReminderActions(
-    val simulatedReminderEvent: SimulatedReminderEvent
-) : Actions {
+    val event: SimulatedReminderEvent
+) : Actions() {
 
-    private val isStockEvent = simulatedReminderEvent.scheduledReminder.reminder.isOutOfStockOrExpirationReminder
-
-    override val visibleButtons: MutableList<Button> = mutableListOf()
-
-    init {
-        if (isStockEvent) {
-            visibleButtons.add(Button.ACKNOWLEDGED)
-            visibleButtons.add(Button.RESCHEDULE)
-        } else {
-            visibleButtons.add(Button.TAKEN)
-            visibleButtons.add(Button.TAKEN_AT)
-            if (!simulatedReminderEvent.cannotBeSkipped) {
-                visibleButtons.add(Button.SKIPPED)
-            }
-            visibleButtons.add(Button.RESCHEDULE)
-        }
-    }
 
     override suspend fun buttonClicked(visitor: ActionsVisitor) {
-        visitor.visit(simulatedReminderEvent.scheduledReminder)
+        visitor.visit(event)
+    }
+
+    override fun supportsIntention(intention: Intention): Boolean {
+        return event.supportsIntention(intention)
+    }
+
+    override fun buttonFor(intention: Intention): Button {
+        return when (intention) {
+            Intention.CONFIRM -> if (event.isStockEvent()) Button.ACKNOWLEDGED else Button.TAKEN
+            Intention.SKIP -> Button.SKIPPED
+            Intention.RESCHEDULE -> Button.RESCHEDULE
+            Intention.SET_TIME -> Button.TAKEN_AT
+            Intention.RERAISE -> Button.RERAISE
+            Intention.DELETE -> Button.DELETE
+        }
+    }
+}
+
+fun SimulatedReminderEvent.isStockEvent(): Boolean {
+    return scheduledReminder.reminder.isOutOfStockOrExpirationReminder
+}
+
+fun SimulatedReminderEvent.supportsIntention(intention: Intention): Boolean {
+    return when (intention) {
+        Intention.CONFIRM -> true
+        Intention.SKIP -> !cannotBeSkipped && !isStockEvent()
+        Intention.RESCHEDULE -> true
+        Intention.SET_TIME -> !isStockEvent()
+        Intention.RERAISE -> false
+        Intention.DELETE -> false
     }
 }

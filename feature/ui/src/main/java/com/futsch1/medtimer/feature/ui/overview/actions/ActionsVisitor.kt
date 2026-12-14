@@ -17,6 +17,7 @@ import com.futsch1.medtimer.feature.reminders.api.notificationData.ReminderNotif
 import com.futsch1.medtimer.feature.ui.helpers.DeleteHelper
 import com.futsch1.medtimer.feature.ui.overview.VariableAmountHandler
 import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -24,7 +25,14 @@ import javax.inject.Inject
 
 /** One upcoming dose or one dose with an event row, in the order the caller visited them, which is screen order. */
 sealed interface VisitedEvent {
-    data class Scheduled(val scheduledReminder: ScheduledReminder) : VisitedEvent
+    fun supportsIntention(intention: Intention): Boolean {
+        return when (this) {
+            is Scheduled -> simulatedReminder.supportsIntention(intention)
+            is Past -> pastReminderEvent.supportsIntention(intention)
+        }
+    }
+
+    data class Scheduled(val simulatedReminder: SimulatedReminderEvent) : VisitedEvent
     data class Past(val pastReminderEvent: PastReminderEvent) : VisitedEvent
 }
 
@@ -50,56 +58,57 @@ class ActionsVisitor @Inject constructor(
         visitedEvents.clear()
         return AutoCloseable {
             fragmentActivity.lifecycleScope.launch {
-                complete(button)
+                complete(button.intention)
             }
         }
     }
 
-    fun visit(scheduledReminder: ScheduledReminder) {
-        visitedEvents.add(VisitedEvent.Scheduled(scheduledReminder))
+    fun visit(simulatedReminder: SimulatedReminderEvent) {
+        visitedEvents.add(VisitedEvent.Scheduled(simulatedReminder))
     }
 
     fun visit(pastReminderEvent: PastReminderEvent) {
         visitedEvents.add(VisitedEvent.Past(pastReminderEvent))
     }
 
-    private suspend fun complete(button: Button) {
-        when (button) {
-            Button.RESCHEDULE -> {
-                requestReschedule()
-            }
-
-            Button.TAKEN_AT -> {
-                requestTakenTime()
-            }
-
+    private suspend fun complete(intention: Intention) {
+        when (intention) {
+            Intention.RESCHEDULE -> requestReschedule()
+            Intention.SET_TIME -> requestSetTime()
             else -> {
                 for (visitedEvent in visitedEvents) {
+                    if (!visitedEvent.supportsIntention(intention)) {
+                        continue
+                    }
                     when (visitedEvent) {
-                        is VisitedEvent.Scheduled -> processScheduledReminder(visitedEvent.scheduledReminder, button)
-                        is VisitedEvent.Past -> processPastReminderEvent(visitedEvent.pastReminderEvent, button)
+                        is VisitedEvent.Scheduled -> processScheduledReminder(
+                            visitedEvent.simulatedReminder.scheduledReminder,
+                            intention
+                        )
+
+                        is VisitedEvent.Past -> processPastReminderEvent(visitedEvent.pastReminderEvent, intention)
                     }
                 }
             }
         }
     }
 
-    private suspend fun processScheduledReminder(scheduledReminder: ScheduledReminder, button: Button) {
-        when (button) {
-            Button.TAKEN -> if (scheduledReminder.reminder.isOutOfStockOrExpirationReminder) {
+    private suspend fun processScheduledReminder(scheduledReminder: ScheduledReminder, intention: Intention) {
+        when (intention) {
+            Intention.CONFIRM -> if (scheduledReminder.reminder.isOutOfStockOrExpirationReminder) {
                 processFutureReminder(scheduledReminder, ReminderEvent.ReminderStatus.ACKNOWLEDGED)
             } else {
                 processFutureReminder(scheduledReminder, ReminderEvent.ReminderStatus.TAKEN)
             }
 
-            Button.SKIPPED -> processFutureReminder(scheduledReminder, ReminderEvent.ReminderStatus.SKIPPED)
+            Intention.SKIP -> processFutureReminder(scheduledReminder, ReminderEvent.ReminderStatus.SKIPPED)
             else -> Unit
         }
     }
 
-    private fun processPastReminderEvent(pastReminderEvent: PastReminderEvent, button: Button) {
-        when (button) {
-            Button.TAKEN, Button.ACKNOWLEDGED -> if (pastReminderEvent.reminderEvent.reminderType in setOf(
+    private fun processPastReminderEvent(pastReminderEvent: PastReminderEvent, intention: Intention) {
+        when (intention) {
+            Intention.CONFIRM -> if (pastReminderEvent.reminderEvent.reminderType in setOf(
                     ReminderType.OUT_OF_STOCK, ReminderType.EXPIRATION_DATE, ReminderType.REFILL
                 )
             ) {
@@ -108,22 +117,29 @@ class ActionsVisitor @Inject constructor(
                 processEventStatus(pastReminderEvent.reminderEvent, ReminderEvent.ReminderStatus.TAKEN)
             }
 
-            Button.SKIPPED -> processEventStatus(pastReminderEvent.reminderEvent, ReminderEvent.ReminderStatus.SKIPPED)
-            Button.RERAISE, Button.RESCHEDULE -> processDeleteReRaiseReminderEvent(pastReminderEvent.reminderEvent)
-            Button.DELETE -> processDeleteReminderEvent(pastReminderEvent.reminderEvent)
+            Intention.SKIP -> processEventStatus(pastReminderEvent.reminderEvent, ReminderEvent.ReminderStatus.SKIPPED)
+            Intention.RERAISE -> processDeleteReRaiseReminderEvent(pastReminderEvent.reminderEvent)
+            Intention.DELETE -> processDeleteReminderEvent(pastReminderEvent.reminderEvent)
 
             // Both open a picker first and are handled in complete.
-            Button.TAKEN_AT -> Unit
+            Intention.SET_TIME -> Unit
+            Intention.RESCHEDULE -> Unit
         }
     }
 
     private fun requestReschedule() {
-        if (visitedEvents.isEmpty()) {
-            return
+        val eligibleEvents = visitedEvents.filter { it.supportsIntention(Intention.RESCHEDULE) }
+        val firstEligibleEvent = eligibleEvents.firstOrNull() ?: return
+        val remindedInstant = when (firstEligibleEvent) {
+            is VisitedEvent.Scheduled -> firstEligibleEvent.simulatedReminder.scheduledReminder.timestamp
+            is VisitedEvent.Past -> Instant.ofEpochSecond(firstEligibleEvent.pastReminderEvent.timestamp)
         }
         onRescheduleRequested(
             RescheduleRequest(
-                visitedEvents.filterIsInstance<VisitedEvent.Scheduled>().map { it.scheduledReminder }
+                eligibleEvents.filterIsInstance<VisitedEvent.Scheduled>()
+                    .map { it.simulatedReminder.scheduledReminder },
+                eligibleEvents.filterIsInstance<VisitedEvent.Past>().map { it.pastReminderEvent },
+                remindedInstant,
             )
         )
     }
@@ -133,11 +149,14 @@ class ActionsVisitor @Inject constructor(
      * same taken time. The visited events are copied: a later visit clears the list while
      * the picker is still open.
      */
-    private fun requestTakenTime() {
+    private fun requestSetTime() {
         if (visitedEvents.isEmpty()) {
             return
         }
-        onTakenTimeRequested(TakenTimeRequest(visitedEvents.toList()))
+        onTakenTimeRequested(
+            TakenTimeRequest(
+                visitedEvents.toList().filter { it.supportsIntention(Intention.SET_TIME) })
+        )
     }
 
     /** Takes the doses of [request] at the picked [takenTime]. */
@@ -155,7 +174,7 @@ class ActionsVisitor @Inject constructor(
     private suspend fun take(events: List<VisitedEvent>, takenTime: Instant) {
         val (askingEvents, plainEvents) = events.partition { it.asksForAmount() }
         val reminderEventIds = plainEvents.filterIsInstance<VisitedEvent.Scheduled>().map {
-            createReminderEvent(it.scheduledReminder).reminderEventId
+            createReminderEvent(it.simulatedReminder.scheduledReminder).reminderEventId
         } + plainEvents.filterIsInstance<VisitedEvent.Past>().map { it.pastReminderEvent.reminderEvent.reminderEventId }
         if (reminderEventIds.isNotEmpty()) {
             applicationScope.launch {
@@ -176,16 +195,16 @@ class ActionsVisitor @Inject constructor(
      * rows, and Taken rows never offer Taken.
      */
     private fun VisitedEvent.asksForAmount(): Boolean = when (this) {
-        is VisitedEvent.Scheduled -> scheduledReminder.reminder.variableAmount
+        is VisitedEvent.Scheduled -> simulatedReminder.scheduledReminder.reminder.variableAmount
         is VisitedEvent.Past -> pastReminderEvent.reminderEvent.askForAmount
     }
 
     private fun VisitedEvent.toAmountRequest(): VariableAmountHandler.AmountRequest = when (this) {
         is VisitedEvent.Scheduled -> VariableAmountHandler.AmountRequest(
-            scheduledReminder.medicine.name,
-            scheduledReminder.reminder.amount
+            simulatedReminder.scheduledReminder.medicine.name,
+            simulatedReminder.scheduledReminder.reminder.amount
         ) {
-            createReminderEvent(scheduledReminder).reminderEventId
+            createReminderEvent(simulatedReminder.scheduledReminder).reminderEventId
         }
 
         is VisitedEvent.Past -> pastReminderEvent.reminderEvent.let { reminderEvent ->

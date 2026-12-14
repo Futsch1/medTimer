@@ -243,7 +243,7 @@ private fun ArcActionButtons(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.padding(horizontal = 16.dp),
                         ) {
-                            Icon(painterResource(button.iconRes), contentDescription = null)
+                            Icon(painterResource(button.intention.iconRes), contentDescription = null)
                             Text(
                                 stringResource(button.labelRes),
                                 maxLines = 1,
