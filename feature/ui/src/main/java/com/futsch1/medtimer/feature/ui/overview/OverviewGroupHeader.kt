@@ -45,15 +45,13 @@ private val GROUP_HEADER_MIN_HEIGHT = 48.dp
 
 /**
  * The time shared by the events of one group of two or more events, shown above the group's card,
- * with the actions for the whole group: `Confirm all` when [showConfirmAll], and an overflow that
+ * with the actions for the whole group: an overflow that
  * opens the action menu over [menuButtons] when that list is not empty. A one-event group has no header.
  */
 @Composable
 fun OverviewGroupHeader(
     timestamp: Long,
-    showConfirmAll: Boolean,
     menuButtons: List<Button>,
-    onConfirmAll: () -> Unit,
     onMenuAction: (Button) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -71,11 +69,6 @@ fun OverviewGroupHeader(
             modifier = Modifier.testTag(OverviewTestTags.GROUP_TIME),
         )
         Spacer(Modifier.weight(1f))
-        if (showConfirmAll) {
-            TextButton(onClick = onConfirmAll, modifier = Modifier.testTag(OverviewTestTags.GROUP_CONFIRM_ALL)) {
-                Text(stringResource(CoreUiR.string.confirm_all))
-            }
-        }
         if (menuButtons.isNotEmpty()) {
             GroupMenuButton(buttons = menuButtons, onAction = onMenuAction)
         }
@@ -127,9 +120,7 @@ private fun OverviewGroupHeaderPreview() {
         Surface {
             OverviewGroupHeader(
                 timestamp = LocalDate.of(2026, 5, 28).atTime(9, 0).atZone(ZoneId.systemDefault()).toEpochSecond(),
-                showConfirmAll = true,
                 menuButtons = listOf(Button.TAKEN, Button.SKIPPED, Button.RESCHEDULE),
-                onConfirmAll = {},
                 onMenuAction = {},
             )
         }

@@ -13,16 +13,21 @@ class MultipleActions(
         }
     }
 
-    override val visibleButtons: MutableList<Button> = Button.entries.toMutableList()
+    override val visibleButtons: MutableList<Button> = mutableListOf()
 
     init {
-        // Show only buttons that are visible in all actions
         for (action in allActions) {
             for (button in Button.entries) {
-                if (action?.visibleButtons?.contains(button) == false) {
-                    visibleButtons.remove(button)
+                if (action?.visibleButtons?.contains(button) == true && !visibleButtons.contains(button)) {
+                    visibleButtons.add(button)
                 }
             }
+        }
+        if (Button.ACKNOWLEDGED in visibleButtons && Button.TAKEN in visibleButtons) {
+            visibleButtons.remove(Button.ACKNOWLEDGED)
+        }
+        if (Button.RESCHEDULE in visibleButtons && Button.RERAISE in visibleButtons) {
+            visibleButtons.remove(Button.RERAISE)
         }
     }
 }

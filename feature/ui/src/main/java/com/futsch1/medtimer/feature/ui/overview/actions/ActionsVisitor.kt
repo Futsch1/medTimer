@@ -5,6 +5,7 @@ import androidx.lifecycle.lifecycleScope
 import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
@@ -85,28 +86,34 @@ class ActionsVisitor @Inject constructor(
 
     private suspend fun processScheduledReminder(scheduledReminder: ScheduledReminder, button: Button) {
         when (button) {
-            Button.ACKNOWLEDGED -> processStockAcknowledged(scheduledReminder)
-            Button.TAKEN -> processFutureReminder(scheduledReminder, true)
-            Button.SKIPPED -> processFutureReminder(scheduledReminder, false)
+            Button.TAKEN -> if (scheduledReminder.reminder.isOutOfStockOrExpirationReminder) {
+                processFutureReminder(scheduledReminder, ReminderEvent.ReminderStatus.ACKNOWLEDGED)
+            } else {
+                processFutureReminder(scheduledReminder, ReminderEvent.ReminderStatus.TAKEN)
+            }
+
+            Button.SKIPPED -> processFutureReminder(scheduledReminder, ReminderEvent.ReminderStatus.SKIPPED)
             else -> Unit
         }
     }
 
     private fun processPastReminderEvent(pastReminderEvent: PastReminderEvent, button: Button) {
         when (button) {
-            Button.TAKEN -> processTakenOrSkipped(pastReminderEvent.reminderEvent, true)
-            Button.SKIPPED -> processTakenOrSkipped(pastReminderEvent.reminderEvent, false)
-            Button.RERAISE -> processDeleteReRaiseReminderEvent(pastReminderEvent.reminderEvent)
-            Button.DELETE -> processDeleteReminderEvent(pastReminderEvent.reminderEvent)
-            Button.ACKNOWLEDGED -> applicationScope.launch {
-                commandBus.markReminderEvents(
-                    listOf(pastReminderEvent.reminderEvent.reminderEventId),
-                    ReminderEvent.ReminderStatus.ACKNOWLEDGED
+            Button.TAKEN, Button.ACKNOWLEDGED -> if (pastReminderEvent.reminderEvent.reminderType in setOf(
+                    ReminderType.OUT_OF_STOCK, ReminderType.EXPIRATION_DATE, ReminderType.REFILL
                 )
+            ) {
+                processEventStatus(pastReminderEvent.reminderEvent, ReminderEvent.ReminderStatus.ACKNOWLEDGED)
+            } else {
+                processEventStatus(pastReminderEvent.reminderEvent, ReminderEvent.ReminderStatus.TAKEN)
             }
 
+            Button.SKIPPED -> processEventStatus(pastReminderEvent.reminderEvent, ReminderEvent.ReminderStatus.SKIPPED)
+            Button.RERAISE, Button.RESCHEDULE -> processDeleteReRaiseReminderEvent(pastReminderEvent.reminderEvent)
+            Button.DELETE -> processDeleteReminderEvent(pastReminderEvent.reminderEvent)
+
             // Both open a picker first and are handled in complete.
-            Button.RESCHEDULE, Button.TAKEN_AT -> Unit
+            Button.TAKEN_AT -> Unit
         }
     }
 
@@ -116,8 +123,7 @@ class ActionsVisitor @Inject constructor(
         }
         onRescheduleRequested(
             RescheduleRequest(
-                visitedEvents.filterIsInstance<VisitedEvent.Scheduled>().map { it.scheduledReminder },
-                visitedEvents.filterIsInstance<VisitedEvent.Past>().map { it.pastReminderEvent }
+                visitedEvents.filterIsInstance<VisitedEvent.Scheduled>().map { it.scheduledReminder }
             )
         )
     }
@@ -193,8 +199,7 @@ class ActionsVisitor @Inject constructor(
     private suspend fun createReminderEvent(scheduledReminder: ScheduledReminder): ReminderEvent =
         reminderEventCreator.getOrCreateReminderEvent(scheduledReminder, scheduledReminder.timestamp.epochSecond)
 
-    private fun processTakenOrSkipped(reminderEvent: ReminderEvent, taken: Boolean) {
-        val status = if (taken) ReminderEvent.ReminderStatus.TAKEN else ReminderEvent.ReminderStatus.SKIPPED
+    private fun processEventStatus(reminderEvent: ReminderEvent, status: ReminderEvent.ReminderStatus) {
         applicationScope.launch { commandBus.markReminderEvents(listOf(reminderEvent.reminderEventId), status) }
     }
 
@@ -232,13 +237,13 @@ class ActionsVisitor @Inject constructor(
 
     private suspend fun processFutureReminder(
         scheduledReminder: ScheduledReminder,
-        taken: Boolean
+        status: ReminderEvent.ReminderStatus
     ) {
         val reminderEvent = reminderEventCreator.getOrCreateReminderEvent(
             scheduledReminder,
             scheduledReminder.timestamp.epochSecond
         )
-        if (taken && scheduledReminder.reminder.variableAmount) {
+        if (status == ReminderEvent.ReminderStatus.TAKEN && scheduledReminder.reminder.variableAmount) {
             fragmentActivity.startActivity(
                 getVariableAmountActivityIntent(
                     fragmentActivity,
@@ -246,21 +251,7 @@ class ActionsVisitor @Inject constructor(
                 )
             )
         } else {
-            val status = if (taken) ReminderEvent.ReminderStatus.TAKEN else ReminderEvent.ReminderStatus.SKIPPED
             applicationScope.launch { commandBus.markReminderEvents(listOf(reminderEvent.reminderEventId), status) }
-        }
-    }
-
-    private suspend fun processStockAcknowledged(scheduledReminder: ScheduledReminder) {
-        val reminderEvent = reminderEventCreator.getOrCreateReminderEvent(
-            scheduledReminder,
-            scheduledReminder.timestamp.epochSecond
-        )
-        applicationScope.launch {
-            commandBus.markReminderEvents(
-                listOf(reminderEvent.reminderEventId),
-                ReminderEvent.ReminderStatus.ACKNOWLEDGED
-            )
         }
     }
 }

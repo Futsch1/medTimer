@@ -54,7 +54,7 @@ import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsFactory
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
-import com.futsch1.medtimer.feature.ui.overview.actions.GroupActions
+import com.futsch1.medtimer.feature.ui.overview.actions.MultipleActions
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewGroup
@@ -137,14 +137,16 @@ fun OverviewEventList(
                 // Only a group of two or more doses gets a header; a lone dose carries the group gap itself.
                 val showsGroupHeader = position == OverviewGroupPosition.FIRST
                 val groupSpacing = if (indexInGroup == 0 && groupIndex > 0) EVENT_SPACING else 0.dp
-                Column(Modifier.animateItem().padding(top = if (showsGroupHeader) 0.dp else groupSpacing)) {
+                Column(
+                    Modifier
+                        .animateItem()
+                        .padding(top = if (showsGroupHeader) 0.dp else groupSpacing)
+                ) {
                     if (showsGroupHeader) {
-                        val groupActions = remember(group) { GroupActions(group) }
+                        val groupActions = remember(group) { MultipleActions(group.events) }
                         OverviewGroupHeader(
                             timestamp = group.timestamp,
-                            showConfirmAll = groupActions.confirmAllEvents.isNotEmpty(),
-                            menuButtons = groupActions.menuButtons,
-                            onConfirmAll = { onAction(Button.TAKEN, groupActions.confirmAllEvents) },
+                            menuButtons = groupActions.visibleButtons,
                             onMenuAction = { button -> onAction(button, group.events) },
                             modifier = Modifier
                                 .padding(top = groupSpacing)
