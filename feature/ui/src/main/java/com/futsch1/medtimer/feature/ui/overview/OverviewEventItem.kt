@@ -112,8 +112,7 @@ fun OverviewEventItem(
 
     Row(
         modifier = modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = 64.dp),
+            .fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -141,6 +140,7 @@ fun OverviewEventItem(
             colors = CardDefaults.cardColors(containerColor = containerColor),
             modifier = Modifier
                 .testTag(OverviewTestTags.EVENT_CARD)
+                .defaultMinSize(minHeight = 64.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -216,6 +216,14 @@ private fun OverviewEventItemSelectedPreview() {
     OverviewEventItemPreviewBase(color = 0xFFFF00FF.toInt(), isSelected = true)
 }
 
+
+@MedTimerPreview
+@Composable
+private fun OverviewEventItemSimplePreview() {
+    OverviewEventItemPreviewSimple()
+}
+
+
 @Composable
 private fun OverviewEventItemPreviewBase(color: Int?, isSelected: Boolean, withIcon: Boolean = true) {
     MedTimerTheme {
@@ -244,6 +252,36 @@ private fun OverviewEventItemPreviewBase(color: Int?, isSelected: Boolean, withI
         }
     }
 }
+
+
+@Composable
+private fun OverviewEventItemPreviewSimple() {
+    MedTimerTheme {
+        Surface {
+            OverviewEventItem(
+                content = OverviewEventContent(
+                    reminderType = ReminderType.TIME_BASED,
+                    time = PREVIEW_TIME,
+                    medicineName = "Vitamin D",
+                    dose = "1 tablet",
+                    takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
+                    interval = null
+                ),
+                state = OverviewState.TAKEN,
+                color = null,
+                icon = null,
+                isSelected = false,
+                isInSelectionMode = false,
+                actions = null,
+                onClick = {},
+                onToggleSelection = {},
+                onEnterSelectionMode = {},
+                onAction = {},
+            )
+        }
+    }
+}
+
 
 @Composable
 private fun groupRowShape(position: OverviewGroupPosition): Shape {

@@ -1,7 +1,6 @@
 package com.futsch1.medtimer.feature.ui.overview
 
 import android.content.Context
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,13 +38,18 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toBitmap
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.list.SelectionListController
@@ -60,6 +64,7 @@ import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewGroup
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
 import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.overview.model.StockChange
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import com.google.gson.Gson
 import kotlinx.collections.immutable.ImmutableList
@@ -72,12 +77,17 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.math.absoluteValue
+import com.futsch1.medtimer.core.ui.R as CoreUiR
 
 /** Caps row width on wide/landscape screens so event rows stay readable instead of stretching edge to edge. */
 private val EVENT_LIST_MAX_WIDTH = 540.dp
 
 /** Bottom padding so the FAB, which floats over the list's bottom-end corner, doesn't cover the last event. */
 private val FAB_CLEARANCE = 80.dp
+
+private val ITEM_SPACING_NO_GROUPS = 8.dp
+private val ITEM_SPACING_GROUPS = 12.dp
+private val ITEM_SPACING_IN_GROUP = 4.dp
 
 /** Test seam: disable cache window to fix stale semantics position in row-order tests */
 var overviewEventListCacheWindowEnabled = true
@@ -107,6 +117,7 @@ fun OverviewEventList(
     } else {
         LazyListDefaults.cacheWindow(listState)
     }
+    val anyGroup = groups.any { it.events.size > 1 }
     val groupStartIndices = remember(groups) { groups.runningFold(0) { start, group -> start + group.events.size } }
     InitialScrollEffect(listState, groups, groupStartIndices, scrollTargetEventIds, onScrolledToTarget)
 
@@ -135,11 +146,16 @@ fun OverviewEventList(
                 val position = OverviewGroupPosition.of(indexInGroup, group.events.size)
                 // Multi-event groups use the header's height as separation; lone events need an explicit group gap.
                 val showsGroupHeader = position == OverviewGroupPosition.FIRST
-                val groupSpacing = if (indexInGroup == 0 && groupIndex > 0) EVENT_SPACING else 0.dp
+                val topPadding = when {
+                    showsGroupHeader -> 0.dp
+                    position != OverviewGroupPosition.ONLY -> ITEM_SPACING_IN_GROUP
+                    anyGroup -> ITEM_SPACING_GROUPS
+                    else -> ITEM_SPACING_NO_GROUPS
+                }
                 Column(
                     Modifier
                         .animateItem()
-                        .padding(top = if (showsGroupHeader) 0.dp else groupSpacing)
+                        .padding(top = topPadding)
                 ) {
                     if (showsGroupHeader) {
                         val groupActions = remember(group) { MultipleActions(group.events) }
@@ -155,7 +171,7 @@ fun OverviewEventList(
                         relativeTimeMinute = relativeTimeMinute,
                         state = event.state,
                         color = event.color,
-                        icon = rememberMedicineIcon(event.icon),
+                        icon = rememberOverviewEventIcon(event.icon),
                         isSelected = selection.isSelected(event),
                         isInSelectionMode = selection.isInSelectionMode,
                         actions = remember(event) { ActionsFactory().createActions(event) },
@@ -271,6 +287,24 @@ private fun DrawScope.drawRailPills(anchors: Collection<Float>, listTop: Float, 
     }
 }
 
+// Negative IDs are preview-only keys, separate from real icon-pack IDs.
+private const val PREVIEW_CAPSULE_ICON_ID = -1
+private const val PREVIEW_BOTTLE_ICON_ID = -2
+
+@Composable
+private fun rememberOverviewEventIcon(iconId: Int): ImageBitmap? {
+    if (!LocalInspectionMode.current || iconId >= 0) return rememberMedicineIcon(iconId)
+    val drawableId = when (iconId) {
+        PREVIEW_CAPSULE_ICON_ID -> CoreUiR.drawable.capsule
+        PREVIEW_BOTTLE_ICON_ID -> CoreUiR.drawable.medication_pill_bottle
+        else -> return rememberMedicineIcon(iconId)
+    }
+    val context = LocalContext.current
+    return remember(context, drawableId) {
+        ContextCompat.getDrawable(context, drawableId)?.toBitmap()?.asImageBitmap()
+    }
+}
+
 private val EVENT_LIST_PREVIEW_TIME: Instant =
     LocalDate.of(2026, 5, 28).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
 
@@ -280,9 +314,9 @@ private class EventListPreviewEvent(
     override val content: OverviewEventContent,
     override val state: OverviewState,
     preferencesDataSource: PreferencesDataSource,
+    override val icon: Int = 0,
+    override val color: Int? = null,
 ) : OverviewEvent(preferencesDataSource) {
-    override val icon = 0
-    override val color: Int? = null
     override val reminderId = id
     override val cannotSkipMedicine = false
 }
@@ -305,8 +339,11 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     medicineName = "Vitamin D",
                     dose = "1 tablet",
                     takenTime = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofMinutes(42)),
+                    interval = Duration.ofMinutes(150),
+                    stock = StockChange(before = 12.0, after = 11.0, unit = "tablets"),
                 ),
                 state = OverviewState.TAKEN,
+                icon = PREVIEW_CAPSULE_ICON_ID,
                 preferencesDataSource = preferencesDataSource,
             ),
             EventListPreviewEvent(
@@ -315,10 +352,11 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 content = OverviewEventContent(
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
-                    medicineName = "Ibuprofen",
+                    medicineName = "Ibuprofen for occasional headaches",
                     dose = "2 tablets",
                 ),
                 state = OverviewState.RAISED,
+                color = 0xFF64B5F6.toInt(),
                 preferencesDataSource = preferencesDataSource,
             ),
             EventListPreviewEvent(
@@ -329,8 +367,11 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Magnesium",
                     dose = "1 tablet",
+                    stock = StockChange(before = 8.0, after = 7.0, unit = "tablets"),
                 ),
-                state = OverviewState.RAISED,
+                state = OverviewState.PENDING,
+                icon = PREVIEW_CAPSULE_ICON_ID,
+                color = 0xFF81C784.toInt(),
                 preferencesDataSource = preferencesDataSource,
             ),
             EventListPreviewEvent(
@@ -342,7 +383,7 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     medicineName = "Selen",
                     dose = "3 tablets",
                 ),
-                state = OverviewState.RAISED,
+                state = OverviewState.SKIPPED,
                 preferencesDataSource = preferencesDataSource,
             ),
             EventListPreviewEvent(
@@ -353,8 +394,11 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)),
                     medicineName = "Antibiotic",
                     dose = "1 capsule",
+                    takenTime = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)).plus(Duration.ofMinutes(12)),
                 ),
-                state = OverviewState.SKIPPED,
+                state = OverviewState.TAKEN,
+                icon = PREVIEW_BOTTLE_ICON_ID,
+                color = 0xFFFFD54F.toInt(),
                 preferencesDataSource = preferencesDataSource,
             ),
         ).let { groupOverviewEvents(it, groupByReminderTime = true) }
