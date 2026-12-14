@@ -121,4 +121,8 @@
     <string name="switch_to_text_input">Bytt til tekstinndata</string>
     <string name="switch_to_calendar">Bytt til kalender</string>
     <string name="event_saved">Hendelse lagret</string>
+    <string name="copy_or_paste">Kopier eller lim inn</string>
+    <string name="copied">Kopiert</string>
+    <string name="paste_no_time">Kunne ikke lime inn tid</string>
+    <string name="paste_no_date">Kunne ikke lime inn dato</string>
 </resources>

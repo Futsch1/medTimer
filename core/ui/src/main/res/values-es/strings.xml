@@ -409,4 +409,8 @@
     <string name="switch_to_text_input">Cambiar a entrada de texto</string>
     <string name="switch_to_calendar">Cambiar a calendario</string>
     <string name="event_saved">Evento guardado</string>
+    <string name="copy_or_paste">Copiar o pegar</string>
+    <string name="copied">Copiado</string>
+    <string name="paste_no_time">No se pudo pegar la hora</string>
+    <string name="paste_no_date">No se pudo pegar la fecha</string>
 </resources>

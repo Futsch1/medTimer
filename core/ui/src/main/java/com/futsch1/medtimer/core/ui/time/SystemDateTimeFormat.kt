@@ -7,6 +7,7 @@ import com.futsch1.medtimer.core.common.helpers.withPrimaryLocale
 import java.text.ParseException
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.util.Date
 
@@ -59,4 +60,12 @@ object SystemDateTimeFormat {
     } catch (_: ParseException) {
         null
     }
+
+    /** The time of day that [parseTime] finds in [text], or null. */
+    fun parseLocalTime(context: Context, text: String): LocalTime? =
+        parseTime(context, text)?.toInstant()?.atZone(ZoneId.systemDefault())?.toLocalTime()
+
+    /** The date that [parseDate] finds in [text], or null. */
+    fun parseLocalDate(context: Context, text: String): LocalDate? =
+        parseDate(context, text)?.toInstant()?.atZone(ZoneId.systemDefault())?.toLocalDate()
 }

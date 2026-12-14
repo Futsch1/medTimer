@@ -13,7 +13,6 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
-import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.time.format.FormatStyle
@@ -27,8 +26,6 @@ class TimeFormatter @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val preferencesDataSource: PreferencesDataSource,
 ) {
-    private val epochOffset: ZoneOffset = ZoneId.systemDefault().rules.getOffset(Instant.ofEpochSecond(0))
-
     /**
      * @param minutes Minutes since midnight
      * @return Time string in local format
@@ -133,22 +130,16 @@ class TimeFormatter @Inject constructor(
                 DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(getLocale())
             )
         } catch (_: DateTimeParseException) {
-            val date = SystemDateTimeFormat.parseDate(context, dateString)
-            if (date != null) {
-                return date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
-            }
+            return SystemDateTimeFormat.parseLocalDate(context, dateString)
         }
-        return null
     }
 
     /**
      * @param timeString Time string in local format
      * @return Minutes since midnight
      */
-    fun timeStringToMinutes(timeString: String): Int {
-        val date = SystemDateTimeFormat.parseTime(context, timeString) ?: return -1
-        return date.toInstant().atOffset(epochOffset).toLocalTime().toSecondOfDay() / 60
-    }
+    fun timeStringToMinutes(timeString: String): Int =
+        SystemDateTimeFormat.parseLocalTime(context, timeString)?.let { it.toSecondOfDay() / 60 } ?: -1
 
     fun stringToInstant(dateTimeString: String): Instant? {
         val dateTimeComponents = dateTimeString.split(" ".toRegex(), limit = 2).toTypedArray()

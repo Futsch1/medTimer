@@ -402,5 +402,9 @@
     <string name="switch_to_text_input">Lülitu tekstisisestusele</string>
     <string name="switch_to_calendar">Lülitu kalendrile</string>
     <string name="event_saved">Sündmus salvestatud</string>
+    <string name="copy_or_paste">Kopeeri või kleebi</string>
+    <string name="copied">Kopeeritud</string>
+    <string name="paste_no_time">Aja kleepimine ei õnnestunud</string>
+    <string name="paste_no_date">Kuupäeva kleepimine ei õnnestunud</string>
     <string name="no_action">Tegevust pole</string>
 </resources>

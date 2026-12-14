@@ -21,11 +21,8 @@ import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -39,22 +36,17 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.futsch1.medtimer.core.domain.model.ReminderEvent.ReminderStatus
 import com.futsch1.medtimer.core.ui.R
-import com.futsch1.medtimer.core.ui.component.EditValueField
+import com.futsch1.medtimer.core.ui.component.DatePickerField
 import com.futsch1.medtimer.core.ui.component.FullScreenDialog
-import com.futsch1.medtimer.core.ui.component.MedTimerDatePickerDialog
-import com.futsch1.medtimer.core.ui.component.MedTimerDockedDatePicker
-import com.futsch1.medtimer.core.ui.component.MedTimerDockedTimePicker
-import com.futsch1.medtimer.core.ui.component.MedTimerTimePickerDialog
 import com.futsch1.medtimer.core.ui.component.SaveChangesDialog
 import com.futsch1.medtimer.core.ui.component.ScrollableAlertDialog
 import com.futsch1.medtimer.core.ui.component.SeededTextField
+import com.futsch1.medtimer.core.ui.component.TimePickerField
 import com.futsch1.medtimer.core.ui.component.prefersFullScreenDialog
 import com.futsch1.medtimer.core.ui.component.rememberDialogViewModelStoreOwner
 import com.futsch1.medtimer.core.ui.component.rememberSaveChangesPromptState
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
-import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
-import com.futsch1.medtimer.core.ui.time.rememberFormattedTime
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -79,8 +71,6 @@ object EditEventTestTags {
     const val DATE = "edit_event_date"
 }
 
-private enum class EditEventPicker { REMINDED_TIME, REMINDED_DATE, TAKEN_TIME, TAKEN_DATE }
-
 /**
  * Save stores the edits and shows a toast after the save.
  * Cancel discards the edits.
@@ -104,13 +94,11 @@ fun EditEventDialog(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val loaded = state ?: return
-    var picker by rememberSaveable { mutableStateOf<EditEventPicker?>(null) }
     val save = rememberSaveAndClose(viewModel, onDismissRequest)
     val savePrompt = rememberSaveChangesPromptState(hasChanges = { viewModel.hasChanges }, onClose = onDismissRequest)
-    // The basic editor leaves the composition while a picker shows, so this state keeps the editor scroll position.
+    // The basic editor leaves the composition while the save prompt shows, so this state keeps the editor scroll position.
     val editorScrollState = rememberScrollState()
     val fullScreen = windowAdaptiveInfo.prefersFullScreenDialog()
-    val closePicker = { picker = null }
     val editorContent: @Composable ColumnScope.() -> Unit = {
         EditEventContent(
             state = loaded,
@@ -118,15 +106,15 @@ fun EditEventDialog(
             onMedicineNameChange = viewModel::setMedicineName,
             onAmountChange = viewModel::setAmount,
             onNotesChange = viewModel::setNotes,
-            onPick = { picker = it },
-            anchoredPicker = { field ->
-                EditEventPickerView(field.target(loaded, viewModel), docked = true, onClose = closePicker, expanded = !fullScreen && picker == field)
-            },
-            stackTimestampFields = fullScreen,
+            onRemindedTimeChange = viewModel::setRemindedTime,
+            onRemindedDateChange = viewModel::setRemindedDate,
+            onProcessedTimeChange = viewModel::setProcessedTime,
+            onProcessedDateChange = viewModel::setProcessedDate,
+            windowAdaptiveInfo = windowAdaptiveInfo,
         )
     }
 
-    // The editor composes before the picker and the prompt, so their windows show above the editor.
+    // The editor composes before the prompt, so the prompt window shows above the editor.
     if (fullScreen) {
         FullScreenDialog(
             onDismissRequest = savePrompt::onDismissRequest,
@@ -138,7 +126,6 @@ fun EditEventDialog(
         )
     }
 
-    // In the basic editor, the pickers dock to their fields instead.
     when {
         savePrompt.isShown -> SaveChangesDialog(
             onSave = save,
@@ -147,9 +134,7 @@ fun EditEventDialog(
             modifier = Modifier.testTag(EditEventTestTags.SAVE_CHANGES),
         )
 
-        fullScreen -> picker?.let { EditEventPickerView(it.target(loaded, viewModel), docked = false, onClose = closePicker) }
-
-        else -> ScrollableAlertDialog(
+        !fullScreen -> ScrollableAlertDialog(
             onDismissRequest = savePrompt::onDismissRequest,
             confirmButton = { SaveButton(save) },
             dismissButton = {
@@ -184,54 +169,6 @@ private fun SaveButton(onClick: () -> Unit) {
     TextButton(onClick = onClick, modifier = Modifier.testTag(EditEventTestTags.SAVE)) { Text(stringResource(R.string.save)) }
 }
 
-/** The value and the setter that a picker edits. */
-private sealed interface PickerTarget {
-    class Time(val value: LocalTime, val onPicked: (LocalTime) -> Unit) : PickerTarget
-    class Date(val value: LocalDate, val onPicked: (LocalDate) -> Unit) : PickerTarget
-}
-
-private fun EditEventPicker.target(state: EditEventUiState, viewModel: EditEventDialogViewModel): PickerTarget = when (this) {
-    EditEventPicker.REMINDED_TIME -> PickerTarget.Time(state.remindedTime, viewModel::setRemindedTime)
-    EditEventPicker.REMINDED_DATE -> PickerTarget.Date(state.remindedDate, viewModel::setRemindedDate)
-    EditEventPicker.TAKEN_TIME -> PickerTarget.Time(state.processedTime, viewModel::setProcessedTime)
-    EditEventPicker.TAKEN_DATE -> PickerTarget.Date(state.processedDate, viewModel::setProcessedDate)
-}
-
-/**
- * A picker docked to its field when [docked], else a picker dialog.
- * [expanded] applies to a docked picker only.
- * A picked value closes the picker.
- */
-@Composable
-private fun EditEventPickerView(target: PickerTarget, docked: Boolean, onClose: () -> Unit, expanded: Boolean = true) {
-    when (target) {
-        is PickerTarget.Time -> {
-            val onConfirm: (LocalTime) -> Unit = {
-                target.onPicked(it)
-                onClose()
-            }
-            if (docked) {
-                MedTimerDockedTimePicker(expanded, target.value, onConfirm, onClose)
-            } else {
-                MedTimerTimePickerDialog(target.value, onConfirm, onClose)
-            }
-        }
-
-        is PickerTarget.Date -> {
-            val onConfirm: (LocalDate) -> Unit = {
-                target.onPicked(it)
-                onClose()
-            }
-            if (docked) {
-                MedTimerDockedDatePicker(expanded, target.value, onConfirm, onClose)
-            } else {
-                MedTimerDatePickerDialog(target.value, onConfirm, onClose)
-            }
-        }
-    }
-}
-
-/** [anchoredPicker] shows in the layout of the field it gets, so a docked picker there anchors to that field. */
 @Composable
 private fun EditEventContent(
     state: EditEventUiState,
@@ -239,9 +176,11 @@ private fun EditEventContent(
     onMedicineNameChange: (String) -> Unit,
     onAmountChange: (String) -> Unit,
     onNotesChange: (String) -> Unit,
-    onPick: (EditEventPicker) -> Unit,
-    anchoredPicker: @Composable (EditEventPicker) -> Unit = {},
-    stackTimestampFields: Boolean = false,
+    onRemindedTimeChange: (LocalTime) -> Unit,
+    onRemindedDateChange: (LocalDate) -> Unit,
+    onProcessedTimeChange: (LocalTime) -> Unit,
+    onProcessedDateChange: (LocalDate) -> Unit,
+    windowAdaptiveInfo: WindowAdaptiveInfo,
 ) {
     if (state.canToggleStatus) {
         StatusToggle(state.status, onStatusChange)
@@ -259,11 +198,9 @@ private fun EditEventContent(
         label = R.string.reminded,
         time = state.remindedTime,
         date = state.remindedDate,
-        onPickTime = { onPick(EditEventPicker.REMINDED_TIME) },
-        onPickDate = { onPick(EditEventPicker.REMINDED_DATE) },
-        stacked = stackTimestampFields,
-        anchoredTimePicker = { anchoredPicker(EditEventPicker.REMINDED_TIME) },
-        anchoredDatePicker = { anchoredPicker(EditEventPicker.REMINDED_DATE) },
+        onTimeChange = onRemindedTimeChange,
+        onDateChange = onRemindedDateChange,
+        windowAdaptiveInfo = windowAdaptiveInfo,
         modifier = Modifier.testTag(EditEventTestTags.REMINDED),
     )
     if (state.originalStatus != ReminderStatus.RAISED) {
@@ -271,11 +208,9 @@ private fun EditEventContent(
             label = processedLabel(state.originalStatus),
             time = state.processedTime,
             date = state.processedDate,
-            onPickTime = { onPick(EditEventPicker.TAKEN_TIME) },
-            onPickDate = { onPick(EditEventPicker.TAKEN_DATE) },
-            stacked = stackTimestampFields,
-            anchoredTimePicker = { anchoredPicker(EditEventPicker.TAKEN_TIME) },
-            anchoredDatePicker = { anchoredPicker(EditEventPicker.TAKEN_DATE) },
+            onTimeChange = onProcessedTimeChange,
+            onDateChange = onProcessedDateChange,
+            windowAdaptiveInfo = windowAdaptiveInfo,
             modifier = Modifier.testTag(EditEventTestTags.TAKEN),
         )
     }
@@ -338,12 +273,10 @@ private fun TimestampSection(
     @StringRes label: Int?,
     time: LocalTime,
     date: LocalDate,
-    onPickTime: () -> Unit,
-    onPickDate: () -> Unit,
-    stacked: Boolean,
+    onTimeChange: (LocalTime) -> Unit,
+    onDateChange: (LocalDate) -> Unit,
+    windowAdaptiveInfo: WindowAdaptiveInfo,
     modifier: Modifier = Modifier,
-    anchoredTimePicker: @Composable () -> Unit = {},
-    anchoredDatePicker: @Composable () -> Unit = {},
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (label != null) {
@@ -354,27 +287,27 @@ private fun TimestampSection(
             )
         }
         val dateField: @Composable (Modifier) -> Unit = { fieldModifier ->
-            EditValueField(
-                rememberFormattedDate(date),
-                stringResource(R.string.date),
-                onPickDate,
-                fieldModifier.testTag(EditEventTestTags.DATE),
+            DatePickerField(
+                date = date,
+                onDateChange = onDateChange,
+                label = stringResource(R.string.date),
+                modifier = fieldModifier.testTag(EditEventTestTags.DATE),
                 leadingIcon = R.drawable.calendar3,
-                anchoredContent = anchoredDatePicker,
+                windowAdaptiveInfo = windowAdaptiveInfo,
             )
         }
         val timeField: @Composable (Modifier) -> Unit = { fieldModifier ->
-            EditValueField(
-                rememberFormattedTime(time),
-                stringResource(R.string.time),
-                onPickTime,
-                fieldModifier.testTag(EditEventTestTags.TIME),
+            TimePickerField(
+                time = time,
+                onTimeChange = onTimeChange,
+                label = stringResource(R.string.time),
+                modifier = fieldModifier.testTag(EditEventTestTags.TIME),
                 leadingIcon = R.drawable.clock,
-                anchoredContent = anchoredTimePicker,
+                windowAdaptiveInfo = windowAdaptiveInfo,
             )
         }
         // In a phone-wide editor, a field beside another field cuts off a date between its two icons.
-        if (stacked) {
+        if (windowAdaptiveInfo.prefersFullScreenDialog()) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 dateField(Modifier.fillMaxWidth())
                 timeField(Modifier.fillMaxWidth())
@@ -412,7 +345,11 @@ private fun EditEventContentPreview() {
                     onMedicineNameChange = {},
                     onAmountChange = {},
                     onNotesChange = {},
-                    onPick = {},
+                    onRemindedTimeChange = {},
+                    onRemindedDateChange = {},
+                    onProcessedTimeChange = {},
+                    onProcessedDateChange = {},
+                    windowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
                 )
             }
         }
