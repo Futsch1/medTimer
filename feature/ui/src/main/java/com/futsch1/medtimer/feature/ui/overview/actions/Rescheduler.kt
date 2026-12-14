@@ -16,18 +16,15 @@ import java.time.LocalTime
 import java.time.ZoneId
 import javax.inject.Inject
 
-/** The events to move to a time the user has yet to pick; all of them land on the day of the first one. */
+/** The events to move to a time the user has yet to pick; all of them land on the day of [remindedInstant]. */
 class RescheduleRequest(
     val scheduledReminders: List<ScheduledReminder>,
     val pastReminderEvents: List<PastReminderEvent>,
+    val remindedInstant: Instant,
 ) {
     init {
         require(scheduledReminders.isNotEmpty() || pastReminderEvents.isNotEmpty())
     }
-
-    val remindedInstant: Instant = Instant.ofEpochSecond(
-        pastReminderEvents.firstOrNull()?.timestamp ?: scheduledReminders.first().timestamp.epochSecond
-    )
 
     val initialTime: LocalTime get() = remindedInstant.atZone(ZoneId.systemDefault()).toLocalTime()
 }

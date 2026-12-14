@@ -71,8 +71,9 @@ Architectural rules and module dependency direction: [`docs/guidelines/kotlin-an
 ```
 
 **Instrumented tests:** when you add or change one, run _just that test_ locally against an emulator before pushing
-(e.g. `./gradlew :app:connectedFullDebugAndroidTest --tests <FQN>`). **Do not run the full `connectedAndroidTest` suite or `JacocoDebugCodeCoverage` locally**
-— they need an emulator and take far too long. CI handles the broader matrix.
+(e.g. `./gradlew :app:connectedFullDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=<FQN>#<method>`). This task does not accept Gradle's `--tests` option.
+For a focused diagnostic rerun of a test annotated with `@AllowFlaky`, temporarily set only that test's `attempts` to `1`, then restore its original value immediately after the run; do not keep this diagnostic-only edit.
+**Do not run the full `connectedAndroidTest` suite or `JacocoDebugCodeCoverage` locally** — they need an emulator and take far too long. CI handles the broader matrix.
 See [`docs/guidelines/testing.md`](docs/guidelines/testing.md) for testing conventions.
 
 ## CI / GitHub Actions

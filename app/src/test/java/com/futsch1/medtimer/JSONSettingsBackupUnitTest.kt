@@ -41,6 +41,7 @@ class JSONSettingsBackupUnitTest {
         showTakenTimeInOverview = false,
         showRemindedTimeInOverview = true,
         showStockChangesInOverview = true,
+        groupOverviewEvents = false,
         systemLocale = true,
         theme = ThemeSetting.ALTERNATIVE,
         hideMedicineName = true,
@@ -89,6 +90,7 @@ class JSONSettingsBackupUnitTest {
         verify(mockPrefs2).putBoolean(PreferencesDataSource.SHOW_TAKEN_TIME_IN_OVERVIEW, false)
         verify(mockPrefs2).putBoolean(PreferencesDataSource.SHOW_REMINDED_TIME_IN_OVERVIEW, true)
         verify(mockPrefs2).putBoolean(PreferencesDataSource.SHOW_STOCK_CHANGES_IN_OVERVIEW, true)
+        verify(mockPrefs2).putBoolean(PreferencesDataSource.GROUP_OVERVIEW_EVENTS, false)
         verify(mockPrefs2).putBoolean(PreferencesDataSource.SYSTEM_LOCALE, true)
         verify(mockPrefs2).putString(
             PreferencesDataSource.THEME,
@@ -120,6 +122,20 @@ class JSONSettingsBackupUnitTest {
         val restoredPrefs = mock<PreferencesDataSource>()
         assertTrue(JSONSettingsBackup(restoredPrefs).applyBackup(json))
         verify(restoredPrefs).putString(PreferencesDataSource.ALARM_VOLUME_RAMP_SECONDS, "0")
+    }
+
+    @Test
+    fun testBackupWithoutOverviewGroupingGroupsEvents() {
+        val mockPrefs = mock<PreferencesDataSource>()
+        whenever(mockPrefs.preferences).thenReturn(MutableStateFlow(buildPreferences()))
+        val json = JSONSettingsBackup(mockPrefs).createBackup().asJsonObject.apply {
+            remove("groupOverviewEvents")
+        }.toString()
+
+        val restoredPrefs = mock<PreferencesDataSource>()
+        assertTrue(JSONSettingsBackup(restoredPrefs).applyBackup(json))
+        verify(restoredPrefs).putBoolean(PreferencesDataSource.GROUP_OVERVIEW_EVENTS, true)
+        verify(restoredPrefs).putBoolean(PreferencesDataSource.COMBINE_NOTIFICATIONS, true)
     }
 
     @Test

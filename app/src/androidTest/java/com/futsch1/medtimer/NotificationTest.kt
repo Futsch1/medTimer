@@ -242,9 +242,8 @@ class NotificationTest : MedTimerTestBase() {
         seed.medicine(TEST_MED_2) { reminder("1", reminderTime) }
 
         navigation.toOverview()
-        // Without a combined notification a long click selects one dose, so a tap adds the other one
+        // Long-pressing a grouped event selects the whole group.
         overview.longClickEvent(0)
-        overview.clickEvent(1)
         overview.assertSelectionCount(2)
         overview.clickSelectionAction(R.string.taken_at)
 
@@ -421,6 +420,7 @@ class NotificationTest : MedTimerTestBase() {
         }
 
         navigation.toOverview()
+        overview.assertGroupCount(1)
         overview.assertEventState(0, R.string.taken)
         overview.assertEventState(1, R.string.taken)
 
@@ -429,6 +429,28 @@ class NotificationTest : MedTimerTestBase() {
 
         overview.assertEventState(0, R.string.skipped)
         overview.assertEventState(1, R.string.skipped)
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun sameTimeRemindersConfirmAll() {
+        val notificationTime = aboutToFire()
+
+        seed.medicine(TEST_MED) {
+            reminder("1", notificationTime)
+            reminder(SECOND_ONE, notificationTime)
+        }
+        scheduleRemindersNow(repeats = 1)
+
+        navigation.toOverview()
+        overview.assertGroupCount(1)
+        overview.assertEventState(0, R.string.reminded)
+        overview.assertEventState(1, R.string.reminded)
+
+        overview.confirmAll(0)
+
+        overview.assertEventState(0, R.string.taken)
+        overview.assertEventState(1, R.string.taken)
     }
 
     @Test
@@ -448,7 +470,7 @@ class NotificationTest : MedTimerTestBase() {
         notifications.assertPosted(SECOND_ONE)
 
         navigation.toOverview()
-        // A long click selects both doses of the combined notification
+        // A long click selects both doses in the same-time group
         overview.longClickEvent(0)
         overview.assertSelectionCount(2)
         overview.clickSelectionAction(R.string.taken)

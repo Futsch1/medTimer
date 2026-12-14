@@ -84,6 +84,7 @@
     <string name="ok">Rendben</string>
     <string name="cancel">Mégsem</string>
     <string name="confirm">Megerősít</string>
+    <string name="confirm_all">Összes megerősítése</string>
     <string name="taken_at">Bevéve ekkor…</string>
     <string name="taken_time_in_future">A bevétel ideje nem lehet a jövőben</string>
     <string name="taken_on_date">Bevéve: %1$s</string>
@@ -309,6 +310,7 @@
     <string name="show_taken_time_in_overview">Az elvett idő áttekintése</string>
     <string name="show_reminded_time_in_overview">Emlékeztetési idő megjelenítése az áttekintésben</string>
     <string name="show_stock_changes_in_overview">Készletváltozások megjelenítése az áttekintésben</string>
+    <string name="group_overview_events">Bejegyzések csoportosítása emlékeztetési idő szerint az áttekintésben</string>
     <string name="expiration_settings">Lejárati beállítások</string>
     <string name="remind_days_before_expiration">Emlékeztetés napokkal a lejárat előtt</string>
     <string name="medicine_stock_settings">Gyógyszerkészlet beállításai</string>

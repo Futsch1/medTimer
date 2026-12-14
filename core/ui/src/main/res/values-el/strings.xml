@@ -84,6 +84,7 @@
     <string name="ok">Εντάξει</string>
     <string name="cancel">Άκυρο</string>
     <string name="confirm">Επιβεβαίωση</string>
+    <string name="confirm_all">Επιβεβαίωση όλων</string>
     <string name="taken_at">Ελήφθη στις…</string>
     <string name="taken_time_in_future">Η ώρα λήψης δεν μπορεί να είναι στο μέλλον</string>
     <string name="taken_on_date">Ελήφθη στις %1$s</string>
@@ -309,6 +310,7 @@
     <string name="show_taken_time_in_overview">Ώρες λήψης αγωγών σε επισκόπηση</string>
     <string name="show_reminded_time_in_overview">Εμφάνιση ώρας υπενθύμισης στην επισκόπηση</string>
     <string name="show_stock_changes_in_overview">Εμφάνιση αλλαγών αποθέματος στην επισκόπηση</string>
+    <string name="group_overview_events">Ομαδοποίηση καταχωρίσεων ανά ώρα υπενθύμισης στην επισκόπηση</string>
     <string name="expiration_settings">Ρυθμίσεις λήξης</string>
     <string name="remind_days_before_expiration">Εισάγετε τιμή για υπενθύμιση μέρες πριν από τη λήξη</string>
     <string name="medicine_stock_settings">Ρυθμίσεις αποθέματος φαρμάκων</string>

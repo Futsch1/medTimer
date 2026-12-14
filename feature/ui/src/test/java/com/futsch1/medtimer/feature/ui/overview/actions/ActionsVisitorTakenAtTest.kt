@@ -8,10 +8,12 @@ import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
+import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import com.futsch1.medtimer.feature.ui.overview.VariableAmountHandler
 import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -102,12 +104,13 @@ class ActionsVisitorTakenAtTest {
         val first = pastEvent(1, at(today, 8, 0))
         val scheduledReminder = ScheduledReminder(Medicine.default(), Reminder.default(), at(today, 8, 30))
         val second = pastEvent(2, at(today, 8, 0))
+        val simulatedReminderEvent = simulatedReminderEvent(scheduledReminder)
 
-        visitTakenAt(first, scheduledReminder, second)
+        visitTakenAt(first, simulatedReminderEvent, second)
 
         val request = requests.single()
         assertEquals(
-            listOf(VisitedEvent.Past(first), VisitedEvent.Scheduled(scheduledReminder), VisitedEvent.Past(second)),
+            listOf(VisitedEvent.Past(first), VisitedEvent.Scheduled(simulatedReminderEvent), VisitedEvent.Past(second)),
             request.events
         )
     }
@@ -221,7 +224,8 @@ class ActionsVisitorTakenAtTest {
             for (event in events) {
                 when (event) {
                     is PastReminderEvent -> actionsVisitor.visit(event)
-                    is ScheduledReminder -> actionsVisitor.visit(event)
+                    is ScheduledReminder -> actionsVisitor.visit(simulatedReminderEvent(event))
+                    is SimulatedReminderEvent -> actionsVisitor.visit(event)
                     else -> error("not a visitable event: $event")
                 }
             }
@@ -244,6 +248,11 @@ class ActionsVisitorTakenAtTest {
         Medicine.default().copy(name = medicineName),
         Reminder.default().copy(amount = "2", variableAmount = true),
         timestamp
+    )
+
+    private fun simulatedReminderEvent(scheduledReminder: ScheduledReminder) = SimulatedReminderEvent(
+        preferencesDataSource,
+        SimulatedReminder(scheduledReminder, 0.0, 0.0),
     )
 
     private fun idle() = shadowOf(activity.mainLooper).idle()

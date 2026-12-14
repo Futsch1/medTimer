@@ -89,6 +89,7 @@
     <string name="ok">De acuerdo</string>
     <string name="cancel">Cancelar</string>
     <string name="confirm">Confirmar</string>
+    <string name="confirm_all">Confirmar todo</string>
     <string name="taken_at">Tomado a las…</string>
     <string name="taken_time_in_future">La hora de la toma no puede estar en el futuro</string>
     <string name="taken_on_date">Tomado el %1$s</string>
@@ -315,6 +316,7 @@
     <string name="show_taken_time_in_overview">Mostrar hora de toma en el resumen</string>
     <string name="show_reminded_time_in_overview">Mostrar hora del recordatorio en el resumen</string>
     <string name="show_stock_changes_in_overview">Mostrar cambios de stock en el resumen</string>
+    <string name="group_overview_events">Agrupar entradas por hora de recordatorio en el resumen</string>
     <string name="expiration_settings">Configuración de vencimiento</string>
     <string name="remind_days_before_expiration">Recordar días antes del vencimiento</string>
     <string name="medicine_stock_settings">Configuración de existencias</string>
