@@ -85,7 +85,6 @@ var overviewEventListCacheWindowEnabled = true
 /** Test seam: the jump to the next upcoming event leaves the rows above it uncomposed, so index-based tests miss them. */
 var overviewEventListScrollToNowEnabled = true
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun OverviewEventList(
     groups: ImmutableList<OverviewGroup>,
@@ -134,7 +133,7 @@ fun OverviewEventList(
                     onDispose { railAnchors.remove(event.id) }
                 }
                 val position = OverviewGroupPosition.of(indexInGroup, group.events.size)
-                // Only a group of two or more doses gets a header; a lone dose carries the group gap itself.
+                // Multi-event groups use the header's height as separation; lone events need an explicit group gap.
                 val showsGroupHeader = position == OverviewGroupPosition.FIRST
                 val groupSpacing = if (indexInGroup == 0 && groupIndex > 0) EVENT_SPACING else 0.dp
                 Column(
@@ -148,9 +147,7 @@ fun OverviewEventList(
                             timestamp = group.timestamp,
                             menuButtons = groupActions.visibleButtons,
                             onMenuAction = { button -> onAction(button, group.events) },
-                            modifier = Modifier
-                                .padding(top = groupSpacing)
-                                .testTag(OverviewTestTags.group(groupIndex)),
+                            modifier = Modifier.testTag(OverviewTestTags.group(groupIndex)),
                         )
                     }
                     OverviewEventItem(
@@ -332,6 +329,18 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Magnesium",
                     dose = "1 tablet",
+                ),
+                state = OverviewState.RAISED,
+                preferencesDataSource = preferencesDataSource,
+            ),
+            EventListPreviewEvent(
+                id = 5,
+                timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
+                content = OverviewEventContent(
+                    reminderType = ReminderType.TIME_BASED,
+                    time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
+                    medicineName = "Selen",
+                    dose = "3 tablets",
                 ),
                 state = OverviewState.RAISED,
                 preferencesDataSource = preferencesDataSource,

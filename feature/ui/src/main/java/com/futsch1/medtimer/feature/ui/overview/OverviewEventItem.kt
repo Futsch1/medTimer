@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -55,16 +53,16 @@ internal val EVENT_STATE_BUTTON_MARGIN = 8.dp
 
 internal val EVENT_SPACING = 12.dp
 
-private const val RESOLVED_ALPHA = 0.6f
+private const val RESOLVED_ALPHA = 0.7f
 
-/** Horizontal centre of the state buttons, which the list draws its connecting pills along. */
+/** Horizontal center of the state buttons, which the list draws its connecting pills along. */
 internal val RAIL_CENTER_X = EVENT_STATE_BUTTON_MARGIN + EVENT_STATE_BUTTON_SIZE / 2
 internal val RAIL_PILL_WIDTH = 6.dp
 internal val RAIL_PILL_RESTING_HEIGHT = RAIL_PILL_WIDTH * 2
 
 /**
- * Distance a pill keeps from each neighbouring button circle. Derived so that two min-height
- * neighbours produce [RAIL_PILL_RESTING_HEIGHT]; changing the spacing keeps the resting look.
+ * Distance a pill keeps from each neighboring button circle. Derived so that two min-height
+ * neighbors produce [RAIL_PILL_RESTING_HEIGHT]; changing the spacing keeps the resting look.
  */
 internal val RAIL_INSET =
     (EVENT_SPACING + EVENT_STATE_BUTTON_MARGIN * 2 - RAIL_PILL_RESTING_HEIGHT) / 2
@@ -78,8 +76,6 @@ enum class OverviewGroupPosition {
     FIRST,
     MIDDLE,
     LAST;
-
-    val isGroupStart: Boolean get() = this == ONLY || this == FIRST
 
     companion object {
         fun of(index: Int, size: Int): OverviewGroupPosition = when {
@@ -110,21 +106,23 @@ fun OverviewEventItem(
     onRailAnchor: (Float) -> Unit = {},
     relativeTimeMinute: Long? = null,
 ) {
+    // Fade resolved content and surface without compositing the Card's elevation shadow.
+    val resolvedAlpha = if (state.isResolved) RESOLVED_ALPHA else 1f
     val containerColor = eventContainerColor(isSelected)
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = 64.dp)
-            // A taken or skipped dose recedes but keeps its place, with grouping on or off.
-            .alpha(if (state.isResolved) RESOLVED_ALPHA else 1f),
+            .defaultMinSize(minHeight = 64.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.onGloballyPositioned {
-                onRailAnchor(it.positionInRoot().y + it.size.height / 2f)
-            },
+            modifier = Modifier
+                .alpha(resolvedAlpha)
+                .onGloballyPositioned {
+                    onRailAnchor(it.positionInRoot().y + it.size.height / 2f)
+                },
         ) {
             EventStateButton(
                 state = state,
@@ -144,15 +142,11 @@ fun OverviewEventItem(
             modifier = Modifier
                 .testTag(OverviewTestTags.EVENT_CARD)
         ) {
-            if (!position.isGroupStart) {
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.outlineVariant,
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                )
-            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 8.dp),
+                modifier = Modifier
+                    .alpha(resolvedAlpha)
+                    .padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 8.dp),
             ) {
                 EventContent(
                     content = content,

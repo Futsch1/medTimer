@@ -133,6 +133,11 @@ class OverviewEventListGroupTest {
 
         composeTestRule.onNodeWithTag(OverviewTestTags.group(0)).assertDoesNotExist()
         assertHeaderTime(groupIndex = 1, timestamp = ten)
+        assertEquals(
+            bounds(OverviewTestTags.event(0)).bottom,
+            bounds(OverviewTestTags.group(1)).top,
+            "The header's min height supplies the inter-group space",
+        )
         assertTrue(bounds(OverviewTestTags.event(1)).top - bounds(OverviewTestTags.event(0)).bottom >= EVENT_SPACING)
         assertTrue(bounds(OverviewTestTags.group(1)).bottom <= bounds(OverviewTestTags.event(1)).top)
     }
