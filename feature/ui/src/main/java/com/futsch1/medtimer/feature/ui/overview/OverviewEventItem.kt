@@ -7,8 +7,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.CardDefaults
@@ -140,17 +140,18 @@ fun OverviewEventItem(
             colors = CardDefaults.cardColors(containerColor = containerColor),
             modifier = Modifier
                 .testTag(OverviewTestTags.EVENT_CARD)
-                .defaultMinSize(minHeight = 64.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
+                    .heightIn(min = 64.dp)
                     .alpha(resolvedAlpha)
                     .padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 8.dp),
             ) {
                 EventContent(
                     content = content,
                     strikeThrough = state.isResolved,
+                    mayHideTime = position != OverviewGroupPosition.ONLY,
                     relativeTimeMinute = relativeTimeMinute,
                     modifier = Modifier
                         .weight(1f)

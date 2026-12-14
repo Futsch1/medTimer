@@ -58,6 +58,7 @@ internal fun EventContent(
     content: OverviewEventContent,
     modifier: Modifier = Modifier,
     strikeThrough: Boolean = false,
+    mayHideTime: Boolean = false,
     relativeTimeMinute: Long? = null,
 ) {
     val time = content.time?.let {
@@ -76,17 +77,48 @@ internal fun EventContent(
     val interval = content.interval?.let {
         "(" + stringResource(CoreUiR.string.interval_time, formatDuration(it)) + ")"
     }
+    val skipTime = (mayHideTime && takenTime == null) || (time == null && takenTime == null)
 
     val fadeSpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
-    Column(modifier.animateContentSize(MaterialTheme.motionScheme.slowSpatialSpec())) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier.animateContentSize(MaterialTheme.motionScheme.slowSpatialSpec())
+    ) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
+            if (!skipTime)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Crossfade(content.reminderType, animationSpec = fadeSpec) {
+                        Icon(
+                            painter = painterResource(it.getIcon()),
+                            contentDescription = null,
+                            modifier = Modifier.size(DETAIL_ICON_SIZE),
+                        )
+                    }
+                    OptionalDetail(time, modifier = Modifier.weight(1.0f, fill = false)) { Text(it) }
+                    if (content.time != null && content.takenTime != null) {
+                        Icon(
+                            painter = painterResource(CoreUiR.drawable.arrow_right),
+                            contentDescription = null,
+                            modifier = Modifier.size(DETAIL_ICON_SIZE),
+                        )
+                    }
+                    OptionalDetail(takenTime, modifier = Modifier.weight(1.0f, fill = false)) { Text(it) }
+                }
+            OptionalDetail(interval) { Text(it) }
+            OptionalDetail(expirationDate) { Text(it) }
+        }
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            if (skipTime) {
                 Crossfade(content.reminderType, animationSpec = fadeSpec) {
                     Icon(
                         painter = painterResource(it.getIcon()),
@@ -94,18 +126,18 @@ internal fun EventContent(
                         modifier = Modifier.size(DETAIL_ICON_SIZE),
                     )
                 }
-                OptionalDetail(time, modifier = Modifier.weight(1.0f, fill = false)) { Text(it) }
-                if (content.time != null && content.takenTime != null) {
-                    Icon(
-                        painter = painterResource(CoreUiR.drawable.arrow_right),
-                        contentDescription = null,
-                        modifier = Modifier.size(DETAIL_ICON_SIZE),
-                    )
-                }
-                OptionalDetail(takenTime, modifier = Modifier.weight(1.0f, fill = false)) { Text(it) }
             }
-            OptionalDetail(interval) { Text(it) }
-            OptionalDetail(expirationDate) { Text(it) }
+            Crossfade(content.medicineName to content.dose, animationSpec = fadeSpec) { (medicineName, dose) ->
+                Text(
+                    buildAnnotatedString {
+                        val decoration = if (strikeThrough) TextDecoration.LineThrough else null
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold, textDecoration = decoration)) {
+                            append(medicineName)
+                        }
+                        if (dose.isNotEmpty()) append(" ($dose)")
+                    },
+                )
+            }
         }
         OptionalDetail(content.stock) { stock ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -124,17 +156,6 @@ internal fun EventContent(
                     Text(MedicineHelper.formatAmount(stock.after, stock.unit))
                 }
             }
-        }
-        Crossfade(content.medicineName to content.dose, animationSpec = fadeSpec) { (medicineName, dose) ->
-            Text(
-                buildAnnotatedString {
-                    val decoration = if (strikeThrough) TextDecoration.LineThrough else null
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, textDecoration = decoration)) {
-                        append(medicineName)
-                    }
-                    if (dose.isNotEmpty()) append(" ($dose)")
-                },
-            )
         }
     }
 }
@@ -176,6 +197,24 @@ private fun MinimalEventContentPreview() {
                     medicineName = "Ibuprofen",
                     dose = "",
                 ),
+            )
+        }
+    }
+}
+
+@MedTimerPreview
+@Composable
+private fun SkipTimeContentPreview() {
+    MedTimerTheme {
+        Surface {
+            EventContent(
+                content = OverviewEventContent(
+                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
+                    time = PREVIEW_TIME,
+                    medicineName = "Ibuprofen",
+                    dose = "",
+                ),
+                mayHideTime = true
             )
         }
     }
