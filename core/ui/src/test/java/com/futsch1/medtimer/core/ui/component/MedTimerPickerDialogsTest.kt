@@ -178,4 +178,24 @@ class MedTimerPickerDialogsTest {
 
         assertEquals(LocalDate.of(2026, 3, 29), pickedDate)
     }
+
+    @Test
+    fun `the date picker dialog switches to text input without the mode-switch animation`() {
+        composeTestRule.setContent {
+            MedTimerTheme {
+                MedTimerDatePickerDialog(initialDate = LocalDate.of(2026, 3, 29), onConfirm = { pickedDate = it }, onDismissRequest = {})
+            }
+        }
+        composeTestRule.mainClock.autoAdvance = false
+
+        composeTestRule.onNodeWithContentDescription("Switch to text input mode").performClick()
+        composeTestRule.mainClock.advanceTimeByFrame()
+
+        // During the animation the month header of the calendar still shows beside the text input.
+        assertTrue(composeTestRule.onAllNodesWithText("March 2026", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        assertEquals(1, composeTestRule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+        composeTestRule.mainClock.autoAdvance = true
+        composeTestRule.onNodeWithText("OK").performClick()
+        assertEquals(LocalDate.of(2026, 3, 29), pickedDate)
+    }
 }
