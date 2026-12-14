@@ -100,7 +100,7 @@ class OverviewEventListGroupTest {
         val third = bounds(OverviewTestTags.event(2))
 
         assertTrue(firstHeader.bottom <= first.top, "The header sits above the first row of its group")
-        assertEquals(first.bottom, second.top, "The rows of one group stack without a gap")
+        assertEquals(4.dp, second.top - first.bottom, "Rows within a group keep the compact spacing")
         assertTrue(third.top - second.bottom >= EVENT_SPACING, "The next group keeps the event spacing")
     }
 
@@ -115,9 +115,10 @@ class OverviewEventListGroupTest {
 
         composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_TIME, useUnmergedTree = true).assertCountEquals(0)
         composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_MENU, useUnmergedTree = true).assertCountEquals(0)
-        assertTrue(
-            bounds(OverviewTestTags.event(1)).top - bounds(OverviewTestTags.event(0)).bottom >= EVENT_SPACING,
-            "Lone events keep the spacing between groups",
+        assertEquals(
+            8.dp,
+            bounds(OverviewTestTags.event(1)).top - bounds(OverviewTestTags.event(0)).bottom,
+            "Lone events keep the standard spacing between groups",
         )
     }
 
@@ -165,7 +166,7 @@ class OverviewEventListGroupTest {
         composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_TIME, useUnmergedTree = true).assertCountEquals(0)
         composeTestRule.onAllNodesWithTag(OverviewTestTags.GROUP_MENU, useUnmergedTree = true).assertCountEquals(0)
         composeTestRule.onAllNodesWithTag(OverviewTestTags.EVENT_CARD).assertCountEquals(1)
-        assertTrue(bounds(OverviewTestTags.event(0)).top == 0.dp, "The first row needs no spacing above it")
+        assertEquals(8.dp, bounds(OverviewTestTags.event(0)).top, "A lone event gets the standard top spacing")
     }
 
     @Test
