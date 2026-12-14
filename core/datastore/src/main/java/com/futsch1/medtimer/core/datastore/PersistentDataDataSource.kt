@@ -21,7 +21,9 @@ import kotlinx.coroutines.flow.stateIn
 import java.time.Instant
 import java.time.LocalDate
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class PersistentDataDataSource @Inject constructor(
     @param:DefaultPreferences private val defaultSharedPreferences: SharedPreferences,
     @param:MedTimerPreferences private val medTimerSharedPreferences: SharedPreferences,
