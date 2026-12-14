@@ -7,7 +7,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.component.EditValueField
 import com.futsch1.medtimer.core.ui.getHelp
 import com.futsch1.medtimer.core.ui.getIcon
 import com.futsch1.medtimer.core.ui.getTitle
@@ -46,11 +48,13 @@ fun ReminderCard(
         ReminderTypeHelpDialog(reminder) { showTypeHelp = false }
     }
 
-    ElevatedCard(
-        Modifier
+    Card(
+        modifier = Modifier
             .testTag(EditMedicineTestTags.REMINDER_CARD)
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 5.dp)
+            .padding(horizontal = 16.dp, vertical = 5.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(Modifier.padding(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -108,7 +112,7 @@ private fun ReminderTimeField(
 ) {
     val context = LocalContext.current
     val minutes = reminder.timeMinutesOfDay
-    EditValueButton(
+    EditValueField(
         label = stringResource(reminder.timeLabel),
         value = reminder.timeText,
         onClick = {

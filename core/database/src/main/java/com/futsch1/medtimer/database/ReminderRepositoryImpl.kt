@@ -59,7 +59,7 @@ class ReminderRepositoryImpl(
     }
 
     override suspend fun delete(reminderId: Int) {
-        reminderDao.fetch(reminderId)?.let { reminderDao.delete(it) }
+        reminderDao.deleteWithLinked(reminderId)
     }
 
     override suspend fun deleteAll() {

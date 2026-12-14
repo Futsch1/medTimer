@@ -2,10 +2,12 @@ package com.futsch1.medtimer.robots
 
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.test.espresso.Espresso.pressBack
 import com.futsch1.medtimer.core.ui.ScreenTestTags
 import com.futsch1.medtimer.feature.ui.medicine.advancedReminderPreferences.AdvancedReminderSettingsTestTags
+import com.futsch1.medtimer.feature.ui.medicine.dialogs.NewReminderTestTags
 import java.time.LocalTime
 import java.util.Date
 import com.futsch1.medtimer.core.ui.R as CoreUiR
@@ -36,11 +38,21 @@ class ReminderSettingsRobot(
     }
 
     /** Adding a linked reminder closes the settings screen, as [delete] does. */
-    fun addLinkedReminder(amount: String? = null, hours: Int = 0, minutes: Int) {
+    fun addLinkedReminder(amount: String? = null, hours: Int = 0, minutes: Int, targetMedicine: String? = null) {
         preferences.click(CoreUiR.string.add_linked_reminder)
-        amount?.let { dialogs.enterText(it) }
-        dialogs.confirm()
+        val dialog = ui.scope(NewReminderTestTags.DIALOG)
+        dialog.awaitSelfExists()
+        targetMedicine?.let {
+            dialog.click(hasTestTag(NewReminderTestTags.TARGET_MEDICINE))
+            val option = ui.scope(hasText(it))
+            option.awaitSelfExists()
+            option.clickSelf()
+        }
+        amount?.let { dialog.replaceText(hasTestTag(NewReminderTestTags.AMOUNT), it) }
+        dialog.click(hasTestTag(NewReminderTestTags.LINKED_DELAY))
         pickers.pickDuration(hours, minutes)
+        dialog.click(hasText(ui.getString(CoreUiR.string.create_reminder)))
+        dialog.awaitGone()
     }
 
     fun setIntervalStart(date: Date, time: LocalTime) {

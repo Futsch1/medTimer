@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListDefaults
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
@@ -84,17 +85,6 @@ var overviewEventListCacheWindowEnabled = true
 /** Test seam: the jump to the next upcoming event leaves the rows above it uncomposed, so index-based tests miss them. */
 var overviewEventListScrollToNowEnabled = true
 
-/**
- * The events of one day, one card per [OverviewGroup]. A group of two or more events sits under a
- * time header; a one-event group has none, because its state button and long-press already offer
- * its actions.
- *
- * Every event stays its own lazy list item, and the first item of a headed group carries the header.
- * That keeps the item index equal to the running event index of [OverviewTestTags.event], and it
- * lets each row animate on its own when it moves between groups.
- *
- * [onAction] receives one event for a row's state button and several for a group header action.
- */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun OverviewEventList(
@@ -106,15 +96,17 @@ fun OverviewEventList(
     modifier: Modifier = Modifier,
     scrollTargetEventIds: ImmutableSet<Int> = persistentSetOf(),
     onScrolledToTarget: () -> Unit = {},
+    relativeTimeMinute: Long? = null,
 ) {
     val railColor = MaterialTheme.colorScheme.primary
     val railAnchors = remember { mutableStateMapOf<Int, Float>() }
     var listTop by remember { mutableFloatStateOf(0f) }
     val overscrollEffect = rememberOverscrollEffect()
-    val listState = if (overviewEventListCacheWindowEnabled) {
-        rememberLazyListState(cacheWindow = LazyLayoutCacheWindow(ahead = 200.dp, behind = 200.dp))
+    val listState = rememberLazyListState()
+    val cacheWindow = if (overviewEventListCacheWindowEnabled) {
+        remember { LazyLayoutCacheWindow(ahead = 200.dp, behind = 200.dp) }
     } else {
-        rememberLazyListState()
+        LazyListDefaults.cacheWindow(listState)
     }
     val groupStartIndices = remember(groups) { groups.runningFold(0) { start, group -> start + group.events.size } }
     InitialScrollEffect(listState, groups, groupStartIndices, scrollTargetEventIds, onScrolledToTarget)
@@ -123,6 +115,7 @@ fun OverviewEventList(
         state = listState,
         contentPadding = PaddingValues(bottom = FAB_CLEARANCE),
         overscrollEffect = overscrollEffect?.withoutVisualEffect(),
+        cacheWindow = cacheWindow,
         modifier = modifier
             .fillMaxHeight()
             .fillMaxWidth()
@@ -160,6 +153,7 @@ fun OverviewEventList(
                     }
                     OverviewEventItem(
                         content = event.content,
+                        relativeTimeMinute = relativeTimeMinute,
                         state = event.state,
                         color = event.color,
                         icon = rememberMedicineIcon(event.icon),

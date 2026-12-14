@@ -11,11 +11,9 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -56,11 +54,23 @@ import com.futsch1.medtimer.core.ui.R as CoreUiR
 private val DETAIL_ICON_SIZE = 16.dp
 
 @Composable
-internal fun EventContent(content: OverviewEventContent, modifier: Modifier = Modifier, strikeThrough: Boolean = false) {
-    val time = content.time?.let { rememberFormattedTime(it, content.useRelativeTime) }
+internal fun EventContent(
+    content: OverviewEventContent,
+    modifier: Modifier = Modifier,
+    strikeThrough: Boolean = false,
+    relativeTimeMinute: Long? = null,
+) {
+    val time = content.time?.let {
+        rememberFormattedTime(it, content.useRelativeTime, relativeTimeMinute = relativeTimeMinute)
+    }
     val takenTime =
         content.takenTime?.let {
-            rememberFormattedTime(it, content.useRelativeTime, sameDayAs = content.time ?: it)
+            rememberFormattedTime(
+                it,
+                content.useRelativeTime,
+                sameDayAs = content.time ?: it,
+                relativeTimeMinute = relativeTimeMinute,
+            )
         }
     val expirationDate = content.expirationDate?.let { rememberFormattedDate(it) }
     val interval = content.interval?.let {

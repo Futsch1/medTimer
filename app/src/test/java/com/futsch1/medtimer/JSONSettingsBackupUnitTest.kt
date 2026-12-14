@@ -49,6 +49,7 @@ class JSONSettingsBackupUnitTest {
         useSecureWindow = true,
         disableWidget = true,
         alarmRingtone = null,
+        alarmVolumeRampSeconds = 30,
         noAlarmSoundWhenSilent = true,
         noVibrationWhenSilent = true,
         automaticBackupInterval = BackupInterval.WEEKLY,
@@ -99,6 +100,7 @@ class JSONSettingsBackupUnitTest {
         verify(mockPrefs2).putBoolean(PreferencesDataSource.APP_AUTHENTICATION, true)
         verify(mockPrefs2).putBoolean(PreferencesDataSource.SECURE_WINDOW, true)
         verify(mockPrefs2).putBoolean(PreferencesDataSource.DISABLE_WIDGET, true)
+        verify(mockPrefs2).putString(PreferencesDataSource.ALARM_VOLUME_RAMP_SECONDS, "30")
         verify(mockPrefs2).putBoolean(PreferencesDataSource.NO_ALARM_SOUND_WHEN_SILENT, true)
         verify(mockPrefs2).putBoolean(PreferencesDataSource.NO_VIBRATION_WHEN_SILENT, true)
         verify(mockPrefs2).setAutomaticBackupInterval(BackupInterval.WEEKLY)
@@ -110,19 +112,30 @@ class JSONSettingsBackupUnitTest {
     }
 
     @Test
+    fun testMissingAlarmVolumeRampDefaultsToOff() {
+        val mockPrefs = mock<PreferencesDataSource>()
+        whenever(mockPrefs.preferences).thenReturn(MutableStateFlow(buildPreferences()))
+        val json = JSONSettingsBackup(mockPrefs).createBackup().asJsonObject.apply {
+            remove("alarmVolumeRampSeconds")
+        }.toString()
+
+        val restoredPrefs = mock<PreferencesDataSource>()
+        assertTrue(JSONSettingsBackup(restoredPrefs).applyBackup(json))
+        verify(restoredPrefs).putString(PreferencesDataSource.ALARM_VOLUME_RAMP_SECONDS, "0")
+    }
+
+    @Test
     fun testBackupWithoutOverviewGroupingGroupsEvents() {
         val mockPrefs = mock<PreferencesDataSource>()
         whenever(mockPrefs.preferences).thenReturn(MutableStateFlow(buildPreferences()))
-        val json = Gson().toJson(JSONSettingsBackup(mockPrefs).createBackup())
-        // A backup written before the setting existed has no such field
-        val oldJson = json.replace("\"groupOverviewEvents\":false,", "")
-        assertFalse(oldJson.contains("groupOverviewEvents"))
+        val json = JSONSettingsBackup(mockPrefs).createBackup().asJsonObject.apply {
+            remove("groupOverviewEvents")
+        }.toString()
 
-        val mockPrefs2 = mock<PreferencesDataSource>()
-        assertTrue(JSONSettingsBackup(mockPrefs2).applyBackup(oldJson))
-
-        verify(mockPrefs2).putBoolean(PreferencesDataSource.GROUP_OVERVIEW_EVENTS, true)
-        verify(mockPrefs2).putBoolean(PreferencesDataSource.COMBINE_NOTIFICATIONS, true)
+        val restoredPrefs = mock<PreferencesDataSource>()
+        assertTrue(JSONSettingsBackup(restoredPrefs).applyBackup(json))
+        verify(restoredPrefs).putBoolean(PreferencesDataSource.GROUP_OVERVIEW_EVENTS, true)
+        verify(restoredPrefs).putBoolean(PreferencesDataSource.COMBINE_NOTIFICATIONS, true)
     }
 
     @Test

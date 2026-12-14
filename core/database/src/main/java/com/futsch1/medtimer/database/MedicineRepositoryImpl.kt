@@ -1,17 +1,21 @@
 package com.futsch1.medtimer.database
 
 import android.util.Log
+import androidx.room.withTransaction
 import com.futsch1.medtimer.core.common.LogTags
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.database.dao.MedicineDao
+import com.futsch1.medtimer.database.dao.ReminderDao
 import com.futsch1.medtimer.database.toModel.toEntity
 import com.futsch1.medtimer.database.toModel.toModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 class MedicineRepositoryImpl(
-    private val medicineDao: MedicineDao
+    private val medicineDao: MedicineDao,
+    private val reminderDao: ReminderDao,
+    private val database: MedicineRoomDatabase,
 ) : MedicineRepository {
     override suspend fun fetch(medicineId: Int): Medicine? {
         return medicineDao.getFull(medicineId)?.toModel()
@@ -36,7 +40,10 @@ class MedicineRepositoryImpl(
     }
 
     override suspend fun delete(medicineId: Int) {
-        medicineDao.fetch(medicineId)?.let { medicineDao.delete(it) }
+        database.withTransaction {
+            reminderDao.getAll(medicineId).forEach { reminderDao.deleteWithLinked(it.reminderId) }
+            medicineDao.fetch(medicineId)?.let { medicineDao.delete(it) }
+        }
     }
 
     override suspend fun update(medicine: Medicine) {

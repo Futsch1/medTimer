@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="help">Помощ</string>
     <string name="help_english_only">Помощното съдържание в момента е налично само на английски език.</string>
@@ -85,6 +85,10 @@
     <string name="cancel">Отмяна</string>
     <string name="confirm">Потвърди</string>
     <string name="confirm_all">Потвърди всички</string>
+    <string name="taken_at">Взето в…</string>
+    <string name="taken_time_in_future">Часът на приема не може да е в бъдещето</string>
+    <string name="taken_on_date">Взето на %1$s</string>
+    <string name="change_date">Промяна на датата</string>
     <string name="are_you_sure_delete_medicine">Наистина ли искате да изтриете лекарството?</string>
     <string name="no_reminders">Няма добавени напомняния</string>
     <string name="version">Версия %s</string>
@@ -127,7 +131,9 @@
     <string name="log_additional_dose">Запазване на допълнителна доза</string>
     <string name="dismiss_notification_action">Действие при затваряне на уведомление</string>
     <string name="skip_reminder">Пропускане на доза</string>
+    <string name="no_action">Без действие</string>
     <string name="snooze_duration">Време на отлагане</string>
+    <string name="minutes_3">3 минути</string>
     <string name="minutes_5">5 минути</string>
     <string name="minutes_10">10 минути</string>
     <string name="minutes_15">15 минути</string>
@@ -169,12 +175,12 @@
     <string name="edit_event">Промени събитието</string>
     <string name="intro_welcome">Добре дошли в MedTimer!</string>
     <string name="intro_welcome_description">MedTimer е безплатено приложение с отворен код за напомняне за прием на лекарства с фокус върху личното пространство.\n\nТо изисква разрешения, за да показва напомняния за лекарства.</string>
-<string name="intro_setup">Настройте първото си напомняне</string>
-<string name="intro_setup_description">Първо добавете лекарство, след което добавете напомняне за него. MedTimer съхранява тази информация на устройството ви и не изпраща данните за лекарствата ви никъде.\n\nЗа пълните стъпки за настройване прочетете „Първи стъпки“.</string>
-<string name="intro_getting_started_link">Първи стъпки</string>
-<string name="intro_overview_orientation_description">Екранът „Общ преглед“ показва напомнянията за избрания ден. Изберете ден от реда със седмицата. Иконата за състояние до всяко напомняне показва дали то е предстоящо, напомнено, прието, пропуснато или отложено до прибирането у дома, а чрез натискане върху нея можете да промените състоянието на напомнянето.</string>
-<string name="intro_notifications">Разрешение за известия</string>
-<string name="intro_notifications_description">MedTimer се нуждае от разрешение за известия, за да ви уведоми, когато настъпи часът за напомняне. Можете да пропуснете въведението и да изберете дали да разрешите известията; по-късно можете да промените това в настройките на Android.</string>
+    <string name="intro_setup">Настройте първото си напомняне</string>
+    <string name="intro_setup_description">Първо добавете лекарство, след което добавете напомняне за него. MedTimer съхранява тази информация на устройството ви и не изпраща данните за лекарствата ви никъде.\n\nЗа пълните стъпки за настройване прочетете „Първи стъпки“.</string>
+    <string name="intro_getting_started_link">Първи стъпки</string>
+    <string name="intro_overview_orientation_description">Екранът „Общ преглед“ показва напомнянията за избрания ден. Изберете ден от реда със седмицата. Иконата за състояние до всяко напомняне показва дали то е предстоящо, напомнено, прието, пропуснато или отложено до прибирането у дома, а чрез натискане върху нея можете да промените състоянието на напомнянето.</string>
+    <string name="intro_notifications">Разрешение за известия</string>
+    <string name="intro_notifications_description">MedTimer се нуждае от разрешение за известия, за да ви уведоми, когато настъпи часът за напомняне. Можете да пропуснете въведението и да изберете дали да разрешите известията; по-късно можете да промените това в настройките на Android.</string>
     <string name="show_intro">Показване на информация за приложението</string>
     <string name="are_you_sure_delete_reminder_event">Наистина ли искате да изтриете събитието?</string>
     <string name="notification_importance">Приоритет на известието</string>
@@ -218,6 +224,7 @@
     <string name="weeks_abbr">с</string>
     <string name="create_reminder">Създаване на напомняне</string>
     <string name="interval">Интервал</string>
+    <string name="reset_interval">Нулиране на интервала</string>
     <string name="interval_start_time">Начало на интервала</string>
     <string name="interval_start_reminded">Интервала започва с момента на напомнянето</string>
     <string name="interval_start_processed">Интервала започва при взимане или изпускане</string>
@@ -282,6 +289,8 @@
     <string name="reminder_status_summary">Активирайте превключвател, за да зададете първата или последната дата на известие. Оставете и двата изключени за неограничено.</string>
     <string name="further_settings">Допълнителни настройки</string>
     <string name="alarm_settings">Настройки на алармата</string>
+    <string name="alarm_volume_ramp">Постепенно увеличаване на силата на звука на алармата</string>
+    <string name="off">Изкл.</string>
     <string name="no_alarm_sound_when_silent">Без звук на алармата в безшумен режим</string>
     <string name="no_vibration_when_silent">Без вибрация в безшумен режим</string>
     <string name="alarm_ringtone">Мелодия на алармата</string>
@@ -387,4 +396,13 @@
     <string name="manual_dose_logged">Дозата е записана</string>
     <string name="manual_dose_log_failed">Дозата не можа да бъде записана</string>
     <string name="medicine_name_required">Въведете име на лекарство</string>
+    <string name="out_of_stock">Изчерпан запас</string>
+    <string name="expired">Изтекъл срок</string>
+    <string name="reminder">Напомняне</string>
+    <string name="save">Запази</string>
+    <string name="discard">Отхвърли</string>
+    <string name="save_changes_question">Да се запазят ли промените?</string>
+    <string name="switch_to_text_input">Превключване към въвеждане на текст</string>
+    <string name="switch_to_calendar">Превключване към календар</string>
+    <string name="event_saved">Събитието е запазено</string>
 </resources>

@@ -12,18 +12,20 @@ plugins {
 
 android {
     namespace = "com.futsch1.medtimer"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.futsch1.medtimer"
         minSdk = 28
         targetSdk = 36
-        versionCode = 192
-        versionName = "1.26.5"
+        versionCode = 196
+        versionName = "1.26.9"
         base.archivesName = "MedTimer"
         // Use this deprecated setting because Android Lint will not pick up androidResources.localeFilters correctly
         @Suppress("DEPRECATION")
-        resConfigs("en,ar,bg,cs,da,de,el,es,fi,fr,hu,it,iw,nl,pl,pt,ru,sv,ta,tr,uk,zh-rCN,zh-rTW")
+        resConfigs("en,ar,bg,cs,da,de,el,es,et,fi,fr,hu,it,iw,nl,pl,pt,ru,sv,ta,tr,uk,zh-rCN,zh-rTW")
 
         testInstrumentationRunner = "com.futsch1.medtimer.harness.MedTimerHiltTestRunner"
         testInstrumentationRunnerArguments.putAll(
@@ -85,6 +87,7 @@ android {
             "de",
             "el",
             "es",
+            "et",
             "fi",
             "fr",
             "hu",
@@ -410,4 +413,13 @@ tasks.register<JacocoReport>("jacocoFullDebugCodeCoverage") {
             }
         )
     )
+}
+
+// Lint reads the test sources KSP generates but does not wait for the KSP test tasks. When both run in one build,
+// KSP rewrites those files under the running analysis and lint dies with "Unexpected failure during lint analysis".
+val lintAnalyzeTestTask = Regex("lintAnalyze(.+)(UnitTest|AndroidTest)")
+tasks.configureEach {
+    val (variant, tests) = lintAnalyzeTestTask.matchEntire(name)?.destructured ?: return@configureEach
+    val kspTask = "ksp$variant${tests}Kotlin"
+    mustRunAfter(kspTask)
 }

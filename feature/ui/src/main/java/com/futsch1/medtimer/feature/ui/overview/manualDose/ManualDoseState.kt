@@ -11,8 +11,9 @@ enum class ManualDoseStep {
 
 data class ManualDoseState(
     val medicineEntries: ImmutableList<ManualDoseMedicineEntry> = persistentListOf(),
-    val showSearch: Boolean = false,
+    val totalEntries: Int = 0,
     val amounts: ImmutableList<String> = persistentListOf(),
+    val manualDoseIntervalReminders: ImmutableList<ManualDoseIntervalReminder> = persistentListOf(),
     val lastCustomDoses: ImmutableList<ManualDoseMedicineWithAmountEntry> = persistentListOf(),
     val selectedMedicine: ManualDoseMedicineEntry? = null,
     val selectedAmount: String? = null,

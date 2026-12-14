@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">Βοήθεια</string>
     <string name="help_english_only">Η βοήθεια είναι προς το παρόν διαθέσιμη μόνο στα Αγγλικά.</string>
@@ -85,6 +85,10 @@
     <string name="cancel">Άκυρο</string>
     <string name="confirm">Επιβεβαίωση</string>
     <string name="confirm_all">Επιβεβαίωση όλων</string>
+    <string name="taken_at">Ελήφθη στις…</string>
+    <string name="taken_time_in_future">Η ώρα λήψης δεν μπορεί να είναι στο μέλλον</string>
+    <string name="taken_on_date">Ελήφθη στις %1$s</string>
+    <string name="change_date">Αλλαγή ημερομηνίας</string>
     <string name="are_you_sure_delete_medicine">Σίγουρα θέλετε να διαγράψετε αυτή την αγωγή;</string>
     <string name="no_reminders">Δεν έχουν οριστεί υπενθυμίσεις</string>
     <string name="version">Έκδοση %s</string>
@@ -127,7 +131,9 @@
     <string name="log_additional_dose">Καταχώρηση επιπρόσθετης δόσης</string>
     <string name="dismiss_notification_action">Ενέργεια κατά την παράλειψη μίας ειδοποίησης</string>
     <string name="skip_reminder">Παράλειψη δόσης</string>
+    <string name="no_action">Καμία ενέργεια</string>
     <string name="snooze_duration">Διάρκεια αναβολής</string>
+    <string name="minutes_3">3 λεπτά</string>
     <string name="minutes_5">5 λεπτά</string>
     <string name="minutes_10">10 λεπτά</string>
     <string name="minutes_15">15 λεπτά</string>
@@ -168,12 +174,12 @@
     <string name="edit_event">Επεξεργασία συμβάντος</string>
     <string name="intro_welcome">Καλοσήρθατε στο MedTimer!</string>
     <string name="intro_welcome_description">Το MedTimer είναι μία δωρεάν και ελεύθερη, ανοιχτού κώδικα εφαρμογή υπενθύμισης φαρμακευτικών αγωγών με έμφαση στην ιδιωτικότητα.\n\nΑπαιτεί την άδεια να εμφανίζει ειδοποιήσεις για την υπενθύμιση των φαρμακευτικών αγωγών.</string>
-<string name="intro_setup">Ρυθμίστε την πρώτη σας υπενθύμιση</string>
-<string name="intro_setup_description">Προσθέστε πρώτα ένα φάρμακο και στη συνέχεια προσθέστε μια υπενθύμιση για αυτό. Το MedTimer διατηρεί αυτές τις πληροφορίες στη συσκευή σας και δεν στέλνει τα δεδομένα των φαρμάκων σας πουθενά.\n\nΓια τα πλήρη βήματα ρύθμισης, διαβάστε την ενότητα «Ξεκινώντας».</string>
-<string name="intro_getting_started_link">Ξεκινώντας</string>
-<string name="intro_overview_orientation_description">Η «Επισκόπηση» εμφανίζει τις υπενθυμίσεις για την επιλεγμένη ημέρα. Επιλέξτε μια ημέρα από τη γραμμή της εβδομάδας. Το εικονίδιο κατάστασης δίπλα σε κάθε υπενθύμιση δείχνει αν εκκρεμεί, έχει ήδη υπενθυμιστεί, έχει ληφθεί, έχει παραλειφθεί ή έχει αναβληθεί μέχρι να φτάσετε στο σπίτι. Πατήστε το για να αλλάξετε την κατάσταση της υπενθύμισης.</string>
-<string name="intro_notifications">Άδεια ειδοποιήσεων</string>
-<string name="intro_notifications_description">Το MedTimer χρειάζεται άδεια ειδοποιήσεων για να σας ειδοποιεί όταν έρθει η ώρα μιας υπενθύμισης. Μπορείτε να παραλείψετε την εισαγωγή και να επιλέξετε αν θα επιτρέπονται οι ειδοποιήσεις· μπορείτε να το αλλάξετε αργότερα στις ρυθμίσεις του Android.</string>
+    <string name="intro_setup">Ρυθμίστε την πρώτη σας υπενθύμιση</string>
+    <string name="intro_setup_description">Προσθέστε πρώτα ένα φάρμακο και στη συνέχεια προσθέστε μια υπενθύμιση για αυτό. Το MedTimer διατηρεί αυτές τις πληροφορίες στη συσκευή σας και δεν στέλνει τα δεδομένα των φαρμάκων σας πουθενά.\n\nΓια τα πλήρη βήματα ρύθμισης, διαβάστε την ενότητα «Ξεκινώντας».</string>
+    <string name="intro_getting_started_link">Ξεκινώντας</string>
+    <string name="intro_overview_orientation_description">Η «Επισκόπηση» εμφανίζει τις υπενθυμίσεις για την επιλεγμένη ημέρα. Επιλέξτε μια ημέρα από τη γραμμή της εβδομάδας. Το εικονίδιο κατάστασης δίπλα σε κάθε υπενθύμιση δείχνει αν εκκρεμεί, έχει ήδη υπενθυμιστεί, έχει ληφθεί, έχει παραλειφθεί ή έχει αναβληθεί μέχρι να φτάσετε στο σπίτι. Πατήστε το για να αλλάξετε την κατάσταση της υπενθύμισης.</string>
+    <string name="intro_notifications">Άδεια ειδοποιήσεων</string>
+    <string name="intro_notifications_description">Το MedTimer χρειάζεται άδεια ειδοποιήσεων για να σας ειδοποιεί όταν έρθει η ώρα μιας υπενθύμισης. Μπορείτε να παραλείψετε την εισαγωγή και να επιλέξετε αν θα επιτρέπονται οι ειδοποιήσεις· μπορείτε να το αλλάξετε αργότερα στις ρυθμίσεις του Android.</string>
     <string name="show_intro">Προβολή εισαγωγικού οδηγού της εφαρμογής</string>
     <string name="are_you_sure_delete_reminder_event">Σίγουρα θέλετε να διαγράψετε το συμβάν υπενθύμισης;</string>
     <string name="notification_importance">Προτεραιότητα ειδοποίησης</string>
@@ -217,6 +223,7 @@
     <string name="weeks_abbr">ε</string>
     <string name="create_reminder">Δημιουργία υπενθύμισης</string>
     <string name="interval">Χρονικό διάστημα</string>
+    <string name="reset_interval">Επαναφορά διαστήματος</string>
     <string name="interval_start_time">Ώρα έναρξης χρονικού διαστήματος</string>
     <string name="interval_start_reminded">Το χρονικό διάστημα ξεκινά με την ενεργοποίηση της υπενθύμισης</string>
     <string name="interval_start_processed">Το χρονικό διάστημα ξεκίνα όταν επισημανθεί ότι η αγωγή λήφθηκε ή παραλήφθηκε</string>
@@ -282,6 +289,8 @@
     <string name="reminder_status_summary">Ενεργοποιήστε έναν διακόπτη για να ορίσετε την πρώτη ή τελευταία ημερομηνία ειδοποίησης. Αφήστε και τους δύο ανενεργούς για χωρίς όριο ημερομηνίας.</string>
     <string name="further_settings">Περαιτέρω ρυθμίσεις</string>
     <string name="alarm_settings">Ρυθμίσεις κατεπείγοντος</string>
+    <string name="alarm_volume_ramp">Σταδιακή αύξηση της έντασης του συναγερμού</string>
+    <string name="off">Ανενεργό</string>
     <string name="no_alarm_sound_when_silent">Χωρίς ήχο ειδοποίησης σε αθόρυβη λειτουργία</string>
     <string name="no_vibration_when_silent">Χωρίς δόνηση σε αθόρυβη λειτουργία</string>
     <string name="alarm_ringtone">Επιλογή ήχου ειδοποίησης</string>
@@ -387,4 +396,13 @@
     <string name="manual_dose_logged">Η δόση καταχωρίστηκε</string>
     <string name="manual_dose_log_failed">Δεν ήταν δυνατή η καταχώριση της δόσης</string>
     <string name="medicine_name_required">Εισαγάγετε όνομα φαρμάκου</string>
+    <string name="out_of_stock">Εξαντλήθηκε το απόθεμα</string>
+    <string name="expired">Έληξε</string>
+    <string name="reminder">Υπενθύμιση</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="discard">Απόρριψη</string>
+    <string name="save_changes_question">Αποθήκευση αλλαγών;</string>
+    <string name="switch_to_text_input">Εναλλαγή σε εισαγωγή κειμένου</string>
+    <string name="switch_to_calendar">Εναλλαγή σε ημερολόγιο</string>
+    <string name="event_saved">Το συμβάν αποθηκεύτηκε</string>
 </resources>

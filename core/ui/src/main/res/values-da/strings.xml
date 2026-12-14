@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="help">Hjælp</string>
     <string name="help_english_only">Hjælpen er i øjeblikket kun tilgængelig på engelsk.</string>
@@ -81,6 +81,10 @@
     <string name="cancel">Annuller</string>
     <string name="confirm">Bekræft</string>
     <string name="confirm_all">Bekræft alle</string>
+    <string name="taken_at">Taget kl.…</string>
+    <string name="taken_time_in_future">Tidspunktet for indtagelse kan ikke ligge i fremtiden</string>
+    <string name="taken_on_date">Taget den %1$s</string>
+    <string name="change_date">Skift dato</string>
     <string name="are_you_sure_delete_medicine">Er du sikker på, at du vil slette medicinen?</string>
     <string name="no_reminders">Ingen påmindelser angivet</string>
     <string name="version">Version %s</string>
@@ -123,7 +127,9 @@
     <string name="log_additional_dose">Tilføj ekstra dosis</string>
     <string name="dismiss_notification_action">Handling ved afvisning af notifikation</string>
     <string name="skip_reminder">Spring dosis over</string>
+    <string name="no_action">Ingen handling</string>
     <string name="snooze_duration">Udsættelsesvarighed</string>
+    <string name="minutes_3">3 minutter</string>
     <string name="minutes_5">5 minutter</string>
     <string name="minutes_10">10 minutter</string>
     <string name="minutes_15">15 minutter</string>
@@ -165,12 +171,12 @@
     <string name="edit_event">Rediger hændelse</string>
     <string name="intro_welcome">Velkommen til MedTimer!</string>
     <string name="intro_welcome_description">MedTimer er en gratis open source-app til medicinpåmindelser med fokus på privatliv.\n\nDen kræver tilladelse til at vise notifikationer for medicinpåmindelser.</string>
-<string name="intro_setup">Konfigurer din første påmindelse</string>
-<string name="intro_setup_description">Tilføj først en medicin, og tilføj derefter en påmindelse for den. MedTimer gemmer disse oplysninger på din enhed og sender ikke dine medicinoplysninger nogen steder hen.\n\nLæs „Kom godt i gang“ for at se alle trin i opsætningen.</string>
-<string name="intro_getting_started_link">Kom godt i gang</string>
-<string name="intro_overview_orientation_description">Oversigten viser påmindelser for den valgte dag. Vælg en dag i ugerækken. Statusikonet ved siden af hver påmindelse viser, om den afventer, er påmindet, taget, sprunget over eller udsat, indtil du er hjemme. Du kan trykke på ikonet for at ændre påmindelsens status.</string>
-<string name="intro_notifications">Tilladelse til notifikationer</string>
-<string name="intro_notifications_description">MedTimer skal have tilladelse til notifikationer for at advare dig, når det er tid til en påmindelse. Du kan springe introduktionen over og vælge, om du vil tillade notifikationer; du kan ændre dette senere i Android-indstillingerne.</string>
+    <string name="intro_setup">Konfigurer din første påmindelse</string>
+    <string name="intro_setup_description">Tilføj først en medicin, og tilføj derefter en påmindelse for den. MedTimer gemmer disse oplysninger på din enhed og sender ikke dine medicinoplysninger nogen steder hen.\n\nLæs „Kom godt i gang“ for at se alle trin i opsætningen.</string>
+    <string name="intro_getting_started_link">Kom godt i gang</string>
+    <string name="intro_overview_orientation_description">Oversigten viser påmindelser for den valgte dag. Vælg en dag i ugerækken. Statusikonet ved siden af hver påmindelse viser, om den afventer, er påmindet, taget, sprunget over eller udsat, indtil du er hjemme. Du kan trykke på ikonet for at ændre påmindelsens status.</string>
+    <string name="intro_notifications">Tilladelse til notifikationer</string>
+    <string name="intro_notifications_description">MedTimer skal have tilladelse til notifikationer for at advare dig, når det er tid til en påmindelse. Du kan springe introduktionen over og vælge, om du vil tillade notifikationer; du kan ændre dette senere i Android-indstillingerne.</string>
     <string name="show_intro">Vis app-intro</string>
     <string name="are_you_sure_delete_reminder_event">Er du sikker på, at du vil slette påmindelseshændelsen?</string>
     <string name="notification_importance">Notifikationsprioritet</string>
@@ -214,6 +220,7 @@
     <string name="weeks_abbr">u</string>
     <string name="create_reminder">Opret påmindelse</string>
     <string name="interval">Interval</string>
+    <string name="reset_interval">Nulstil interval</string>
     <string name="interval_start_time">Interval starttid</string>
     <string name="interval_start_reminded">Interval starter ved påmindelse</string>
     <string name="interval_start_processed">Interval starter ved taget eller sprunget over</string>
@@ -226,7 +233,7 @@
     <string name="amount">Mængde</string>
     <string name="remaining_stock">Resterende lager</string>
     <string name="reminder_threshold">Påmindelsesgrænse</string>
-    <string name="refill_size">Genopfyldningsmængde</string>
+    <string name="refill_size">Genopfyldningsantal</string>
     <string name="refill_now">Genopfyld nu</string>
     <string name="variable_amount">Angiv dosis, når taget</string>
     <string name="tags">Tags</string>
@@ -282,6 +289,8 @@
     <string name="reminder_status_summary">Aktiver en kontakt for at angive den første eller sidste notifikationsdato. Lad begge være slået fra for ingen datobegrænsning.</string>
     <string name="further_settings">Yderligere indstillinger</string>
     <string name="alarm_settings">Alarmindstillinger</string>
+    <string name="alarm_volume_ramp">Øg alarmens lydstyrke gradvist</string>
+    <string name="off">Fra</string>
     <string name="no_alarm_sound_when_silent">Ingen alarmlyd i lydløs tilstand</string>
     <string name="no_vibration_when_silent">Ingen vibration i lydløs tilstand</string>
     <string name="alarm_ringtone">Alarm ringetone</string>
@@ -387,4 +396,13 @@
     <string name="manual_dose_logged">Dosis registreret</string>
     <string name="manual_dose_log_failed">Dosis kunne ikke registreres</string>
     <string name="medicine_name_required">Indtast et lægemiddelnavn</string>
+    <string name="out_of_stock">Beholdning opbrugt</string>
+    <string name="expired">Udløbet</string>
+    <string name="reminder">Påmindelse</string>
+    <string name="save">Gem</string>
+    <string name="discard">Kassér</string>
+    <string name="save_changes_question">Gem ændringer?</string>
+    <string name="switch_to_text_input">Skift til tekstinput</string>
+    <string name="switch_to_calendar">Skift til kalender</string>
+    <string name="event_saved">Hændelse gemt</string>
 </resources>

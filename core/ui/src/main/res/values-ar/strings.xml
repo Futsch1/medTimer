@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">مساعدة</string>
     <string name="help_english_only">المساعدة متاحة حاليًا باللغة الإنجليزية فقط.</string>
@@ -111,6 +111,10 @@
     <string name="cancel">ألغِ</string>
     <string name="confirm">تأكيد</string>
     <string name="confirm_all">تأكيد الكل</string>
+    <string name="taken_at">تم التناول في…</string>
+    <string name="taken_time_in_future">لا يمكن أن يكون وقت التناول في المستقبل</string>
+    <string name="taken_on_date">تم التناول في %1$s</string>
+    <string name="change_date">تغيير التاريخ</string>
     <string name="are_you_sure_delete_medicine">هل أنت متأكد من حذف الدواء؟</string>
     <string name="no_reminders">لم يتم تعيين تذكيرات</string>
     <string name="twenty_four_hours">24 ساعة</string>
@@ -163,9 +167,11 @@
     <string name="log_additional_dose">سجِّل جرعة إضافية</string>
     <string name="dismiss_notification_action">الإجراء عند تجاهل الإشعار</string>
     <string name="skip_reminder">تخطي الجرعة</string>
+    <string name="no_action">لا إجراء</string>
     <string name="saturday">السبت</string>
     <string name="sunday">الأحد</string>
     <string name="snooze_duration">مدة الغفوة</string>
+    <string name="minutes_3">3 دقائق</string>
     <string name="minutes_5">5 دقائق</string>
     <string name="minutes_10">10 دقائق</string>
     <string name="minutes_15">15 دقيقة</string>
@@ -192,12 +198,12 @@
     <string name="edit_event">عدّل الحدث</string>
     <string name="intro_welcome">مرحباً بك في منبه الدواء!</string>
     <string name="intro_welcome_description">منبه الدواء هو تطبيق مجاني ومفتوح المصدر لتذكير الأدوية مع التركيز على الخصوصية.\n\nيتطلب إذنًا لعرض إشعارات تذكيرات الأدوية.</string>
-<string name="intro_setup">إعداد أول تذكير لك</string>
-<string name="intro_setup_description">أضف دواءً أولًا، ثم أضف تذكيرًا له. يحتفظ MedTimer بهذه المعلومات على جهازك ولا يرسل بيانات أدويتك إلى أي مكان.\n\nللاطلاع على خطوات الإعداد الكاملة، اقرأ «بدء الاستخدام».</string>
-<string name="intro_getting_started_link">بدء الاستخدام</string>
-<string name="intro_overview_orientation_description">تعرض «نظرة عامة» التذكيرات لليوم المحدد. اختر يومًا من صف الأسبوع. يوضح رمز الحالة بجانب كل تذكير ما إذا كان قيد الانتظار أو تم التذكير به أو تم تناوله أو تخطيه أو تأجيله حتى تصل إلى المنزل، ويمكنك الضغط عليه لتغيير حالة التذكير.</string>
-<string name="intro_notifications">إذن الإشعارات</string>
-<string name="intro_notifications_description">يحتاج MedTimer إلى إذن الإشعارات لتنبيهك عند حلول موعد التذكير. يمكنك تخطي المقدمة واختيار السماح بالإشعارات من عدمه، ويمكنك تغيير ذلك لاحقًا في إعدادات Android.</string>
+    <string name="intro_setup">إعداد أول تذكير لك</string>
+    <string name="intro_setup_description">أضف دواءً أولًا، ثم أضف تذكيرًا له. يحتفظ MedTimer بهذه المعلومات على جهازك ولا يرسل بيانات أدويتك إلى أي مكان.\n\nللاطلاع على خطوات الإعداد الكاملة، اقرأ «بدء الاستخدام».</string>
+    <string name="intro_getting_started_link">بدء الاستخدام</string>
+    <string name="intro_overview_orientation_description">تعرض «نظرة عامة» التذكيرات لليوم المحدد. اختر يومًا من صف الأسبوع. يوضح رمز الحالة بجانب كل تذكير ما إذا كان قيد الانتظار أو تم التذكير به أو تم تناوله أو تخطيه أو تأجيله حتى تصل إلى المنزل، ويمكنك الضغط عليه لتغيير حالة التذكير.</string>
+    <string name="intro_notifications">إذن الإشعارات</string>
+    <string name="intro_notifications_description">يحتاج MedTimer إلى إذن الإشعارات لتنبيهك عند حلول موعد التذكير. يمكنك تخطي المقدمة واختيار السماح بالإشعارات من عدمه، ويمكنك تغيير ذلك لاحقًا في إعدادات Android.</string>
     <string name="show_intro">اعرض مقدمة التطبيق</string>
     <string name="are_you_sure_delete_reminder_event">هل أنت متأكد من حذف حدث التذكير؟</string>
     <string name="notification_importance">أولوية الإشعار</string>
@@ -241,6 +247,7 @@
     <string name="weeks_abbr">أ</string>
     <string name="create_reminder">أنشئ تذكير</string>
     <string name="interval">الفاصل الزمني</string>
+    <string name="reset_interval">إعادة ضبط الفاصل الزمني</string>
     <string name="interval_start_time">وقت بداية الفاصل الزمني</string>
     <string name="interval_start_reminded">يبدأ الفاصل الزمني عند التذكير</string>
     <string name="interval_start_processed">يبدأ الفاصل الزمني عند أخذه أو تخطيه</string>
@@ -306,6 +313,8 @@
     <string name="reminder_status_summary">قم بتفعيل مفتاح لتحديد أول أو آخر تاريخ للإشعار. اترك كليهما معطلاً لعدم وجود حد زمني.</string>
     <string name="further_settings">إعدادات إضافية</string>
     <string name="alarm_settings">إعدادات المنبه</string>
+    <string name="alarm_volume_ramp">زيادة مستوى صوت المنبه تدريجيًا</string>
+    <string name="off">إيقاف</string>
     <string name="no_alarm_sound_when_silent">لا يوجد صوت للمنبه في الوضع الصامت</string>
     <string name="no_vibration_when_silent">لا يوجد اهتزاز في الوضع الصامت</string>
     <string name="alarm_ringtone">نغمة المنبه</string>
@@ -411,4 +420,13 @@
     <string name="manual_dose_logged">تم تسجيل الجرعة</string>
     <string name="manual_dose_log_failed">تعذّر تسجيل الجرعة</string>
     <string name="medicine_name_required">أدخل اسم الدواء</string>
+    <string name="out_of_stock">نفد المخزون</string>
+    <string name="expired">منتهي الصلاحية</string>
+    <string name="reminder">تذكير</string>
+    <string name="save">احفظ</string>
+    <string name="discard">تجاهل</string>
+    <string name="save_changes_question">هل تريد حفظ التغييرات؟</string>
+    <string name="switch_to_text_input">التبديل إلى الإدخال النصي</string>
+    <string name="switch_to_calendar">التبديل إلى التقويم</string>
+    <string name="event_saved">تم حفظ الحدث</string>
 </resources>

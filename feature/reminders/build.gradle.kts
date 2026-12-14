@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.futsch1.medtimer.feature.reminders"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         minSdk = 28
@@ -67,5 +69,6 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.preference.ktx)
     implementation(libs.espresso.idling.resource)
+    testImplementation(libs.junit4)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 }

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:ns0="http://schemas.android.com/tools">
     <string name="help">Aide</string>
     <string name="help_english_only">L’aide est actuellement disponible uniquement en anglais.</string>
@@ -19,7 +19,7 @@
     <string name="linked_reminder_help">Un rappel lié est un rappel de suivi qui est programmé un certain temps après qu\'un rappel principal a été pris. Ceci est utile pour les médicaments qui doivent être pris en séquence, avec un délai spécifique entre eux.</string>
     <string name="linked_reminder_summary">Après le rappel à %1$s</string>
     <string name="medicine_stock_string">%1$s restants</string>
-    <string name="out_of_stock_reminder">Rappel de la réserve</string>
+    <string name="out_of_stock_reminder">Rappel de rupture de stock</string>
     <string name="out_of_stock_reminder_help">Rappelle lorsque le médicament est en rupture de stock, soit après chaque rappel, soit une fois, soit une fois par jour.</string>
     <string name="production_date">Date de production</string>
     <string name="refill">Réapprovisionnement des stocks</string>
@@ -90,10 +90,14 @@
     <string name="cancel">Annuler</string>
     <string name="confirm">Confirmer</string>
     <string name="confirm_all">Tout confirmer</string>
-    <string name="are_you_sure_delete_medicine">Êtes-vous sûr de supprimer le médicament ?</string>
+    <string name="taken_at">Pris à…</string>
+    <string name="taken_time_in_future">L’heure de prise ne peut pas être dans le futur</string>
+    <string name="taken_on_date">Pris le %1$s</string>
+    <string name="change_date">Changer la date</string>
+    <string name="are_you_sure_delete_medicine">Êtes-vous sûr de supprimer le médicament ?</string>
     <string name="no_reminders">Aucun rappel défini</string>
     <string name="version">Version %s</string>
-    <string name="are_you_sure_delete_reminder">Êtes-vous sûr de supprimer le rappel ?</string>
+    <string name="are_you_sure_delete_reminder">Êtes-vous sûr de supprimer le rappel ?</string>
     <string name="clear_events">Effacer tout l\'historique</string>
     <string name="app_version">Version de l\'application</string>
     <string name="are_you_sure_delete_events">Cela supprimera définitivement tout l\'historique de médicaments. Cette action est irréversible.</string>
@@ -132,7 +136,9 @@
     <string name="log_additional_dose">Enregistrer une dose supplémentaire</string>
     <string name="dismiss_notification_action">Action en cas de rejet d\'une notification</string>
     <string name="skip_reminder">Sauter une dose</string>
+    <string name="no_action">Aucune action</string>
     <string name="snooze_duration">Intervalle de répétition</string>
+    <string name="minutes_3">3 minutes</string>
     <string name="minutes_5">5 minutes</string>
     <string name="minutes_10">10 minutes</string>
     <string name="minutes_15">15 minutes</string>
@@ -172,16 +178,16 @@
     <string name="event_data">Données sur les événements</string>
     <string name="backup">Sauvegarde</string>
     <string name="edit_event">Modifier l\'événement</string>
-    <string name="intro_welcome">Bienvenue à MedTimer !</string>
+    <string name="intro_welcome">Bienvenue à MedTimer !</string>
     <string name="intro_welcome_description">MedTimer est une application gratuite et open source de rappel de prise de médicaments qui met l\'accent sur la protection de la vie privée.\n\nIl faut une autorisation pour afficher les notifications de rappel de prise de médicaments.</string>
-<string name="intro_setup">Configurez votre premier rappel</string>
-<string name="intro_setup_description">Ajoutez d’abord un médicament, puis ajoutez un rappel pour celui-ci. MedTimer conserve ces informations sur votre appareil et n’envoie vos données de médication nulle part.\n\nPour connaître toutes les étapes de configuration, consultez Premiers pas.</string>
-<string name="intro_getting_started_link">Premiers pas</string>
-<string name="intro_overview_orientation_description">La vue d’ensemble affiche les rappels du jour sélectionné. Sélectionnez un jour dans la ligne de la semaine. L’icône d’état à côté de chaque rappel indique s’il est en attente, signalé, pris, ignoré ou mis en veille jusqu’à votre retour à la maison, et vous pouvez appuyer dessus pour modifier son état.</string>
-<string name="intro_notifications">Autorisation d’envoyer des notifications</string>
-<string name="intro_notifications_description">MedTimer a besoin de l’autorisation d’envoyer des notifications pour vous avertir lorsqu’un rappel arrive à échéance. Vous pouvez ignorer l’introduction et choisir d’autoriser ou non les notifications ; vous pourrez modifier ce choix ultérieurement dans les paramètres Android.</string>
+    <string name="intro_setup">Configurez votre premier rappel</string>
+    <string name="intro_setup_description">Ajoutez d’abord un médicament, puis ajoutez un rappel pour celui-ci. MedTimer conserve ces informations sur votre appareil et n’envoie vos données de médication nulle part.\n\nPour connaître toutes les étapes de configuration, consultez Premiers pas.</string>
+    <string name="intro_getting_started_link">Premiers pas</string>
+    <string name="intro_overview_orientation_description">La vue d’ensemble affiche les rappels du jour sélectionné. Sélectionnez un jour dans la ligne de la semaine. L’icône d’état à côté de chaque rappel indique s’il est en attente, signalé, pris, ignoré ou mis en veille jusqu’à votre retour à la maison, et vous pouvez appuyer dessus pour modifier son état.</string>
+    <string name="intro_notifications">Autorisation d’envoyer des notifications</string>
+    <string name="intro_notifications_description">MedTimer a besoin de l’autorisation d’envoyer des notifications pour vous avertir lorsqu’un rappel arrive à échéance. Vous pouvez ignorer l’introduction et choisir d’autoriser ou non les notifications ; vous pourrez modifier ce choix ultérieurement dans les paramètres Android.</string>
     <string name="show_intro">Afficher l\'intro de l\'application</string>
-    <string name="are_you_sure_delete_reminder_event">Êtes-vous sûr de vouloir supprimer l\'événement ?</string>
+    <string name="are_you_sure_delete_reminder_event">Êtes-vous sûr de vouloir supprimer l\'événement ?</string>
     <string name="notification_importance">Priorité de notification</string>
     <string name="notification_settings_default">Priorité par défaut des paramètres de notification</string>
     <string name="notification_settings_high">Paramètres de notification haute priorité</string>
@@ -223,6 +229,7 @@
     <string name="weeks_abbr">s</string>
     <string name="create_reminder">Créer un rappel</string>
     <string name="interval">Intervalle</string>
+    <string name="reset_interval">Réinitialiser l’intervalle</string>
     <string name="interval_start_time">Heure de début de l\'intervalle</string>
     <string name="interval_start_reminded">Intervalle commence lorsqu\'il est rappelé</string>
     <string name="interval_start_processed">Intervalle commence lorsqu\'il est pris ou sauté</string>
@@ -256,7 +263,7 @@
     <string name="use_relative_date_time">Date/heure relative</string>
     <string name="invalid_amount">Le montant doit contenir un nombre pour activer le suivi du stock de médicaments pour ce rappel.</string>
     <string name="sticky_on_lockscreen">Rappels persistants sur l\'écran de verrouillage</string>
-    <string name="sticky_on_lockscreen_summary">Les rappels ne peuvent pas être ignorés depuis l\'écran de verrouillage mais uniquement depuis le panneau de notifications\nRemarque : certaines montres intelligentes peuvent ne plus afficher les notifications</string>
+    <string name="sticky_on_lockscreen_summary">Les rappels ne peuvent pas être ignorés depuis l\'écran de verrouillage mais uniquement depuis le panneau de notifications\nRemarque : certaines montres intelligentes peuvent ne plus afficher les notifications</string>
     <string name="big_notifications">Gros boutons de notification</string>
     <string name="reminded">Rappelé</string>
     <string name="estimated_run_out_date">Date d\'épuisement estimée</string>
@@ -288,6 +295,8 @@
     <string name="reminder_status_summary">Activez un interrupteur pour définir la première ou dernière date de notification. Laissez les deux désactivés pour aucune limite de date.</string>
     <string name="further_settings">Autres paramètres</string>
     <string name="alarm_settings">Paramètres de l\'alarme</string>
+    <string name="alarm_volume_ramp">Augmenter progressivement le volume de l’alarme</string>
+    <string name="off">Désactivé</string>
     <string name="no_alarm_sound_when_silent">Pas de son d\'alarme en mode silencieux</string>
     <string name="no_vibration_when_silent">Pas de vibration en mode silencieux</string>
     <string name="alarm_ringtone">Sonnerie de l\'alarme</string>
@@ -302,7 +311,7 @@
     <string name="battery_optimization_warning_summary">Si vous rencontrez des problèmes avec des notifications manquées, veuillez désactiver l\'optimisation de la batterie pour cette application dans les paramètres de notification.</string>
     <string name="ignore_battery_optimization">Ignorer l\'optimisation de la batterie</string>
     <string name="reschedule_reminder">Reporter le rappel</string>
-    <string name="interval_start_condition">Condition de démarrage de l&amp;apos;intervalle</string>
+    <string name="interval_start_condition">Condition de démarrage de l\'intervalle</string>
     <string name="tag_filter_active">Filtre de balises actif. Seules les données comportant des balises correspondantes seront exportées.</string>
     <string name="show_taken_time_in_overview">Afficher l\'heure de prise dans l\'aperçu</string>
     <string name="show_reminded_time_in_overview">Afficher l\'heure du rappel dans l\'aperçu</string>
@@ -310,15 +319,15 @@
     <string name="group_overview_events">Regrouper les entrées par heure de rappel dans l\'aperçu</string>
     <string name="expiration_settings">Paramètres d\'expiration</string>
     <string name="remind_days_before_expiration">Rappel jours avant l\'expiration</string>
-    <string name="medicine_stock_settings">Paramètres du stock de médicaments</string>
-    <string name="edit_medicine_stock_settings">Modifier les paramètres du stock de médicaments</string>
+    <string name="medicine_stock_settings">Paramètres du stock</string>
+    <string name="edit_medicine_stock_settings">Modifier les paramètres du stock</string>
     <string name="clear_dates">Effacer les dates</string>
     <string name="acknowledged">Confirmé</string>
     <string name="select_all">Tout sélectionner</string>
     <string name="by_name">Par nom</string>
     <string name="by_creation_date_ascending">Croissant par date de création</string>
     <string name="by_creation_date_descending">Décroissant par date de création</string>
-    <string name="create_out_of_stock_reminder">Créer un rappel de la réserve</string>
+    <string name="create_out_of_stock_reminder">Créer un rappel de rupture de stock</string>
     <string name="successfully_created_reminder">Nouveau rappel créé avec succès</string>
     <string name="create_expiration_date_reminder">Créer un rappel de date d\'expiration</string>
     <string name="duplicate">Dupliquer</string>
@@ -340,10 +349,10 @@
     <string name="home_location_set">Définie</string>
     <string name="determining_location">Détermination de la position actuelle…</string>
     <string name="show_home_location_on_map">Afficher la position du domicile sur la carte</string>
-    <string name="set_home_location_confirm">Définir la position du domicile à\n%1$s, %2$s ?</string>
+    <string name="set_home_location_confirm">Définir la position du domicile à\n%1$s, %2$s ?</string>
     <string name="home_location_error">Impossible de déterminer votre position actuelle</string>
     <string name="exact_reminders_warning_title">Les rappels exacts sont désactivés</string>
-    <string name="exact_reminders_warning_summary">Les rappels peuvent être déclenchés quelques minutes après l&amp;apos;heure prévue. Si vous avez besoin de rappels exacts (au prix d&amp;apos;une légère augmentation de la consommation de batterie), activez cette option dans les paramètres de notification.</string>
+    <string name="exact_reminders_warning_summary">Les rappels peuvent être déclenchés quelques minutes après l\'heure prévue. Si vous avez besoin de rappels exacts (au prix d\'une légère augmentation de la consommation de batterie), activez cette option dans les paramètres de notification.</string>
     <string name="enable">Activer</string>
     <string name="medicine_settings">Paramètres du médicament</string>
     <string name="medicine_cannot_be_skipped">Le médicament ne peut pas être ignoré</string>
@@ -393,4 +402,13 @@
     <string name="manual_dose_logged">Dose enregistrée</string>
     <string name="manual_dose_log_failed">Impossible d’enregistrer la dose</string>
     <string name="medicine_name_required">Saisissez le nom d’un médicament</string>
+    <string name="out_of_stock">Rupture de stock</string>
+    <string name="expired">Expiré</string>
+    <string name="reminder">Rappel</string>
+    <string name="save">Enregistrer</string>
+    <string name="discard">Ignorer</string>
+    <string name="save_changes_question">Enregistrer les modifications ?</string>
+    <string name="switch_to_text_input">Passer à la saisie de texte</string>
+    <string name="switch_to_calendar">Passer au calendrier</string>
+    <string name="event_saved">Événement enregistré</string>
 </resources>

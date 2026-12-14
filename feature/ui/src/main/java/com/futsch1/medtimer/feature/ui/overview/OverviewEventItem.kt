@@ -108,6 +108,7 @@ fun OverviewEventItem(
     modifier: Modifier = Modifier,
     position: OverviewGroupPosition = OverviewGroupPosition.ONLY,
     onRailAnchor: (Float) -> Unit = {},
+    relativeTimeMinute: Long? = null,
 ) {
     val containerColor = eventContainerColor(isSelected)
 
@@ -156,6 +157,7 @@ fun OverviewEventItem(
                 EventContent(
                     content = content,
                     strikeThrough = state.isResolved,
+                    relativeTimeMinute = relativeTimeMinute,
                     modifier = Modifier
                         .weight(1f)
                         .testTag(OverviewTestTags.EVENT_TEXT),

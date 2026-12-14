@@ -1,9 +1,7 @@
 package com.futsch1.medtimer.feature.ui.overview.manualDose
 
-import android.content.Context
-import android.content.ContextWrapper
-import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,8 +20,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -35,10 +39,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -46,12 +50,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.fragment.app.FragmentActivity
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.futsch1.medtimer.core.common.helpers.LocaleContextAccessor
-import com.futsch1.medtimer.core.common.helpers.TimePickerDialogFactory
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.component.MedTimerTimePickerDialog
 import com.futsch1.medtimer.core.ui.component.MedicineSwatch
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
@@ -59,12 +62,6 @@ import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import java.time.LocalTime
-
-private tailrec fun Context.findFragmentActivity(): FragmentActivity = when (this) {
-    is FragmentActivity -> this
-    is ContextWrapper -> baseContext.findFragmentActivity()
-    else -> error("Manual dose time picker requires a FragmentActivity host")
-}
 
 object ManualDoseTestTags {
     const val DIALOG = "manual_dose_dialog"
@@ -82,23 +79,36 @@ object ManualDoseTestTags {
     const val SELECTED_DOSE_SUMMARY = "manual_dose_selected_summary"
     const val ENTER_TIME = "manual_dose_enter_time"
     const val LOG_CURRENT_TIME = "manual_dose_log_current_time"
+    const val INTERVAL_RESET_PICKER = "manual_dose_interval_reset_picker"
+    const val INTERVAL_RESET_MENU = "manual_dose_interval_reset_menu"
     const val QUICK_LOG_LABEL = "manual_dose_quick_log_label"
     const val CANCEL = "manual_dose_cancel"
     const val BACK = "manual_dose_back"
 }
 
+object ManualDoseConstants {
+    /** About as many medicines as the list shows before it scrolls; below that a search field is just clutter. */
+    const val SEARCH_MIN_MEDICINES = 4
+}
+
 @Composable
 fun ManualDoseDialog(
-    viewModel: ManualDoseViewModel,
-    onSearch: (String) -> Unit,
-    onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit,
-    onSelectAmount: (String) -> Unit,
-    onLogManualDose: (LocalTime?) -> Unit,
-    onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
-    onStepBack: () -> Unit,
+    onLogged: (ManualDoseSaveResult) -> Unit,
     onDismissDialog: () -> Unit,
+    viewModel: ManualDoseViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle(initialValue = ManualDoseState())
+    var showTimePicker by rememberSaveable { mutableStateOf(false) }
+    var selectedResetIntervalReminderId by rememberSaveable(
+        state.selectedMedicine?.medicine?.id,
+        state.selectedMedicine?.label,
+    ) { mutableStateOf<Int?>(null) }
+    val selectedResetIntervalReminder = state.manualDoseIntervalReminders.firstOrNull {
+        it.id == selectedResetIntervalReminderId
+    }
+    val onLogManualDose: (LocalTime?) -> Unit = { time ->
+        viewModel.selectTimeAndLog(time, selectedResetIntervalReminder?.id, onLogged)
+    }
 
     Dialog(
         onDismissRequest = onDismissDialog,
@@ -110,13 +120,28 @@ fun ManualDoseDialog(
         DialogContent(
             state = state,
             searchQuery = viewModel.searchQuery,
-            onSearch = onSearch,
-            onSelectMedicineEntry = onSelectMedicineEntry,
-            onSelectAmount = onSelectAmount,
+            onSearch = viewModel::search,
+            onSelectMedicineEntry = { viewModel.selectMedicineEntry(it) },
+            onSelectAmount = viewModel::selectAmount,
+            selectedResetIntervalReminderId = selectedResetIntervalReminder?.id,
+            onSelectResetIntervalReminder = { selectedResetIntervalReminderId = it },
             onLogManualDose = onLogManualDose,
-            onLogRecentDose = onLogRecentDose,
-            onStepBack = onStepBack,
+            onLogRecentDose = { viewModel.logRecentDose(it, onLogged) },
+            onDeleteRecentDose = { viewModel.deleteRecentDose(it) },
+            onEnterTime = { showTimePicker = true },
+            onStepBack = viewModel::goOneStepBack,
             onDismissDialog = onDismissDialog,
+        )
+    }
+
+    if (showTimePicker) {
+        MedTimerTimePickerDialog(
+            initialTime = LocalTime.now(),
+            onConfirm = { time ->
+                showTimePicker = false
+                onLogManualDose(time)
+            },
+            onDismissRequest = { showTimePicker = false },
         )
     }
 }
@@ -128,8 +153,12 @@ private fun DialogContent(
     onSearch: (String) -> Unit,
     onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit,
     onSelectAmount: (String) -> Unit,
+    selectedResetIntervalReminderId: Int?,
+    onSelectResetIntervalReminder: (Int?) -> Unit,
     onLogManualDose: (LocalTime?) -> Unit,
     onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
+    onDeleteRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
+    onEnterTime: () -> Unit,
     onStepBack: () -> Unit,
     onDismissDialog: () -> Unit,
 ) {
@@ -178,8 +207,12 @@ private fun DialogContent(
                     onSearch = onSearch,
                     onSelectMedicineEntry = onSelectMedicineEntry,
                     onSelectAmount = onSelectAmount,
+                    selectedResetIntervalReminderId = selectedResetIntervalReminderId,
+                    onSelectResetIntervalReminder = onSelectResetIntervalReminder,
                     onLogManualDose = onLogManualDose,
                     onLogRecentDose = onLogRecentDose,
+                    onDeleteRecentDose = onDeleteRecentDose,
+                    onEnterTime = onEnterTime,
                 )
             }
 
@@ -217,10 +250,13 @@ private fun ColumnScope.DoseStepContent(
     onSearch: (String) -> Unit,
     onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit,
     onSelectAmount: (String) -> Unit,
+    selectedResetIntervalReminderId: Int?,
+    onSelectResetIntervalReminder: (Int?) -> Unit,
     onLogManualDose: (LocalTime?) -> Unit,
     onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
+    onDeleteRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
+    onEnterTime: () -> Unit,
 ) {
-    val context = LocalContext.current
     when (state.step) {
         ManualDoseStep.MEDICINE -> {
             Column {
@@ -229,6 +265,7 @@ private fun ColumnScope.DoseStepContent(
                         doses = state.lastCustomDoses,
                         selectedDateTime = state.selectedDateTime.orEmpty(),
                         onLogRecentDose = onLogRecentDose,
+                        onDeleteRecentDose = onDeleteRecentDose
                     )
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 6.dp),
@@ -236,7 +273,10 @@ private fun ColumnScope.DoseStepContent(
                     )
                 }
                 SectionLabel(R.string.choose_medicine)
-                if (state.showSearch) MedicineSearchField(searchQuery, onSearch)
+                if (state.totalEntries > ManualDoseConstants.SEARCH_MIN_MEDICINES) MedicineSearchField(
+                    searchQuery,
+                    onSearch
+                )
                 CustomButton(
                     R.string.medicine_name,
                     Modifier.fillMaxWidth(),
@@ -245,7 +285,7 @@ private fun ColumnScope.DoseStepContent(
                 MedicineList(
                     medicineEntries = state.medicineEntries,
                     modifier = Modifier.heightIn(max = 300.dp),
-                    onSelectMedicineEntry = onSelectMedicineEntry,
+                    onSelectMedicineEntry = onSelectMedicineEntry
                 )
             }
         }
@@ -270,25 +310,78 @@ private fun ColumnScope.DoseStepContent(
                 fontWeight = FontWeight.SemiBold,
             )
             SelectedDoseSummary(state)
+            if (state.manualDoseIntervalReminders.isNotEmpty()) {
+                IntervalResetPicker(
+                    reminders = state.manualDoseIntervalReminders,
+                    selectedReminderId = selectedResetIntervalReminderId,
+                    onSelectReminder = onSelectResetIntervalReminder,
+                )
+            }
             Button(
-                modifier = Modifier.fillMaxWidth().testTag(ManualDoseTestTags.LOG_CURRENT_TIME),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(ManualDoseTestTags.LOG_CURRENT_TIME),
                 onClick = { onLogManualDose(null) },
             ) {
                 Text(stringResource(R.string.log_at_current_time, state.selectedDateTime.orEmpty()))
             }
             OutlinedButton(
-                modifier = Modifier.fillMaxWidth().testTag(ManualDoseTestTags.ENTER_TIME),
-                onClick = {
-                    val pickerFactory = TimePickerDialogFactory(LocaleContextAccessor(context))
-                    pickerFactory.create(LocalTime.now()) { minutes ->
-                        onLogManualDose(LocalTime.ofSecondOfDay(minutes * 60L))
-                    }.show(
-                        context.findFragmentActivity().supportFragmentManager,
-                        TimePickerDialogFactory.DIALOG_TAG,
-                    )
-                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(ManualDoseTestTags.ENTER_TIME),
+                onClick = onEnterTime,
             ) {
                 Text(stringResource(R.string.log_at_another_time))
+            }
+        }
+    }
+}
+
+@Composable
+private fun IntervalResetPicker(
+    reminders: ImmutableList<ManualDoseIntervalReminder>,
+    selectedReminderId: Int?,
+    onSelectReminder: (Int?) -> Unit,
+) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val selectedReminder = reminders.firstOrNull { it.id == selectedReminderId }
+
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = it },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        OutlinedTextField(
+            value = selectedReminder?.summary ?: stringResource(R.string.off),
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(stringResource(R.string.reset_interval)) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                .testTag(ManualDoseTestTags.INTERVAL_RESET_PICKER),
+        )
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.testTag(ManualDoseTestTags.INTERVAL_RESET_MENU),
+        ) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.off)) },
+                onClick = {
+                    onSelectReminder(null)
+                    expanded = false
+                },
+            )
+            reminders.forEach { reminder ->
+                DropdownMenuItem(
+                    text = { Text(reminder.summary) },
+                    onClick = {
+                        onSelectReminder(reminder.id)
+                        expanded = false
+                    },
+                )
             }
         }
     }
@@ -326,7 +419,9 @@ private fun headerStepLabel(step: ManualDoseStep): String = when (step) {
 @Composable
 private fun GuidedSteps(state: ManualDoseState, onStepBack: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(bottom=4.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -477,7 +572,8 @@ private fun SectionLabel(@StringRes label: Int) {
 private fun RecentDoses(
     doses: ImmutableList<ManualDoseMedicineWithAmountEntry>,
     selectedDateTime: String,
-    onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit
+    onLogRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit,
+    onDeleteRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
@@ -487,33 +583,47 @@ private fun RecentDoses(
             color = MaterialTheme.colorScheme.primary,
         )
         doses.forEach { dose ->
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag(ManualDoseTestTags.RECENT_DOSE),
-                onClick = { onLogRecentDose(dose) },
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.secondaryContainer,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag(ManualDoseTestTags.RECENT_DOSE),
+                    onClick = { onLogRecentDose(dose) },
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
                 ) {
-                    Text(
-                        text = dose.label,
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
-                    if (dose.amount.isNotBlank()) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(
-                            text = dose.amount,
-                            modifier = Modifier.padding(start = 12.dp),
-                            style = MaterialTheme.typography.bodyMedium,
+                            text = dose.label,
+                            modifier = Modifier.weight(1f),
+                            style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                         )
+                        if (dose.amount.isNotBlank()) {
+                            Text(
+                                text = dose.amount,
+                                modifier = Modifier.padding(start = 12.dp),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            )
+                        }
                     }
+                }
+                IconButton(onClick = { onDeleteRecentDose(dose) }) {
+                    Icon(
+                        painter = painterResource(R.drawable.trash),
+                        contentDescription = stringResource(R.string.delete),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp),
+                    )
                 }
             }
         }
@@ -600,14 +710,16 @@ private fun MedicineSearchField(query: String, onSearch: (String) -> Unit) {
 fun MedicineList(
     medicineEntries: ImmutableList<ManualDoseMedicineEntry>,
     modifier: Modifier = Modifier,
-    onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit,
+    onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit
 ) {
     LazyColumn(
         modifier = modifier
             .testTag(ManualDoseTestTags.MEDICINE_LIST),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        items(medicineEntries, key = { entry -> entry.medicine?.id ?: entry.label }) { entry ->
+        items(medicineEntries, key = { entry ->
+            entry.medicine?.let { "medicine:${it.id}:${entry.label}" } ?: "label:${entry.label}"
+        }) { entry ->
             OutlinedCard(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -679,12 +791,18 @@ fun AmountList(
 
 fun previewState(step: ManualDoseStep): ManualDoseState = ManualDoseState(
     medicineEntries = listOf(
+        ManualDoseMedicineEntry("Last dose", Medicine.default().copy(id = 3)),
         ManualDoseMedicineEntry("Vitamin X 500 mg", Medicine.default().copy(id = 1, useColor = true)),
         ManualDoseMedicineEntry("Medicine A", Medicine.default().copy(id = 2)),
-        ManualDoseMedicineEntry("Medicine B", Medicine.default().copy(id = 3)),
     ).toImmutableList(),
     lastCustomDoses = listOf(ManualDoseMedicineWithAmountEntry("Medicine C", null, "5 mg")).toImmutableList(),
     amounts = listOf("1 tablet", "2 tablets").toImmutableList(),
+    manualDoseIntervalReminders = listOf(
+        ManualDoseIntervalReminder(
+            "Every 6 hours, continuous interval",
+            4
+        )
+    ).toImmutableList(),
     selectedMedicine = ManualDoseMedicineEntry("Vitamin X 500 mg", Medicine.default().copy(id = 1)),
     selectedAmount = "1 tablet",
     selectedDateTime = "08/01/2026 11:30 AM",
@@ -719,8 +837,12 @@ private fun ManualDosePreview(step: ManualDoseStep) {
                 onSearch = {},
                 onSelectMedicineEntry = {},
                 onSelectAmount = {},
+                selectedResetIntervalReminderId = null,
+                onSelectResetIntervalReminder = {},
                 onLogManualDose = {},
                 onLogRecentDose = {},
+                onDeleteRecentDose = {},
+                onEnterTime = {},
                 onStepBack = {},
                 onDismissDialog = {},
             )

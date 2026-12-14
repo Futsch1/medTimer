@@ -106,7 +106,13 @@ abstract class ReminderNotificationFactory(
                 addSkippedAction()
             }
 
-            else -> {
+            DismissNotificationAction.TAKE -> {
+                addSkippedAction()
+                addSnoozeAction()
+            }
+
+            DismissNotificationAction.NO_ACTION -> {
+                addTakenAction()
                 addSkippedAction()
                 addSnoozeAction()
             }

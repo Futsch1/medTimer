@@ -10,8 +10,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
@@ -25,10 +23,11 @@ class ManualDoseSearchTest {
         )
         val persistentDataDataSource: PersistentDataDataSource = mock()
         whenever(persistentDataDataSource.data).thenReturn(MutableStateFlow(PersistentData.default()))
-        return ManualDoseViewModel(medicineRepository, mock(), mock(), persistentDataDataSource, mock(), mock())
+        return ManualDoseViewModel(medicineRepository, mock(), mock(), persistentDataDataSource, mock(), mock(), mock())
     }
 
-    private val manyMedicines = listOf("Vitamin X 500 mg", "Medicine A", "Medicine B", "Supplement C", "vitamin D", "Medicine E")
+    private val manyMedicines =
+        listOf("Vitamin X 500 mg", "Medicine A", "Medicine B", "Supplement C", "vitamin D", "Medicine E")
 
     private suspend fun ManualDoseViewModel.labels() = state.first().medicineEntries.map { it.label }
 
@@ -68,16 +67,11 @@ class ManualDoseSearchTest {
                 )
             )
         )
-        val viewModel = ManualDoseViewModel(medicineRepository, mock(), mock(), persistentDataDataSource, mock(), mock())
+        val viewModel =
+            ManualDoseViewModel(medicineRepository, mock(), mock(), persistentDataDataSource, mock(), mock(), mock())
 
         assertEquals(listOf("Medicine A", "Medicine B"), viewModel.labels())
         viewModel.selectMedicineEntry(viewModel.state.first().medicineEntries.last())
         assertEquals(listOf("2", "3"), viewModel.state.first().amounts)
-    }
-
-    @Test
-    fun `should offer the search field only when there are more medicines than fit the list`() = runTest {
-        assertTrue(viewModelWith(manyMedicines.take(5)).state.first().showSearch)
-        assertFalse(viewModelWith(manyMedicines.take(4)).state.first().showSearch)
     }
 }

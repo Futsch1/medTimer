@@ -100,6 +100,10 @@
     <string name="cancel">Avbryt</string>
     <string name="confirm">Godkänn</string>
     <string name="confirm_all">Godkänn alla</string>
+    <string name="taken_at">Tagen kl.…</string>
+    <string name="taken_time_in_future">Tiden för intag kan inte ligga i framtiden</string>
+    <string name="taken_on_date">Tagen %1$s</string>
+    <string name="change_date">Ändra datum</string>
     <string name="are_you_sure_delete_medicine">Är du säker på att du vill ta bort den här läkemedlet?</string>
     <string name="no_reminders">Inga påminnelser satta</string>
     <string name="version">Version %s</string>
@@ -140,7 +144,9 @@
     <string name="log_additional_dose">Logga ytterligare dos</string>
     <string name="dismiss_notification_action">Åtgärd när du avfärdar ett meddelande</string>
     <string name="skip_reminder">Hoppa dos</string>
+    <string name="no_action">Ingen åtgärd</string>
     <string name="snooze_duration">Snooze-tid</string>
+    <string name="minutes_3">3 minuter</string>
     <string name="minutes_5">5 minuter</string>
     <string name="minutes_10">10 minuter</string>
     <string name="minutes_15">15 minuter</string>
@@ -220,6 +226,7 @@
     <string name="weeks_abbr">v</string>
     <string name="create_reminder">Skapa påminnelse</string>
     <string name="interval">Intervall</string>
+    <string name="reset_interval">Återställ intervall</string>
     <string name="interval_start_time">Starttid för intervall</string>
     <string name="interval_start_reminded">Intervallen startar när du blir påmind</string>
     <string name="interval_start_processed">Intervall startar när dosen tas eller hoppas över</string>
@@ -281,6 +288,8 @@
     <string name="reminder_status_summary">Aktivera en växel för att ange det första eller sista aviseringsdatumet. Lämna båda avaktiverade för ingen datumgräns.</string>
     <string name="further_settings">Ytterligare inställningar</string>
     <string name="alarm_settings">Alarminställningar</string>
+    <string name="alarm_volume_ramp">Öka alarmvolymen gradvis</string>
+    <string name="off">Av</string>
     <string name="no_alarm_sound_when_silent">Inget alarmljud i tyst läge</string>
     <string name="no_vibration_when_silent">Ingen vibration i tyst läge</string>
     <string name="alarm_ringtone">Alarmsignal</string>
@@ -387,4 +396,13 @@
     <string name="manual_dose_logged">Dosen loggades</string>
     <string name="manual_dose_log_failed">Det gick inte att logga dosen</string>
     <string name="medicine_name_required">Ange ett läkemedelsnamn</string>
+    <string name="out_of_stock">Slut i lager</string>
+    <string name="expired">Utgånget</string>
+    <string name="reminder">Påminnelse</string>
+    <string name="save">Spara</string>
+    <string name="discard">Förkasta</string>
+    <string name="save_changes_question">Spara ändringarna?</string>
+    <string name="switch_to_text_input">Byt till textinmatning</string>
+    <string name="switch_to_calendar">Byt till kalender</string>
+    <string name="event_saved">Händelsen sparades</string>
 </resources>

@@ -48,6 +48,21 @@ class MedicineHandlingTest : MedTimerTestBase() {
 
     @Test
     @AllowFlaky(attempts = 3)
+    fun addMedicineDialogSurvivesActivityRecreation() {
+        medicines.openAddDialog()
+        medicines.awaitNameFieldFocused()
+        medicines.enterName(TEST_MED_1)
+        recreateActivity()
+        medicines.assertNameEntered(TEST_MED_1)
+        medicines.awaitNameFieldFocused()
+
+        medicines.confirmAddDialog()
+        medicineEditor.assertTitle(TEST_MED_1)
+        medicines.assertCount(1)
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
     fun skippedActionIsUnavailableForRestrictedReminders() {
         settings.inSection(R.string.notification_reminder_settings) {
             preferences.click(R.string.dismiss_notification_action)

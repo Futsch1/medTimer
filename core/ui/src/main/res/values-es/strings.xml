@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">Ayuda</string>
     <string name="help_english_only">La ayuda solo está disponible en inglés por el momento.</string>
@@ -19,7 +19,7 @@
     <string name="linked_reminder_help">Un recordatorio vinculado es un recordatorio de seguimiento que se programa una cierta cantidad de tiempo después de que se tome un recordatorio principal. Esto es útil para medicamentos que deben tomarse en secuencia, con un retraso específico entre ellos.</string>
     <string name="linked_reminder_summary">Tras recordatorio en %1$s</string>
     <string name="medicine_stock_string">%1$s restantes</string>
-    <string name="out_of_stock_reminder">Recordatorio de existencias</string>
+    <string name="out_of_stock_reminder">Recordatorio de existencias agotadas</string>
     <string name="out_of_stock_reminder_help">Recuerda cuando el medicamento se agota, ya sea después de cada recordatorio, una vez o una vez al día.</string>
     <string name="production_date">Fecha de producción</string>
     <string name="refill">Reposición de existencias</string>
@@ -90,6 +90,10 @@
     <string name="cancel">Cancelar</string>
     <string name="confirm">Confirmar</string>
     <string name="confirm_all">Confirmar todo</string>
+    <string name="taken_at">Tomado a las…</string>
+    <string name="taken_time_in_future">La hora de la toma no puede estar en el futuro</string>
+    <string name="taken_on_date">Tomado el %1$s</string>
+    <string name="change_date">Cambiar fecha</string>
     <string name="are_you_sure_delete_medicine">¿Quieres eliminar el medicamento?</string>
     <string name="no_reminders">Ningún recordatorio establecido</string>
     <string name="version">Versión %s</string>
@@ -132,7 +136,9 @@
     <string name="log_additional_dose">Registrar dosis adicional</string>
     <string name="dismiss_notification_action">Acción al rechazar la notificación</string>
     <string name="skip_reminder">Omitir dosis</string>
+    <string name="no_action">Ninguna acción</string>
     <string name="snooze_duration">Duración al posponer</string>
+    <string name="minutes_3">3 minutos</string>
     <string name="minutes_5">5 minutos</string>
     <string name="minutes_10">10 minutos</string>
     <string name="minutes_15">15 minutos</string>
@@ -174,12 +180,12 @@
     <string name="edit_event">Editar evento</string>
     <string name="intro_welcome">¡Bienvenido a MedTimer!</string>
     <string name="intro_welcome_description">MedTimer es una aplicación de recordatorio de medicación gratuita y de código abierto centrada en la privacidad.\n\nRequiere permiso para mostrar notificaciones de recordatorios de medicación.</string>
-<string name="intro_setup">Configura tu primer recordatorio</string>
-<string name="intro_setup_description">Añade primero un medicamento y después un recordatorio para él. MedTimer guarda esta información en tu dispositivo y no envía tus datos de medicación a ningún sitio.\n\nPara consultar todos los pasos de configuración, lee «Primeros pasos».</string>
-<string name="intro_getting_started_link">Primeros pasos</string>
-<string name="intro_overview_orientation_description">La vista general muestra los recordatorios del día seleccionado. Selecciona un día en la fila de la semana. El icono de estado junto a cada recordatorio indica si está pendiente, si ya se ha avisado, si se ha tomado, si se ha omitido o si se ha pospuesto hasta llegar a casa. Puedes pulsarlo para cambiar el estado del recordatorio.</string>
-<string name="intro_notifications">Permiso de notificaciones</string>
-<string name="intro_notifications_description">MedTimer necesita permiso para enviar notificaciones y avisarte cuando llegue la hora de un recordatorio. Puedes omitir la introducción y elegir si quieres permitir las notificaciones; puedes cambiar esta opción más tarde en los ajustes de Android.</string>
+    <string name="intro_setup">Configura tu primer recordatorio</string>
+    <string name="intro_setup_description">Añade primero un medicamento y después un recordatorio para él. MedTimer guarda esta información en tu dispositivo y no envía tus datos de medicación a ningún sitio.\n\nPara consultar todos los pasos de configuración, lee «Primeros pasos».</string>
+    <string name="intro_getting_started_link">Primeros pasos</string>
+    <string name="intro_overview_orientation_description">La vista general muestra los recordatorios del día seleccionado. Selecciona un día en la fila de la semana. El icono de estado junto a cada recordatorio indica si está pendiente, si ya se ha avisado, si se ha tomado, si se ha omitido o si se ha pospuesto hasta llegar a casa. Puedes pulsarlo para cambiar el estado del recordatorio.</string>
+    <string name="intro_notifications">Permiso de notificaciones</string>
+    <string name="intro_notifications_description">MedTimer necesita permiso para enviar notificaciones y avisarte cuando llegue la hora de un recordatorio. Puedes omitir la introducción y elegir si quieres permitir las notificaciones; puedes cambiar esta opción más tarde en los ajustes de Android.</string>
     <string name="show_intro">Mostrar introducción de la aplicación</string>
     <string name="are_you_sure_delete_reminder_event">¿Está seguro de eliminar el recordatorio?</string>
     <string name="notification_importance">Prioridad de notificación</string>
@@ -223,6 +229,7 @@
     <string name="weeks_abbr">s</string>
     <string name="create_reminder">Crear recordatorio</string>
     <string name="interval">Intervalo</string>
+    <string name="reset_interval">Restablecer intervalo</string>
     <string name="interval_start_time">Hora de inicio del intervalo</string>
     <string name="interval_start_reminded">Intervalo comienza cuando se le recuerda</string>
     <string name="interval_start_processed">Intervalo comienza cuando se toma o se omite</string>
@@ -288,6 +295,8 @@
     <string name="reminder_status_summary">Activa un interruptor para definir la primera o última fecha de notificación. Deja ambos desactivados para no tener límite de fecha.</string>
     <string name="further_settings">Más ajustes</string>
     <string name="alarm_settings">Ajustes de la alarma</string>
+    <string name="alarm_volume_ramp">Aumentar gradualmente el volumen de la alarma</string>
+    <string name="off">Desactivado</string>
     <string name="no_alarm_sound_when_silent">No sonar la alarma en modo silencio</string>
     <string name="no_vibration_when_silent">No vibrar en modo silencio</string>
     <string name="alarm_ringtone">Tono de la alarma</string>
@@ -310,8 +319,8 @@
     <string name="group_overview_events">Agrupar entradas por hora de recordatorio en el resumen</string>
     <string name="expiration_settings">Configuración de vencimiento</string>
     <string name="remind_days_before_expiration">Recordar días antes del vencimiento</string>
-    <string name="medicine_stock_settings">Configuración de existencias de medicamentos</string>
-    <string name="edit_medicine_stock_settings">Editar configuración de existencias de medicamentos</string>
+    <string name="medicine_stock_settings">Configuración de existencias</string>
+    <string name="edit_medicine_stock_settings">Editar configuración de existencias</string>
     <string name="clear_dates">Borrar fechas</string>
     <string name="acknowledged">Reconocido</string>
     <string name="select_all">Seleccionar todo</string>
@@ -393,4 +402,13 @@
     <string name="manual_dose_logged">Dosis registrada</string>
     <string name="manual_dose_log_failed">No se pudo registrar la dosis</string>
     <string name="medicine_name_required">Introduce el nombre de un medicamento</string>
+    <string name="out_of_stock">Sin existencias</string>
+    <string name="expired">Vencido</string>
+    <string name="reminder">Recordatorio</string>
+    <string name="save">Guardar</string>
+    <string name="discard">Descartar</string>
+    <string name="save_changes_question">¿Guardar los cambios?</string>
+    <string name="switch_to_text_input">Cambiar a entrada de texto</string>
+    <string name="switch_to_calendar">Cambiar a calendario</string>
+    <string name="event_saved">Evento guardado</string>
 </resources>

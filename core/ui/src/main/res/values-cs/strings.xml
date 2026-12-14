@@ -95,6 +95,10 @@
     <string name="cancel">Zrušit</string>
     <string name="confirm">Potvrdit</string>
     <string name="confirm_all">Potvrdit vše</string>
+    <string name="taken_at">Užito v…</string>
+    <string name="taken_time_in_future">Čas užití nemůže být v budoucnosti</string>
+    <string name="taken_on_date">Užito dne %1$s</string>
+    <string name="change_date">Změnit datum</string>
     <string name="are_you_sure_delete_medicine">Opravdu chcete smazat lék?</string>
     <string name="no_reminders">Nenastavena žádná připomenutí</string>
     <string name="version">Verze %s</string>
@@ -137,7 +141,9 @@
     <string name="log_additional_dose">Zaznamenat mimořádnou dávku</string>
     <string name="dismiss_notification_action">Akce při zrušení notifikace</string>
     <string name="skip_reminder">Přeskočit dávku</string>
+    <string name="no_action">Žádná akce</string>
     <string name="snooze_duration">Doba odložení</string>
+    <string name="minutes_3">3 minuty</string>
     <string name="minutes_5">5 minut</string>
     <string name="minutes_10">10 minut</string>
     <string name="minutes_15">15 minut</string>
@@ -230,6 +236,7 @@
     <string name="weeks_abbr">t</string>
     <string name="create_reminder">Vytvořit připomenutí</string>
     <string name="interval">Interval</string>
+    <string name="reset_interval">Resetovat interval</string>
     <string name="interval_start_time">Čas začátku intervalu</string>
     <string name="interval_start_reminded">Interval začne v době připomenutí</string>
     <string name="interval_start_processed">Interval začne v době užití nebo přeskočení</string>
@@ -294,6 +301,8 @@
     <string name="reminder_status_summary">Zapněte přepínač a nastavte první nebo poslední datum oznámení. Nechte oba vypnuté pro neomezené.</string>
     <string name="further_settings">Další nastavení</string>
     <string name="alarm_settings">Nastavení alarmu</string>
+    <string name="alarm_volume_ramp">Postupně zvyšovat hlasitost budíku</string>
+    <string name="off">Vypnuto</string>
     <string name="no_alarm_sound_when_silent">Bez zvuku alarmu v tichém režimu</string>
     <string name="no_vibration_when_silent">Bez vibrace v tichém režimu</string>
     <string name="alarm_ringtone">Zvuk budíku</string>
@@ -399,4 +408,13 @@
     <string name="manual_dose_logged">Dávka zaznamenána</string>
     <string name="manual_dose_log_failed">Dávku se nepodařilo zaznamenat</string>
     <string name="medicine_name_required">Zadejte název léku</string>
+    <string name="out_of_stock">Došly zásoby</string>
+    <string name="expired">Prošlé</string>
+    <string name="reminder">Připomenutí</string>
+    <string name="save">Uložit</string>
+    <string name="discard">Zahodit</string>
+    <string name="save_changes_question">Uložit změny?</string>
+    <string name="switch_to_text_input">Přepnout na zadání textu</string>
+    <string name="switch_to_calendar">Přepnout na kalendář</string>
+    <string name="event_saved">Událost uložena</string>
 </resources>

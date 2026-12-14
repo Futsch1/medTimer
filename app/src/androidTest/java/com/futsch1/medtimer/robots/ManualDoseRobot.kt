@@ -6,12 +6,13 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseTestTags
+import java.time.LocalTime
 
 /** Drives the Compose manual-dose dialog while keeping the test-facing picker vocabulary. */
 class ManualDoseRobot(
     private val ui: ComposeUi,
     private val overview: OverviewRobot,
-    private val pickers: MaterialPickers,
+    private val pickers: ComposePickers,
 ) {
     private val dialog get() = ui.scope(ManualDoseTestTags.DIALOG)
     private val medicineList get() = dialog.scope(ManualDoseTestTags.MEDICINE_LIST)
@@ -24,10 +25,19 @@ class ManualDoseRobot(
         block()
     }
 
-    fun log(name: String, amount: String) = inPicker {
+    fun log(name: String, amount: String, resetIntervalSummary: String? = null, time: LocalTime? = null) = inPicker {
         selectMedicine(name)
         selectAmount(amount)
-        confirmTime()
+        resetIntervalSummary?.let { summary ->
+            dialog.click(hasTestTag(ManualDoseTestTags.INTERVAL_RESET_PICKER))
+            ui.scope(ManualDoseTestTags.INTERVAL_RESET_MENU).click(hasText(summary))
+            dialog.assertDisplayed(hasTestTag(ManualDoseTestTags.INTERVAL_RESET_PICKER) and hasText(summary))
+        }
+        if (time == null) confirmTime() else {
+            openTimePicker()
+            pickers.pickTime(time)
+        }
+        dialog.awaitGone()
     }
 
     /** Logs a custom medicine dose at the displayed dialog time, leaving the amount blank. */
@@ -78,9 +88,11 @@ class ManualDoseRobot(
 
     /** Opens the time picker and accepts its prefilled time captured when the dialog opened. */
     fun confirmTime() {
-        dialog.click(hasTestTag(ManualDoseTestTags.ENTER_TIME))
+        openTimePicker()
         pickers.confirmTime()
     }
+
+    fun openTimePicker() = dialog.click(hasTestTag(ManualDoseTestTags.ENTER_TIME))
 
     fun assertRecentDoseOffered(medicine: String, amount: String) {
         ensureRecentDoseVisible(medicine, amount)

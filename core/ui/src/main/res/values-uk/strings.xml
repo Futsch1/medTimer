@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:ns0="http://schemas.android.com/tools">
     <string name="help">Довідка</string>
     <string name="help_english_only">Довідка наразі доступна лише англійською мовою.</string>
@@ -108,6 +108,7 @@
     <string name="restore_start">Це замінить усі налаштування ліків та/або подій нагадувань.\n\nПродовжити?</string>
     <string name="log_additional_dose">Записати додаткову дозу</string>
     <string name="skip_reminder">Пропустити дозу</string>
+    <string name="no_action">Без дії</string>
     <string name="add_medicine">Додати ліки</string>
     <string name="cancel">Скасувати</string>
     <string name="are_you_sure_delete_medicine">Певнені, що хочете видалити ліки?</string>
@@ -120,6 +121,10 @@
     <string name="tab_settings">Налаштування</string>
     <string name="confirm">Підтвердити</string>
     <string name="confirm_all">Підтвердити всі</string>
+    <string name="taken_at">Прийнято о…</string>
+    <string name="taken_time_in_future">Час прийому не може бути в майбутньому</string>
+    <string name="taken_on_date">Прийнято %1$s</string>
+    <string name="change_date">Змінити дату</string>
     <string name="three_days">3 дні</string>
     <string name="clear_events">Очистити всю історію</string>
     <string name="are_you_sure_delete_events">Це безповоротно видалить всю історію прийому ліків. Цю дію не можна скасувати.</string>
@@ -140,6 +145,7 @@
     <string name="minutes_10">10 хвилин</string>
     <string name="minutes_30">30 хвилин</string>
     <string name="minutes_15">15 хвилин</string>
+    <string name="minutes_3">3 хвилини</string>
     <string name="minutes_5">5 хвилин</string>
     <string name="minutes_60">60 хвилин</string>
     <string name="snooze_duration">Тривалість відкладення</string>
@@ -174,12 +180,12 @@
     <string name="edit_event">Редагувати подію</string>
     <string name="intro_welcome">Ласкаво просимо до MedTimer!</string>
     <string name="intro_welcome_description">MedTimer - це безкоштовна програма з відкритим вихідним кодом для нагадування про прийом ліків з акцентом на конфіденційність.\n\nДля показу сповіщень про нагадування про прийом ліків потрібен дозвіл.</string>
-<string name="intro_setup">Налаштуйте своє перше нагадування</string>
-<string name="intro_setup_description">Спочатку додайте ліки, а потім додайте для них нагадування. MedTimer зберігає цю інформацію на вашому пристрої й нікуди не надсилає дані про ваші ліки.\n\nЩоб переглянути повні інструкції з налаштування, прочитайте розділ «Початок роботи».</string>
-<string name="intro_getting_started_link">Початок роботи</string>
-<string name="intro_overview_orientation_description">У розділі «Огляд» відображаються нагадування для вибраного дня. Виберіть день у рядку тижня. Значок стану поруч із кожним нагадуванням показує, чи воно очікує виконання, чи про нього вже нагадано, його прийнято, пропущено або відкладено до повернення додому. Натисніть його, щоб змінити стан нагадування.</string>
-<string name="intro_notifications">Дозвіл на сповіщення</string>
-<string name="intro_notifications_description">MedTimer потрібен дозвіл на сповіщення, щоб повідомляти вас, коли настає час нагадування. Ви можете пропустити вступ і вибрати, чи дозволяти сповіщення; змінити це можна пізніше в налаштуваннях Android.</string>
+    <string name="intro_setup">Налаштуйте своє перше нагадування</string>
+    <string name="intro_setup_description">Спочатку додайте ліки, а потім додайте для них нагадування. MedTimer зберігає цю інформацію на вашому пристрої й нікуди не надсилає дані про ваші ліки.\n\nЩоб переглянути повні інструкції з налаштування, прочитайте розділ «Початок роботи».</string>
+    <string name="intro_getting_started_link">Початок роботи</string>
+    <string name="intro_overview_orientation_description">У розділі «Огляд» відображаються нагадування для вибраного дня. Виберіть день у рядку тижня. Значок стану поруч із кожним нагадуванням показує, чи воно очікує виконання, чи про нього вже нагадано, його прийнято, пропущено або відкладено до повернення додому. Натисніть його, щоб змінити стан нагадування.</string>
+    <string name="intro_notifications">Дозвіл на сповіщення</string>
+    <string name="intro_notifications_description">MedTimer потрібен дозвіл на сповіщення, щоб повідомляти вас, коли настає час нагадування. Ви можете пропустити вступ і вибрати, чи дозволяти сповіщення; змінити це можна пізніше в налаштуваннях Android.</string>
     <string name="show_intro">Показати вступ до програми</string>
     <string name="are_you_sure_delete_reminder_event">Ви впевнені, що хочете видалити подію-нагадування?</string>
     <string name="notification_importance">Пріоритет сповіщення</string>
@@ -223,6 +229,7 @@
     <string name="weeks_abbr">т</string>
     <string name="create_reminder">Створити нагадування</string>
     <string name="interval">Інтервал</string>
+    <string name="reset_interval">Скинути інтервал</string>
     <string name="interval_start_time">Початок інтервалу</string>
     <string name="interval_start_reminded">Відлік починається після нагадування</string>
     <string name="interval_start_processed">Відлік починається після прийому чи пропуску</string>
@@ -294,6 +301,8 @@
     <string name="reminder_status_summary">Увімкніть перемикач, щоб задати першу або останню дату сповіщення. Залиште обидва вимкненими для відсутності обмеження дат.</string>
     <string name="further_settings">Додаткові налаштування</string>
     <string name="alarm_settings">Налаштування будильника</string>
+    <string name="alarm_volume_ramp">Поступове збільшення гучності будильника</string>
+    <string name="off">Вимкнено</string>
     <string name="no_alarm_sound_when_silent">Немає звуку будильника в беззвучному режимі</string>
     <string name="no_vibration_when_silent">Немає вібрації в беззвучному режимі</string>
     <string name="alarm_ringtone">Мелодія будильника</string>
@@ -349,7 +358,7 @@
     <string name="set_home_location_confirm">Встановити домашнє місцезнаходження:\n%1$s, %2$s?</string>
     <string name="home_location_error">Не вдалося визначити ваше поточне місцезнаходження</string>
     <string name="exact_reminders_warning_title">Точні нагадування вимкнено</string>
-    <string name="exact_reminders_warning_summary">Нагадування можуть з&amp;apos;являтися на кілька хвилин пізніше за розкладом. Якщо вам потрібні точні нагадування (ціною незначного збільшення споживання заряду батареї), увімкніть це в налаштуваннях сповіщень.</string>
+    <string name="exact_reminders_warning_summary">Нагадування можуть з\'являтися на кілька хвилин пізніше за розкладом. Якщо вам потрібні точні нагадування (ціною незначного збільшення споживання заряду батареї), увімкніть це в налаштуваннях сповіщень.</string>
     <string name="enable">Увімкнути</string>
     <string name="medicine_settings">Налаштування ліків</string>
     <string name="medicine_cannot_be_skipped">Ліки не можна пропустити</string>
@@ -399,4 +408,13 @@
     <string name="manual_dose_logged">Дозу записано</string>
     <string name="manual_dose_log_failed">Не вдалося записати дозу</string>
     <string name="medicine_name_required">Введіть назву ліків</string>
+    <string name="out_of_stock">Запас закінчився</string>
+    <string name="expired">Прострочено</string>
+    <string name="reminder">Нагадування</string>
+    <string name="save">Зберегти</string>
+    <string name="discard">Відхилити</string>
+    <string name="save_changes_question">Зберегти зміни?</string>
+    <string name="switch_to_text_input">Перейти до введення тексту</string>
+    <string name="switch_to_calendar">Перейти до календаря</string>
+    <string name="event_saved">Подію збережено</string>
 </resources>

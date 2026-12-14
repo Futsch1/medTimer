@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">Ajuda</string>
     <string name="help_english_only">A ajuda está atualmente disponível apenas em inglês.</string>
@@ -87,6 +87,10 @@
     <string name="ok">OK</string>
     <string name="confirm">Confirmar</string>
     <string name="confirm_all">Confirmar tudo</string>
+    <string name="taken_at">Tomado às…</string>
+    <string name="taken_time_in_future">A hora da toma não pode estar no futuro</string>
+    <string name="taken_on_date">Tomado em %1$s</string>
+    <string name="change_date">Alterar data</string>
     <string name="are_you_sure_delete_medicine">Tem certeza de que deseja excluir o medicamento?</string>
     <string name="add_medicine">Adicionar medicamento</string>
     <string name="delete">Excluir</string>
@@ -125,7 +129,9 @@
     <string name="log_additional_dose">Registrar dose adicional</string>
     <string name="dismiss_notification_action">Ação ao descartar notificações</string>
     <string name="skip_reminder">Pular dose</string>
+    <string name="no_action">Nenhuma ação</string>
     <string name="snooze_duration">Duração do adiamento</string>
+    <string name="minutes_3">3 minutos</string>
     <string name="minutes_5">5 minutos</string>
     <string name="minutes_30">30 minutos</string>
     <string name="minutes_60">60 minutos</string>
@@ -228,6 +234,7 @@
     <string name="use_relative_date_time_summary">Mostrar data/hora relativa para lembretes</string>
     <string name="every_day_of_month">Todos os dias do mês</string>
     <string name="delete_re_raise_event">Deseja excluir este evento e reativar a notificação?</string>
+    <string name="reset_interval">Repor intervalo</string>
     <string name="interval_start_time">Hora de início do intervalo</string>
     <string name="unlimited">Ilimitado</string>
     <string name="privacy_settings">Configurações de privacidade</string>
@@ -241,12 +248,12 @@
     <string name="days_abbr">d</string>
     <string name="weeks_abbr">s</string>
     <string name="intro_welcome_description">O MedTimer é um aplicativo de lembrete de medicamentos gratuito e de código aberto com foco na privacidade.\n\nEle requer permissão de exibir notificações para criar lembretes de medicamentos.</string>
-<string name="intro_setup">Configure o seu primeiro lembrete</string>
-<string name="intro_setup_description">Adicione primeiro um medicamento e, em seguida, adicione um lembrete para ele. O MedTimer mantém estas informações no seu dispositivo e não envia os seus dados de medicação para lado nenhum.\n\nPara consultar todos os passos de configuração, leia Introdução.</string>
-<string name="intro_getting_started_link">Introdução</string>
-<string name="intro_overview_orientation_description">A visão geral mostra os lembretes do dia selecionado. Selecione um dia na linha da semana. O ícone de estado junto a cada lembrete mostra se está pendente, se foi emitido um lembrete, tomado, ignorado ou adiado até chegar a casa. Pode premir o ícone para alterar o estado do lembrete.</string>
-<string name="intro_notifications">Permissão para notificações</string>
-<string name="intro_notifications_description">O MedTimer precisa de permissão para enviar notificações e avisar quando chegar a hora de um lembrete. Pode ignorar a introdução e escolher se pretende permitir notificações; pode alterar esta opção mais tarde nas definições do Android.</string>
+    <string name="intro_setup">Configure o seu primeiro lembrete</string>
+    <string name="intro_setup_description">Adicione primeiro um medicamento e, em seguida, adicione um lembrete para ele. O MedTimer mantém estas informações no seu dispositivo e não envia os seus dados de medicação para lado nenhum.\n\nPara consultar todos os passos de configuração, leia Introdução.</string>
+    <string name="intro_getting_started_link">Introdução</string>
+    <string name="intro_overview_orientation_description">A visão geral mostra os lembretes do dia selecionado. Selecione um dia na linha da semana. O ícone de estado junto a cada lembrete mostra se está pendente, se foi emitido um lembrete, tomado, ignorado ou adiado até chegar a casa. Pode premir o ícone para alterar o estado do lembrete.</string>
+    <string name="intro_notifications">Permissão para notificações</string>
+    <string name="intro_notifications_description">O MedTimer precisa de permissão para enviar notificações e avisar quando chegar a hora de um lembrete. Pode ignorar a introdução e escolher se pretende permitir notificações; pode alterar esta opção mais tarde nas definições do Android.</string>
     <string name="number_of_repetitions">Número de repetições</string>
     <string name="enable_dnd_dialog">Para permitir que os sons de notificação sejam sempre reproduzidos, ative o acesso ao Não perturbe pelo MedTimer no menu a seguir</string>
     <string name="invalid_input">Entrada inválida</string>
@@ -287,6 +294,8 @@
     <string name="reminder_status_summary">Ative um interruptor para definir a primeira ou última data de notificação. Deixe ambos desativados para sem limite de data.</string>
     <string name="further_settings">Configurações adicionais</string>
     <string name="alarm_settings">Configurações de alarme</string>
+    <string name="alarm_volume_ramp">Aumentar o volume do alarme gradualmente</string>
+    <string name="off">Desativado</string>
     <string name="no_alarm_sound_when_silent">Sem som de alarme no modo silencioso</string>
     <string name="no_vibration_when_silent">Sem vibração no modo silencioso</string>
     <string name="alarm_ringtone">Toque do alarme</string>
@@ -390,4 +399,13 @@
     <string name="manual_dose_logged">Dose registrada</string>
     <string name="manual_dose_log_failed">Não foi possível registrar a dose</string>
     <string name="medicine_name_required">Insira o nome de um medicamento</string>
+    <string name="out_of_stock">Estoque esgotado</string>
+    <string name="expired">Vencido</string>
+    <string name="reminder">Lembrete</string>
+    <string name="save">Guardar</string>
+    <string name="discard">Descartar</string>
+    <string name="save_changes_question">Guardar as alterações?</string>
+    <string name="switch_to_text_input">Mudar para introdução de texto</string>
+    <string name="switch_to_calendar">Mudar para calendário</string>
+    <string name="event_saved">Evento guardado</string>
 </resources>

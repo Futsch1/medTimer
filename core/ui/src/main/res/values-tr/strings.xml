@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">Yardım</string>
     <string name="help_english_only">Yardım şu anda yalnızca İngilizce olarak kullanılabilir.</string>
@@ -65,7 +65,7 @@
     <string name="please_wait">Lütfen bekleyin…</string>
     <string name="notification_title">İlaç hatırlatıcısı</string>
     <string name="refill_amount">Yeniden doldur (%s)</string>
-    <string name="out_of_stock_notification">%1$s&amp;apos;dan sadece %2$s kaldı!\nİlacı yakında yeniden doldurmayı düşünün.</string>
+    <string name="out_of_stock_notification">%1$s\'dan sadece %2$s kaldı!\nİlacı yakında yeniden doldurmayı düşünün.</string>
     <string name="expiration_date_notification">%1$s ilacının son kullanma tarihi %2$s.\nİlacı değiştirmeyi düşünün.</string>
     <string name="widget_disabled_privacy">Widget\'lar gizlilik nedeniyle devre dışı — hatırlatıcıları görüntülemek için uygulamayı aç</string>
     <string name="recent_events">Son etkinlikler</string>
@@ -85,6 +85,10 @@
     <string name="cancel">İptal</string>
     <string name="confirm">Onayla</string>
     <string name="confirm_all">Tümünü onayla</string>
+    <string name="taken_at">Alınma saati…</string>
+    <string name="taken_time_in_future">Alınma zamanı gelecekte olamaz</string>
+    <string name="taken_on_date">Alınma tarihi: %1$s</string>
+    <string name="change_date">Tarihi değiştir</string>
     <string name="are_you_sure_delete_medicine">İlacı silmek istediğinizden emin misiniz?</string>
     <string name="no_reminders">Hiç hatırlatıcı ayarlanmadı</string>
     <string name="version">Versiyon %s</string>
@@ -127,7 +131,9 @@
     <string name="log_additional_dose">Ek doz kaydet</string>
     <string name="dismiss_notification_action">Bildirim reddedildiğinde yapılacak işlem</string>
     <string name="skip_reminder">Dozu atla</string>
+    <string name="no_action">İşlem yok</string>
     <string name="snooze_duration">Erteleme süresi</string>
+    <string name="minutes_3">3 dakika</string>
     <string name="minutes_5">5 dakika</string>
     <string name="minutes_10">10 dakika</string>
     <string name="minutes_15">15 dakika</string>
@@ -168,12 +174,12 @@
     <string name="edit_event">Etkinliği düzenle</string>
     <string name="intro_welcome">MedTimer\'a hoş geldiniz!</string>
     <string name="intro_welcome_description">MedTimer, gizliliğe odaklanan ücretsiz ve açık kaynaklı bir ilaç hatırlatma uygulamasıdır.\n\nİlaç hatırlatıcı bildirimlerini gösterebilmesi için izne ihtiyaç duyar.</string>
-<string name="intro_setup">İlk hatırlatıcınızı ayarlayın</string>
-<string name="intro_setup_description">Önce bir ilaç ekleyin, ardından bu ilaç için bir hatırlatıcı ekleyin. MedTimer bu bilgileri cihazınızda tutar ve ilaç verilerinizi hiçbir yere göndermez.\n\nEksiksiz kurulum adımları için Başlangıç bölümünü okuyun.</string>
-<string name="intro_getting_started_link">Başlangıç</string>
-<string name="intro_overview_orientation_description">Genel Bakış, seçilen gün için hatırlatıcıları gösterir. Hafta satırından bir gün seçin. Her hatırlatıcının yanındaki durum simgesi, hatırlatıcının beklemede mi, hatırlatılmış mı, alınmış mı, atlanmış mı yoksa eve gelene kadar ertelenmiş mi olduğunu gösterir. Hatırlatıcı durumunu değiştirmek için simgeye basabilirsiniz.</string>
-<string name="intro_notifications">Bildirim izni</string>
-<string name="intro_notifications_description">MedTimer, bir hatırlatıcının zamanı geldiğinde sizi uyarmak için bildirim iznine ihtiyaç duyar. Tanıtımı atlayabilir ve bildirimlere izin verip vermeyeceğinizi seçebilirsiniz; bunu daha sonra Android ayarlarından değiştirebilirsiniz.</string>
+    <string name="intro_setup">İlk hatırlatıcınızı ayarlayın</string>
+    <string name="intro_setup_description">Önce bir ilaç ekleyin, ardından bu ilaç için bir hatırlatıcı ekleyin. MedTimer bu bilgileri cihazınızda tutar ve ilaç verilerinizi hiçbir yere göndermez.\n\nEksiksiz kurulum adımları için Başlangıç bölümünü okuyun.</string>
+    <string name="intro_getting_started_link">Başlangıç</string>
+    <string name="intro_overview_orientation_description">Genel Bakış, seçilen gün için hatırlatıcıları gösterir. Hafta satırından bir gün seçin. Her hatırlatıcının yanındaki durum simgesi, hatırlatıcının beklemede mi, hatırlatılmış mı, alınmış mı, atlanmış mı yoksa eve gelene kadar ertelenmiş mi olduğunu gösterir. Hatırlatıcı durumunu değiştirmek için simgeye basabilirsiniz.</string>
+    <string name="intro_notifications">Bildirim izni</string>
+    <string name="intro_notifications_description">MedTimer, bir hatırlatıcının zamanı geldiğinde sizi uyarmak için bildirim iznine ihtiyaç duyar. Tanıtımı atlayabilir ve bildirimlere izin verip vermeyeceğinizi seçebilirsiniz; bunu daha sonra Android ayarlarından değiştirebilirsiniz.</string>
     <string name="show_intro">Uygulama tanıtımını göster</string>
     <string name="are_you_sure_delete_reminder_event">Hatırlatıcı etkinliğini silmek istediğinizden emin misiniz?</string>
     <string name="notification_importance">Bildirim önceliği</string>
@@ -217,6 +223,7 @@
     <string name="weeks_abbr">h</string>
     <string name="create_reminder">Hatırlatma oluşturun</string>
     <string name="interval">Aralık</string>
+    <string name="reset_interval">Aralığı sıfırla</string>
     <string name="interval_start_time">Aralık başlangıç zamanı</string>
     <string name="interval_start_reminded">Hatırlatıldığında aralık başlar</string>
     <string name="interval_start_processed">Aralık, alındığında veya atlandığında başlar</string>
@@ -237,7 +244,7 @@
     <string name="override_dnd_summary">Sadece titreşim açıksa bildirim sesi çalar veya titreşim veya sessiz olmadan rahatsız etmeyin</string>
     <string name="enable_dnd_dialog">Bildirim seslerinin her zaman çalınmasına izin vermek için, aşağıdaki menüde MedTimer için Rahatsız etmeyin erişimini etkinleştirin</string>
     <string name="app_authentication">Uygulamayı açmak için kimlik doğrulama gerektir</string>
-    <string name="login">Biyometrik kimlik doğrulama kullanarak MedTimer&amp;apos;a giriş yapın</string>
+    <string name="login">Biyometrik kimlik doğrulama kullanarak MedTimer\'a giriş yapın</string>
     <string name="privacy_settings">Gizlilik ayarları</string>
     <string name="hide_med_name">Bildirimde ilaç adını gizleme</string>
     <string name="disable_widget">Ana ekran widget\'larını devre dışı bırak</string>
@@ -282,6 +289,8 @@
     <string name="reminder_status_summary">İlk veya son bildirim tarihini ayarlamak için bir anahtarı etkinleştirin. Tarih sınırı olmadan her ikisini de kapalı bırakın.</string>
     <string name="further_settings">Diğer ayarlar</string>
     <string name="alarm_settings">Alarm ayarları</string>
+    <string name="alarm_volume_ramp">Alarm sesini kademeli olarak artır</string>
+    <string name="off">Kapalı</string>
     <string name="no_alarm_sound_when_silent">Sessiz modda alarm sesi yok</string>
     <string name="no_vibration_when_silent">Sessiz modda titreşim yok</string>
     <string name="alarm_ringtone">Alarm zil sesi</string>
@@ -387,4 +396,13 @@
     <string name="manual_dose_logged">Doz kaydedildi</string>
     <string name="manual_dose_log_failed">Doz kaydedilemedi</string>
     <string name="medicine_name_required">İlaç adı girin</string>
+    <string name="out_of_stock">Stok tükendi</string>
+    <string name="expired">Süresi doldu</string>
+    <string name="reminder">Hatırlatıcı</string>
+    <string name="save">Kaydet</string>
+    <string name="discard">Vazgeç</string>
+    <string name="save_changes_question">Değişiklikler kaydedilsin mi?</string>
+    <string name="switch_to_text_input">Metin girişine geç</string>
+    <string name="switch_to_calendar">Takvime geç</string>
+    <string name="event_saved">Olay kaydedildi</string>
 </resources>

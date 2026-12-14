@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">Hilfe</string>
     <string name="help_english_only">Die Hilfe ist derzeit nur auf Englisch verfügbar.</string>
@@ -22,7 +22,7 @@
     <string name="out_of_stock_reminder">Vorratserinnerung</string>
     <string name="out_of_stock_reminder_help">Erinnert, wenn das Medikament nicht mehr vorrätig ist, entweder nach jeder Erinnerung oder einmalig oder einmal pro Tag.</string>
     <string name="production_date">Herstellungsdatum</string>
-    <string name="refill">Lagerauffüllung</string>
+    <string name="refill">Vorratsnachfüllung</string>
     <string name="skipped">Übersprungen</string>
     <string name="taken">Eingenommen</string>
     <string name="time_based_reminder">Zeitbasierte Erinnerung</string>
@@ -85,6 +85,10 @@
     <string name="cancel">Abbrechen</string>
     <string name="confirm">Bestätigen</string>
     <string name="confirm_all">Alle bestätigen</string>
+    <string name="taken_at">Eingenommen um…</string>
+    <string name="taken_time_in_future">Die Einnahmezeit darf nicht in der Zukunft liegen</string>
+    <string name="taken_on_date">Eingenommen am %1$s</string>
+    <string name="change_date">Datum ändern</string>
     <string name="are_you_sure_delete_medicine">Medikament wirklich löschen?</string>
     <string name="no_reminders">Keine Erinnerungen</string>
     <string name="version">Version %s</string>
@@ -127,7 +131,9 @@
     <string name="log_additional_dose">Zusätzliche Einnahme eintragen</string>
     <string name="dismiss_notification_action">Aktion beim Verwerfen einer Benachrichtigung</string>
     <string name="skip_reminder">Überspringen</string>
+    <string name="no_action">Keine Aktion</string>
     <string name="snooze_duration">Schlummern Dauer</string>
+    <string name="minutes_3">3 Minuten</string>
     <string name="minutes_5">5 Minuten</string>
     <string name="minutes_10">10 Minuten</string>
     <string name="minutes_15">15 Minuten</string>
@@ -217,6 +223,7 @@
     <string name="weeks_abbr">w</string>
     <string name="create_reminder">Erinnerung erstellen</string>
     <string name="interval">Intervall</string>
+    <string name="reset_interval">Intervall zurücksetzen</string>
     <string name="interval_start_time">Startzeit des Intervalls</string>
     <string name="interval_start_reminded">Intervall beginnt zum Zeitpunkt der Erinnerung</string>
     <string name="interval_start_processed">Intervall beginnt wenn eingenommen oder übersprungen</string>
@@ -253,7 +260,7 @@
     <string name="sticky_on_lockscreen_summary">Erinnerungen können nicht vom Sperrbildschirm, sondern nur aus der Benachrichtigungsleiste ausgeblendet werden\nHinweis: Einige Smartwatches zeigen Benachrichtigungen möglicherweise nicht mehr an</string>
     <string name="big_notifications">Große Benachrichtigungsknöpfe</string>
     <string name="reminded">Erinnert</string>
-    <string name="estimated_run_out_date">Voraussichtliches Enddatum des Vorrats</string>
+    <string name="estimated_run_out_date">Voraussichtliches Aufbrauchdatum des Vorrats</string>
     <string name="create_calendar_entry">Voraussichtliches Aufbrauchdatum zum Kalender hinzufügen</string>
     <string name="notes">Notizen</string>
     <string name="automatically_taken">Automatisch als eingenommen markieren</string>
@@ -282,6 +289,8 @@
     <string name="reminder_status_summary">Schalter aktivieren, um das erste oder letzte Benachrichtigungsdatum festzulegen. Beide aus lassen für kein Datumslimit.</string>
     <string name="further_settings">Weitere Einstellungen</string>
     <string name="alarm_settings">Alarmeinstellungen</string>
+    <string name="alarm_volume_ramp">Alarmlautstärke langsam erhöhen</string>
+    <string name="off">Aus</string>
     <string name="no_alarm_sound_when_silent">Kein Alarmton im Lautlos-Modus</string>
     <string name="no_vibration_when_silent">Keine Vibration im Lautlos-Modus</string>
     <string name="alarm_ringtone">Alarm-Klingelton</string>
@@ -304,8 +313,8 @@
     <string name="group_overview_events">Einträge in der Übersicht nach Erinnerungszeit gruppieren</string>
     <string name="expiration_settings">Ablauf-Einstellungen</string>
     <string name="remind_days_before_expiration">Tage vor Ablauf erinnern</string>
-    <string name="medicine_stock_settings">Medikamentenvorratseinstellungen</string>
-    <string name="edit_medicine_stock_settings">Medikamentenvorratseinstellungen bearbeiten</string>
+    <string name="medicine_stock_settings">Vorratseinstellungen</string>
+    <string name="edit_medicine_stock_settings">Vorratseinstellungen bearbeiten</string>
     <string name="clear_dates">Datumswerte löschen</string>
     <string name="acknowledged">Bestätigt</string>
     <string name="select_all">Alle auswählen</string>
@@ -387,4 +396,13 @@
     <string name="manual_dose_logged">Einnahme eingetragen</string>
     <string name="manual_dose_log_failed">Einnahme konnte nicht eingetragen werden</string>
     <string name="medicine_name_required">Medikamentennamen eingeben</string>
+    <string name="out_of_stock">Vorrat aufgebraucht</string>
+    <string name="expired">Abgelaufen</string>
+    <string name="reminder">Erinnerung</string>
+    <string name="save">Speichern</string>
+    <string name="discard">Verwerfen</string>
+    <string name="save_changes_question">Änderungen speichern?</string>
+    <string name="switch_to_text_input">Zur Texteingabe wechseln</string>
+    <string name="switch_to_calendar">Zum Kalender wechseln</string>
+    <string name="event_saved">Ereignis gespeichert</string>
 </resources>

@@ -2,7 +2,6 @@ package com.futsch1.medtimer
 
 import android.graphics.Rect
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.isImeVisible
@@ -25,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -43,7 +43,6 @@ import com.futsch1.medtimer.feature.ui.R as FeatureUiR
  * keyboard insets arrive in one step, and a NestedScrollView then keeps a scroll position that leaves the
  * focused field underneath the keyboard. From API 30 on it already stays in view; this is then a no-op.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun KeepFocusedViewAboveKeyboard() {
     val view = LocalView.current
@@ -52,7 +51,8 @@ private fun KeepFocusedViewAboveKeyboard() {
         if (imeVisible) {
             // Wait for the layout that applies the keyboard padding.
             withFrameNanos {}
-            view.rootView.findFocus()?.let { it.requestRectangleOnScreen(Rect(0, 0, it.width, it.height)) }
+            view.rootView.findFocus()
+                ?.let { it.requestRectangleOnScreen(Rect(0, 0, it.width, it.height)) }
         }
     }
 }
@@ -156,16 +156,21 @@ fun AppNavigationScaffold(
         KeepFocusedViewAboveKeyboard()
         // NavigationSuiteScaffold already consumes the space its bar or rail occupies, so padding the
         // full system bars here resolves to exactly the sides the content still has to avoid.
-        // The keyboard is included so the Fragment content shrinks above it and scroll containers can
-        // bring the focused field into view, rather than leaving it underneath the keyboard.
-        Column(Modifier.windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime))) {
+        // The keyboard inset shrinks the Fragment content above the keyboard,
+        // so scroll containers can bring the focused field into view.
+        // The inset applies only while this window has focus.
+        // A keyboard for a dialog window must not shrink the screen behind the dialog.
+        val keyboard =
+            if (LocalWindowInfo.current.isWindowFocused) WindowInsets.ime else WindowInsets(0)
+        Column(Modifier.windowInsetsPadding(WindowInsets.systemBars.union(keyboard))) {
             AndroidViewBinding(ContentMainBinding::inflate, Modifier.weight(1f)) {
                 // The update block runs on every recomposition; set up exactly once.
                 if (navController == null) {
                     val fragment = root.getFragment<NavHostFragment>()
                     val controller = fragment.navController
                     controller.addOnDestinationChangedListener { _, destination, _ ->
-                        topLevelDestinationId(destination).takeIf { it != 0 }?.let { currentDestinationId = it }
+                        topLevelDestinationId(destination).takeIf { it != 0 }
+                            ?.let { currentDestinationId = it }
                     }
                     navController = controller
                     onContentBound(fragment)

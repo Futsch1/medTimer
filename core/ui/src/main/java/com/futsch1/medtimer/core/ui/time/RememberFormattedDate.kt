@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.TemporalAccessor
@@ -17,11 +16,8 @@ val currentLocale: Locale
 
 /** The system's short-date format. */
 @Composable
-fun rememberFormattedDate(date: LocalDate): String {
-    val context = LocalContext.current
-    val configuration = LocalConfiguration.current
-    return remember(date, configuration) { SystemDateTimeFormat.date(context, date) }
-}
+fun rememberFormattedDate(date: LocalDate): String =
+    rememberLocalized(date) { context -> SystemDateTimeFormat.date(context, date) }
 
 /**
  * Formats [temporal] using the locale's preferred pattern for [skeleton] — an ICU skeleton such as

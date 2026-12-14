@@ -38,6 +38,7 @@
         <item>@string/skip_reminder</item>
         <item>@string/snooze</item>
         <item>@string/taken</item>
+        <item>@string/no_action</item>
     </string-array>
     <string-array name="snooze_duration">
         <item>@string/minutes_5</item>
@@ -56,6 +57,24 @@
         <item>60</item>
         <item>-1</item>
         <item>-2</item>
+    </string-array>
+    <string-array name="alarm_volume_ramp_entries">
+        <item>@string/off</item>
+        <item>5 s</item>
+        <item>10 s</item>
+        <item>15 s</item>
+        <item>20 s</item>
+        <item>30 s</item>
+        <item>60 s</item>
+    </string-array>
+    <string-array name="alarm_volume_ramp_values">
+        <item>0</item>
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>30</item>
+        <item>60</item>
     </string-array>
     <string-array name="days">
         <item>@string/monday</item>
@@ -112,6 +131,7 @@
     </string-array>
     <string-array name="time_between_repetitions_entries">
         <item>@string/minutes_1</item>
+        <item>@string/minutes_3</item>
         <item>@string/minutes_5</item>
         <item>@string/minutes_10</item>
         <item>@string/minutes_15</item>
@@ -120,6 +140,7 @@
     </string-array>
     <string-array name="time_between_repetitions_values">
         <item>1</item>
+        <item>3</item>
         <item>5</item>
         <item>10</item>
         <item>15</item>

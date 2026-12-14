@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="alarm_volume_ramp">Øk alarmvolumet gradvis</string>
+    <string name="off">Av</string>
     <string name="help_english_only">Hjelpen er for øyeblikket bare tilgjengelig på engelsk.</string>
     <string name="show_reminded_time_in_overview">Vis påminnelsestidspunkt i oversikten</string>
     <string name="show_stock_changes_in_overview">Vis lagerendringer i oversikten</string>
@@ -30,6 +32,10 @@
     <string name="cancel">Avbryt</string>
     <string name="confirm">Bekreft</string>
     <string name="confirm_all">Bekreft alle</string>
+    <string name="taken_at">Tatt kl.…</string>
+    <string name="taken_time_in_future">Tidspunktet for inntak kan ikke være i fremtiden</string>
+    <string name="taken_on_date">Tatt %1$s</string>
+    <string name="change_date">Endre dato</string>
     <string name="are_you_sure_delete_medicine">Er du sikker på at du vil slette dette legemiddelet?</string>
     <string name="no_reminders">Ingen påminnelser satt</string>
     <string name="expiration_settings">Innstillinger for utløpsdato</string>
@@ -88,10 +94,33 @@
     <string name="pk_unit_conflict">%1$s vises ikke fordi dosene bruker ulike enheter: %2$s. Endre mengdene slik at alle bruker samme enhet.</string>
     <string name="pk_no_unit">ingen enhet</string>
     <string name="custom_range">Egendefinert</string>
-
-<string name="intro_setup">Konfigurer din første påminnelse</string>
-<string name="intro_setup_description">Legg først til en medisin, og legg deretter til en påminnelse for den. MedTimer lagrer denne informasjonen på enheten din og sender ikke medisinopplysningene dine noe sted.\n\nLes Kom i gang for å se alle trinnene i oppsettet.</string>
-<string name="intro_getting_started_link">Kom i gang</string>
-<string name="intro_overview_orientation_description">Oversikten viser påminnelser for den valgte dagen. Velg en dag fra ukerekken. Statusikonet ved siden av hver påminnelse viser om den venter, det er varslet om den, den er tatt, hoppet over eller utsatt til du er hjemme. Du kan trykke på ikonet for å endre påminnelsens status.</string>
-<string name="intro_notifications">Varslingstillatelse</string>
-<string name="intro_notifications_description">MedTimer trenger tillatelse til å sende varsler for å varsle deg når en påminnelse forfaller. Du kan hoppe over introduksjonen og velge om du vil tillate varsler. Dette kan endres senere i Android-innstillingene.</string></resources>
+    <string name="intro_setup">Konfigurer din første påminnelse</string>
+    <string name="intro_setup_description">Legg først til en medisin, og legg deretter til en påminnelse for den. MedTimer lagrer denne informasjonen på enheten din og sender ikke medisinopplysningene dine noe sted.\n\nLes Kom i gang for å se alle trinnene i oppsettet.</string>
+    <string name="intro_getting_started_link">Kom i gang</string>
+    <string name="intro_overview_orientation_description">Oversikten viser påminnelser for den valgte dagen. Velg en dag fra ukerekken. Statusikonet ved siden av hver påminnelse viser om den venter, det er varslet om den, den er tatt, hoppet over eller utsatt til du er hjemme. Du kan trykke på ikonet for å endre påminnelsens status.</string>
+    <string name="intro_notifications">Varslingstillatelse</string>
+    <string name="intro_notifications_description">MedTimer trenger tillatelse til å sende varsler for å varsle deg når en påminnelse forfaller. Du kan hoppe over introduksjonen og velge om du vil tillate varsler. Dette kan endres senere i Android-innstillingene.</string>
+    <string name="out_of_stock">Beholdning tom</string>
+    <string name="expired">Utløpt</string>
+    <string name="reset_interval">Tilbakestill intervall</string>
+    <string name="reminder">Påminnelse</string>
+    <string name="minutes_3">3 minutter</string>
+    <string name="number_of_repetitions">Antall repetisjoner</string>
+    <string name="time_between_repetitions">Tid mellom repetisjoner</string>
+    <string name="on_day_of_month">På den %s i måneden</string>
+    <string name="never">Aldri</string>
+    <string name="medicines_tab_description">Medisinfane</string>
+    <string name="overview_tab_description">Oversiktsfane</string>
+    <string name="previous_month">Forrige måned</string>
+    <string name="next_month">Neste måned</string>
+    <string name="previous_week">Forrige uke</string>
+    <string name="next_week">Neste uke</string>
+    <string name="repeat_reminders">Gjenta påminnelser</string>
+    <string name="minutes_1">1 minutt</string>
+    <string name="save">Lagre</string>
+    <string name="discard">Forkast</string>
+    <string name="save_changes_question">Lagre endringene?</string>
+    <string name="switch_to_text_input">Bytt til tekstinndata</string>
+    <string name="switch_to_calendar">Bytt til kalender</string>
+    <string name="event_saved">Hendelse lagret</string>
+</resources>

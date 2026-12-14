@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="alarm_volume_ramp">Auka hljóðstyrk vekjara smám saman</string>
+    <string name="off">Slökkt</string>
     <string name="help_english_only">Hjálpin er sem stendur aðeins í boði á ensku.</string>
     <string name="show_reminded_time_in_overview">Sýna áminningartíma í yfirliti</string>
     <string name="show_stock_changes_in_overview">Sýna birgðabreytingar í yfirliti</string>
@@ -62,6 +64,10 @@
     <string name="cancel">Hætta við</string>
     <string name="confirm">Staðfesta</string>
     <string name="confirm_all">Staðfesta allt</string>
+    <string name="taken_at">Tekið kl.…</string>
+    <string name="taken_time_in_future">Inntökutíminn má ekki vera í framtíðinni</string>
+    <string name="taken_on_date">Tekið %1$s</string>
+    <string name="change_date">Breyta dagsetningu</string>
     <string name="are_you_sure_delete_medicine">Ert þú viss um að þú viljir eyða þessu lyfi?</string>
     <string name="no_reminders">Engar áminningar</string>
     <string name="version">Útgáfa %s</string>
@@ -104,6 +110,7 @@
     <string name="dismiss_notification_action">Aðgerð þegar þú hunsar tilkynningu</string>
     <string name="skip_reminder">Sleppa skamti</string>
     <string name="snooze_duration">Snooze-tími</string>
+    <string name="minutes_3">3 mínútur</string>
     <string name="minutes_5">5 mínútur</string>
     <string name="minutes_10">10 mínútur</string>
     <string name="minutes_15">15 mínútur</string>
@@ -146,12 +153,12 @@
     <string name="intro_welcome">Velkomin í MedTimer!</string>
     <string name="create_reminder_dosage_hint">Skammtur fyrir nýja áminningu</string>
     <string name="intro_welcome_description">MedTimer er frjálst og opið smáforrit með áherslu á friðhelgi, til að minna á lyfjatöku.\n\nÞað þarf að hafa leyfi til að senda tilkynningar, þ.e. áminningar um lyfjatöku.</string>
-<string name="intro_setup">Settu upp fyrstu áminninguna þína</string>
-<string name="intro_setup_description">Bættu fyrst við lyfi og bættu síðan við áminningu fyrir það. MedTimer geymir þessar upplýsingar á tækinu þínu og sendir lyfjaupplýsingarnar þínar ekki neitt.\n\nLestu Upphafsleiðbeiningar til að sjá öll skref uppsetningarinnar.</string>
-<string name="intro_getting_started_link">Upphafsleiðbeiningar</string>
-<string name="intro_overview_orientation_description">Yfirlitið sýnir áminningar fyrir valinn dag. Veldu dag úr vikuröðinni. Stöðutáknið við hverja áminningu sýnir hvort hún sé í bið, búið sé að minna á hana, hún hafi verið tekin, sleppt eða frestað þar til heim er komið. Þú getur ýtt á táknið til að breyta stöðu áminningarinnar.</string>
-<string name="intro_notifications">Tilkynningaheimild</string>
-<string name="intro_notifications_description">MedTimer þarf heimild til að senda tilkynningar svo það geti látið þig vita þegar áminning er tímabær. Þú getur sleppt kynningunni og valið hvort þú leyfir tilkynningar; þú getur breytt þessu síðar í Android-stillingunum.</string>
+    <string name="intro_setup">Settu upp fyrstu áminninguna þína</string>
+    <string name="intro_setup_description">Bættu fyrst við lyfi og bættu síðan við áminningu fyrir það. MedTimer geymir þessar upplýsingar á tækinu þínu og sendir lyfjaupplýsingarnar þínar ekki neitt.\n\nLestu Upphafsleiðbeiningar til að sjá öll skref uppsetningarinnar.</string>
+    <string name="intro_getting_started_link">Upphafsleiðbeiningar</string>
+    <string name="intro_overview_orientation_description">Yfirlitið sýnir áminningar fyrir valinn dag. Veldu dag úr vikuröðinni. Stöðutáknið við hverja áminningu sýnir hvort hún sé í bið, búið sé að minna á hana, hún hafi verið tekin, sleppt eða frestað þar til heim er komið. Þú getur ýtt á táknið til að breyta stöðu áminningarinnar.</string>
+    <string name="intro_notifications">Tilkynningaheimild</string>
+    <string name="intro_notifications_description">MedTimer þarf heimild til að senda tilkynningar svo það geti látið þig vita þegar áminning er tímabær. Þú getur sleppt kynningunni og valið hvort þú leyfir tilkynningar; þú getur breytt þessu síðar í Android-stillingunum.</string>
     <string name="show_intro">Sýna upplýsingar um forrit</string>
     <string name="are_you_sure_delete_reminder_event">Ertu viss um að þú viljir eyða þessari áminningu?</string>
     <string name="notification_importance">Forgangur tilkynninga</string>
@@ -195,6 +202,7 @@
     <string name="weeks_abbr">v</string>
     <string name="create_reminder">Búa til áminningu</string>
     <string name="interval">Tímabil</string>
+    <string name="reset_interval">Endurstilla tímabil</string>
     <string name="interval_start_time">Byrjun tímabils</string>
     <string name="interval_start_reminded">Tímabil byrjar við áminningu</string>
     <string name="interval_start_processed">Tímabil hefst þegar tekið eða sleppt</string>
@@ -242,4 +250,13 @@
     <string name="pk_unit_conflict">%1$s er ekki sýnt vegna þess að skammtar þess nota mismunandi einingar: %2$s. Breyttu magninu þannig að allir noti sömu einingu.</string>
     <string name="pk_no_unit">engin eining</string>
     <string name="custom_range">Sérsnið</string>
+    <string name="out_of_stock">Birgðir búnar</string>
+    <string name="expired">Útrunnið</string>
+    <string name="reminder">Áminning</string>
+    <string name="save">Vista</string>
+    <string name="discard">Henda</string>
+    <string name="save_changes_question">Vista breytingar?</string>
+    <string name="switch_to_text_input">Skipta yfir í textainnslátt</string>
+    <string name="switch_to_calendar">Skipta yfir í dagatal</string>
+    <string name="event_saved">Atburður vistaður</string>
 </resources>

@@ -102,6 +102,10 @@
     <string name="cancel">Cancel</string>
     <string name="confirm">Confirm</string>
     <string name="confirm_all">Confirm all</string>
+    <string name="taken_at">Taken at…</string>
+    <string name="taken_time_in_future">The taken time cannot be in the future</string>
+    <string name="taken_on_date">Taken on %1$s</string>
+    <string name="change_date">Change date</string>
     <string name="are_you_sure_delete_medicine">Are you sure to delete the medicine?</string>
     <string name="no_reminders">No reminders set</string>
     <string name="version">Version %s</string>
@@ -150,6 +154,7 @@
     <string name="log_additional_dose">Log additional dose</string>
     <string name="dismiss_notification_action">Action when dismissing notification</string>
     <string name="skip_reminder">Skip dose</string>
+    <string name="no_action">No action</string>
     <string name="snooze_duration">Snooze duration</string>
     <string name="minutes_5">5 minutes</string>
     <string name="minutes_10">10 minutes</string>
@@ -225,6 +230,7 @@
     <string name="next_week">Next week</string>
     <string name="repeat_reminders">Repeat reminders</string>
     <string name="minutes_1">1 minute</string>
+    <string name="minutes_3">3 minutes</string>
     <string name="number_of_repetitions">Number of repetitions</string>
     <string name="time_between_repetitions">Time between repetitions</string>
     <string name="repeat_reminders_summary">Automatically repeats a reminder until it is marked taken or skipped</string>
@@ -243,6 +249,7 @@
     <string name="weeks_abbr">w</string>
     <string name="create_reminder">Create reminder</string>
     <string name="interval">Interval</string>
+    <string name="reset_interval">Reset interval</string>
     <string name="interval_start_time">Interval start time</string>
     <string name="interval_start_reminded">Interval starts when reminded</string>
     <string name="interval_start_processed">Interval starts when taken or skipped</string>
@@ -319,6 +326,8 @@
     <string name="reminder_status_summary">Enable a switch to set the first or last notification date. Leave both off for no date limit.</string>
     <string name="further_settings">Further settings</string>
     <string name="alarm_settings">Alarm settings</string>
+    <string name="alarm_volume_ramp">Gradually increase alarm volume</string>
+    <string name="off">Off</string>
     <string name="no_alarm_sound_when_silent">No alarm sound when silent</string>
     <string name="no_vibration_when_silent">No vibration when silent</string>
     <string name="alarm_ringtone">Alarm ringtone</string>
@@ -393,4 +402,13 @@
     <string name="inconclusive_dose_units_warning">Dose units are inconclusive: %1$s. Stock tracking and level estimates may be inaccurate.</string>
     <string name="pk_no_unit">no unit</string>
     <string name="custom_range">Custom</string>
+    <string name="out_of_stock">Out of stock</string>
+    <string name="expired">Expired</string>
+    <string name="reminder">Reminder</string>
+    <string name="save">Save</string>
+    <string name="discard">Discard</string>
+    <string name="save_changes_question">Save changes?</string>
+    <string name="switch_to_text_input">Switch to text input</string>
+    <string name="switch_to_calendar">Switch to calendar</string>
+    <string name="event_saved">Event saved</string>
 </resources>

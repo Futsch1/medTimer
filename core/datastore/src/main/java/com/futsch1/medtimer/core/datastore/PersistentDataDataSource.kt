@@ -55,6 +55,12 @@ class PersistentDataDataSource @Inject constructor(
         medTimerSharedPreferences.edit { putString(LAST_CUSTOM_DOSES, doses.encode()) }
     }
 
+    @Synchronized
+    fun removeManualDose(manualDose: ManualDose) {
+        val doses = getCustomDoses().apply { removeDose(manualDose) }
+        medTimerSharedPreferences.edit { putString(LAST_CUSTOM_DOSES, doses.encode()) }
+    }
+
     fun setActiveStatisticsFragment(fragment: StatisticFragment) {
         defaultSharedPreferences.edit { putInt(ACTIVE_STATISTICS_FRAGMENT, fragment.ordinal) }
     }

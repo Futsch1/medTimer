@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="alarm_volume_ramp">逐渐提高闹钟音量</string>
+    <string name="off">关闭</string>
     <string name="help">帮助</string>
     <string name="help_english_only">帮助目前仅提供英文版本。</string>
     <string name="continuous_from">连续间隔从 %1$s</string>
@@ -80,6 +82,10 @@
     <string name="cancel">取消</string>
     <string name="confirm">确认</string>
     <string name="confirm_all">全部确认</string>
+    <string name="taken_at">服用时间…</string>
+    <string name="taken_time_in_future">服用时间不能晚于当前时间</string>
+    <string name="taken_on_date">服用日期：%1$s</string>
+    <string name="change_date">更改日期</string>
     <string name="are_you_sure_delete_medicine">确定删除该药品吗？</string>
     <string name="no_reminders">未设置用药提醒</string>
     <string name="version">版本 %s</string>
@@ -123,6 +129,7 @@
     <string name="dismiss_notification_action">忽略通知时的操作</string>
     <string name="skip_reminder">跳过本次服药</string>
     <string name="snooze_duration">稍后提醒时长</string>
+    <string name="minutes_3">3 分钟</string>
     <string name="minutes_5">5 分钟</string>
     <string name="minutes_10">10 分钟</string>
     <string name="minutes_15">15 分钟</string>
@@ -211,6 +218,7 @@
     <string name="weeks_abbr">周</string>
     <string name="create_reminder">创建提醒</string>
     <string name="interval">间隔</string>
+    <string name="reset_interval">重置间隔</string>
     <string name="interval_start_time">间隔提醒起始时间</string>
     <string name="interval_start_reminded">提醒后即计时下次间隔</string>
     <string name="interval_start_processed">服药或跳过后才计时下次间隔</string>
@@ -381,4 +389,14 @@
     <string name="manual_dose_logged">剂量已记录</string>
     <string name="manual_dose_log_failed">无法记录剂量</string>
     <string name="medicine_name_required">请输入药物名称</string>
+    <string name="out_of_stock">库存已用完</string>
+    <string name="expired">已过期</string>
+    <string name="reminder">提醒</string>
+    <string name="save">保存</string>
+    <string name="discard">舍弃</string>
+    <string name="save_changes_question">保存更改？</string>
+    <string name="switch_to_text_input">切换到文本输入</string>
+    <string name="switch_to_calendar">切换到日历</string>
+    <string name="event_saved">事件已保存</string>
+    <string name="no_action">无操作</string>
 </resources>

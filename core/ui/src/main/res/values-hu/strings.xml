@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="help">Súgó</string>
     <string name="help_english_only">A súgó jelenleg csak angol nyelven érhető el.</string>
@@ -85,6 +85,10 @@
     <string name="cancel">Mégsem</string>
     <string name="confirm">Megerősít</string>
     <string name="confirm_all">Összes megerősítése</string>
+    <string name="taken_at">Bevéve ekkor…</string>
+    <string name="taken_time_in_future">A bevétel ideje nem lehet a jövőben</string>
+    <string name="taken_on_date">Bevéve: %1$s</string>
+    <string name="change_date">Dátum módosítása</string>
     <string name="are_you_sure_delete_medicine">Biztos törölni szeretnéd a gyógyszert?</string>
     <string name="no_reminders">Nincs emlékeztető beállítva</string>
     <string name="version">Verzió %s</string>
@@ -127,7 +131,9 @@
     <string name="log_additional_dose">Extra adag rögzítése</string>
     <string name="dismiss_notification_action">Művelet az értesítés elvetésekor</string>
     <string name="skip_reminder">Adag kihagyása</string>
+    <string name="no_action">Nincs művelet</string>
     <string name="snooze_duration">Újraemlékeztetés késleltetése</string>
+    <string name="minutes_3">3 perc</string>
     <string name="minutes_5">5 perc</string>
     <string name="minutes_10">10 perc</string>
     <string name="minutes_15">15 perc</string>
@@ -169,12 +175,12 @@
     <string name="edit_event">Esemény szerkesztése</string>
     <string name="intro_welcome">Üdvözlünk a MedTimerben!</string>
     <string name="intro_welcome_description">A MedTimer egy ingyenes és nyílt forráskódú gyógyszeremlékeztető alkalmazás, amely a magánszféra védelmét helyezi előtérbe.\n\nAz alkalmazásnak engedélyre van szüksége, hogy értesítéseket jeleníthessen meg a gyógyszeremlékeztetőkhöz.</string>
-<string name="intro_setup">Állítsd be az első emlékeztetődet</string>
-<string name="intro_setup_description">Először adj hozzá egy gyógyszert, majd adj hozzá egy hozzá tartozó emlékeztetőt. A MedTimer ezeket az adatokat az eszközödön tárolja, és a gyógyszeradataidat nem küldi sehova.\n\nA teljes beállítási lépésekért olvasd el az Első lépések részt.</string>
-<string name="intro_getting_started_link">Első lépések</string>
-<string name="intro_overview_orientation_description">Az Áttekintés a kiválasztott nap emlékeztetőit jeleníti meg. Válassz ki egy napot a hetek sorából. Az egyes emlékeztetők melletti állapotikon jelzi, hogy az emlékeztető függőben van, jelezve lett, be lett véve, ki lett hagyva vagy hazaérésig el lett halasztva. Az ikon megnyomásával módosíthatod az emlékeztető állapotát.</string>
-<string name="intro_notifications">Értesítési engedély</string>
-<string name="intro_notifications_description">A MedTimernek értesítési engedélyre van szüksége, hogy jelezzen, amikor esedékes egy emlékeztető. Kihagyhatod a bevezetőt, és kiválaszthatod, hogy engedélyezed-e az értesítéseket; ezt később az Android beállításaiban is módosíthatod.</string>
+    <string name="intro_setup">Állítsd be az első emlékeztetődet</string>
+    <string name="intro_setup_description">Először adj hozzá egy gyógyszert, majd adj hozzá egy hozzá tartozó emlékeztetőt. A MedTimer ezeket az adatokat az eszközödön tárolja, és a gyógyszeradataidat nem küldi sehova.\n\nA teljes beállítási lépésekért olvasd el az Első lépések részt.</string>
+    <string name="intro_getting_started_link">Első lépések</string>
+    <string name="intro_overview_orientation_description">Az Áttekintés a kiválasztott nap emlékeztetőit jeleníti meg. Válassz ki egy napot a hetek sorából. Az egyes emlékeztetők melletti állapotikon jelzi, hogy az emlékeztető függőben van, jelezve lett, be lett véve, ki lett hagyva vagy hazaérésig el lett halasztva. Az ikon megnyomásával módosíthatod az emlékeztető állapotát.</string>
+    <string name="intro_notifications">Értesítési engedély</string>
+    <string name="intro_notifications_description">A MedTimernek értesítési engedélyre van szüksége, hogy jelezzen, amikor esedékes egy emlékeztető. Kihagyhatod a bevezetőt, és kiválaszthatod, hogy engedélyezed-e az értesítéseket; ezt később az Android beállításaiban is módosíthatod.</string>
     <string name="show_intro">Alkalmazás bemutatása</string>
     <string name="are_you_sure_delete_reminder_event">Biztosan törölni szeretnéd az emlékeztető eseményt?</string>
     <string name="notification_importance">Értesítési prioritás</string>
@@ -218,6 +224,7 @@
     <string name="weeks_abbr">h</string>
     <string name="create_reminder">Emlékeztető létrehozása</string>
     <string name="interval">Ismétlési idő</string>
+    <string name="reset_interval">Intervallum visszaállítása</string>
     <string name="interval_start_time">Ismétlés kezdete</string>
     <string name="interval_start_reminded">Az idő az előző emlékeztetőtől számolva</string>
     <string name="interval_start_processed">Az idő a gyógyszer bevételétől vagy kihagyásától számolva</string>
@@ -282,6 +289,8 @@
     <string name="reminder_status_summary">Kapcsolj be egy kapcsolót az első vagy utolsó értesítési dátum beállításához. Mindkettőt hagyd kikapcsolva a korlátlan időszakhoz.</string>
     <string name="further_settings">További beállítások</string>
     <string name="alarm_settings">Ébresztő beállításai</string>
+    <string name="alarm_volume_ramp">Az ébresztő hangerejének fokozatos növelése</string>
+    <string name="off">Ki</string>
     <string name="no_alarm_sound_when_silent">Nincs ébresztőhang némításkor</string>
     <string name="no_vibration_when_silent">Nincs rezgés némításkor</string>
     <string name="alarm_ringtone">Ébresztő csengőhangja</string>
@@ -387,4 +396,13 @@
     <string name="manual_dose_logged">Adag naplózva</string>
     <string name="manual_dose_log_failed">Nem sikerült naplózni az adagot</string>
     <string name="medicine_name_required">Adja meg a gyógyszer nevét</string>
+    <string name="out_of_stock">Elfogyott</string>
+    <string name="expired">Lejárt</string>
+    <string name="reminder">Emlékeztető</string>
+    <string name="save">Mentés</string>
+    <string name="discard">Elvetés</string>
+    <string name="save_changes_question">Menti a módosításokat?</string>
+    <string name="switch_to_text_input">Váltás szövegbevitelre</string>
+    <string name="switch_to_calendar">Váltás naptárra</string>
+    <string name="event_saved">Esemény mentve</string>
 </resources>

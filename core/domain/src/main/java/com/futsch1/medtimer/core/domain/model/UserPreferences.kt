@@ -8,7 +8,7 @@ import kotlin.time.DurationUnit
 import kotlin.time.toDuration
 
 enum class DismissNotificationAction {
-    SKIP, SNOOZE, TAKE
+    SKIP, SNOOZE, TAKE, NO_ACTION
 }
 
 enum class ThemeSetting {
@@ -51,6 +51,7 @@ data class UserPreferences(
     val disableWidget: Boolean,
     // Alarm settings
     val alarmRingtone: Uri?,
+    val alarmVolumeRampSeconds: Int,
     val noAlarmSoundWhenSilent: Boolean,
     val noVibrationWhenSilent: Boolean,
     // Automatic backup settings
@@ -90,6 +91,7 @@ data class UserPreferences(
                 useSecureWindow = false,
                 disableWidget = false,
                 alarmRingtone = Settings.System.DEFAULT_ALARM_ALERT_URI,
+                alarmVolumeRampSeconds = 0,
                 noAlarmSoundWhenSilent = false,
                 noVibrationWhenSilent = false,
                 automaticBackupInterval = BackupInterval.NEVER,

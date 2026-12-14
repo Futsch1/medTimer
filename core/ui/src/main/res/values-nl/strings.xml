@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="help">Help</string>
     <string name="help_english_only">De help is momenteel alleen beschikbaar in het Engels.</string>
@@ -85,6 +85,10 @@
     <string name="cancel">Annuleren</string>
     <string name="confirm">Bevestigen</string>
     <string name="confirm_all">Alles bevestigen</string>
+    <string name="taken_at">Ingenomen om…</string>
+    <string name="taken_time_in_future">Het innametijdstip kan niet in de toekomst liggen</string>
+    <string name="taken_on_date">Ingenomen op %1$s</string>
+    <string name="change_date">Datum wijzigen</string>
     <string name="are_you_sure_delete_medicine">Wil je de behandeling verwijderen?</string>
     <string name="no_reminders">Geen herinneringen</string>
     <string name="version">Versie %s</string>
@@ -127,7 +131,9 @@
     <string name="log_additional_dose">Extra inname toevoegen</string>
     <string name="dismiss_notification_action">Actie bij het negeren van een melding</string>
     <string name="skip_reminder">Overslaan</string>
+    <string name="no_action">Geen actie</string>
     <string name="snooze_duration">Sluimertijd</string>
+    <string name="minutes_3">3 minuten</string>
     <string name="minutes_5">5 minuten</string>
     <string name="minutes_10">10 minuten</string>
     <string name="minutes_15">15 minuten</string>
@@ -168,12 +174,12 @@
     <string name="edit_event">Herinnering bewerken</string>
     <string name="intro_welcome">Welkom bij MedTimer!</string>
     <string name="intro_welcome_description">MedTimer is een gratis en open source behandelingherinneringsapp met een focus op privacy.\n\nHet vereist toestemming om meldingen voor behandelingherinneringen te tonen.</string>
-<string name="intro_setup">Stel je eerste herinnering in</string>
-<string name="intro_setup_description">Voeg eerst een medicijn toe en voeg er daarna een herinnering voor toe. MedTimer bewaart deze informatie op je apparaat en stuurt je medicatiegegevens nergens naartoe.\n\nLees Aan de slag voor alle stappen voor het instellen.</string>
-<string name="intro_getting_started_link">Aan de slag</string>
-<string name="intro_overview_orientation_description">Het overzicht toont herinneringen voor de geselecteerde dag. Selecteer een dag in de weekrij. Het statuspictogram naast elke herinnering geeft aan of deze in behandeling is, gemeld is, ingenomen is, overgeslagen is of tot thuiskomst is uitgesteld. Je kunt erop drukken om de status van de herinnering te wijzigen.</string>
-<string name="intro_notifications">Meldingsmachtiging</string>
-<string name="intro_notifications_description">MedTimer heeft toestemming voor meldingen nodig om je te waarschuwen wanneer een herinnering moet worden uitgevoerd. Je kunt de introductie overslaan en kiezen of je meldingen wilt toestaan; je kunt dit later wijzigen in de Android-instellingen.</string>
+    <string name="intro_setup">Stel je eerste herinnering in</string>
+    <string name="intro_setup_description">Voeg eerst een medicijn toe en voeg er daarna een herinnering voor toe. MedTimer bewaart deze informatie op je apparaat en stuurt je medicatiegegevens nergens naartoe.\n\nLees Aan de slag voor alle stappen voor het instellen.</string>
+    <string name="intro_getting_started_link">Aan de slag</string>
+    <string name="intro_overview_orientation_description">Het overzicht toont herinneringen voor de geselecteerde dag. Selecteer een dag in de weekrij. Het statuspictogram naast elke herinnering geeft aan of deze in behandeling is, gemeld is, ingenomen is, overgeslagen is of tot thuiskomst is uitgesteld. Je kunt erop drukken om de status van de herinnering te wijzigen.</string>
+    <string name="intro_notifications">Meldingsmachtiging</string>
+    <string name="intro_notifications_description">MedTimer heeft toestemming voor meldingen nodig om je te waarschuwen wanneer een herinnering moet worden uitgevoerd. Je kunt de introductie overslaan en kiezen of je meldingen wilt toestaan; je kunt dit later wijzigen in de Android-instellingen.</string>
     <string name="show_intro">Toon app intro</string>
     <string name="are_you_sure_delete_reminder_event">Weet je zeker dat je de herinneringsgebeurtenis wilt verwijderen?</string>
     <string name="notification_importance">Prioriteit melding</string>
@@ -217,6 +223,7 @@
     <string name="weeks_abbr">w</string>
     <string name="create_reminder">Herinnering maken</string>
     <string name="interval">Interval</string>
+    <string name="reset_interval">Interval resetten</string>
     <string name="interval_start_time">Starttijd interval</string>
     <string name="interval_start_reminded">Interval begint wanneer eraan wordt herinnerd</string>
     <string name="interval_start_processed">Interval begint wanneer genomen of overgeslagen</string>
@@ -282,6 +289,8 @@
     <string name="reminder_status_summary">Schakel een schakelaar in om de eerste of laatste meldingsdatum in te stellen. Laat beide uit voor geen datumlimiet.</string>
     <string name="further_settings">Verdere instellingen</string>
     <string name="alarm_settings">Alarminstellingen</string>
+    <string name="alarm_volume_ramp">Alarmvolume geleidelijk verhogen</string>
+    <string name="off">Uit</string>
     <string name="no_alarm_sound_when_silent">Geen alarmgeluid in stille modus</string>
     <string name="no_vibration_when_silent">Geen trillingen in stille modus</string>
     <string name="alarm_ringtone">Alarmbeltoon</string>
@@ -387,4 +396,13 @@
     <string name="manual_dose_logged">Dosis gelogd</string>
     <string name="manual_dose_log_failed">Dosis kon niet worden gelogd</string>
     <string name="medicine_name_required">Voer een medicijnnaam in</string>
+    <string name="out_of_stock">Voorraad op</string>
+    <string name="expired">Verlopen</string>
+    <string name="reminder">Herinnering</string>
+    <string name="save">Opslaan</string>
+    <string name="discard">Negeren</string>
+    <string name="save_changes_question">Wijzigingen opslaan?</string>
+    <string name="switch_to_text_input">Overschakelen naar tekstinvoer</string>
+    <string name="switch_to_calendar">Overschakelen naar kalender</string>
+    <string name="event_saved">Gebeurtenis opgeslagen</string>
 </resources>

@@ -130,6 +130,15 @@ class AlarmFragment(
         snoozeButton.setOnClickListener {
             closeWithIntent(intents.pendingSnooze)
         }
+
+        val locationSnoozeButton = view.findViewById<TextView>(R.id.locationSnoozeButton)
+        intents.pendingLocationSnooze?.let { pendingLocationSnooze ->
+            locationSnoozeButton.setOnClickListener {
+                closeWithIntent(pendingLocationSnooze)
+            }
+        } ?: run {
+            locationSnoozeButton.visibility = View.GONE
+        }
     }
 
     private fun closeWithIntent(pendingIntent: PendingIntent) {

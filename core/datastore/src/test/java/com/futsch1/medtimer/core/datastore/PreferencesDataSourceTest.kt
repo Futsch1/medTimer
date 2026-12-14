@@ -45,6 +45,19 @@ class PreferencesDataSourceTest {
     // ── B: Write-read roundtrips ───────────────────────────────────────
 
     @Test
+    fun `alarmVolumeRampSeconds defaults to off and parses valid values`() {
+        assertEquals(0, dataSource.preferences.value.alarmVolumeRampSeconds)
+        dataSource.putString(PreferencesDataSource.ALARM_VOLUME_RAMP_SECONDS, "15")
+        assertEquals(15, dataSource.preferences.value.alarmVolumeRampSeconds)
+    }
+
+    @Test
+    fun `alarmVolumeRampSeconds defaults to off for invalid values`() {
+        dataSource.putString(PreferencesDataSource.ALARM_VOLUME_RAMP_SECONDS, "25")
+        assertEquals(0, dataSource.preferences.value.alarmVolumeRampSeconds)
+    }
+
+    @Test
     fun `setWeekendStartTime roundtrip`() {
         dataSource.setWeekendStartTime(LocalTime.of(14, 30))
         assertEquals(LocalTime.of(14, 30), dataSource.preferences.value.weekendStartTime)
@@ -175,6 +188,7 @@ class PreferencesDataSourceTest {
             Case("0", DismissNotificationAction.SKIP),
             Case("1", DismissNotificationAction.SNOOZE),
             Case("2", DismissNotificationAction.TAKE),
+            Case("3", DismissNotificationAction.NO_ACTION),
             Case("invalid", DismissNotificationAction.TAKE),
         ).forEach { (input, expected) ->
             sharedPreferences.edit().putString(PreferencesDataSource.DISMISS_NOTIFICATION_ACTION, input).commit()

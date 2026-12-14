@@ -16,6 +16,7 @@ import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
+import com.futsch1.medtimer.core.ui.ReminderSummaryFormatter
 import com.futsch1.medtimer.core.ui.TimeFormatter
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -39,6 +40,8 @@ data class ManualDoseMedicineWithAmountEntry(
     val amount: String
 )
 
+data class ManualDoseIntervalReminder(val summary: String, val id: Int)
+
 data class ManualDoseSaveResult(val event: ReminderEvent?, val day: LocalDate)
 
 @HiltViewModel
@@ -48,7 +51,8 @@ class ManualDoseViewModel @Inject constructor(
     private val reminderEventRepository: ReminderEventRepository,
     private val persistentDataDataSource: PersistentDataDataSource,
     private val commandBus: ReminderCommandBus,
-    private val timeFormatter: TimeFormatter
+    private val timeFormatter: TimeFormatter,
+    private val reminderSummaryFormatter: ReminderSummaryFormatter
 ) : ViewModel() {
     private val medicineList: Flow<List<Medicine>> = medicineRepository.getAllFlow()
 
@@ -60,7 +64,7 @@ class ManualDoseViewModel @Inject constructor(
         searchQuery = query
     }
 
-    private data class MedicineChoices(val entries: List<ManualDoseMedicineEntry>, val showSearch: Boolean)
+    private data class MedicineChoices(val entries: List<ManualDoseMedicineEntry>, val totalEntries: Int)
 
     private val manualDoseMedicines: Flow<MedicineChoices> =
         combine(
@@ -77,7 +81,7 @@ class ManualDoseViewModel @Inject constructor(
             }
             MedicineChoices(
                 entries = entries.filter { it.label.contains(query, ignoreCase = true) },
-                showSearch = entries.size > SEARCH_MIN_MEDICINES,
+                totalEntries = entries.size,
             )
         }
 
@@ -98,6 +102,22 @@ class ManualDoseViewModel @Inject constructor(
             emptyList()
         } else {
             reminderRepository.getAll(medicine.id)
+        }
+    }
+
+    private val _availableManualDoseIntervalReminders: Flow<List<ManualDoseIntervalReminder>> = combine(
+        _reminderList,
+        selectedManualDoseEntry
+    ) { reminders, manualDoseEntry ->
+        if (manualDoseEntry.medicine != null) {
+            reminders.filter { it.isInterval && it.active }.map {
+                ManualDoseIntervalReminder(
+                    reminderSummaryFormatter.formatReminderSummary(it, manualDoseEntry.medicine),
+                    it.id
+                )
+            }
+        } else {
+            emptyList()
         }
     }
 
@@ -152,11 +172,13 @@ class ManualDoseViewModel @Inject constructor(
         manualDoseMedicines,
         manualDoseAmounts,
         medicineList,
+        _availableManualDoseIntervalReminders,
         persistentDataDataSource.data
-    ) { medicines, amounts, medicineList, persistentData ->
+    ) { medicines, amounts, medicineList, manualDoseIntervalReminders, persistentData ->
         ManualDoseState(
             medicineEntries = medicines.entries.toImmutableList(),
-            showSearch = medicines.showSearch,
+            totalEntries = medicines.totalEntries,
+            manualDoseIntervalReminders = manualDoseIntervalReminders.toImmutableList(),
             amounts = amounts.toImmutableList(),
             lastCustomDoses = persistentData.lastManualDoses.doses.mapNotNull { dose ->
                 dose.medicineLabel?.takeIf(String::isNotBlank)?.let { label ->
@@ -188,12 +210,17 @@ class ManualDoseViewModel @Inject constructor(
         )
     }
 
-    fun selectTimeAndLog(doseLocalTime: LocalTime?, onResult: (ManualDoseSaveResult) -> Unit) {
+    fun selectTimeAndLog(
+        doseLocalTime: LocalTime?,
+        resetIntervalReminderId: Int?,
+        onResult: (ManualDoseSaveResult) -> Unit
+    ) {
         val selectedDoseDateTime = selectedDateTime.value
         submitDose(
             selectedManualDoseEntry.value,
             selectedManualDoseAmount.value,
             doseLocalTime?.let { selectedDoseDateTime.with(it) } ?: selectedDoseDateTime,
+            resetIntervalReminderId,
             onResult,
         )
     }
@@ -203,6 +230,7 @@ class ManualDoseViewModel @Inject constructor(
             ManualDoseMedicineEntry(dose.label, dose.medicine),
             dose.amount,
             selectedDateTime.value,
+            null,
             onResult
         )
     }
@@ -211,13 +239,14 @@ class ManualDoseViewModel @Inject constructor(
         selectedEntry: ManualDoseMedicineEntry,
         amount: String,
         doseDateTime: LocalDateTime,
+        resetIntervalReminderId: Int?,
         onResult: (ManualDoseSaveResult) -> Unit
     ) {
         val label = selectedEntry.label.trim()
         val entry = selectedEntry.copy(label = label)
         val trimmedAmount = amount.trim()
         val doseInstant = doseDateTime.toInstant(ZoneId.systemDefault().rules.getOffset(doseDateTime))
-        val reminderEvent = createReminderEvent(entry, trimmedAmount, doseInstant)
+        val reminderEvent = createReminderEvent(entry, trimmedAmount, doseInstant, resetIntervalReminderId)
         val medicineId = selectedEntry.medicine?.id
 
         viewModelScope.launch {
@@ -233,6 +262,8 @@ class ManualDoseViewModel @Inject constructor(
                     }
                 }
             }
+            // Manual dose might reset intervals, so reschedule
+            commandBus.scheduleNextNotification()
         }
     }
 
@@ -240,9 +271,10 @@ class ManualDoseViewModel @Inject constructor(
         selectedEntry: ManualDoseMedicineEntry,
         amount: String,
         doseInstant: Instant,
+        resetIntervalReminderId: Int?
     ): ReminderEvent {
         var event = ReminderEvent.default().copy(
-            reminderId = -1,
+            reminderId = resetIntervalReminderId ?: -1,
             status = ReminderEvent.ReminderStatus.TAKEN,
             medicineName = selectedEntry.label,
             amount = amount,
@@ -271,8 +303,7 @@ class ManualDoseViewModel @Inject constructor(
         step.value = ManualDoseStep.MEDICINE
     }
 
-    private companion object {
-        /** About as many medicines as the list shows before it scrolls; below that a search field is just clutter. */
-        const val SEARCH_MIN_MEDICINES = 4
+    fun deleteRecentDose(entry: ManualDoseMedicineWithAmountEntry) {
+        persistentDataDataSource.removeManualDose(ManualDose(entry.label, entry.medicine?.id, entry.amount))
     }
 }

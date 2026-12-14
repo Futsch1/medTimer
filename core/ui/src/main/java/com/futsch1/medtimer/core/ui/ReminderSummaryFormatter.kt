@@ -1,15 +1,13 @@
 package com.futsch1.medtimer.core.ui
 
 import android.content.Context
-
-import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.common.helpers.isReminderActive
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderType
+import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.lang.String.join
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -18,6 +16,7 @@ import javax.inject.Singleton
 class ReminderSummaryFormatter @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val reminderRepository: ReminderRepository,
+    private val medicineRepository: MedicineRepository,
     private val timeFormatter: TimeFormatter
 ) {
     suspend fun formatExportReminderSummary(reminder: Reminder, medicine: Medicine): String {
@@ -30,126 +29,61 @@ class ReminderSummaryFormatter @Inject constructor(
         return "$time, $reminderSummary"
     }
 
-    suspend fun formatReminderSummary(reminder: Reminder, medicine: Medicine): String {
-        var strings: MutableList<String> = mutableListOf()
+    suspend fun formatReminderSummary(reminder: Reminder, medicine: Medicine): String =
+        formatReminderSummaryLines(reminder, medicine).joinToString(", ")
 
+    /** The parts of [formatReminderSummary], one fact per line. */
+    suspend fun formatReminderSummaryLines(reminder: Reminder, medicine: Medicine): List<String> = buildList {
         if (!isReminderActive(reminder)) {
-            strings.add(context.getString(R.string.inactive))
+            add(context.getString(R.string.inactive))
         }
         when (reminder.reminderType) {
-            ReminderType.LINKED -> {
-                strings.add(linkedReminderString(reminder))
-            }
-
+            ReminderType.LINKED -> add(linkedReminderString(reminder, medicine))
             ReminderType.CONTINUOUS_INTERVAL, ReminderType.WINDOWED_INTERVAL -> {
-                strings.add(intervalBasedReminderString(reminder))
+                add(everyIntervalText(context, reminder))
+                add(getIntervalTypeSummary(reminder))
             }
 
-            ReminderType.TIME_BASED -> {
-                timeBasedReminderString(reminder, strings)
-            }
-
-            ReminderType.OUT_OF_STOCK -> {
-                strings.add(outOfStockReminderString(reminder, medicine))
-            }
-
+            ReminderType.TIME_BASED -> addAll(timeBasedReminderLines(reminder))
+            ReminderType.OUT_OF_STOCK -> add(outOfStockText(context, reminder, medicine))
             ReminderType.EXPIRATION_DATE -> {
-                strings.add(expirationDateReminderString(reminder))
+                add(context.getString(R.string.expiration_date))
+                add(context.resources.getStringArray(R.array.expiration_reminder)[reminder.expirationReminderType.ordinal])
             }
 
-            ReminderType.REFILL -> {
-                strings.add(context.getString(R.string.refill))
-            }
+            ReminderType.REFILL -> add(context.getString(R.string.refill))
         }
-        val instructions = reminder.instructions
-        if (instructions?.isNotEmpty() == true) {
-            strings.add(instructions)
+        reminder.instructions?.let { add(it) }
+    }.filter { it.isNotEmpty() }
+
+    fun getIntervalTypeSummary(reminder: Reminder): String = intervalWindowText(context, timeFormatter, reminder)
+
+    /** The time of the first reminder of the chain, followed by the delays of the links before [reminder]. */
+    private suspend fun linkedReminderString(reminder: Reminder, medicine: Medicine): String {
+        val previous = reminderRepository.fetch(reminder.linkedReminderId) ?: return BROKEN_CHAIN_TEXT
+        val chain = previous.linkedChain { reminderRepository.fetch(it) }
+        val names = (listOfNotNull(chain.first) + chain.links + reminder)
+            .map { it.medicineRelId }
+            .distinct()
+            .associateWith { id -> if (id == medicine.id) medicine.name else medicineRepository.fetch(id)?.name }
+        return linkedChainText(
+            timeFormatter,
+            chain,
+            medicineName = { names[it.medicineRelId] },
+            followingReminder = reminder,
+        ) { context.getString(R.string.linked_reminder_summary, it) }
+    }
+
+    private fun timeBasedReminderLines(reminder: Reminder): List<String> = buildList {
+        if (reminder.isWeekdayLimited) {
+            add(context.getString(R.string.weekday_limited))
         }
-        strings = strings.filter { it.isNotEmpty() }.toMutableList()
-
-        return join(", ", strings)
-    }
-
-    private fun expirationDateReminderString(reminder: Reminder): String {
-        return context.getString(R.string.expiration_date) + ", " +
-                context.resources.getStringArray(R.array.expiration_reminder)[reminder.expirationReminderType.ordinal]
-    }
-
-    private fun outOfStockReminderString(reminder: Reminder, medicine: Medicine): String {
-        return context.resources.getStringArray(R.array.stock_reminder)[reminder.outOfStockReminderType.ordinal] + " " + MedicineHelper.formatAmount(
-            reminder.outOfStockThreshold,
-            medicine
-        )
-    }
-
-    private fun intervalBasedReminderString(reminder: Reminder): String {
-        val interval = Interval(reminder.time)
-        return context.getString(
-            R.string.every_interval,
-            interval.toTranslatedString(context)
-        ) + ", " + getIntervalTypeSummary(reminder)
-    }
-
-    fun getIntervalTypeSummary(reminder: Reminder): String {
-        return if (reminder.windowedInterval) {
-            context.getString(
-                R.string.daily_from_to,
-                timeFormatter.toTimeString(reminder.intervalStartTimeOfDay),
-                timeFormatter.toTimeString(reminder.intervalEndTimeOfDay)
-            )
-        } else {
-            context.getString(
-                R.string.continuous_from,
-                timeFormatter.toDateTimeString(reminder.intervalStart)
-            )
+        if (reminder.isDayOfMonthLimited) {
+            add(context.getString(R.string.day_of_month_limited))
         }
-    }
-
-    private suspend fun linkedReminderString(reminder: Reminder): String {
-        val delays = mutableListOf<String>()
-        var current = reminderRepository.fetch(reminder.linkedReminderId) ?: return "?"
-
-        while (current.reminderType == ReminderType.LINKED) {
-            delays.add(timeFormatter.toTimeString(current.time))
-            current = reminderRepository.fetch(current.linkedReminderId) ?: return "?"
-        }
-
-        val base = context.getString(
-            R.string.linked_reminder_summary,
-            timeFormatter.toTimeString(current.time)
-        )
-        return if (delays.isEmpty()) base
-        else "$base + ${delays.reversed().joinToString(" + ")}"
-    }
-
-    private fun timeBasedReminderString(
-        reminder: Reminder,
-        strings: MutableList<String>
-    ) {
-        val dayOfMonthLimited = reminder.activeDaysOfMonth.isNotEmpty() && reminder.activeDaysOfMonth.size != 31
-        val hasWeekdayRestriction = reminder.days.isNotEmpty() && reminder.days.size != 7
-
-        buildReminderStrings(
-            strings,
-            reminder,
-            ReminderProperties(hasWeekdayRestriction, dayOfMonthLimited)
-        )
-    }
-
-    private fun buildReminderStrings(
-        strings: MutableList<String>,
-        reminder: Reminder,
-        properties: ReminderProperties
-    ) {
-        if (properties.weekdayLimited) {
-            strings.add(context.getString(R.string.weekday_limited))
-        }
-        if (properties.dayOfMonthLimited) {
-            strings.add(context.getString(R.string.day_of_month_limited))
-        }
-        strings.add(getCyclicReminderString(reminder))
-        if (!properties.weekdayLimited && reminder.pauseDays == 0) {
-            strings.add(context.getString(R.string.every_day))
+        add(getCyclicReminderString(reminder))
+        if (!reminder.isWeekdayLimited && reminder.pauseDays == 0) {
+            add(context.getString(R.string.every_day))
         }
     }
 
@@ -169,9 +103,4 @@ class ReminderSummaryFormatter @Inject constructor(
     private fun firstToLower(string: String): String {
         return string.take(1).lowercase(Locale.getDefault()) + string.substring(1)
     }
-
-    private data class ReminderProperties(
-        val weekdayLimited: Boolean,
-        val dayOfMonthLimited: Boolean
-    )
 }

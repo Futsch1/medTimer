@@ -10,8 +10,6 @@ abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataS
     abstract val color: Int?
     abstract val state: OverviewState
     abstract val reminderId: Int
-    val updateValue: Long
-        get() = if (preferencesDataSource.preferences.value.useRelativeDateTime) System.currentTimeMillis() / 60_000 else 0
     abstract val cannotSkipMedicine: Boolean
 
     val cannotBeSkipped: Boolean
@@ -21,7 +19,7 @@ abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataS
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
         other as OverviewEvent
-        return id == other.id && timestamp == other.timestamp && content == other.content && icon == other.icon && color == other.color && state == other.state && updateValue == other.updateValue
+        return id == other.id && timestamp == other.timestamp && content == other.content && icon == other.icon && color == other.color && state == other.state
     }
 
     override fun hashCode(): Int {

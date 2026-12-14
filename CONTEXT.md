@@ -77,17 +77,30 @@ The two Reminder Event states the Analysis feature aggregates and visualizes.
 _Avoid_: done/dismissed, completed/missed.
 
 **Reminder group**:
-The reminder events of one day that share one reminder timestamp. The Overview shows a reminder group as one card. A group of two or more events has a time header with `Confirm all` and an overflow menu for the whole group. A one-event group has no header. "Same time" means an identical timestamp, through `groupBySameTime`. There is no tolerance window. Grouping follows the `group_overview_events` setting, not `combine_notifications`. With the setting off, every event forms its own group. In code the type is `OverviewGroup`, and the events stay `ReminderEvent` and `OverviewEvent`.
+The reminder events of one day that share one reminder timestamp. The Overview shows a reminder group as one card. A group of two or more events has a time header with `Confirm all` and an overflow menu for the whole group. A one-event group has no header. “Same time” means an identical timestamp, through `groupBySameTime`; there is no tolerance window. Grouping follows the `group_overview_events` setting, not `combine_notifications`. With the setting off, every event forms its own group. In code the type is `OverviewGroup`, and the events stay `ReminderEvent` and `OverviewEvent`.
 _Avoid_: task, batch, slot.
+
+**Taken time**:
+The `processedTimestamp` of a Taken reminder event: the time the dose was really taken. It can differ from the time the dose was logged. `Taken at...` records a picked time, and never a time in the future. Without a picked time, the event records the time of logging.
+_Avoid_: processed time (in user-facing text), log time.
 
 **Tag filter**:
 A global filter on medicines by tag. The Reminder Table respects it; Charts do not; the Calendar
 filters by a single selected medicine instead.
 
+### Reminder schedules
+
+**Linked reminder**:
+A follow-up reminder scheduled relative to a preceding reminder being processed. It can belong to a different medicine than its trigger, and linked reminders can be chained.
+_Avoid_: same-medicine-only reminder.
+
 ### Manual dosing
 
 **Recent dose**:
 A distinct combination of medicine name, linked medicine (if any), and amount from a previously logged additional dose. The medicine name is required; the amount may be blank.
+
+**Interval-reset target**:
+The single interval reminder a manually logged dose is explicitly associated with when that dose should restart the reminder's interval. A manual dose without a target does not reset an interval.
 
 ### Stock and simulation
 

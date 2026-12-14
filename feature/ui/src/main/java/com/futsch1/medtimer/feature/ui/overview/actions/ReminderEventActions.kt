@@ -22,6 +22,7 @@ class ReminderEventActions(
                 visibleButtons.add(Button.ACKNOWLEDGED)
             }
         } else {
+            visibleButtons.add(Button.TAKEN_AT)
             if (event.state != OverviewState.TAKEN) {
                 visibleButtons.add(Button.TAKEN)
             }

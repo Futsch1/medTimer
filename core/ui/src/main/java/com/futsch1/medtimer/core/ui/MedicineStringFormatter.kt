@@ -102,15 +102,17 @@ class MedicineStringFormatter @Inject constructor(
         }
     }
 
-    fun getReminderTimes(medicine: Medicine): List<String> {
+    fun getReminderTimes(medicine: Medicine, allMedicines: List<Medicine> = listOf(medicine)): List<String> {
+        val medicinesById = (allMedicines + medicine).associateBy { it.id }
+        val remindersById = medicinesById.values.flatMap { it.reminders }.associateBy { it.id }
         val reminders = medicine.reminders.filter { it.active }
         val reminderTimes = buildList {
             addAll(timeBasedRemindersSummary(reminders.filter { it.reminderType == ReminderType.TIME_BASED }))
             addAll(reminders.filter { it.reminderType == ReminderType.LINKED }
-                .map { linkedReminderSummaryString(medicine, it) })
+                .map { linkedReminderSummaryString(it, remindersById, medicinesById) })
             addAll(reminders.filter { it.isInterval }.map { intervalBasedReminderString(it) })
             addAll(reminders.filter { it.reminderType == ReminderType.OUT_OF_STOCK }
-                .map { outOfStockReminderString(it, medicine) })
+                .map { outOfStockText(context, it, medicine) })
             addAll(reminders.filter { it.reminderType == ReminderType.EXPIRATION_DATE }
                 .map { context.getString(R.string.expiration_date) })
         }
@@ -118,54 +120,20 @@ class MedicineStringFormatter @Inject constructor(
         return reminderTimes
     }
 
-    private fun linkedReminderSummaryString(medicine: Medicine, reminder: Reminder): String {
-        val delays = mutableListOf<String>()
-        var current = reminder
-
-        while (current.reminderType == ReminderType.LINKED) {
-            delays.add(timeFormatter.toTimeString(current.time))
-            val source =
-                medicine.reminders.findLast { it.id == current.linkedReminderId } ?: return "?"
-            current = source
-        }
-
-        val base = timeFormatter.toTimeString(current.time)
-        return if (delays.isEmpty()) base
-        else "$base + ${delays.reversed().joinToString(" + ")}"
+    private fun linkedReminderSummaryString(
+        reminder: Reminder,
+        remindersById: Map<Int, Reminder>,
+        medicinesById: Map<Int, Medicine>,
+    ): String {
+        val chain = reminder.linkedChain { remindersById[it] }
+        return linkedChainText(timeFormatter, chain, medicineName = { medicinesById[it.medicineRelId]?.name }) { it }
     }
 
-    private fun outOfStockReminderString(reminder: Reminder, medicine: Medicine): String {
-        return context.resources.getStringArray(R.array.stock_reminder)[reminder.outOfStockReminderType.ordinal] + " " + MedicineHelper.formatAmount(
-            reminder.outOfStockThreshold,
-            medicine
-        )
-    }
-
-    private fun intervalBasedReminderString(reminder: Reminder): String {
-        val interval = Interval(reminder.time)
-        return context.getString(
-            R.string.every_interval,
-            interval.toTranslatedString(context)
-        ) + ", " + getIntervalTypeSummary(reminder)
-    }
+    private fun intervalBasedReminderString(reminder: Reminder): String =
+        everyIntervalText(context, reminder) + ", " + intervalWindowText(context, timeFormatter, reminder)
 
     private fun timeBasedRemindersSummary(reminders: List<Reminder>): List<String> {
         return reminders.map { r -> r.time }.sorted()
             .map { timeFormatter.toTimeString(it) }
-    }
-
-    fun getIntervalTypeSummary(reminder: Reminder): String {
-        return if (reminder.windowedInterval) {
-            context.getString(
-                R.string.daily_from_to,
-                timeFormatter.toTimeString(reminder.intervalStartTimeOfDay),
-                timeFormatter.toTimeString(reminder.intervalEndTimeOfDay)
-            )
-        } else {
-            context.getString(
-                R.string.continuous_from,
-                timeFormatter.toDateTimeString(reminder.intervalStart)
-            )
-        }
     }
 }
