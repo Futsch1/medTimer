@@ -61,13 +61,11 @@ object SystemDateTimeFormat {
         null
     }
 
-    /** The inverse of [time]: the time of day in [text], or null. */
+    /** The time of day that [parseTime] finds in [text], or null. */
     fun parseLocalTime(context: Context, text: String): LocalTime? =
-        parseLocalTime(text, DateFormat.getTimeFormat(context.withPrimaryLocale()))
+        parseTime(context, text)?.toInstant()?.atZone(ZoneId.systemDefault())?.toLocalTime()
 
-    /** The inverse of [date]: the date in [text], or null. Also accepts the short localized date format. */
-    fun parseLocalDate(context: Context, text: String): LocalDate? {
-        val primaryLocaleContext = context.withPrimaryLocale()
-        return parseLocalDate(text, DateFormat.getDateFormat(primaryLocaleContext), primaryLocaleContext.resources.configuration.locales[0])
-    }
+    /** The date that [parseDate] finds in [text], or null. */
+    fun parseLocalDate(context: Context, text: String): LocalDate? =
+        parseDate(context, text)?.toInstant()?.atZone(ZoneId.systemDefault())?.toLocalDate()
 }

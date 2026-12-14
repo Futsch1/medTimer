@@ -24,7 +24,6 @@ import androidx.compose.ui.platform.TextToolbar
 import androidx.compose.ui.platform.TextToolbarStatus
 import androidx.compose.ui.platform.nativeClipboardManager
 import com.futsch1.medtimer.core.ui.R
-import com.futsch1.medtimer.core.ui.time.normalizeSpaces
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.util.WeakHashMap
@@ -86,7 +85,7 @@ internal class CopyPasteMenu<T : Any>(
 
     private fun copy() {
         dismiss()
-        val clip = ClipData.newPlainText(clipLabel.value, normalizeSpaces(text.value))
+        val clip = ClipData.newPlainText(clipLabel.value, text.value)
         scope.launch { clipboard.setClipEntry(ClipEntry(clip)) }
         // Android 13 and later confirm a copy themselves.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
