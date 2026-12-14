@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help">Yardım</string>
     <string name="help_english_only">Yardım şu anda yalnızca İngilizce olarak kullanılabilir.</string>
@@ -65,7 +65,7 @@
     <string name="please_wait">Lütfen bekleyin…</string>
     <string name="notification_title">İlaç hatırlatıcısı</string>
     <string name="refill_amount">Yeniden doldur (%s)</string>
-    <string name="out_of_stock_notification">%1$s&amp;apos;dan sadece %2$s kaldı!\nİlacı yakında yeniden doldurmayı düşünün.</string>
+    <string name="out_of_stock_notification">%1$s'dan sadece %2$s kaldı!\nİlacı yakında yeniden doldurmayı düşünün.</string>
     <string name="expiration_date_notification">%1$s ilacının son kullanma tarihi %2$s.\nİlacı değiştirmeyi düşünün.</string>
     <string name="widget_disabled_privacy">Widget\'lar gizlilik nedeniyle devre dışı — hatırlatıcıları görüntülemek için uygulamayı aç</string>
     <string name="recent_events">Son etkinlikler</string>
@@ -243,7 +243,7 @@
     <string name="override_dnd_summary">Sadece titreşim açıksa bildirim sesi çalar veya titreşim veya sessiz olmadan rahatsız etmeyin</string>
     <string name="enable_dnd_dialog">Bildirim seslerinin her zaman çalınmasına izin vermek için, aşağıdaki menüde MedTimer için Rahatsız etmeyin erişimini etkinleştirin</string>
     <string name="app_authentication">Uygulamayı açmak için kimlik doğrulama gerektir</string>
-    <string name="login">Biyometrik kimlik doğrulama kullanarak MedTimer&amp;apos;a giriş yapın</string>
+    <string name="login">Biyometrik kimlik doğrulama kullanarak MedTimer'a giriş yapın</string>
     <string name="privacy_settings">Gizlilik ayarları</string>
     <string name="hide_med_name">Bildirimde ilaç adını gizleme</string>
     <string name="disable_widget">Ana ekran widget\'larını devre dışı bırak</string>

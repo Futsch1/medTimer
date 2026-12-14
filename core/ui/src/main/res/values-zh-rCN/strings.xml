@@ -396,4 +396,5 @@
     <string name="switch_to_text_input">切换到文本输入</string>
     <string name="switch_to_calendar">切换到日历</string>
     <string name="event_saved">事件已保存</string>
+    <string name="no_action">无操作</string>
 </resources>
