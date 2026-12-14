@@ -20,7 +20,7 @@ import java.util.Locale
 import androidx.compose.material3.R as M3R
 
 /**
- * The Compose time and date picker dialogs; [MaterialPickers] drives the View-based ones.
+ * The Compose time and date pickers, as dialogs or docked to their fields; [MaterialPickers] drives the View-based ones.
  * Values are typed in keyboard mode so neither the dial layout nor the locale's clock face matters.
  */
 class ComposePickers(private val ui: ComposeUi) {
@@ -37,12 +37,17 @@ class ComposePickers(private val ui: ComposeUi) {
         confirm()
     }
 
-    fun pickTime(time: LocalTime) {
+    fun pickTime(time: LocalTime) =
+        enterTime(time, DateFormat.is24HourFormat(InstrumentationRegistry.getInstrumentation().targetContext))
+
+    /** A duration picker always shows a 24-hour clock. */
+    fun pickDuration(hours: Int, minutes: Int) = enterTime(LocalTime.of(hours, minutes), is24Hour = true)
+
+    private fun enterTime(time: LocalTime, is24Hour: Boolean) {
         timePicker.awaitSelfExists()
         timePicker.click(hasContentDescription(ui.getString(M3R.string.m3c_time_picker_toggle_keyboard)))
         timePicker.awaitExists(hourField)
 
-        val is24Hour = DateFormat.is24HourFormat(InstrumentationRegistry.getInstrumentation().targetContext)
         val hour = if (is24Hour) time.hour else (time.hour % 12).takeIf { it != 0 } ?: 12
         timePicker.node(hourField).performTextReplacement(hour.toString())
         timePicker.node(minuteField).performTextReplacement(time.minute.toString())

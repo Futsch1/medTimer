@@ -59,12 +59,15 @@ fun MedTimerDatePickerDialog(
     ) {
         // A custom title slot replaces the padding that DatePicker gives its default title.
         val titleModifier = Modifier.padding(DATE_PICKER_TITLE_PADDING)
-        DatePicker(
-            state = state,
-            title = title?.let {
-                { Text(stringResource(it), modifier = titleModifier) }
-            } ?: { DatePickerDefaults.DatePickerTitle(displayMode = state.displayMode, modifier = titleModifier) },
-        )
+        // A new DatePicker per mode skips the mode-switch animation, whose size change jitters the dialog.
+        key(state.displayMode) {
+            DatePicker(
+                state = state,
+                title = title?.let {
+                    { Text(stringResource(it), modifier = titleModifier) }
+                } ?: { DatePickerDefaults.DatePickerTitle(displayMode = state.displayMode, modifier = titleModifier) },
+            )
+        }
     }
 }
 
