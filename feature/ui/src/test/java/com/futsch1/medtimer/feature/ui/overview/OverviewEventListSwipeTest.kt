@@ -41,7 +41,7 @@ class OverviewEventListSwipeTest {
                 ) {
                     OverviewEventList(
                         groups = persistentListOf(),
-                        selection = SelectionListController { it.id },
+                        selection = SelectionListController { it.stableKey },
                         onEventClick = {},
                         onEnterSelectionMode = {},
                         onAction = { _, _ -> },

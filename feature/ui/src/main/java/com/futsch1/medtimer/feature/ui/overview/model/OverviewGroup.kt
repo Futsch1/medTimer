@@ -12,11 +12,11 @@ val OverviewState.isResolved: Boolean get() = this == OverviewState.TAKEN || thi
 
 /**
  * The order of the overview events: by reminder time, then by reminder, so that a row keeps its slot
- * in its group when it goes from scheduled to raised or resolved. The event id only breaks ties
+ * in its group when it goes from scheduled to raised or resolved. The stable key only breaks ties
  * between two events of the same reminder at the same time.
  */
 internal val overviewEventOrder: Comparator<OverviewEvent> =
-    compareBy<OverviewEvent> { it.timestamp }.thenBy { it.reminderId }.thenBy { it.id }
+    compareBy<OverviewEvent> { it.timestamp }.thenBy { it.reminderId }.thenBy { it.stableKey }
 
 /**
  * Groups the already sorted [events] by their reminder time. Without [groupByReminderTime] every

@@ -69,7 +69,7 @@ class OverviewEventListScrollTest {
                 Box(Modifier.height(300.dp)) {
                     OverviewEventList(
                         groups = groupOverviewEvents(events(), groupByReminderTime = true),
-                        selection = SelectionListController { it.id },
+                        selection = SelectionListController { it.stableKey },
                         onEventClick = {},
                         onEnterSelectionMode = {},
                         onAction = { _, _ -> },
@@ -108,7 +108,7 @@ class OverviewEventListScrollTest {
 
     @Test
     fun `stays at the top without a target`() {
-        setList({ takenEvents(40) }, { persistentSetOf() })
+        setList({ takenEvents(50) }, { persistentSetOf() })
 
         assertTrue(isComposed(0))
         assertEquals(0, scrolledToTargetCount)

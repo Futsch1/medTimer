@@ -293,7 +293,8 @@ fun OverviewScreen(
 private val PREVIEW_TIME: Instant = LocalDate.of(2026, 5, 28).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
 
 private class PreviewOverviewEvent(
-    override val id: Int,
+    override val stableKey: String,
+    override val reminderId: Int,
     override val timestamp: Long,
     override val content: OverviewEventContent,
     override val state: OverviewState,
@@ -301,7 +302,6 @@ private class PreviewOverviewEvent(
 ) : OverviewEvent(preferencesDataSource) {
     override val icon = 0
     override val color: Int? = null
-    override val reminderId = id
     override val cannotSkipMedicine = false
 }
 
@@ -315,7 +315,8 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
     return remember {
         listOf(
             PreviewOverviewEvent(
-                id = 1,
+                stableKey = "preview:1",
+                reminderId = 1,
                 timestamp = PREVIEW_TIME.epochSecond,
                 content = OverviewEventContent(
                     reminderType = ReminderType.TIME_BASED,
@@ -328,7 +329,8 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                 preferencesDataSource = preferencesDataSource,
             ),
             PreviewOverviewEvent(
-                id = 2,
+                stableKey = "preview:2",
+                reminderId = 2,
                 timestamp = PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
                 content = OverviewEventContent(
                     reminderType = ReminderType.TIME_BASED,
@@ -340,7 +342,8 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                 preferencesDataSource = preferencesDataSource,
             ),
             PreviewOverviewEvent(
-                id = 3,
+                stableKey = "preview:3",
+                reminderId = 3,
                 timestamp = PREVIEW_TIME.plus(Duration.ofHours(8)).epochSecond,
                 content = OverviewEventContent(
                     reminderType = ReminderType.TIME_BASED,
@@ -360,7 +363,7 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
 private fun OverviewScreenPreview() {
     val state = remember { MutableOverviewScreenState() }
     state.groups = groupOverviewEvents(rememberPreviewEvents(), groupByReminderTime = true)
-    val selection = remember { SelectionListController<OverviewEvent> { it.id } }
+    val selection = remember { SelectionListController<OverviewEvent> { it.stableKey } }
     MedTimerTheme {
         Surface {
             OverviewScreen(

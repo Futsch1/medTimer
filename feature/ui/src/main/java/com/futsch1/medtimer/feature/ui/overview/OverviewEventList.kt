@@ -108,7 +108,7 @@ fun OverviewEventList(
     relativeTimeMinute: Long? = null,
 ) {
     val railColor = MaterialTheme.colorScheme.primary
-    val railAnchors = remember { mutableStateMapOf<Int, Float>() }
+    val railAnchors = remember { mutableStateMapOf<String, Float>() }
     var listTop by remember { mutableFloatStateOf(0f) }
     val overscrollEffect = rememberOverscrollEffect()
     val listState = rememberLazyListState()
@@ -139,9 +139,9 @@ fun OverviewEventList(
             .testTag(OverviewTestTags.EVENT_LIST),
     ) {
         groups.forEachIndexed { groupIndex, group ->
-            itemsIndexed(group.events, key = { _, event -> event.id }) { indexInGroup, event ->
-                DisposableEffect(event.id) {
-                    onDispose { railAnchors.remove(event.id) }
+            itemsIndexed(group.events, key = { _, event -> event.stableKey }) { indexInGroup, event ->
+                DisposableEffect(event.stableKey) {
+                    onDispose { railAnchors.remove(event.stableKey) }
                 }
                 val position = OverviewGroupPosition.of(indexInGroup, group.events.size)
                 // Multi-event groups use the header's height as separation; lone events need an explicit group gap.
@@ -181,7 +181,7 @@ fun OverviewEventList(
                         onAction = { button -> onAction(button, listOf(event)) },
                         modifier = Modifier.testTag(OverviewTestTags.event(groupStartIndices[groupIndex] + indexInGroup)),
                         position = position,
-                        onRailAnchor = { railAnchors[event.id] = it },
+                        onRailAnchor = { railAnchors[event.stableKey] = it },
                     )
                 }
             }
@@ -210,7 +210,9 @@ private fun InitialScrollEffect(
     LaunchedEffect(groups, scrollTargetEventIds) {
         if (scrollTargetEventIds.isNotEmpty()) {
             val groupIndex = groups.indexOfFirst { group ->
-                group.events.any { it is PastReminderEvent && it.id in scrollTargetEventIds }
+                group.events.any {
+                    it is PastReminderEvent && it.reminderEvent.reminderEventId in scrollTargetEventIds
+                }
             }
             if (groupIndex >= 0) {
                 scrolled = true
@@ -309,7 +311,8 @@ private val EVENT_LIST_PREVIEW_TIME: Instant =
     LocalDate.of(2026, 5, 28).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
 
 private class EventListPreviewEvent(
-    override val id: Int,
+    override val stableKey: String,
+    override val reminderId: Int,
     override val timestamp: Long,
     override val content: OverviewEventContent,
     override val state: OverviewState,
@@ -317,7 +320,6 @@ private class EventListPreviewEvent(
     override val icon: Int = 0,
     override val color: Int? = null,
 ) : OverviewEvent(preferencesDataSource) {
-    override val reminderId = id
     override val cannotSkipMedicine = false
 }
 
@@ -331,7 +333,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
     return remember {
         listOf(
             EventListPreviewEvent(
-                id = 1,
+                stableKey = "preview:1",
+                reminderId = 1,
                 timestamp = EVENT_LIST_PREVIEW_TIME.epochSecond,
                 content = OverviewEventContent(
                     reminderType = ReminderType.TIME_BASED,
@@ -347,7 +350,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 preferencesDataSource = preferencesDataSource,
             ),
             EventListPreviewEvent(
-                id = 2,
+                stableKey = "preview:2",
+                reminderId = 2,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
                 content = OverviewEventContent(
                     reminderType = ReminderType.TIME_BASED,
@@ -360,7 +364,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 preferencesDataSource = preferencesDataSource,
             ),
             EventListPreviewEvent(
-                id = 4,
+                stableKey = "preview:4",
+                reminderId = 4,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
                 content = OverviewEventContent(
                     reminderType = ReminderType.TIME_BASED,
@@ -375,7 +380,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 preferencesDataSource = preferencesDataSource,
             ),
             EventListPreviewEvent(
-                id = 5,
+                stableKey = "preview:5",
+                reminderId = 5,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
                 content = OverviewEventContent(
                     reminderType = ReminderType.TIME_BASED,
@@ -387,7 +393,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 preferencesDataSource = preferencesDataSource,
             ),
             EventListPreviewEvent(
-                id = 3,
+                stableKey = "preview:3",
+                reminderId = 3,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)).epochSecond,
                 content = OverviewEventContent(
                     reminderType = ReminderType.TIME_BASED,
@@ -408,7 +415,7 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
 @MedTimerPreview
 @Composable
 private fun OverviewEventListPreview() {
-    val selection = remember { SelectionListController<OverviewEvent> { it.id } }
+    val selection = remember { SelectionListController<OverviewEvent> { it.stableKey } }
     MedTimerTheme {
         Surface {
             OverviewEventList(
