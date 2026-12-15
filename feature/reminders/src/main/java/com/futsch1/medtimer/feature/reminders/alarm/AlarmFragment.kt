@@ -116,14 +116,8 @@ class AlarmFragment(
     ) {
         val notificationTitle = view.findViewById<TextView>(R.id.notificationTitle)
         notificationTitle.text = notificationStrings.notificationString
-        if (anyOutOfStock) {
-            notificationTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(
-                com.futsch1.medtimer.core.ui.R.drawable.exclamation_triangle_fill,
-                0,
-                0,
-                0
-            )
-        }
+        val stockIcon = if (anyOutOfStock) com.futsch1.medtimer.core.ui.R.drawable.exclamation_triangle_fill else 0
+        notificationTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(stockIcon, 0, 0, 0)
     }
 
     private fun setupButtons(
@@ -135,27 +129,19 @@ class AlarmFragment(
             closeWithIntent(intents.pendingTaken)
         }
 
-        val skippedButton = view.findViewById<TextView>(R.id.skippedButton)
-        if (intents.pendingSkipped != null) {
-            skippedButton.setOnClickListener {
-                closeWithIntent(intents.pendingSkipped)
-            }
-        } else {
-            skippedButton.visibility = View.GONE
-        }
+        bindOptionalAction(view.findViewById(R.id.skippedButton), intents.pendingSkipped)
+
         val snoozeButton = view.findViewById<TextView>(R.id.snoozeButton)
         snoozeButton.setOnClickListener {
             closeWithIntent(intents.pendingSnooze)
         }
 
-        val locationSnoozeButton = view.findViewById<TextView>(R.id.locationSnoozeButton)
-        intents.pendingLocationSnooze?.let { pendingLocationSnooze ->
-            locationSnoozeButton.setOnClickListener {
-                closeWithIntent(pendingLocationSnooze)
-            }
-        } ?: run {
-            locationSnoozeButton.visibility = View.GONE
-        }
+        bindOptionalAction(view.findViewById(R.id.locationSnoozeButton), intents.pendingLocationSnooze)
+    }
+
+    private fun bindOptionalAction(button: TextView, action: PendingIntent?) {
+        button.visibility = if (action == null) View.GONE else View.VISIBLE
+        button.setOnClickListener(action?.let { pending -> View.OnClickListener { closeWithIntent(pending) } })
     }
 
     private fun closeWithIntent(pendingIntent: PendingIntent) {

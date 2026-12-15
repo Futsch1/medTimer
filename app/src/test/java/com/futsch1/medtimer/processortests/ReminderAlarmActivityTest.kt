@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.NotificationManager
 import android.content.SharedPreferences
 import android.os.Looper
+import android.view.View
 import android.widget.TextView
 import com.futsch1.medtimer.core.common.di.TimeAccessModule
 import com.futsch1.medtimer.core.common.time.TimeAccess
@@ -12,6 +13,7 @@ import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.datastore.di.DatastoreModule
 import com.futsch1.medtimer.core.datastore.di.DefaultPreferences
 import com.futsch1.medtimer.core.datastore.di.MedTimerPreferences
+import com.futsch1.medtimer.core.domain.model.HomeLocation
 import com.futsch1.medtimer.core.domain.repository.BackupRepository
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
@@ -19,6 +21,7 @@ import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.core.domain.repository.TagRepository
 import com.futsch1.medtimer.database.DatabaseManager
 import com.futsch1.medtimer.database.MedicineEntity
+import com.futsch1.medtimer.database.ReminderEntity
 import com.futsch1.medtimer.database.MedicineRoomDatabase
 import com.futsch1.medtimer.database.dao.MedicineDao
 import com.futsch1.medtimer.database.dao.ReminderDao
@@ -207,8 +210,39 @@ class ReminderAlarmActivityTest {
         assertEquals(2, controller.get().intent.extras!!.toReminderNotificationData().reminderEventIds.single())
     }
 
-    private fun startedAlarm(): ActivityController<ReminderAlarmActivity> {
+    @Test
+    fun `a replacement alarm restores available actions and clears the stock warning`() {
+        val controller = startedAlarm {
+            val fakes = testReminderContext.repositoryFakes
+            fakes.medicines.first().cannotBeSkipped = true
+            fakes.medicines.first().amount = 1.0
+            fakes.reminders.first().outOfStockThreshold = 2.0
+            fakes.reminders.first().outOfStockReminderType = ReminderEntity.OutOfStockReminderType.ALWAYS
+        }
+        val activity = controller.get()
+        val skip = activity.findViewById<TextView>(RemindersR.id.skippedButton)
+        val location = activity.findViewById<TextView>(RemindersR.id.locationSnoozeButton)
+        val title = activity.findViewById<TextView>(RemindersR.id.notificationTitle)
+        assertEquals(View.GONE, skip.visibility)
+        assertEquals(View.GONE, location.visibility)
+        assertTrue(title.compoundDrawablesRelative[0] != null)
+
+        testReminderContext.userPreferences = testReminderContext.userPreferences.copy(
+            locationBasedSnooze = true,
+            homeLocation = HomeLocation(1.0, 2.0)
+        )
+        controller.newIntent(alarmIntent(reminderId = 2, reminderEventId = 2))
+        controller.pause().stop().restart().start().resume()
+
+        assertTrue(awaitAlarmTitle(activity, SECOND_MEDICINE))
+        assertEquals(View.VISIBLE, skip.visibility)
+        assertEquals(View.VISIBLE, location.visibility)
+        assertTrue(title.compoundDrawablesRelative[0] == null)
+    }
+
+    private fun startedAlarm(configure: () -> Unit = {}): ActivityController<ReminderAlarmActivity> {
         seedReminders()
+        configure()
         val controller = Robolectric.buildActivity(
             ReminderAlarmActivity::class.java,
             alarmIntent(reminderId = 1, reminderEventId = 1)
