@@ -65,6 +65,27 @@ class ManualDoseRobot(
 
     fun cancelPicker() = dialog.click(hasTestTag(ManualDoseTestTags.CANCEL))
 
+    fun assertInitialMedicationChoices() {
+        dialog.assertDisplayed(hasTestTag(ManualDoseTestTags.CUSTOM_BUTTON) and hasText("Use custom medication"))
+        dialog.assertDisplayed(
+            hasTestTag(ManualDoseTestTags.EXISTING_MEDICINE_BUTTON) and hasText("Use existing medication"),
+        )
+        dialog.assertDisplayed(hasTestTag(ManualDoseTestTags.MEDICINE_CHOICES_DIVIDER))
+        dialog.assertAbsent(hasTestTag(ManualDoseTestTags.MEDICINE_SEARCH))
+        dialog.assertAbsent(hasTestTag(ManualDoseTestTags.MEDICINE_LIST))
+    }
+
+    fun useExistingMedication() = dialog.click(hasTestTag(ManualDoseTestTags.EXISTING_MEDICINE_BUTTON))
+
+    fun assertExistingMedicationListShown() {
+        dialog.assertAbsent(hasTestTag(ManualDoseTestTags.EXISTING_MEDICINE_BUTTON))
+        dialog.assertDisplayed(hasTestTag(ManualDoseTestTags.MEDICINE_CHOICES_DIVIDER))
+        dialog.assertAbsent(hasTestTag(ManualDoseTestTags.RECENT_DOSE))
+        dialog.assertDisplayed(hasTestTag(ManualDoseTestTags.MEDICINE_LIST))
+    }
+
+    fun assertMedicineSearchHidden() = dialog.assertAbsent(hasTestTag(ManualDoseTestTags.MEDICINE_SEARCH))
+
     /** Opens Custom amount and enters [amount]. An empty value is supported for legacy tests. */
     fun enterAmount(amount: String) {
         dialog.click(hasTestTag(ManualDoseTestTags.CUSTOM_BUTTON))
@@ -113,6 +134,7 @@ class ManualDoseRobot(
     }
 
     private fun selectMedicineIfPresent(label: String): Boolean {
+        openExistingMedicationListIfNeeded()
         val item = hasTestTag(ManualDoseTestTags.MEDICINE_ENTRY)
         if (!medicineList.exists(item)) return false
         medicineList.scrollUntilText(
@@ -126,14 +148,16 @@ class ManualDoseRobot(
         return true
     }
 
-    /** Types into the search field that the medicine step shows once the list gets long. */
+    /** Types into the search field after opening the existing-medicine list. */
     fun search(query: String) {
+        openExistingMedicationListIfNeeded()
         dialog.awaitExists(hasTestTag(ManualDoseTestTags.MEDICINE_SEARCH))
         dialog.node(hasTestTag(ManualDoseTestTags.MEDICINE_SEARCH)).performTextInput(query)
         dialog.settle()
     }
 
     fun assertMedicinesOffered(vararg labels: String) {
+        openExistingMedicationListIfNeeded()
         medicineList.await {
             medicineList.textsUnder(hasTestTag(ManualDoseTestTags.MEDICINE_ENTRY)).sorted() == labels.sorted()
         }
@@ -161,6 +185,10 @@ class ManualDoseRobot(
         dialog.click(hasTestTag(ManualDoseTestTags.CUSTOM_BUTTON))
         enterCustomText(amount)
         confirmCustomText()
+    }
+
+    private fun openExistingMedicationListIfNeeded() {
+        if (dialog.exists(hasTestTag(ManualDoseTestTags.EXISTING_MEDICINE_BUTTON))) useExistingMedication()
     }
 
     private fun recentDoseMatcher(medicine: String, amount: String) =

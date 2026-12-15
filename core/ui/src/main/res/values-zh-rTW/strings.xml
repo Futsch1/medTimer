@@ -59,6 +59,8 @@
     <string name="snooze">延後提醒</string>
     <string name="expiration_reminder">到期提醒</string>
     <string name="medicine_name">藥物名稱</string>
+    <string name="use_custom_medication">使用自訂藥物</string>
+    <string name="use_existing_medication">使用現有藥物</string>
     <string name="please_wait">請稍候…</string>
     <string name="notification_title">用藥提醒</string>
     <string name="refill_amount">補充 (%s)</string>

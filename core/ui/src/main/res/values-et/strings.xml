@@ -32,6 +32,8 @@
     <string name="once">Üks kord</string>
     <string name="daily">Iga päev</string>
     <string name="medicine_name">Ravimi nimi</string>
+    <string name="use_custom_medication">Kasuta kohandatud ravimit</string>
+    <string name="use_existing_medication">Kasuta olemasolevat ravimit</string>
     <string name="move_medicine">Tõsta ravim ümber</string>
     <string name="please_wait">Palun oota…</string>
     <string name="notification_title">Ravimi meeldetuletus</string>

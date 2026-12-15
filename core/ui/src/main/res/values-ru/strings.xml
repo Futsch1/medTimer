@@ -72,6 +72,8 @@
     <string name="snooze">Отложить</string>
     <string name="expiration_reminder">Напоминание о сроке годности</string>
     <string name="medicine_name">Название лекарства</string>
+    <string name="use_custom_medication">Использовать своё лекарство</string>
+    <string name="use_existing_medication">Использовать существующее лекарство</string>
     <string name="please_wait">Пожалуйста, подождите…</string>
     <string name="notification_title">Напоминание о лекарстве</string>
     <string name="refill_amount">Пополнить (%s)</string>

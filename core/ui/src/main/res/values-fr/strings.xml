@@ -67,6 +67,8 @@
     <string name="snooze">Répéter</string>
     <string name="expiration_reminder">Rappel d\'expiration</string>
     <string name="medicine_name">Nom du médicament</string>
+    <string name="use_custom_medication">Utiliser un médicament personnalisé</string>
+    <string name="use_existing_medication">Utiliser un médicament existant</string>
     <string name="please_wait">Veuillez patienter…</string>
     <string name="notification_title">Rappel de médicaments</string>
     <string name="refill_amount">Recharge (%s)</string>

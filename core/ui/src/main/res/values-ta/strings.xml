@@ -62,6 +62,8 @@
     <string name="snooze">உறக்கநிலை</string>
     <string name="expiration_reminder">காலாவதி நினைவூட்டல்</string>
     <string name="medicine_name">மருந்து பெயர்</string>
+    <string name="use_custom_medication">தனிப்பயன் மருந்தைப் பயன்படுத்து</string>
+    <string name="use_existing_medication">ஏற்கனவே உள்ள மருந்தைப் பயன்படுத்து</string>
     <string name="please_wait">தயவுசெய்து காத்திருக்கவும்…</string>
     <string name="notification_title">மருந்து நினைவூட்டல்</string>
     <string name="refill_amount">மீள்நிரப்பு (%s)</string>

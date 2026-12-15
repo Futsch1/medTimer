@@ -17,6 +17,8 @@
     <string name="snooze_until_home">Snooze til hjemkomst</string>
     <string name="expiration_reminder">Påminnelse om utløpsdato</string>
     <string name="medicine_name">Navn på legemiddel</string>
+    <string name="use_custom_medication">Bruk egendefinert legemiddel</string>
+    <string name="use_existing_medication">Bruk eksisterende legemiddel</string>
     <string name="notification_title">Påminnelse om medisinering</string>
     <string name="recent_events">Nylige hendelser</string>
     <string name="tab_settings">Innstillinger</string>

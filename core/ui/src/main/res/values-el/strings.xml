@@ -62,6 +62,8 @@
     <string name="snooze">Αναβολή</string>
     <string name="expiration_reminder">Υπενθύμιση λήξης</string>
     <string name="medicine_name">Όνομα φαρμακευτικής αγωγής</string>
+    <string name="use_custom_medication">Χρήση προσαρμοσμένου φαρμάκου</string>
+    <string name="use_existing_medication">Χρήση υπάρχοντος φαρμάκου</string>
     <string name="please_wait">Παρακαλώ περιμένετε…</string>
     <string name="notification_title">Υπενθύμιση φαρμ. αγωγής</string>
     <string name="refill_amount">Αναπλήρωση (%s)</string>

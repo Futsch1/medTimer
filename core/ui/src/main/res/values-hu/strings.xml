@@ -62,6 +62,8 @@
     <string name="snooze">Emlékeztetés később</string>
     <string name="expiration_reminder">Lejárati emlékeztető</string>
     <string name="medicine_name">Gyógyszer neve</string>
+    <string name="use_custom_medication">Egyéni gyógyszer használata</string>
+    <string name="use_existing_medication">Meglévő gyógyszer használata</string>
     <string name="please_wait">Kérlek, várj…</string>
     <string name="notification_title">Gyógyszer emlékeztető</string>
     <string name="refill_amount">Újratöltés (%s)</string>

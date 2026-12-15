@@ -62,6 +62,8 @@
     <string name="snooze">Schlummern</string>
     <string name="expiration_reminder">Ablauf-Erinnerung</string>
     <string name="medicine_name">Name des Medikaments</string>
+    <string name="use_custom_medication">Benutzerdefiniertes Medikament verwenden</string>
+    <string name="use_existing_medication">Vorhandenes Medikament verwenden</string>
     <string name="please_wait">Bitte warten…</string>
     <string name="notification_title">Erinnerung an ein Medikament</string>
     <string name="refill_amount">Nachfüllen (%s)</string>

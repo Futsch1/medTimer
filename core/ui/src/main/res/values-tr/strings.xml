@@ -62,6 +62,8 @@
     <string name="snooze">Ertele</string>
     <string name="expiration_reminder">Son kullanma hatırlatıcısı</string>
     <string name="medicine_name">İlaç adı</string>
+    <string name="use_custom_medication">Özel ilacı kullan</string>
+    <string name="use_existing_medication">Mevcut ilacı kullan</string>
     <string name="please_wait">Lütfen bekleyin…</string>
     <string name="notification_title">İlaç hatırlatıcısı</string>
     <string name="refill_amount">Yeniden doldur (%s)</string>

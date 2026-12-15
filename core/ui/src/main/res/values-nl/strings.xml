@@ -62,6 +62,8 @@
     <string name="snooze">Sluimer</string>
     <string name="expiration_reminder">Herinnering voor vervaldatum</string>
     <string name="medicine_name">Naam van de behandeling</string>
+    <string name="use_custom_medication">Aangepast medicijn gebruiken</string>
+    <string name="use_existing_medication">Bestaand medicijn gebruiken</string>
     <string name="please_wait">Even geduld…</string>
     <string name="notification_title">Herinneringen van de behandeling</string>
     <string name="refill_amount">Bijvullen (%s)</string>

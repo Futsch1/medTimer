@@ -67,6 +67,8 @@
     <string name="snooze">דחו</string>
     <string name="expiration_reminder">תזכורת תפוגה</string>
     <string name="medicine_name">שם תרופה</string>
+    <string name="use_custom_medication">השתמשו בתרופה מותאמת אישית</string>
+    <string name="use_existing_medication">השתמשו בתרופה קיימת</string>
     <string name="please_wait">אנא המתינו…</string>
     <string name="notification_title">תזכורת תרופות</string>
     <string name="refill_amount">מילוי (%s)</string>

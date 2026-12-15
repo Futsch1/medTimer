@@ -10,6 +10,7 @@ import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.ZoneId
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 private const val TEST_13_ = "Test (13)"
@@ -25,6 +26,9 @@ class ManualDoseTest : MedTimerTestBase() {
         navigation.toOverview()
 
         manualDose.inPicker {
+            assertInitialMedicationChoices()
+            useExistingMedication()
+            assertExistingMedicationListShown()
             assertBlankCustomMedicineRejected()
             cancelPicker()
         }
@@ -51,6 +55,12 @@ class ManualDoseTest : MedTimerTestBase() {
         }
         manualDose.inPicker {
             assertRecentDoseOffered("Test", "13")
+            useExistingMedication()
+            assertExistingMedicationListShown()
+            cancelPicker()
+        }
+        manualDose.inPicker {
+            assertRecentDoseOffered("Test", "13")
             selectRecentDose("Test", "13")
         }
         val doseCountAfterQuickLog = runBlocking {
@@ -72,6 +82,12 @@ class ManualDoseTest : MedTimerTestBase() {
         navigation.toOverview()
         overview.selectDay(selectedDay)
 
+        manualDose.inPicker {
+            useExistingMedication()
+            assertExistingMedicationListShown()
+            assertMedicineSearchHidden()
+            cancelPicker()
+        }
         manualDose.logCustom("Test")
 
         val event = runBlocking {
@@ -101,7 +117,7 @@ class ManualDoseTest : MedTimerTestBase() {
                 var logged: ReminderEvent? = null
                 while (logged == null) {
                     logged = reminderEventRepository.getAllWithoutDeleted().singleOrNull { it.medicineName == "Test" }
-                    if (logged == null) delay(200)
+                    if (logged == null) delay(200.milliseconds)
                 }
                 logged
             }
