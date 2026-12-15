@@ -14,6 +14,7 @@ buildscript {
         maven { url = uri("https://jitpack.io") }
     }
     dependencies {
+        classpath(libs.r8)
         classpath(libs.kotlin.gradle.plugin)
     }
 }
