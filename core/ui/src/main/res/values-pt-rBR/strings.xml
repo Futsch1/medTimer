@@ -67,6 +67,8 @@
     <string name="snooze">Adiar</string>
     <string name="expiration_reminder">Lembrete de vencimento</string>
     <string name="medicine_name">Nome do medicamento</string>
+    <string name="use_custom_medication">Usar medicamento personalizado</string>
+    <string name="use_existing_medication">Usar medicamento existente</string>
     <string name="please_wait">Por favor, aguarde…</string>
     <string name="notification_title">Lembrete de medicamento</string>
     <string name="refill_amount">Recarga (%s)</string>

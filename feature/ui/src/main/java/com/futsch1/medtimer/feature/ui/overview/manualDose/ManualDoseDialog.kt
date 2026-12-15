@@ -68,6 +68,8 @@ object ManualDoseTestTags {
     const val MEDICINE_SEARCH = "manual_dose_medicine_search"
     const val MEDICINE_LIST = "manual_dose_medicine_list"
     const val MEDICINE_ENTRY = "manual_dose_medicine_entry"
+    const val EXISTING_MEDICINE_BUTTON = "manual_dose_existing_medicine_button"
+    const val MEDICINE_CHOICES_DIVIDER = "manual_dose_medicine_choices_divider"
     const val AMOUNT_LIST = "manual_dose_amount_list"
     const val AMOUNT_ENTRY = "manual_dose_amount_entry"
     const val RECENT_DOSE = "manual_dose_recent_dose"
@@ -162,6 +164,8 @@ private fun DialogContent(
     onStepBack: () -> Unit,
     onDismissDialog: () -> Unit,
 ) {
+    var showExistingMedicines by rememberSaveable { mutableStateOf(false) }
+
     BackHandler {
         if (state.step == ManualDoseStep.MEDICINE) onDismissDialog() else onStepBack()
     }
@@ -203,6 +207,8 @@ private fun DialogContent(
             ) {
                 DoseStepContent(
                     state = state,
+                    showExistingMedicines = showExistingMedicines,
+                    onShowExistingMedicines = { showExistingMedicines = true },
                     searchQuery = searchQuery,
                     onSearch = onSearch,
                     onSelectMedicineEntry = onSelectMedicineEntry,
@@ -246,6 +252,8 @@ private fun DialogContent(
 @Composable
 private fun ColumnScope.DoseStepContent(
     state: ManualDoseState,
+    showExistingMedicines: Boolean,
+    onShowExistingMedicines: () -> Unit,
     searchQuery: String,
     onSearch: (String) -> Unit,
     onSelectMedicineEntry: (ManualDoseMedicineEntry) -> Unit,
@@ -260,7 +268,7 @@ private fun ColumnScope.DoseStepContent(
     when (state.step) {
         ManualDoseStep.MEDICINE -> {
             Column {
-                if (state.lastCustomDoses.isNotEmpty()) {
+                if (!showExistingMedicines && state.lastCustomDoses.isNotEmpty()) {
                     RecentDoses(
                         doses = state.lastCustomDoses,
                         selectedDateTime = state.selectedDateTime.orEmpty(),
@@ -272,21 +280,39 @@ private fun ColumnScope.DoseStepContent(
                         color = MaterialTheme.colorScheme.outlineVariant,
                     )
                 }
-                SectionLabel(R.string.choose_medicine)
-                if (state.totalEntries > ManualDoseConstants.SEARCH_MIN_MEDICINES) MedicineSearchField(
-                    searchQuery,
-                    onSearch
-                )
                 CustomButton(
                     R.string.medicine_name,
                     Modifier.fillMaxWidth(),
                     requireNonBlank = true,
+                    buttonLabel = R.string.use_custom_medication,
                 ) { name -> onSelectMedicineEntry(ManualDoseMedicineEntry(name, null)) }
-                MedicineList(
-                    medicineEntries = state.medicineEntries,
-                    modifier = Modifier.heightIn(max = 300.dp),
-                    onSelectMedicineEntry = onSelectMedicineEntry
+                HorizontalDivider(
+                    modifier = Modifier
+                        .padding(vertical = 6.dp)
+                        .testTag(ManualDoseTestTags.MEDICINE_CHOICES_DIVIDER),
+                    color = MaterialTheme.colorScheme.outlineVariant,
                 )
+                if (showExistingMedicines) {
+                    if (state.totalEntries > ManualDoseConstants.SEARCH_MIN_MEDICINES) {
+                        MedicineSearchField(searchQuery, onSearch)
+                    }
+                    MedicineList(
+                        medicineEntries = state.medicineEntries,
+                        modifier = Modifier
+                            .padding(top = 8.dp)
+                            .heightIn(max = 300.dp),
+                        onSelectMedicineEntry = onSelectMedicineEntry
+                    )
+                } else {
+                    OutlinedButton(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag(ManualDoseTestTags.EXISTING_MEDICINE_BUTTON),
+                        onClick = onShowExistingMedicines,
+                    ) {
+                        Text(stringResource(R.string.use_existing_medication))
+                    }
+                }
             }
         }
 
@@ -635,6 +661,7 @@ fun CustomButton(
     @StringRes text: Int,
     modifier: Modifier = Modifier,
     requireNonBlank: Boolean = false,
+    @StringRes buttonLabel: Int = R.string.custom,
     onEntered: (String) -> Unit,
 ) {
     var showDialog by remember { mutableStateOf(false) }
@@ -644,7 +671,7 @@ fun CustomButton(
         modifier = modifier.testTag(ManualDoseTestTags.CUSTOM_BUTTON),
         onClick = { value = ""; showError = false; showDialog = true },
     ) {
-        Text(stringResource(R.string.custom))
+        Text(stringResource(buttonLabel))
     }
     if (showDialog) {
         AlertDialog(

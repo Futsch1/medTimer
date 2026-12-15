@@ -62,6 +62,8 @@
     <string name="snooze">Udsæt</string>
     <string name="expiration_reminder">Påmindelse om udløbsdato</string>
     <string name="medicine_name">Medicinnavn</string>
+    <string name="use_custom_medication">Brug brugerdefineret medicin</string>
+    <string name="use_existing_medication">Brug eksisterende medicin</string>
     <string name="please_wait">Vent venligst…</string>
     <string name="notification_title">Medicinpåmindelse</string>
     <string name="refill_amount">Genopfyldning (%s)</string>

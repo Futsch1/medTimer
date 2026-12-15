@@ -82,6 +82,8 @@
     <string name="snooze">غفوة</string>
     <string name="expiration_reminder">تذكير بانتهاء الصلاحية</string>
     <string name="medicine_name">اسم الدواء</string>
+    <string name="use_custom_medication">استخدم دواءً مخصّصًا</string>
+    <string name="use_existing_medication">استخدم دواءً موجودًا</string>
     <string name="please_wait">يُرجى الانتظار…</string>
     <string name="notification_title">تذكير دواء</string>
     <string name="refill_amount">إعادة التعبئة (%s)</string>

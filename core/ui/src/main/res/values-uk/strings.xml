@@ -72,6 +72,8 @@
     <string name="snooze">Відкласти</string>
     <string name="expiration_reminder">Нагадування про термін придатності</string>
     <string name="medicine_name">Назва ліків</string>
+    <string name="use_custom_medication">Використати власні ліки</string>
+    <string name="use_existing_medication">Використати наявні ліки</string>
     <string name="please_wait">Будь ласка, зачекайте…</string>
     <string name="notification_title">Нагадування про ліки</string>
     <string name="refill_amount">Поповнити (%s)</string>

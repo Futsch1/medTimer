@@ -10,7 +10,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,7 +55,7 @@ fun OverviewGroupHeader(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Bottom,
         modifier = modifier
             .fillMaxWidth()
             .defaultMinSize(minHeight = GROUP_HEADER_MIN_HEIGHT)
@@ -66,7 +65,9 @@ fun OverviewGroupHeader(
             text = rememberFormattedTime(Instant.ofEpochSecond(timestamp)),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.testTag(OverviewTestTags.GROUP_TIME),
+            modifier = Modifier
+                .testTag(OverviewTestTags.GROUP_TIME)
+                .padding(bottom = 6.dp),
         )
         Spacer(Modifier.weight(1f))
         if (menuButtons.isNotEmpty()) {

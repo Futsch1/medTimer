@@ -62,6 +62,8 @@
     <string name="snooze">Snooza</string>
     <string name="expiration_reminder">Påminnelse om utgångsdatum</string>
     <string name="medicine_name">Namn på läkemedel</string>
+    <string name="use_custom_medication">Använd anpassat läkemedel</string>
+    <string name="use_existing_medication">Använd befintligt läkemedel</string>
     <string name="please_wait">Var god vänta…</string>
     <string name="notification_title">Påminnelse om medicinering</string>
     <string name="refill_amount">Fyll på (%s)</string>

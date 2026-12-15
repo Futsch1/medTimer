@@ -72,6 +72,8 @@
     <string name="snooze">Odložit</string>
     <string name="expiration_reminder">Připomenutí expirace</string>
     <string name="medicine_name">Jméno léku</string>
+    <string name="use_custom_medication">Použijte vlastní lék</string>
+    <string name="use_existing_medication">Použijte existující lék</string>
     <string name="please_wait">Prosím čekejte…</string>
     <string name="notification_title">Připomenutí léku</string>
     <string name="refill_amount">Doplnit (%s)</string>

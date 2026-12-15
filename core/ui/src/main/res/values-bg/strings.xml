@@ -62,6 +62,8 @@
     <string name="snooze">Отлагане</string>
     <string name="expiration_reminder">Напомняне за изтичане на срока</string>
     <string name="medicine_name">Име на лекарството</string>
+    <string name="use_custom_medication">Използвайте персонализирано лекарство</string>
+    <string name="use_existing_medication">Използвайте съществуващо лекарство</string>
     <string name="please_wait">Моля изчакайте…</string>
     <string name="notification_title">Напомняне за лекарство</string>
     <string name="refill_amount">Допълване (%s)</string>

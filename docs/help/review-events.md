@@ -41,8 +41,10 @@ Check the edited entry after saving.
 
 ## Record an additional dose
 
-On **Overview**, choose **Log additional dose**. Select a medicine, then choose a suggested amount, enter a custom
-amount, or select **No amount**. The dialog shows the selected date and the clock time captured when it opened.
+On **Overview**, choose **Log additional dose**. Quick log appears first when recent doses are available. Choose **Use
+custom medication** to enter a medicine name, or choose **Use existing medication** to open the search and medicine list.
+Then choose a suggested amount, enter a
+custom amount, or select **No amount**. The dialog shows the selected date and the clock time captured when it opened.
 Choose **Log at this time** to use that displayed date and time, or choose **Log at another time** and confirm a
 different clock time for the selected date. On the time step, you can optionally choose an interval reminder under
 **Reset interval**. MedTimer then counts the interval from this dose. MedTimer confirms when the dose is saved.

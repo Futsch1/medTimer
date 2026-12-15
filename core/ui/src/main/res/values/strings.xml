@@ -74,6 +74,8 @@
     <string name="recent_doses">Recent doses</string>
     <string name="quick_log">Quick log at %1$s</string>
     <string name="choose_medicine">Choose a medicine</string>
+    <string name="use_custom_medication">Use custom medication</string>
+    <string name="use_existing_medication">Use existing medication</string>
     <string name="no_amount">No amount</string>
     <string name="log_at_current_time">Log at %1$s</string>
     <string name="log_at_another_time">Log at another time</string>

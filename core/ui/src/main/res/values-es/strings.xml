@@ -67,6 +67,8 @@
     <string name="snooze">Posponer</string>
     <string name="expiration_reminder">Recordatorio de vencimiento</string>
     <string name="medicine_name">Nombre del medicamento</string>
+    <string name="use_custom_medication">Usar un medicamento personalizado</string>
+    <string name="use_existing_medication">Usar un medicamento existente</string>
     <string name="please_wait">Por favor, espere…</string>
     <string name="notification_title">Recordatorio de medicación</string>
     <string name="refill_amount">Rellenar (%s)</string>

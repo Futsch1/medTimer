@@ -62,6 +62,8 @@
     <string name="snooze">Torkuta</string>
     <string name="expiration_reminder">Vanhentumismuistutus</string>
     <string name="medicine_name">Lääkkeen nimi</string>
+    <string name="use_custom_medication">Käytä mukautettua lääkettä</string>
+    <string name="use_existing_medication">Käytä olemassa olevaa lääkettä</string>
     <string name="please_wait">Odota, olkaa hyvä…</string>
     <string name="notification_title">Lääkemuistutus</string>
     <string name="refill_amount">Täyttö (%s)</string>

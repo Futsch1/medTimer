@@ -72,6 +72,8 @@
     <string name="snooze">Drzemka</string>
     <string name="expiration_reminder">Przypomnienie o wygaśnięciu</string>
     <string name="medicine_name">Nazwa leku</string>
+    <string name="use_custom_medication">Użyj własnego leku</string>
+    <string name="use_existing_medication">Użyj istniejącego leku</string>
     <string name="please_wait">Proszę czekać…</string>
     <string name="notification_title">Przypomnienie o leku</string>
     <string name="refill_amount">Uzupełnienie (%s)</string>
