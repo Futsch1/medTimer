@@ -23,8 +23,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntSize
@@ -103,7 +103,7 @@ fun OverviewEventItem(
     onAction: (Button) -> Unit,
     modifier: Modifier = Modifier,
     position: OverviewGroupPosition = OverviewGroupPosition.ONLY,
-    onRailAnchor: (Float) -> Unit = {},
+    onRailAnchor: (LayoutCoordinates) -> Unit = {},
     relativeTimeMinute: Long? = null,
 ) {
     // Fade resolved content and surface without compositing the Card's elevation shadow.
@@ -119,9 +119,7 @@ fun OverviewEventItem(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .alpha(resolvedAlpha)
-                .onGloballyPositioned {
-                    onRailAnchor(it.positionInRoot().y + it.size.height / 2f)
-                },
+                .onGloballyPositioned(onRailAnchor),
         ) {
             EventStateButton(
                 state = state,

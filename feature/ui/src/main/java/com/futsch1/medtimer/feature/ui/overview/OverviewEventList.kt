@@ -24,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,8 +41,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
@@ -109,7 +108,7 @@ fun OverviewEventList(
 ) {
     val railColor = MaterialTheme.colorScheme.primary
     val railAnchors = remember { mutableStateMapOf<String, Float>() }
-    var listTop by remember { mutableFloatStateOf(0f) }
+    var listCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     val overscrollEffect = rememberOverscrollEffect()
     val listState = rememberLazyListState()
     val cacheWindow = if (overviewEventListCacheWindowEnabled) {
@@ -132,10 +131,10 @@ fun OverviewEventList(
             .wrapContentWidth(Alignment.Start)
             .widthIn(max = EVENT_LIST_MAX_WIDTH)
             .padding(horizontal = 4.dp)
-            .onGloballyPositioned { listTop = it.positionInRoot().y }
             .overscroll(overscrollEffect)
             .clipToBounds()
-            .drawBehind { drawRailPills(railAnchors.values, listTop, railColor) }
+            .onGloballyPositioned { listCoordinates = it }
+            .drawBehind { drawRailPills(railAnchors.values, railColor) }
             .testTag(OverviewTestTags.EVENT_LIST),
     ) {
         groups.forEachIndexed { groupIndex, group ->
@@ -181,7 +180,12 @@ fun OverviewEventList(
                         onAction = { button -> onAction(button, listOf(event)) },
                         modifier = Modifier.testTag(OverviewTestTags.event(groupStartIndices[groupIndex] + indexInGroup)),
                         position = position,
-                        onRailAnchor = { railAnchors[event.stableKey] = it },
+                        onRailAnchor = { button ->
+                            listCoordinates?.takeIf { it.isAttached }?.let { list ->
+                                // Root coordinates can use stale cached positions for lazy items.
+                                railAnchors[event.stableKey] = list.localPositionOf(button, Offset(0f, button.size.height / 2f)).y
+                            }
+                        },
                     )
                 }
             }
@@ -265,12 +269,12 @@ internal fun Modifier.overviewDaySwipe(threshold: Float, onDaySwipe: (Int) -> Un
  * The rows of one group stack without a gap, which leaves a corridor too short for [RAIL_INSET].
  * There the inset shrinks, so that the rail still runs through the group as a short pill.
  *
- * [anchors] are button centres in root coordinates, reported by the items themselves; sorting
- * them recovers the visual order without assuming anything about composition order.
+ * [anchors] are button centres in list coordinates; sorting them recovers the visual order
+ * without assuming anything about composition order.
  */
-private fun DrawScope.drawRailPills(anchors: Collection<Float>, listTop: Float, color: Color) {
+private fun DrawScope.drawRailPills(anchors: Collection<Float>, color: Color) {
     if (anchors.size < 2) return
-    val centers = anchors.map { it - listTop }.sorted()
+    val centers = anchors.sorted()
     val width = RAIL_PILL_WIDTH.toPx()
     val buttonRadius = EVENT_STATE_BUTTON_SIZE.toPx() / 2
     for (i in 0 until centers.lastIndex) {
