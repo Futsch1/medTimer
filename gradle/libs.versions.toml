@@ -33,6 +33,7 @@ icondialog = "3.3.0"
 flexbox = "3.0.0"
 reorderable = "3.1.0"
 play-services-location = "21.4.0"
+vico = "3.4.0"
 
 # Testing
 junit4 = "4.13.2"
@@ -53,19 +54,20 @@ barista = "4.3.0"
 commonmark = "0.33.0"
 desugar-jdk = "2.1.5"
 documentfile = "1.1.0"
+r8 = "9.6.1"
 
 # Coroutines
 kotlinx-coroutines = "1.11.0"
 
 # Compose
 compose-bom = "2026.12.00"
-vico = "3.4.0"
 kotlinx-collections-immutable = "0.5.2"
-# Compose Compiler Gradle plugin — must match the Kotlin compiler used by the build.
 kotlin-compose-compiler = "2.4.21"
 
 [libraries]
+
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin-compose-compiler" }
+
 # AndroidX
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "webkit" }
@@ -122,12 +124,13 @@ barista = { module = "com.adevinta.android:barista", version.ref = "barista" }
 commonmark = { module = "org.commonmark:commonmark", version.ref = "commonmark" }
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar-jdk" }
 androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
+r8 = { module = "com.android.tools:r8", version.ref = "r8" }
 
 # Coroutines
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 
-# Compose (versions managed by the BOM unless an explicit version.ref is given)
+# Compose
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
 androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
@@ -140,11 +143,13 @@ androidx-compose-material3-adaptive = { module = "androidx.compose.material3.ada
 androidx-compose-material3-adaptive-navigation-suite = { module = "androidx.compose.material3:material3-adaptive-navigation-suite" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle-ktx" }
 kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-collections-immutable" }
+androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+
+# 3rd party compose
 vico-compose = { module = "com.patrykandpatrick.vico:compose", version.ref = "vico" }
 vico-compose-m3 = { module = "com.patrykandpatrick.vico:compose-m3", version.ref = "vico" }
 calendar-compose = { module = "com.kizitonwose.calendar:compose", version.ref = "calendar" }
-androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
-androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 
 # Hilt
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
