@@ -20,6 +20,7 @@ data class SettingsBackup(
     val showTakenTimeInOverview: Boolean,
     val showRemindedTimeInOverview: Boolean? = true,
     val showStockChangesInOverview: Boolean? = true,
+    val groupOverviewEvents: Boolean? = true,
     val systemLocale: Boolean,
     val theme: String,
     val hideMedicineName: Boolean,
@@ -34,5 +35,6 @@ data class SettingsBackup(
     val locationBasedSnooze: Boolean,
     val homeLatitude: Double?,
     val homeLongitude: Double?,
-    val homeRadiusMeters: Float?
+    val homeRadiusMeters: Float?,
+    val alarmVolumeRampSeconds: Int = 0
 )

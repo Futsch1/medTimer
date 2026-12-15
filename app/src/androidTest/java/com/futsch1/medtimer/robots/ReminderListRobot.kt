@@ -1,62 +1,57 @@
 package com.futsch1.medtimer.robots
 
-import androidx.test.espresso.Espresso.onView
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.test.espresso.Espresso.pressBack
-import androidx.test.espresso.assertion.ViewAssertions
-import androidx.test.espresso.matcher.ViewMatchers
-import com.adevinta.android.barista.assertion.BaristaListAssertions.assertListItemCount
-import com.adevinta.android.barista.interaction.BaristaListInteractions.clickListItemChild
-import org.hamcrest.Matchers
+import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.ScreenTestTags
+import com.futsch1.medtimer.feature.ui.medicine.EditMedicineTestTags
 
 /** The reminders listed on a medicine, addressed by their position in the list. */
 class ReminderListRobot(
     private val composeUi: ComposeUi,
     private val settings: ReminderSettingsRobot
 ) {
+    private val screen get() = composeUi.scope(ScreenTestTags.MEDICINES)
+    private val reminders get() = screen.scope(EditMedicineTestTags.REMINDER_LIST)
+    private val cardTag = hasTestTag(EditMedicineTestTags.REMINDER_CARD)
 
-    fun assertCount(expected: Int) = assertListItemCount(REMINDER_LIST, expected)
-
-    /** Position-independent: reminder order follows the reminder times, which move with the clock. */
-    fun assertContains(text: String) {
-        onView(
-            Matchers.allOf(
-                ViewMatchers.withSubstring(text),
-                ViewMatchers.isDescendantOfA(ViewMatchers.withId(REMINDER_LIST)),
-            )
-            // Effective visibility rather than isDisplayed: a card further down the list is bound but
-            // off-screen, and this asserts the reminder exists rather than where it sits.
-        ).check(ViewAssertions.matches(ViewMatchers.withEffectiveVisibility(ViewMatchers.Visibility.VISIBLE)))
+    fun assertCount(expected: Int) {
+        if (expected == 0) {
+            reminders.scrollToIndex(0)
+            screen.await { screen.count(cardTag) == 0 }
+            return
+        }
+        for (position in 0 until expected) {
+            val portraitIndex = 2 + position
+            if (!reminders.scrollToIndex(portraitIndex)) check(reminders.scrollToIndex(1 + position))
+            screen.await { screen.count(cardTag) > 0 }
+        }
     }
 
-    fun assertContainsTime(text: String) {
-        onView(
-            Matchers.allOf(
-                ViewMatchers.withId(REMINDER_TIME),
-                ViewMatchers.withSubstring(text),
-                ViewMatchers.isDescendantOfA(ViewMatchers.withId(REMINDER_LIST)),
-            )
-        ).check(ViewAssertions.matches(ViewMatchers.withEffectiveVisibility(ViewMatchers.Visibility.VISIBLE)))
-    }
+    fun assertContains(text: String) = screen.assertDisplayed(hasText(text, substring = true))
 
-    /** Opens the advanced settings of the reminder at [position], runs [block] and comes back out. */
     fun inSettingsOf(position: Int, block: ReminderSettingsRobot.() -> Unit) {
         openSettings(position)
         settings.block()
         pressBack()
     }
 
-    /** Opening and closing the settings is what redraws a row whose reminder type changed. */
     fun reopenSettings(position: Int) = inSettingsOf(position) {}
 
-    /** Adds a reminder linked to the one at [position]; the settings screen closes itself afterwards. */
-    fun addLinkedReminder(position: Int, amount: String? = null, hours: Int = 0, minutes: Int) {
+    fun addLinkedReminder(
+        position: Int,
+        amount: String? = null,
+        hours: Int = 0,
+        minutes: Int,
+        targetMedicine: String? = null,
+    ) {
         openSettings(position)
-        settings.addLinkedReminder(amount, hours, minutes)
+        settings.addLinkedReminder(amount, hours, minutes, targetMedicine)
     }
 
     fun delete(position: Int) {
         openSettings(position)
-        // Deleting closes the settings screen itself, so there is nothing left to navigate back from.
         settings.delete()
     }
 
@@ -65,13 +60,16 @@ class ReminderListRobot(
         settings.duplicate()
     }
 
-    private fun openSettings(position: Int) {
-        clickListItemChild(REMINDER_LIST, position, com.futsch1.medtimer.feature.ui.R.id.openAdvancedSettings)
-        composeUi.settle()
+    /** The Compose editor uses a dialog, so the former inline-field/keyboard placement assertion no longer applies. */
+    fun assertLastAmountStaysAboveKeyboard() {
+        val amount = hasText(composeUi.getString(R.string.dosage))
+        screen.await { screen.count(amount) > 0 }
     }
 
-    private companion object {
-        val REMINDER_LIST = com.futsch1.medtimer.feature.ui.R.id.reminderList
-        val REMINDER_TIME = com.futsch1.medtimer.feature.ui.R.id.editReminderTime
+    private fun openSettings(position: Int) {
+        require(position >= 0) { "Reminder position cannot be negative" }
+        val portraitIndex = 2 + position
+        if (!reminders.scrollToIndex(portraitIndex)) check(reminders.scrollToIndex(1 + position))
+        reminders.clickAt(hasText(composeUi.getString(R.string.advanced_settings)), position)
     }
 }

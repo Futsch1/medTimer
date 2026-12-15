@@ -5,15 +5,16 @@ import android.content.DialogInterface
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.annotation.StringRes
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.setPadding
 import com.futsch1.medtimer.core.common.helpers.dpToPx
 import com.futsch1.medtimer.core.common.helpers.showSoftKeyboard
+import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.feature.ui.BuildConfig
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import kotlin.math.roundToInt
-import com.futsch1.medtimer.core.ui.R
 
 class TextInputDialogBuilder(
     private val context: Context
@@ -52,6 +53,11 @@ class TextInputDialogBuilder(
     fun inputType(inputType: Int) = apply { this.inputType = inputType }
 
     fun show() {
+        create().show()
+    }
+
+    /** Builds the dialog without showing it, for hosting in a [androidx.fragment.app.DialogFragment]. */
+    fun create(): AlertDialog {
         check(!hasBeenShown) { "TextInputDialogBuilder can only be used once" }
 
         hasBeenShown = true
@@ -63,7 +69,7 @@ class TextInputDialogBuilder(
             id = android.R.id.input
             this@TextInputDialogBuilder.hint?.let { setHint(it) }
             this@TextInputDialogBuilder.initialText?.let { setText(it) }
-            this@TextInputDialogBuilder.inputType?.let { setInputType(it) }
+            this@TextInputDialogBuilder.inputType?.let { inputType = it }
 
             if (!BuildConfig.DEBUG) {
                 postDelayed({
@@ -76,7 +82,7 @@ class TextInputDialogBuilder(
             addView(editText)
         }
 
-        val dialog = MaterialAlertDialogBuilder(context)
+        return MaterialAlertDialogBuilder(context)
             .setView(textInputLayout)
             .setPositiveButton(R.string.ok) { _: DialogInterface?, _: Int ->
                 editText.text?.let { textSink?.consumeText(it.toString()) }
@@ -85,11 +91,11 @@ class TextInputDialogBuilder(
                 cancelCallback?.cancel()
                 dialog.dismiss()
             }
+            // Back and a tap outside cancel too, so a caller waiting for an answer always gets one.
+            .setOnCancelListener { cancelCallback?.cancel() }
             .apply {
                 titleString?.let { setTitle(it) }
             }.create()
-
-        dialog.show()
     }
 
     private fun createTextInputLayout(context: Context): TextInputLayout {

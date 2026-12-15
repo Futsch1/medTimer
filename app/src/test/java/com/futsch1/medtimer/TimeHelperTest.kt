@@ -22,6 +22,8 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
 import java.util.Locale
 import kotlin.test.assertEquals
 
@@ -86,6 +88,25 @@ class TimeHelperTest {
     }
 
     @Test
+    fun `should round-trip locale-formatted time values`() {
+        val context = RuntimeEnvironment.getApplication()
+        val preferences = MutableStateFlow(UserPreferences.default())
+        Mockito.`when`(mockPreferenceDataSource.preferences).thenReturn(preferences)
+        val timeFormatter = TimeFormatter(context, mockPreferenceDataSource)
+        val minutes = 13 * 60 + 45
+
+        context.resources.configuration.setLocales(LocaleList(Locale.US))
+        val usTime = timeFormatter.minutesToTimeString(minutes)
+
+        assertEquals(minutes, timeFormatter.timeStringToMinutes(usTime))
+
+        context.resources.configuration.setLocales(LocaleList(Locale.GERMAN))
+        val germanTime = timeFormatter.minutesToTimeString(minutes)
+
+        assertEquals(minutes, timeFormatter.timeStringToMinutes(germanTime))
+    }
+
+    @Test
     fun testLocaleDateRoundTrip() {
         val context = RuntimeEnvironment.getApplication()
         context.resources.configuration.setLocales(LocaleList(Locale.US, Locale.GERMAN))
@@ -96,5 +117,28 @@ class TimeHelperTest {
         val original = LocalDate.of(2023, 1, 2)
         val formatted = timeFormatter.localDateToString(original)
         assertEquals(original, timeFormatter.stringToLocalDate(formatted))
+    }
+
+    @Test
+    fun `should round-trip locale-formatted date and time without changing the date`() {
+        val context = RuntimeEnvironment.getApplication()
+        val preferences = MutableStateFlow(UserPreferences.default())
+        Mockito.`when`(mockPreferenceDataSource.preferences).thenReturn(preferences)
+        val timeFormatter = TimeFormatter(context, mockPreferenceDataSource)
+        var original = LocalDateTime.of(2026, 11, 18, 14, 35)
+
+        var formatted = timeFormatter.toDateTimeString(original)
+        var parsed = timeFormatter.stringToInstant(formatted)
+
+        assertEquals(original, parsed?.atZone(ZoneId.systemDefault())?.toLocalDateTime())
+
+        context.resources.configuration.setLocales(LocaleList(Locale.US, Locale.GERMAN))
+
+        original = LocalDateTime.of(2026, 11, 18, 14, 35)
+
+        formatted = timeFormatter.toDateTimeString(original)
+        parsed = timeFormatter.stringToInstant(formatted)
+
+        assertEquals(original, parsed?.atZone(ZoneId.systemDefault())?.toLocalDateTime())
     }
 }

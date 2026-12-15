@@ -11,6 +11,9 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.espresso.Espresso.onIdle
 
@@ -53,12 +56,14 @@ class UiScope internal constructor(
     fun awaitExists(matcher: SemanticsMatcher, timeoutMillis: Long = DEFAULT_TIMEOUT) =
         awaitAtLeast(matcher, 1, timeoutMillis)
 
+    fun selfExists(): Boolean = rule.onAllNodes(anchor).fetchSemanticsNodes().isNotEmpty()
+
     /** Waits for this scope's anchor itself, rather than for a matching descendant. */
     fun awaitSelfExists(timeoutMillis: Long = DEFAULT_TIMEOUT) =
-        await(timeoutMillis) { rule.onAllNodes(anchor).fetchSemanticsNodes().isNotEmpty() }
+        await(timeoutMillis) { selfExists() }
 
     fun awaitGone(timeoutMillis: Long = DEFAULT_TIMEOUT) =
-        await(timeoutMillis) { rule.onAllNodes(anchor).fetchSemanticsNodes().isEmpty() }
+        await(timeoutMillis) { !selfExists() }
 
     /**
      * Waits for the target before tapping it: menu entries and list items animate in, and the arc
@@ -66,12 +71,26 @@ class UiScope internal constructor(
      */
     fun click(matcher: SemanticsMatcher) {
         awaitExists(matcher)
-        node(matcher).performClick()
+        val target = node(matcher)
+        runCatching { target.performScrollTo() }
+        target.performClick()
         settle()
     }
 
     fun clickSelf() {
         self().performClick()
+        settle()
+    }
+
+    fun clickAt(matcher: SemanticsMatcher, index: Int) {
+        await { count(matcher) > index }
+        nodes(matcher)[indicesTopToBottom(matcher)[index]].performClick()
+        settle()
+    }
+
+    fun replaceText(matcher: SemanticsMatcher, text: String) {
+        node(matcher).performTextClearance()
+        if (text.isNotEmpty()) node(matcher).performTextInput(text)
         settle()
     }
 

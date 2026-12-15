@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.ComposeView
@@ -11,19 +12,22 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.AppOptionsActions
 import com.futsch1.medtimer.feature.ui.AppOptionsActionsFactory
 import com.futsch1.medtimer.feature.ui.AppOptionsMenuHost
 import com.futsch1.medtimer.feature.ui.AppOptionsViewModel
 import com.futsch1.medtimer.feature.ui.TagFilterViewModel
-import com.futsch1.medtimer.feature.ui.medicine.tags.TagsFragment
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsFactory
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsVisitor
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.actions.MultipleActions
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseDialog
+import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseSaveResult
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseViewModel
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
@@ -32,6 +36,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.withCreationCallback
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.LocalTime
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -43,7 +48,7 @@ class OverviewFragment : Fragment() {
     lateinit var appOptionsActionsFactory: AppOptionsActionsFactory
 
     @Inject
-    lateinit var tagsFragmentFactory: TagsFragment.Factory
+    lateinit var overviewDayRequests: OverviewDayRequests
 
     private lateinit var appOptionsActions: AppOptionsActions
     private val appOptionsViewModel: AppOptionsViewModel by viewModels()
@@ -57,11 +62,32 @@ class OverviewFragment : Fragment() {
         }
     )
 
+    // The same instance ManualDoseDialog gets from hiltViewModel(): both use this fragment as the owner.
     private val manualDoseViewModel: ManualDoseViewModel by viewModels()
+
+    // The same instance RescheduleDialog gets from hiltViewModel(): both use this fragment as the owner.
+    private val rescheduleViewModel: RescheduleViewModel by viewModels()
+    // The same instance TakenTimeDialog gets from hiltViewModel(): both use this fragment as the owner.
+    private val takenTimeViewModel: TakenTimeViewModel by viewModels()
+
+    private val appStoppedObserver = object : DefaultLifecycleObserver {
+        override fun onStop(owner: LifecycleOwner) {
+            if (!requireActivity().isChangingConfigurations) {
+                overviewViewModel.onAppStopped()
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        actionsVisitor.onRescheduleRequested = rescheduleViewModel::request
+        actionsVisitor.onTakenTimeRequested = takenTimeViewModel::request
+        // The view model outlives a recreation, the visitor does not, so each fragment instance takes the doses itself.
+        lifecycleScope.launch {
+            takenTimeViewModel.confirmations.collect { actionsVisitor.takeAt(it.request, it.takenTime) }
+        }
         appOptionsActions = appOptionsActionsFactory.create(this)
+        requireActivity().lifecycle.addObserver(appStoppedObserver)
     }
 
     override fun onCreateView(
@@ -72,54 +98,60 @@ class OverviewFragment : Fragment() {
         setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         setContent {
             val showManualDoseDialog = rememberSaveable { mutableStateOf(false) }
+            val eventDialog = rememberEventDialogState()
 
             MedTimerTheme {
                 OverviewScreen(
                     viewModel = overviewViewModel,
-                    onEventClick = ::onEventClick,
+                    onEventClick = { event -> onEventClick(event) { eventDialog.value = it } },
                     onAction = ::onAction,
                     onLogManualDose = {
                         showManualDoseDialog.value = true
                         manualDoseViewModel.reset()
-                        manualDoseViewModel.selectDay(overviewViewModel.state.day)
-                                      },
+                        manualDoseViewModel.setSelectedDateTime(overviewViewModel.state.day.atTime(LocalTime.now()))
+                    },
                     topBarActions = {
                         AppOptionsMenuHost(
                             fragment = this@OverviewFragment,
                             actions = appOptionsActions,
                             optionsViewModel = appOptionsViewModel,
                             tagFilterViewModel = tagFilterViewModel,
-                            tagsFragmentFactory = tagsFragmentFactory,
                         )
                     },
                 )
 
                 if (showManualDoseDialog.value) {
                     ManualDoseDialog(
-                        viewModel = manualDoseViewModel,
-                        onSelectMedicineEntry = {
-                            manualDoseViewModel.selectMedicineEntry(it)
-                        },
-                        onSelectAmount = {
-                            manualDoseViewModel.selectAmount(it)
-                        },
-                        onLogManualDose = {
-                            manualDoseViewModel.selectTimeAndLog(it)
-                        },
-                        onStepBack = {
-                            manualDoseViewModel.goOneStepBack()
-                        },
-                        onDismissDialog = {
-                            showManualDoseDialog.value = false
-                        }
+                        onLogged = { result -> handleManualDoseResult(result) { showManualDoseDialog.value = false } },
+                        onDismissDialog = { showManualDoseDialog.value = false },
                     )
                 }
+
+                EventDialogHost(
+                    dialog = eventDialog.value,
+                    onClose = { eventDialog.value = null },
+                )
+
+                RescheduleDialog()
+                TakenTimeDialog()
             }
+        }
+    }
+
+    private fun handleManualDoseResult(result: ManualDoseSaveResult, closeDialog: () -> Unit) {
+        closeDialog()
+        val event = result.event
+        if (event == null) {
+            Toast.makeText(requireContext(), getString(R.string.manual_dose_log_failed), Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(requireContext(), getString(R.string.manual_dose_logged), Toast.LENGTH_SHORT).show()
+            overviewDayRequests.request(OverviewDayRequest(result.day, listOf(event)))
         }
     }
 
     override fun onResume() {
         super.onResume()
+        overviewViewModel.refreshRelativeTime()
         // The battery exemption may have been granted in system settings while we were away.
         overviewViewModel.refreshWarnings()
         if (overviewViewModel.initializedDay != LocalDate.now()) {
@@ -134,21 +166,19 @@ class OverviewFragment : Fragment() {
 
     override fun onDestroy() {
         super.onDestroy()
+        requireActivity().lifecycle.removeObserver(appStoppedObserver)
         appOptionsActions.onDestroy()
     }
 
-    private fun onEventClick(event: OverviewEvent) {
+    private fun onEventClick(event: OverviewEvent, openDialog: (EventDialog) -> Unit) {
         val editable = event is PastReminderEvent &&
                 event.state != OverviewState.RAISED &&
                 event.state != OverviewState.PENDING &&
                 event.state != OverviewState.LOCATION
         if (editable) {
-            EditEventSheetDialogFragment
-                .newInstance(event.reminderEvent.reminderEventId)
-                .show(parentFragmentManager, "EditEventDialog")
+            openDialog(EventDialog.EditEvent(event.reminderEvent.reminderEventId))
         } else {
-            ShowMedicineSheetDialogFragment.newInstance(event.reminderId)
-                .show(parentFragmentManager, "ShowMedicineDialog")
+            openDialog(EventDialog.MedicineDetails(event.reminderId))
         }
     }
 

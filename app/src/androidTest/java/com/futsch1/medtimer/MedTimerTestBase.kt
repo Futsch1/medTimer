@@ -6,12 +6,14 @@ import com.futsch1.medtimer.core.common.di.TimeAccessModule
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
+import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.core.ui.TimeFormatter
 import com.futsch1.medtimer.di.TimeFormatterEntryPoint
 import com.futsch1.medtimer.harness.FakeTimeAccess
 import com.futsch1.medtimer.harness.MedTimerTestHarness
 import com.futsch1.medtimer.harness.Seed
+import com.futsch1.medtimer.robots.HelpRobot
 import com.futsch1.medtimer.robots.Robots
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.android.testing.BindValue
@@ -50,6 +52,9 @@ abstract class MedTimerTestBase {
     @Inject
     lateinit var reminderRepository: ReminderRepository
 
+    @Inject
+    lateinit var reminderEventRepository: ReminderEventRepository
+
     private val harness = MedTimerTestHarness(this.javaClass.name)
 
     @get:Rule
@@ -67,12 +72,13 @@ abstract class MedTimerTestBase {
     protected val baristaRule get() = harness.baristaRule
 
     /** A test's starting data, written past the editor - see [Seed]. */
-    protected val seed by lazy { Seed(medicineRepository, reminderRepository, timeAccess) }
+    protected val seed by lazy { Seed(medicineRepository, reminderRepository, reminderEventRepository, timeAccess) }
 
     private val robots by lazy { Robots(harness.composeTestRule) }
 
     protected val dialogs get() = robots.dialogs
     protected val pickers get() = robots.pickers
+    protected val composePickers get() = robots.composePickers
     protected val preferences get() = robots.preferences
     protected val navigation get() = robots.navigation
     protected val menus get() = robots.menus
@@ -82,6 +88,7 @@ abstract class MedTimerTestBase {
     protected val statistics get() = robots.statistics
     protected val settings get() = robots.settings
     protected val notifications get() = robots.notifications
+    protected val toast get() = robots.toast
 
     protected val reminders get() = robots.reminders
     protected val medicineEditor get() = robots.medicineEditor
@@ -92,6 +99,7 @@ abstract class MedTimerTestBase {
     protected val notes get() = robots.notes
     protected val calendar get() = robots.calendar
     protected val appIntro get() = robots.appIntro
+    protected val help get() = HelpRobot(menus)
     protected val alarm get() = robots.alarm
     protected val shareSheet get() = robots.shareSheet
     protected val export get() = robots.export
@@ -101,6 +109,12 @@ abstract class MedTimerTestBase {
     protected fun timeFormatter(): TimeFormatter {
         val context = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext
         return EntryPointAccessors.fromApplication(context, TimeFormatterEntryPoint::class.java).timeFormatter()
+    }
+
+    /** Recreates the activity the way a configuration change such as rotation does. */
+    protected fun recreateActivity() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { baristaRule.activityTestRule.activity.recreate() }
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
     }
 
     /** The frozen instant the app itself sees for the duration of this test, as a time of day. */

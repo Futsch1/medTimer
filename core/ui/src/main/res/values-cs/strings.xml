@@ -1,8 +1,10 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="help">Nápověda</string>
+    <string name="help_english_only">Nápověda je v současné době dostupná pouze v angličtině.</string>
     <string name="continuous_from">Nepřerušovaný interval začínající v %1$s</string>
     <string name="continuous_interval_reminder">Připomenutí v nepřerušovaném intervalu</string>
-    <string name="continuous_interval_reminder_help">Spustí přípomenutí na základě časového intervalu (např. každých 6 hodin) od určitého momentu. Tento režim je nepřerušovaný, ignoruje časová omezení v rámci dne, dokud není ručně deaktivován.</string>
+    <string name="continuous_interval_reminder_help">Opakovat po pevně stanovené době od počátečního okamžiku, například každých 6 hodin.</string>
     <string name="cycle_reminder">Opakované připomenutí</string>
     <string name="cycle_start_date">Začátek prvního cyklu</string>
     <string name="daily_from_to">Denní interval od %1$s do %2$s</string>
@@ -24,10 +26,10 @@
     <string name="skipped">Přeskočeno</string>
     <string name="taken">Užito</string>
     <string name="time_based_reminder">Připomenutí založené na čase</string>
-    <string name="time_based_reminder_help">Nastavte specifické časy (např. 8 ráno) a nastavte režim opakování. To umožňuje přesnou kontrolu nad konkrétními dny v týdnu, dny v měsící nebo složitějšími plány (jako \"každé 3 dny\").</string>
+    <string name="time_based_reminder_help">Připomínat ve vybraných časech, například každý den v 8:00.</string>
     <string name="weekday_limited">Omezeno na určité dny v týdnu</string>
     <string name="windowed_interval_reminder">Intervalové připomenutí v rámci rozsahu</string>
-    <string name="windowed_interval_reminder_help">Definuje denní aktivní rozsah časů (např. od 9 ráno do 9 večer), kde je první připomenutí vždy v počáteční čas. Následná připomenutí se spustí v pevné intervaly, dokud není dosaženo koncového času. Další den začíná odznova.</string>
+    <string name="windowed_interval_reminder_help">Opakovat v intervalech během denního časového okna, například od 9:00 do 21:00.</string>
     <plurals name="days">
         <item quantity="one">den</item>
         <item quantity="few">dny</item>
@@ -92,6 +94,11 @@
     <string name="ok">OK</string>
     <string name="cancel">Zrušit</string>
     <string name="confirm">Potvrdit</string>
+    <string name="confirm_all">Potvrdit vše</string>
+    <string name="taken_at">Užito v…</string>
+    <string name="taken_time_in_future">Čas užití nemůže být v budoucnosti</string>
+    <string name="taken_on_date">Užito dne %1$s</string>
+    <string name="change_date">Změnit datum</string>
     <string name="are_you_sure_delete_medicine">Opravdu chcete smazat lék?</string>
     <string name="no_reminders">Nenastavena žádná připomenutí</string>
     <string name="version">Verze %s</string>
@@ -134,7 +141,9 @@
     <string name="log_additional_dose">Zaznamenat mimořádnou dávku</string>
     <string name="dismiss_notification_action">Akce při zrušení notifikace</string>
     <string name="skip_reminder">Přeskočit dávku</string>
+    <string name="no_action">Žádná akce</string>
     <string name="snooze_duration">Doba odložení</string>
+    <string name="minutes_3">3 minuty</string>
     <string name="minutes_5">5 minut</string>
     <string name="minutes_10">10 minut</string>
     <string name="minutes_15">15 minut</string>
@@ -153,11 +162,13 @@
     <string name="weekend_start_time">Čas začátku</string>
     <string name="weekend_end_time">Čas konce</string>
     <string name="custom">Vlastní…</string>
+    <string name="set_duration">Nastavit dobu…</string>
     <string name="advanced_settings">Pokročilá nastavení</string>
     <string name="cycle_pause_days">Pozastavit dny</string>
     <string name="reminders">Připomenutí</string>
     <string name="sort">Seřadit</string>
     <string name="filter">Filtr</string>
+    <string name="search">Hledat</string>
     <string name="seven_days">7 dní</string>
     <string name="analysis">Analýza</string>
     <string name="tabular_view">Tabulkový přehled</string>
@@ -176,11 +187,12 @@
     <string name="edit_event">Upravit událost</string>
     <string name="intro_welcome">Vítejte v MedTimer!</string>
     <string name="intro_welcome_description">MedTimer je svobodná a open source aplikace pro připomínání léků se zaměřením na soukromí.\n\nPro připomínání léků vyžaduje oprávnění pro zobrazení notifikací.</string>
-    <string name="intro_medicine_description">Použijte záložku \"Léky\" pro vytvoření léku, který užíváte a který chcete připomínat. Můžete přiřadit k lékům štítky a nastavit jejich zásoby.</string>
-    <string name="intro_reminder_description">Vyberte lék k úpravě jeho detailů a vytvořte připomenutí pro různé dávky léku, který potřebujete užít.\n\nPřipomenutí mohou být založeny na čase nebo intervalu a mohou být omezeny na určité dny.</string>
-    <string name="intro_notification_description">Jakmile je čas připomenutí, vyskočí notifikace, která vám umožní označit dávku jako užitou (kliknutím na tlačítko \"UŽITO\"), přeskočena (zrušením notifikace) nebo znovu připomenout po nějaké době (\"ODLOŽIT\").</string>
-    <string name="intro_overview_description">Na obrazovce přehledu můžete zkontrolovat nadcházející připomenutí nebo poslední události připomenutí. Události připomenutí mohou být upraveny tažením doprava a smazány tažením doleva.\n\nDále můžete ručně vložit mimořádné dávky jednoho z nastavených léků nebo jakéhokoliv dalšího.</string>
-    <string name="intro_analysis_description">Aplikace ukládá všechny události připomenutí. Můžete analyzovat vaše minulé dávky na obrazovce analýza a exportovat vaši historii prostřednictvím kebab menu (tři tečky). Historie zůstává i v případě, že jsou léky nebo připomenutí smazány nebo přejmenovány.</string>
+    <string name="intro_setup">Nastavte si první připomínku</string>
+    <string name="intro_setup_description">Nejprve přidejte lék a poté k němu přidejte připomínku. MedTimer uchovává tyto informace ve vašem zařízení a nikam neodesílá údaje o vašich lécích.\n\nÚplný postup nastavení najdete v části „Začínáme“.</string>
+    <string name="intro_getting_started_link">Začínáme</string>
+    <string name="intro_overview_orientation_description">Přehled zobrazuje připomínky pro vybraný den. Vyberte den v řádku s týdnem. Ikona stavu vedle každé připomínky ukazuje, zda čeká na vyřízení, bylo na ni upozorněno, byla užita, přeskočena nebo odložena, dokud nebudete doma. Klepnutím na ikonu můžete stav připomínky změnit.</string>
+    <string name="intro_notifications">Povolení oznámení</string>
+    <string name="intro_notifications_description">MedTimer potřebuje povolení oznámení, aby vás upozornil, že nastal čas připomínky. Úvod můžete přeskočit a zvolit, zda chcete oznámení povolit; toto nastavení můžete později změnit v nastavení systému Android.</string>
     <string name="show_intro">Zobrazit intro aplikace</string>
     <string name="are_you_sure_delete_reminder_event">Opravdu smazat tuto událost připomenutí?</string>
     <string name="notification_importance">Priorita notifikací</string>
@@ -224,14 +236,16 @@
     <string name="weeks_abbr">t</string>
     <string name="create_reminder">Vytvořit připomenutí</string>
     <string name="interval">Interval</string>
+    <string name="reset_interval">Resetovat interval</string>
     <string name="interval_start_time">Čas začátku intervalu</string>
     <string name="interval_start_reminded">Interval začne v době připomenutí</string>
     <string name="interval_start_processed">Interval začne v době užití nebo přeskočení</string>
     <string name="invalid_input">Neplatný vstup</string>
     <string name="medicine_stock">Zásoba léků</string>
     <string name="amount">Množství</string>
+    <string name="remaining_stock">Zbývající zásoby</string>
     <string name="reminder_threshold">Mez připomenutí</string>
-    <string name="refill_size">Doplněné množství</string>
+    <string name="refill_size">Množství doplnění</string>
     <string name="refill_now">Doplnit teď</string>
     <string name="variable_amount">Vložit dávku při užití</string>
     <string name="tags">Štítky</string>
@@ -250,6 +264,7 @@
     <string name="disable_widget_summary">Zabránit widgetům zobrazovat citlivé informace o léčivech na domovské obrazovce</string>
     <string name="re_raise_event">Znovu vyvolat událost</string>
     <string name="notification_reminder_settings">Nastavení notifikací a připomenutí</string>
+    <string name="notifications_missing_or_late">Chybějící nebo opožděná oznámení</string>
     <string name="display_settings">Nastavení zobrazení</string>
     <string name="use_relative_date_time_summary">Zobrazit relativní datum/čas pro připomenutí</string>
     <string name="use_relative_date_time">Relativní datum/čas</string>
@@ -259,7 +274,7 @@
     <string name="big_notifications">Velká tlačítka notifikace</string>
     <string name="reminded">Připomenuto</string>
     <string name="estimated_run_out_date">Odhadované datum vyčerpání zásob</string>
-    <string name="create_calendar_entry">Vytvořit položku kalendáře</string>
+    <string name="create_calendar_entry">Přidat odhadované datum vyčerpání do kalendáře</string>
     <string name="notes">Poznámky</string>
     <string name="automatically_taken">Automaticky označit jako užité</string>
     <string name="high_and_alarm">Vysoká + Alarm</string>
@@ -286,6 +301,8 @@
     <string name="reminder_status_summary">Zapněte přepínač a nastavte první nebo poslední datum oznámení. Nechte oba vypnuté pro neomezené.</string>
     <string name="further_settings">Další nastavení</string>
     <string name="alarm_settings">Nastavení alarmu</string>
+    <string name="alarm_volume_ramp">Postupně zvyšovat hlasitost budíku</string>
+    <string name="off">Vypnuto</string>
     <string name="no_alarm_sound_when_silent">Bez zvuku alarmu v tichém režimu</string>
     <string name="no_vibration_when_silent">Bez vibrace v tichém režimu</string>
     <string name="alarm_ringtone">Zvuk budíku</string>
@@ -304,6 +321,7 @@
     <string name="show_taken_time_in_overview">Zobrazit čas užití v přehledu</string>
     <string name="show_reminded_time_in_overview">Zobrazit čas připomenutí v přehledu</string>
     <string name="show_stock_changes_in_overview">Zobrazit změny zásob v přehledu</string>
+    <string name="group_overview_events">Seskupit položky v přehledu podle času připomenutí</string>
     <string name="tag_filter_active">Filtr štítků aktivní. Budou exportována pouze data s odpovídajícími štítky.</string>
     <string name="expiration_settings">Nastavení expirace</string>
     <string name="remind_days_before_expiration">Připomenout dny před expirací</string>
@@ -320,6 +338,7 @@
     <string name="create_expiration_date_reminder">Vytvořit připomenutí data expirace</string>
     <string name="duplicate">Duplikovat</string>
     <string name="duplicate_including_reminders">Duplikovat včetně připomínek</string>
+    <string name="duplicate_name">%1$s (kopie)</string>
     <string name="weekly">Týdně</string>
     <string name="monthly">Měsíčně</string>
     <string name="automatic_backup">Automatické zálohování</string>
@@ -340,6 +359,7 @@
     <string name="home_location_error">Nepodařilo se určit vaši aktuální polohu</string>
     <string name="exact_reminders_warning_title">Přesná připomenutí jsou zakázána</string>
     <string name="exact_reminders_warning_summary">Připomenutí mohou být zobrazena o několik minut později, než je naplánováno. Pokud potřebujete přesná připomenutí (za cenu mírně zvýšené spotřeby baterie), povolte je v nastavení oznámení.</string>
+    <string name="enable">Povolit</string>
     <string name="medicine_settings">Nastavení léku</string>
     <string name="medicine_cannot_be_skipped">Lék nelze přeskočit</string>
     <string name="medicine_cannot_be_skipped_summary">Je-li povoleno, všechna připomenutí tohoto léku lze zamítnout pouze označením léku jako užitého.</string>
@@ -353,9 +373,52 @@
     <string name="more_options" tools:ignore="MissingTranslation">Více možností</string>
     <string name="close" tools:ignore="MissingTranslation">Zavřít</string>
     <string name="navigate_up" tools:ignore="MissingTranslation">Navigovat nahoru</string>
-    <string name="recent_custom">Naposledy zadaná vlastní položka</string>
+    <string name="recent_doses">Poslední dávky</string>
     <string name="use_current_time">Použít aktuální čas</string>
     <string name="back">Zpět</string>
     <string name="enter_time">Zadejte čas užití</string>
     <string name="medicine">Léky</string>
+    <string name="levels">Hladiny</string>
+    <string name="level_estimate">Odhad hladiny</string>
+    <string name="half_life">Poločas (hodiny)</string>
+    <string name="time_to_peak">Doba do vrcholu (hodiny)</string>
+    <string name="half_life_summary">Nastavte pro odhad hladiny tohoto léku v těle v čase na obrazovce analýzy</string>
+    <string name="time_to_peak_summary">Doba od užití dávky do její nejvyšší hladiny</string>
+    <string name="pk_disclaimer">Relativní hladina odhadnutá z užitých dávek pomocí jednoduchého modelu. Nejde o lékařskou radu.</string>
+    <string name="pk_empty">Nastavte poločas a dobu do vrcholu v nastavení léku, abyste zde viděli jeho odhadovanou hladinu.</string>
+    <string name="pk_settings_info">Hladiny se odhadují jednokompartmentovým modelem s absorpcí prvního řádu. Musí být nastaven poločas i doba do vrcholu. Množství dávek může být v libovolné jednotce (např. 2.5 mg), ale všechny dávky jednoho léku musí používat stejnou.</string>
+    <string name="pk_ignored_doses">Dávky bez čitelného množství (např. 2.5 mg) nejsou zahrnuty: %1$d</string>
+    <string name="pk_extra_numbers">%1$s se nezobrazuje, protože některé dávky obsahují v množství více než jedno číslo, například \"%2$s\". Změňte je na jedno množství.</string>
+    <string name="pk_incomplete_number">%1$s se nezobrazuje, protože některá množství nelze s formátem čísel vašeho telefonu přečíst celá, například \"%2$s\". Desetinná místa pište s \"%3$s\".</string>
+    <string name="pk_unit_conflict">%1$s se nezobrazuje, protože jeho dávky používají různé jednotky: %2$s. Upravte množství tak, aby všechna používala stejnou jednotku.</string>
+    <string name="inconclusive_dose_units_warning">Jednotky dávek nejsou jednoznačné: %1$s. Sledování zásob a odhad hladiny mohou být nepřesné.</string>
+    <string name="pk_no_unit">bez jednotky</string>
+    <string name="custom_range">Vlastní</string>
+    <string name="setup_no_medicines_guidance">Nejprve přidejte lék a potom k němu připomenutí. Samotný lék neplánuje oznámení.</string>
+    <string name="setup_no_reminders_guidance">Samotný lék neplánuje oznámení. Přidejte připomenutí, abyste naplánovali oznámení.</string>
+    <string name="setup_guidance_getting_started">Začínáme</string>
+    <string name="reminder_types_help">Další informace o typech připomenutí</string>
+    <string name="stock_decrement_preview">Zásoby se sníží o %1$s.</string>
+    <string name="stock_decrement_unreadable">Snížení zásob nelze určit, protože toto množství není platné.</string>
+    <string name="quick_log">Rychlý záznam v %1$s</string>
+    <string name="choose_medicine">Vyberte lék</string>
+    <string name="no_amount">Bez množství</string>
+    <string name="log_at_current_time">Zaznamenat v %1$s</string>
+    <string name="log_at_another_time">Zaznamenat v jiný čas</string>
+    <string name="manual_dose_logged">Dávka zaznamenána</string>
+    <string name="manual_dose_log_failed">Dávku se nepodařilo zaznamenat</string>
+    <string name="medicine_name_required">Zadejte název léku</string>
+    <string name="out_of_stock">Došly zásoby</string>
+    <string name="expired">Prošlé</string>
+    <string name="reminder">Připomenutí</string>
+    <string name="save">Uložit</string>
+    <string name="discard">Zahodit</string>
+    <string name="save_changes_question">Uložit změny?</string>
+    <string name="switch_to_text_input">Přepnout na zadání textu</string>
+    <string name="switch_to_calendar">Přepnout na kalendář</string>
+    <string name="event_saved">Událost uložena</string>
+    <string name="copy_or_paste">Kopírovat nebo vložit</string>
+    <string name="copied">Zkopírováno</string>
+    <string name="paste_no_time">Čas se nepodařilo vložit</string>
+    <string name="paste_no_date">Datum se nepodařilo vložit</string>
 </resources>

@@ -1,30 +1,32 @@
 [versions]
 # Plugins
-android-gradle-plugin = "9.4.1"
-hilt = "2.60.1"
-navigation-safe-args = "2.10.1"
+android-gradle-plugin = "9.5.3"
+hilt = "2.61"
+navigation-safe-args = "2.10.2"
 hilt-navigation-compose = "1.4.0"
-room-plugin = "2.8.4"
-triplet-play = "4.1.1"
+room-plugin = "2.8.5"
+triplet-play = "4.1.2"
 sonarqube = "7.3.0.8198"
-ksp = "2.3.12"
+ksp = "2.3.14"
 
 # AndroidX
 appcompat = "1.8.0"
-core-ktx = "1.19.0"
+webkit = "1.18.0"
+core-ktx = "1.19.1"
 constraintlayout = "2.2.2"
-navigation = "2.10.1"
+navigation = "2.10.2"
 preference-ktx = "1.2.1"
 lifecycle-ktx = "2.11.0"
 room = "2.8.5"
-biometric = "1.1.0"
+biometric = "1.4.0"
 espresso = "3.7.0"
 
 # UI / Third-party
 material = "1.14.0"
 color-picker = "3.1.0"
 simply-pdf = "2.1.1"
-gson = "2.14.0"
+gson = "2.15.0"
+kotlinx-serialization = "1.13.0"
 appintro = "6.3.1"
 calendar = "2.10.1"
 icondialog = "3.3.0"
@@ -34,19 +36,21 @@ play-services-location = "21.4.0"
 
 # Testing
 junit4 = "4.13.2"
-mockito-core = "5.24.0"
-mockito-kotlin = "6.3.0"
-robolectric = "4.17"
+mockito-core = "5.25.0"
+mockito-kotlin = "6.4.0"
+robolectric = "4.18.1"
 android-test-junit = "1.3.0"
 android-test-rules = "1.7.0"
 android-test-runner = "1.7.0"
 android-test-core = "1.7.0"
+android-test-ext-truth = "1.7.0"
 android-test-orchestrator = "1.6.1"
 screengrab = "2.1.1"
-uiautomator = "2.4.0"
+uiautomator = "2.4.1"
 barista = "4.3.0"
 
 # Build
+commonmark = "0.33.0"
 desugar-jdk = "2.1.5"
 documentfile = "1.1.0"
 
@@ -54,22 +58,17 @@ documentfile = "1.1.0"
 kotlinx-coroutines = "1.11.0"
 
 # Compose
-compose-bom = "2026.09.00"
-# material3 is hand-pinned to the 1.5.0-alpha line (overriding the BOM) because MaterialExpressiveTheme
-# is still internal on the stable 1.4.x line; revert to BOM-managed once Expressive ships stable.
-material3-expressive = "1.5.0-alpha25"
-# Adaptive layout APIs (currentWindowAdaptiveInfo). Latest STABLE line; resolves to androidx.window
-# 1.5.x in practice (upgraded by the Compose BOM's ui dependency) — no separate window pin.
-material3-adaptive = "1.3.0"
-vico = "3.3.1"
+compose-bom = "2026.12.00"
+vico = "3.4.0"
 kotlinx-collections-immutable = "0.5.2"
 # Compose Compiler Gradle plugin — must match the Kotlin compiler used by the build.
-kotlin-compose-compiler = "2.4.10"
+kotlin-compose-compiler = "2.4.21"
 
 [libraries]
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin-compose-compiler" }
 # AndroidX
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "webkit" }
 androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
 androidx-navigation-fragment-ktx = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "navigation" }
@@ -88,6 +87,7 @@ material = { module = "com.google.android.material:material", version.ref = "mat
 color-picker = { module = "com.github.martin-stone:hsv-alpha-color-picker-android", version.ref = "color-picker" }
 simply-pdf = { module = "com.github.wwdablu:SimplyPDF", version.ref = "simply-pdf" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 appintro = { module = "com.github.AppIntro:AppIntro", version.ref = "appintro" }
 calendar = { module = "com.kizitonwose.calendar:view", version.ref = "calendar" }
 icondialog = { module = "com.maltaisn:icondialog", version.ref = "icondialog" }
@@ -109,6 +109,7 @@ robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectr
 
 # Android testing
 androidx-test-junit = { module = "androidx.test.ext:junit", version.ref = "android-test-junit" }
+androidx-test-ext-truth = { module = "androidx.test.ext:truth", version.ref = "android-test-ext-truth" }
 androidx-test-rules = { module = "androidx.test:rules", version.ref = "android-test-rules" }
 androidx-test-core = { module = "androidx.test:core", version.ref = "android-test-core" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "android-test-runner" }
@@ -118,6 +119,7 @@ uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = 
 barista = { module = "com.adevinta.android:barista", version.ref = "barista" }
 
 # Build
+commonmark = { module = "org.commonmark:commonmark", version.ref = "commonmark" }
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar-jdk" }
 androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
 
@@ -133,9 +135,9 @@ androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-compose-ui-viewbinding = { module = "androidx.compose.ui:ui-viewbinding" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose" }
-androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "material3-expressive" }
-androidx-compose-material3-adaptive = { module = "androidx.compose.material3.adaptive:adaptive", version.ref = "material3-adaptive" }
-androidx-compose-material3-adaptive-navigation-suite = { module = "androidx.compose.material3:material3-adaptive-navigation-suite", version.ref = "material3-expressive" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+androidx-compose-material3-adaptive = { module = "androidx.compose.material3.adaptive:adaptive" }
+androidx-compose-material3-adaptive-navigation-suite = { module = "androidx.compose.material3:material3-adaptive-navigation-suite" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle-ktx" }
 kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-collections-immutable" }
 vico-compose = { module = "com.patrykandpatrick.vico:compose", version.ref = "vico" }

@@ -1,8 +1,12 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="alarm_volume_ramp">逐渐提高闹钟音量</string>
+    <string name="off">关闭</string>
+    <string name="help">帮助</string>
+    <string name="help_english_only">帮助目前仅提供英文版本。</string>
     <string name="continuous_from">连续间隔从 %1$s</string>
     <string name="continuous_interval_reminder">连续间隔提醒</string>
-    <string name="continuous_interval_reminder_help">从指定时刻开始，根据时间间隔（例如，每 6 小时）启动提醒。此模式是连续的，忽略一天中的时间限制，直到手动停用。</string>
+    <string name="continuous_interval_reminder_help">从指定的开始时间起，每隔固定时长重复提醒，例如每 6 小时一次。</string>
     <string name="cycle_reminder">循环提醒</string>
     <string name="cycle_start_date">周期提醒开始日期</string>
     <string name="daily_from_to">每日间隔从 %1$s 到 %2$s</string>
@@ -24,10 +28,10 @@
     <string name="skipped">已跳过</string>
     <string name="taken">已服用</string>
     <string name="time_based_reminder">定时提醒</string>
-    <string name="time_based_reminder_help">设置特定时间（例如，上午 8:00）并配置重复模式。这样可以精确控制特定的工作日、月份的日期或复杂的周期性计划（例如“每 3 天”）。</string>
+    <string name="time_based_reminder_help">在指定的时间提醒，例如每天上午 8:00。</string>
     <string name="weekday_limited">一周中的某几天</string>
     <string name="windowed_interval_reminder">窗口间隔提醒</string>
-    <string name="windowed_interval_reminder_help">定义一个每日活动窗口（例如，上午 9 点到晚上 9 点），其中第一个提醒总是在开始时间。后续提醒会以固定的时间间隔触发，直到到达结束时间。整个模式每天都会重置。</string>
+    <string name="windowed_interval_reminder_help">在每日时间范围内按间隔重复提醒，例如上午 9:00 至晚上 9:00。</string>
     <plurals name="days">
         <item quantity="other">天</item>
     </plurals>
@@ -77,6 +81,11 @@
     <string name="ok">完成</string>
     <string name="cancel">取消</string>
     <string name="confirm">确认</string>
+    <string name="confirm_all">全部确认</string>
+    <string name="taken_at">服用时间…</string>
+    <string name="taken_time_in_future">服用时间不能晚于当前时间</string>
+    <string name="taken_on_date">服用日期：%1$s</string>
+    <string name="change_date">更改日期</string>
     <string name="are_you_sure_delete_medicine">确定删除该药品吗？</string>
     <string name="no_reminders">未设置用药提醒</string>
     <string name="version">版本 %s</string>
@@ -120,6 +129,7 @@
     <string name="dismiss_notification_action">忽略通知时的操作</string>
     <string name="skip_reminder">跳过本次服药</string>
     <string name="snooze_duration">稍后提醒时长</string>
+    <string name="minutes_3">3 分钟</string>
     <string name="minutes_5">5 分钟</string>
     <string name="minutes_10">10 分钟</string>
     <string name="minutes_15">15 分钟</string>
@@ -138,10 +148,12 @@
     <string name="weekend_start_time">开始时间</string>
     <string name="weekend_end_time">结束时间</string>
     <string name="custom">自定义……</string>
+    <string name="set_duration">设置时长…</string>
     <string name="advanced_settings">详细设置</string>
     <string name="cycle_pause_days">暂停服药提醒天数</string>
     <string name="reminders">提醒</string>
     <string name="filter">查找</string>
+    <string name="search">搜索</string>
     <string name="seven_days">7 天</string>
     <string name="analysis">记录分析</string>
     <string name="tabular_view">表格视图</string>
@@ -157,11 +169,12 @@
     <string name="edit_event">编辑服药记录</string>
     <string name="intro_welcome">欢迎使用 MedTimer!</string>
     <string name="intro_welcome_description">MedTimer 注重隐私、开源免费，提醒你按时服药。\n\n请授予权限以显示服药提醒通知。</string>
-    <string name="intro_medicine_description">在“药品”选项卡创建你正服用并想被提醒服用的药物。你可以分配药品标签并配置它们的存货。</string>
-    <string name="intro_reminder_description">选择一个药品可以编辑详细信息，可以创建不同剂量的多个提醒。\n\n提醒可以基于时间或间隔来设置，可以限定到特定某些天。</string>
-    <string name="intro_notification_description">到了设定的提醒时间，会出现一则通知，提供三种操作选项。标记为已服用（单击“已服用”按钮），跳过（关闭此通知），或一段时间后再次提醒（“打盹”）。</string>
-    <string name="intro_overview_description">在主页会显示下次服药提醒与近期服药记录。向右滑动以编辑服药记录，向左滑动以删除服药记录。\n\n此外，也可以手动记录已添加药品或未添加药品的单次服药记录。</string>
-    <string name="intro_analysis_description">所有服药记录储存于本地。您可以在“分析”页面中查看过去的用药情况，也可以通过 更多（三个点）菜单导出历史记录。即使药品、服药记录被删除或重命名，已导出的历史记录也会保留。</string>
+    <string name="intro_setup">设置您的第一个提醒</string>
+    <string name="intro_setup_description">请先添加一种药物，然后为其添加提醒。MedTimer 会将这些信息保存在您的设备上，不会将您的用药数据发送到任何地方。\n\n如需查看完整的设置步骤，请阅读“入门指南”。</string>
+    <string name="intro_getting_started_link">入门指南</string>
+    <string name="intro_overview_orientation_description">“概览”会显示所选日期的提醒。从星期栏中选择一天。每个提醒旁边的状态图标会显示提醒是待处理、已提醒、已服用、已跳过，还是已推迟到回家后。您可以按下该图标来更改提醒状态。</string>
+    <string name="intro_notifications">通知权限</string>
+    <string name="intro_notifications_description">MedTimer 需要通知权限，以便在提醒到期时通知您。您可以跳过介绍，并选择是否允许通知；之后可以在 Android 设置中更改此选项。</string>
     <string name="show_intro">查看使用说明</string>
     <string name="are_you_sure_delete_reminder_event">您确定要删除该服药记录吗？</string>
     <string name="notification_importance">通知优先级</string>
@@ -205,14 +218,16 @@
     <string name="weeks_abbr">周</string>
     <string name="create_reminder">创建提醒</string>
     <string name="interval">间隔</string>
+    <string name="reset_interval">重置间隔</string>
     <string name="interval_start_time">间隔提醒起始时间</string>
     <string name="interval_start_reminded">提醒后即计时下次间隔</string>
     <string name="interval_start_processed">服药或跳过后才计时下次间隔</string>
     <string name="invalid_input">无效输入</string>
     <string name="medicine_stock">药品余量</string>
     <string name="amount">数量</string>
+    <string name="remaining_stock">剩余库存</string>
     <string name="reminder_threshold">触发提醒数值</string>
-    <string name="refill_size">每份药量规格(例如每盒x片)</string>
+    <string name="refill_size">补充数量</string>
     <string name="refill_now">添加余量</string>
     <string name="variable_amount">输入服用剂量</string>
     <string name="tags">标签</string>
@@ -240,7 +255,7 @@
     <string name="big_notifications">大通知按钮</string>
     <string name="reminded">已提醒</string>
     <string name="estimated_run_out_date">预计用完日期</string>
-    <string name="create_calendar_entry">创建日历条目</string>
+    <string name="create_calendar_entry">将预计用完日期添加到日历</string>
     <string name="notes">笔记</string>
     <string name="automatically_taken">自动标记为已拍摄</string>
     <string name="sort">分类</string>
@@ -287,6 +302,7 @@
     <string name="show_taken_time_in_overview">在概览中显示服药时间</string>
     <string name="show_reminded_time_in_overview">在概览中显示提醒时间</string>
     <string name="show_stock_changes_in_overview">在概览中显示库存变化</string>
+    <string name="group_overview_events">在概览中按提醒时间对条目分组</string>
     <string name="expiration_settings">到期设置</string>
     <string name="remind_days_before_expiration">在到期前几天提醒</string>
     <string name="medicine_stock_settings">药品库存设置</string>
@@ -302,6 +318,7 @@
     <string name="create_expiration_date_reminder">创建到期日期提醒</string>
     <string name="duplicate">复制</string>
     <string name="duplicate_including_reminders">复制（包括提醒）</string>
+    <string name="duplicate_name">%1$s（副本）</string>
     <string name="weekly">每周</string>
     <string name="monthly">每月</string>
     <string name="automatic_backup">自动备份</string>
@@ -322,6 +339,7 @@
     <string name="home_location_error">无法确定您的当前位置</string>
     <string name="exact_reminders_warning_title">精确提醒已禁用</string>
     <string name="exact_reminders_warning_summary">提醒可能会比预定时间晚几分钟触发。如果您需要精确提醒（代价是略微增加电池消耗），请在通知设置中启用此功能。</string>
+    <string name="enable">启用</string>
     <string name="medicine_settings">药物设置</string>
     <string name="medicine_cannot_be_skipped">药物不可跳过</string>
     <string name="medicine_cannot_be_skipped_summary">如果启用，该药物的所有提醒只能通过标记为已服药来关闭。</string>
@@ -335,9 +353,54 @@
     <string name="navigate_up" tools:ignore="MissingTranslation">向上导航</string>
     <string name="close" tools:ignore="MissingTranslation">关闭</string>
     <string name="more_options" tools:ignore="MissingTranslation">更多选项</string>
-    <string name="recent_custom">最近使用的自定义项</string>
+    <string name="recent_doses">最近的剂量</string>
     <string name="use_current_time">使用当前时间</string>
     <string name="back">返回</string>
     <string name="enter_time">输入服药时间</string>
     <string name="medicine">药品</string>
+    <string name="levels">浓度</string>
+    <string name="level_estimate">浓度估算</string>
+    <string name="half_life">半衰期（小时）</string>
+    <string name="time_to_peak">达峰时间（小时）</string>
+    <string name="half_life_summary">设置后可在分析界面中估算该药物在体内随时间变化的浓度</string>
+    <string name="time_to_peak_summary">从服药到达到最高浓度所需的时间</string>
+    <string name="pk_disclaimer">根据您已服用的剂量，使用简单模型估算的相对浓度。不构成医疗建议。</string>
+    <string name="pk_empty">在药物设置中设置半衰期和达峰时间，即可在此处查看其估算浓度。</string>
+    <string name="pk_settings_info">浓度采用具有一级吸收的一室模型估算。必须同时设置半衰期和达峰时间。剂量可以使用任意单位（例如 2.5 mg），但同一药物的所有剂量必须使用相同单位。</string>
+    <string name="pk_ignored_doses">未计入无法识别剂量（例如 2.5 mg）的记录：%1$d</string>
+    <string name="pk_extra_numbers">%1$s 未显示，因为部分剂量中包含多个数字，例如“%2$s”。请将其改为单一剂量。</string>
+    <string name="pk_incomplete_number">%1$s 未显示，因为部分剂量无法按手机的数字格式完整读取，例如“%2$s”。请使用“%3$s”作为小数点。</string>
+    <string name="pk_unit_conflict">%1$s 未显示，因为其剂量使用了不同的单位：%2$s。请修改剂量，使其全部使用相同单位。</string>
+    <string name="pk_no_unit">无单位</string>
+    <string name="custom_range">自定义</string>
+    <string name="setup_no_medicines_guidance">先添加一种药品，再为它添加提醒。仅添加药品不会安排通知。</string>
+    <string name="setup_no_reminders_guidance">仅添加药品不会安排通知。添加提醒以安排通知。</string>
+    <string name="setup_guidance_getting_started">入门</string>
+    <string name="reminder_types_help">详细了解提醒类型</string>
+    <string name="notifications_missing_or_late">通知缺失或迟到</string>
+    <string name="stock_decrement_preview">库存将减少 %1$s。</string>
+    <string name="stock_decrement_unreadable">此数量无效，无法确定库存减少量。</string>
+    <string name="inconclusive_dose_units_warning">剂量单位非确定： %1$s。存货跟踪和数量预估可能不准确。</string>
+    <string name="quick_log">按%1$s快速记录</string>
+    <string name="choose_medicine">选择药物</string>
+    <string name="no_amount">无剂量</string>
+    <string name="log_at_current_time">按%1$s记录</string>
+    <string name="log_at_another_time">按其他时间记录</string>
+    <string name="manual_dose_logged">剂量已记录</string>
+    <string name="manual_dose_log_failed">无法记录剂量</string>
+    <string name="medicine_name_required">请输入药物名称</string>
+    <string name="out_of_stock">库存已用完</string>
+    <string name="expired">已过期</string>
+    <string name="reminder">提醒</string>
+    <string name="save">保存</string>
+    <string name="discard">舍弃</string>
+    <string name="save_changes_question">保存更改？</string>
+    <string name="switch_to_text_input">切换到文本输入</string>
+    <string name="switch_to_calendar">切换到日历</string>
+    <string name="event_saved">事件已保存</string>
+    <string name="copy_or_paste">复制或粘贴</string>
+    <string name="copied">已复制</string>
+    <string name="paste_no_time">无法粘贴时间</string>
+    <string name="paste_no_date">无法粘贴日期</string>
+    <string name="no_action">无操作</string>
 </resources>

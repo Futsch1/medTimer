@@ -3,7 +3,7 @@ package com.futsch1.medtimer.feature.reminders
 import android.app.NotificationManager
 import android.util.Log
 import com.futsch1.medtimer.core.common.LogTags
-import com.futsch1.medtimer.core.common.helpers.MedicineHelper
+import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
@@ -41,7 +41,11 @@ class NotificationProcessor @Inject constructor(
     private val persistentDataDataSource: PersistentDataDataSource,
     private val timeAccess: TimeAccess
 ) {
-    suspend fun processReminderEventsInNotification(reminderEventIds: List<Int>, status: ReminderEvent.ReminderStatus) {
+    suspend fun processReminderEventsInNotification(
+        reminderEventIds: List<Int>,
+        status: ReminderEvent.ReminderStatus,
+        processedTime: Instant? = null
+    ) {
         Log.d(LogTags.REMINDER, "Process reminder events in notification $reminderEventIds")
         val reminderEventsToUpdate = mutableListOf<ReminderEvent>()
         for (reminderEventId in reminderEventIds) {
@@ -54,7 +58,7 @@ class NotificationProcessor @Inject constructor(
             }
         }
 
-        setReminderEventStatus(status, reminderEventsToUpdate)
+        setReminderEventStatus(status, reminderEventsToUpdate, processedTime)
 
     }
 
@@ -86,7 +90,10 @@ class NotificationProcessor @Inject constructor(
         reminderNotificationData: ReminderNotificationData,
         reminderEventIds: List<Int>
     ) {
-        val newReminderNotificationData = reminderNotificationData.removeReminderEventIds(reminderEventIds)
+        // The shown notification can predate an update that is still being posted, so also drop
+        // the events that are no longer open.
+        val closedReminderEventIds = reminderNotificationData.reminderEventIds.filter { isClosed(it) }
+        val newReminderNotificationData = reminderNotificationData.removeReminderEventIds(reminderEventIds + closedReminderEventIds)
         val reminderNotification = reminderNotificationFactory.create(newReminderNotificationData)
         if (reminderNotification != null) {
             notifications.showNotification(reminderNotification, reminderNotificationData.notificationId)
@@ -95,6 +102,9 @@ class NotificationProcessor @Inject constructor(
             cancelNotification(reminderNotificationData.notificationId)
         }
     }
+
+    private suspend fun isClosed(reminderEventId: Int) =
+        reminderEventRepository.fetch(reminderEventId)?.status != ReminderEvent.ReminderStatus.RAISED
 
     private suspend fun rescheduleRepeat(reminderNotificationData: ReminderNotificationData) {
         val preferences = preferencesDataSource.preferences.value
@@ -113,8 +123,16 @@ class NotificationProcessor @Inject constructor(
         }
     }
 
-    suspend fun setReminderEventStatus(status: ReminderEvent.ReminderStatus, reminderEvents: List<ReminderEvent>) {
-        val processedTime = timeAccess.now()
+    /**
+     * The one place that records a status change. [processedTime] backdates the change, for a dose
+     * logged after the fact: the event row and the stock change both carry that instant.
+     */
+    suspend fun setReminderEventStatus(
+        status: ReminderEvent.ReminderStatus,
+        reminderEvents: List<ReminderEvent>,
+        processedTime: Instant? = null
+    ) {
+        val processedTime = processedTime ?: timeAccess.now()
 
         val reminderEvents = reminderEvents.map { reminderEvent ->
             val status =
@@ -158,7 +176,7 @@ class NotificationProcessor @Inject constructor(
             reminderEvent.stockHandled && status == ReminderEvent.ReminderStatus.SKIPPED
         ) {
             val reminder = reminderRepository.fetch(reminderEvent.reminderId) ?: return StockHandlingResult(false, null)
-            var amount = MedicineHelper.parseAmount(reminderEvent.amount) ?: return StockHandlingResult(false, null)
+            var amount = DoseAmountParser.parseAmount(reminderEvent.amount) ?: return StockHandlingResult(false, null)
             if (status == ReminderEvent.ReminderStatus.SKIPPED) {
                 amount = -amount
             }

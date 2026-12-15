@@ -2,14 +2,17 @@ package com.futsch1.medtimer.robots
 
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseTestTags
+import java.time.LocalTime
 
 /** Drives the Compose manual-dose dialog while keeping the test-facing picker vocabulary. */
 class ManualDoseRobot(
     private val ui: ComposeUi,
     private val overview: OverviewRobot,
-    private val dialogs: DialogRobot,
-    private val pickers: MaterialPickers,
+    private val pickers: ComposePickers,
 ) {
     private val dialog get() = ui.scope(ManualDoseTestTags.DIALOG)
     private val medicineList get() = dialog.scope(ManualDoseTestTags.MEDICINE_LIST)
@@ -22,44 +25,91 @@ class ManualDoseRobot(
         block()
     }
 
-    fun log(name: String, amount: String) = inPicker {
+    fun log(name: String, amount: String, resetIntervalSummary: String? = null, time: LocalTime? = null) = inPicker {
         selectMedicine(name)
         selectAmount(amount)
-        confirmTime()
+        resetIntervalSummary?.let { summary ->
+            dialog.click(hasTestTag(ManualDoseTestTags.INTERVAL_RESET_PICKER))
+            ui.scope(ManualDoseTestTags.INTERVAL_RESET_MENU).click(hasText(summary))
+            dialog.assertDisplayed(hasTestTag(ManualDoseTestTags.INTERVAL_RESET_PICKER) and hasText(summary))
+        }
+        if (time == null) confirmTime() else {
+            openTimePicker()
+            pickers.pickTime(time)
+        }
+        dialog.awaitGone()
     }
 
-    /** Logs a dose for a medicine that does not exist, typing its name and leaving amount blank. */
+    /** Logs a custom medicine dose at the displayed dialog time, leaving the amount blank. */
     fun logCustom(name: String) = inPicker {
         chooseCustom(name)
         enterAmount("")
-        confirmTime()
+        dialog.click(hasTestTag(ManualDoseTestTags.LOG_CURRENT_TIME))
+        dialog.awaitGone()
     }
 
     /** Chooses the dialog's Custom medicine action and enters the supplied name. */
     fun chooseCustom(name: String) {
         dialog.click(hasTestTag(ManualDoseTestTags.CUSTOM_BUTTON))
-        dialogs.enterText(name)
-        dialogs.confirm(retryIfStillVisible = false)
+        enterCustomText(name)
+        confirmCustomText()
         dialog.awaitSelfExists()
     }
+
+    fun assertBlankCustomMedicineRejected() {
+        dialog.click(hasTestTag(ManualDoseTestTags.CUSTOM_BUTTON))
+        confirmCustomText()
+        ui.scope(ManualDoseTestTags.CUSTOM_ERROR).self().assertIsDisplayed()
+        ui.scope(ManualDoseTestTags.CUSTOM_CANCEL).clickSelf()
+    }
+
+    fun cancelPicker() = dialog.click(hasTestTag(ManualDoseTestTags.CANCEL))
 
     /** Opens Custom amount and enters [amount]. An empty value is supported for legacy tests. */
     fun enterAmount(amount: String) {
         dialog.click(hasTestTag(ManualDoseTestTags.CUSTOM_BUTTON))
-        dialogs.enterTextAndConfirm(amount)
+        enterCustomText(amount)
+        confirmCustomText()
     }
 
-    /** Opens the time picker and accepts its prefilled current time. */
+    private fun enterCustomText(text: String) {
+        val input = ui.scope(ManualDoseTestTags.CUSTOM_INPUT)
+        input.awaitSelfExists()
+        input.self().performTextClearance()
+        if (text.isNotEmpty()) input.self().performTextInput(text)
+        input.settle()
+    }
+
+    private fun confirmCustomText() {
+        val confirm = ui.scope(ManualDoseTestTags.CUSTOM_CONFIRM)
+        confirm.awaitSelfExists()
+        confirm.clickSelf()
+    }
+
+    /** Opens the time picker and accepts its prefilled time captured when the dialog opened. */
     fun confirmTime() {
-        dialog.click(hasTestTag(ManualDoseTestTags.ENTER_TIME))
+        openTimePicker()
         pickers.confirmTime()
     }
 
-    fun cancel() = dialog.click(hasTestTag(ManualDoseTestTags.CANCEL))
+    fun openTimePicker() = dialog.click(hasTestTag(ManualDoseTestTags.ENTER_TIME))
 
-    /** The staged dialog offers the previous custom amount as a recent choice. */
-    fun assertAmountPrefilled(expected: String) {
-        assertAmountOffered(expected)
+    fun assertRecentDoseOffered(medicine: String, amount: String) {
+        ensureRecentDoseVisible(medicine, amount)
+        dialog.assertDisplayed(hasTestTag(ManualDoseTestTags.QUICK_LOG_LABEL))
+        dialog.assertDisplayed(recentDoseMatcher(medicine, amount))
+    }
+
+    fun selectRecentDose(medicine: String, amount: String) {
+        ensureRecentDoseVisible(medicine, amount)
+        dialog.click(recentDoseMatcher(medicine, amount))
+        dialog.awaitGone()
+    }
+
+    private fun ensureRecentDoseVisible(medicine: String, amount: String) {
+        if (!dialog.exists(recentDoseMatcher(medicine, amount))) {
+            medicineList.scrollToIndex(0)
+        }
     }
 
     private fun selectMedicineIfPresent(label: String): Boolean {
@@ -76,19 +126,24 @@ class ManualDoseRobot(
         return true
     }
 
-    fun selectMedicine(label: String) {
-        if (recentChoiceExists(label)) {
-            chooseRecent(label)
-            return
+    /** Types into the search field that the medicine step shows once the list gets long. */
+    fun search(query: String) {
+        dialog.awaitExists(hasTestTag(ManualDoseTestTags.MEDICINE_SEARCH))
+        dialog.node(hasTestTag(ManualDoseTestTags.MEDICINE_SEARCH)).performTextInput(query)
+        dialog.settle()
+    }
+
+    fun assertMedicinesOffered(vararg labels: String) {
+        medicineList.await {
+            medicineList.textsUnder(hasTestTag(ManualDoseTestTags.MEDICINE_ENTRY)).sorted() == labels.sorted()
         }
+    }
+
+    fun selectMedicine(label: String) {
         check(selectMedicineIfPresent(label)) { "Medicine '$label' is not offered" }
     }
 
     private fun selectAmount(amount: String) {
-        if (recentChoiceExists(amount)) {
-            chooseRecent(amount)
-            return
-        }
         val item = hasTestTag(ManualDoseTestTags.AMOUNT_ENTRY)
         if (amountList.exists(item)) {
             amountList.scrollUntilText(
@@ -104,28 +159,11 @@ class ManualDoseRobot(
         }
 
         dialog.click(hasTestTag(ManualDoseTestTags.CUSTOM_BUTTON))
-        dialogs.enterTextAndConfirm(amount)
+        enterCustomText(amount)
+        confirmCustomText()
     }
 
-    private fun assertAmountOffered(amount: String) {
-        if (recentChoiceExists(amount)) {
-            dialog.assertDisplayed(recentMatcher(amount))
-            return
-        }
-        amountList.scrollUntilText(
-            itemMatcher = hasTestTag(ManualDoseTestTags.AMOUNT_ENTRY),
-            textMatcher = hasText(amount),
-            substring = amount,
-        )
-        amountList.assertDisplayed(
-            hasTestTag(ManualDoseTestTags.AMOUNT_ENTRY) and hasText(amount),
-        )
-    }
-
-    private fun recentChoiceExists(label: String): Boolean = dialog.exists(recentMatcher(label))
-
-    private fun recentMatcher(label: String) =
-        hasTestTag(ManualDoseTestTags.RECENT_CHOICE) and hasText(label)
-
-    private fun chooseRecent(label: String) = dialog.click(recentMatcher(label))
+    private fun recentDoseMatcher(medicine: String, amount: String) =
+        hasTestTag(ManualDoseTestTags.RECENT_DOSE) and hasText(medicine, substring = true) and
+                hasText(amount, substring = true)
 }

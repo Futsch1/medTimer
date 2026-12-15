@@ -17,6 +17,8 @@ class TagViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         deleteCallback: TagCallback?
     ) {
         chip.apply {
+            // A recycled holder still has the listener of the tag it showed before
+            setOnCheckedChangeListener(null)
             text = tagWithState.tag.name
             isChecked = tagWithState.isSelected
             gravity = Gravity.CENTER

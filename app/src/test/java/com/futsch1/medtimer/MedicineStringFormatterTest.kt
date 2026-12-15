@@ -79,6 +79,45 @@ class MedicineStringFormatterTest {
     }
 
     @Test
+    fun testGetReminderTimesLabelsMedicineTransitionsOnly() {
+        val medicineA = Medicine.default().copy(id = 1, name = "Medicine A")
+        val root = Reminder.default().copy(id = 1, medicineRelId = medicineA.id, time = ReminderTime(LocalTime.of(0, 2)))
+        val medicineAWithReminder = medicineA.copy(reminders = listOf(root))
+        val medicineB = Medicine.default().copy(id = 2, name = "Medicine B")
+        val linkedInB = Reminder.default().copy(
+            id = 2,
+            medicineRelId = medicineB.id,
+            linkedReminderId = root.id,
+            time = ReminderTime(63, isDuration = true),
+        )
+        val linkedAgainInB = Reminder.default().copy(
+            id = 3,
+            medicineRelId = medicineB.id,
+            linkedReminderId = linkedInB.id,
+            time = ReminderTime(144, isDuration = true),
+        )
+        val medicineBWithReminders = medicineB.copy(reminders = listOf(linkedInB, linkedAgainInB))
+
+        assertEquals(
+            listOf(
+                "12:02 AM (Medicine A) + 1:03 (Medicine B)",
+                "12:02 AM (Medicine A) + 1:03 (Medicine B) + 2:24",
+            ),
+            formatter.getReminderTimes(medicineBWithReminders, listOf(medicineAWithReminder, medicineBWithReminders)),
+        )
+    }
+
+    @Test
+    fun testGetStockTextIncludesReminderUnit() {
+        val medicine = Medicine.default().copy(
+            amount = 5.0,
+            reminders = listOf(Reminder.default().copy(amount = "1 pill"))
+        )
+
+        assertEquals("5 pills left", formatter.getStockText(medicine))
+    }
+
+    @Test
     fun testGetReminderTimesInterval() {
         val reminder = Reminder.default().copy(time = ReminderTime(2, isDuration = true), intervalStart = Instant.ofEpochSecond(60))
         val reminder2 = Reminder.default().copy(time = ReminderTime(LocalTime.of(2, 0)), intervalStart = Instant.ofEpochSecond(60))

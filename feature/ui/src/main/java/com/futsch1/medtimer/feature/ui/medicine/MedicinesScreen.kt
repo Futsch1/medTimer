@@ -66,14 +66,16 @@ fun MedicinesScreen(
     onMedicineAdd: () -> Unit,
     onMedicineDelete: (id: Int) -> Unit,
     onMedicineEdit: (id: Int) -> Unit,
-    onMedicineMove: (id: Int, newPosition: Int) -> Unit
+    onMedicineMove: (id: Int, newPosition: Int) -> Unit,
+    onOpenHelp: () -> Unit = {}
 ) {
     MedicinesScreen(
         medicinesScreenViewModel.state,
         onMedicineAdd,
         onMedicineDelete,
         onMedicineEdit,
-        onMedicineMove
+        onMedicineMove,
+        onOpenHelp
     )
 }
 
@@ -83,7 +85,8 @@ fun MedicinesScreen(
     onMedicineAdd: () -> Unit = {},
     onMedicineDelete: (id: Int) -> Unit = {},
     onMedicineEdit: (id: Int) -> Unit = {},
-    onMedicineMove: (id: Int, newPosition: Int) -> Unit = { _, _ -> }
+    onMedicineMove: (id: Int, newPosition: Int) -> Unit = { _, _ -> },
+    onOpenHelp: () -> Unit = {}
 ) {
     val listState = rememberLazyListState()
     val reorderableMedicines = rememberReorderableMedicines(listState, state.medicines, onMedicineMove)
@@ -115,9 +118,20 @@ fun MedicinesScreen(
                 bottom = paddingValues.calculateBottomPadding() + 80.dp
             )
         ) {
+            if (state.isLoaded && state.medicines.isEmpty()) {
+                item(key = "add_medicine_guidance") {
+                    SetupGuidanceCard(
+                        message = stringResource(R.string.setup_no_medicines_guidance),
+                        testTag = MedicineTestTags.SETUP_ADD_MEDICINE,
+                        buttonText = stringResource(R.string.add_medicine),
+                        onContinue = onMedicineAdd,
+                        onOpenHelp = onOpenHelp,
+                    )
+                }
+            }
             items(reorderableMedicines.medicines, key = { it.id }) { medicine ->
                 ReorderableItem(reorderableMedicines.reorderState, key = medicine.id) { isDragging ->
-                    SwipeToDeleteContainer(medicine, onMedicineDelete) {
+                    SwipeToDeleteContainer({ onMedicineDelete(medicine.id) }) {
                         MedicineCard(
                             medicine = medicine,
                             onMedicineEdit = onMedicineEdit,
@@ -179,9 +193,9 @@ private fun rememberReorderableMedicines(
 }
 
 @Composable
-private fun SwipeToDeleteContainer(
-    medicine: MedicineScreenItem,
-    onMedicineDelete: (id: Int) -> Unit,
+fun SwipeToDeleteContainer(
+    onItemDelete: () -> Unit,
+    confirmationMessage: Int = R.string.are_you_sure_delete_medicine,
     content: @Composable () -> Unit
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
@@ -201,11 +215,11 @@ private fun SwipeToDeleteContainer(
                 scope.launch { dismissState.snapTo(SwipeToDismissBoxValue.Settled) }
             },
             title = { Text(stringResource(R.string.confirm)) },
-            text = { Text(stringResource(R.string.are_you_sure_delete_medicine)) },
+            text = { Text(stringResource(confirmationMessage)) },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteDialog = false
-                    onMedicineDelete(medicine.id)
+                    onItemDelete()
                 }) { Text(stringResource(R.string.yes)) }
             },
             dismissButton = {
@@ -257,6 +271,7 @@ private fun SwipeToDeleteContainer(
 
 object MedicineTestTags {
     const val MEDICINE_LIST = "medicine_list"
+    const val SETUP_ADD_MEDICINE = "setup_add_medicine"
     const val MEDICINE_ITEM = "medicine_item"
     const val MEDICINE_NAME = "medicine_name"
     const val ADD_MEDICINE = "add_medicine"
@@ -283,7 +298,11 @@ fun MedicinesScreenPreview() {
                 tags = persistentListOf("Tag"),
                 stockState = StockState("5 left", true, "08/01/25"),
                 color = Color.LightGray.toArgb(),
-                icon = ResourcesCompat.getDrawable(LocalResources.current, R.drawable.capsule, LocalContext.current.theme)
+                icon = ResourcesCompat.getDrawable(
+                    LocalResources.current,
+                    R.drawable.capsule,
+                    LocalContext.current.theme
+                )
                     ?.toBitmap()
             ),
         )

@@ -13,6 +13,7 @@ import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.TagRepository
 import com.futsch1.medtimer.core.ui.filter.TagEventFilter
 import com.futsch1.medtimer.feature.ui.statistics.charts.ChartsPresenter
+import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderRowFilter
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderRowFilterInputs
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderTablePresenter
@@ -21,10 +22,12 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -33,6 +36,7 @@ import kotlinx.coroutines.flow.shareIn
 import java.time.Instant
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 
 /**
  * Drives the Statistics screen. Following `docs/guidelines/jetpack-compose.md` §State holders, the
@@ -45,6 +49,7 @@ import kotlin.time.Duration.Companion.milliseconds
 class StatisticsScreenViewModel @Inject constructor(
     statisticsProvider: StatisticsProvider,
     chartsPresenter: ChartsPresenter,
+    levelsPresenter: LevelsPresenter,
     reminderTablePresenter: ReminderTablePresenter,
     calendarEventsProvider: CalendarEventsProvider,
     medicineRepository: MedicineRepository,
@@ -59,15 +64,23 @@ class StatisticsScreenViewModel @Inject constructor(
     // Seed the screen state from persistence at construction time. Doing this in the constructor
     // (rather than defaulting to the fallback and mutating in init) avoids a race where the charts'
     // snapshotFlow reads the default range before the persisted value is visible across dispatchers.
-    private val _state = MutableStatisticsScreenState(
-        activeView = persistentDataDataSource.data.value.activeStatisticsFragment,
-        analysisDays = persistentDataDataSource.data.value.analysisDays,
-    )
-    val state: StatisticsScreenState get() = _state
+    val state: StatisticsScreenState
+        field = MutableStatisticsScreenState(
+            activeView = persistentDataDataSource.data.value.activeStatisticsFragment,
+            analysisDays = persistentDataDataSource.data.value.analysisDays,
+        )
 
     // Search input lives on a flow so the field updates instantly while only the (potentially heavy)
     // row scan is debounced and pushed off the main thread.
     private val searchTextFlow = MutableStateFlow("")
+
+    // Ticks periodically so the levels, which are split at the current time, keep up with it while the screen is open.
+    private val levelsClock = flow {
+        while (true) {
+            emit(Unit)
+            delay(LEVELS_REFRESH_INTERVAL)
+        }
+    }
 
     // One shared read of the taken/skipped reminder events feeds charts, table, and calendar — the
     // Room flow is cold, so subscribing per view would spin up three independent DB observers.
@@ -81,7 +94,7 @@ class StatisticsScreenViewModel @Inject constructor(
         // off the main thread. Each slice writes only its own property, so one input recomputes one slice.
         combine(
             reminderEvents,
-            snapshotFlow { _state.analysisDays },
+            snapshotFlow { state.analysisDays },
             medicineRepository.getAllFlow(),
         ) { events, days, medicines ->
             val data = statisticsProvider.aggregate(events, days)
@@ -93,7 +106,21 @@ class StatisticsScreenViewModel @Inject constructor(
             chartsPresenter.present(data, medicineColorsByName, days)
         }
             .flowOn(ioDispatcher)
-            .onEach { _state.charts = it }
+            .onEach { state.charts = it }
+            .launchIn(viewModelScope)
+
+        // Estimated levels share the Analysis range with the charts, but only medicines with half-life and time to peak set appear.
+        // The curve is split at the current time, so it is also recomputed periodically while the screen is open.
+        combine(
+            reminderEvents,
+            snapshotFlow { state.analysisDays },
+            medicineRepository.getAllFlow(),
+            levelsClock,
+        ) { events, days, medicines, _ ->
+            levelsPresenter.present(events, medicines, days)
+        }
+            .flowOn(ioDispatcher)
+            .onEach { state.levels = it }
             .launchIn(viewModelScope)
 
         // All taken/skipped events, tag-filtered, then presented as rows. The in-screen text filter is
@@ -107,7 +134,7 @@ class StatisticsScreenViewModel @Inject constructor(
             reminderTablePresenter.present(tagEventFilter.filter(events, selectedTagIds, tags))
         }
             .flowOn(ioDispatcher)
-            .onEach { _state.tableRows = it }
+            .onEach { state.tableRows = it }
             .launchIn(viewModelScope)
 
         // The provider re-reads its own time window on each emission of the shared event flow, so the
@@ -116,7 +143,7 @@ class StatisticsScreenViewModel @Inject constructor(
             .structuredEventsFlow(ALL_MEDICINES, CALENDAR_PAST_MONTHS)
             .map { it.toImmutableMap() }
             .flowOn(ioDispatcher)
-            .onEach { _state.calendarDayEvents = it }
+            .onEach { state.calendarDayEvents = it }
             .launchIn(viewModelScope)
 
         // Table text filter: the field reflects every keystroke immediately via `query`, while only
@@ -124,31 +151,31 @@ class StatisticsScreenViewModel @Inject constructor(
         // history can't jank typing. Wired last so the first scan sees the table rows the combine
         // above already produced.
         searchTextFlow
-            .onEach { _state.query = it }
+            .onEach { state.query = it }
             .launchIn(viewModelScope)
 
         searchTextFlow
             .debounce(SEARCH_DEBOUNCE_MILLIS.milliseconds)
-            .onEach { _state.debouncedQuery = ReminderRowFilter.normalizeQuery(it) }
+            .onEach { state.debouncedQuery = ReminderRowFilter.normalizeQuery(it) }
             .launchIn(viewModelScope)
 
-        snapshotFlow { ReminderRowFilterInputs(_state.tableRows, _state.debouncedQuery) }
+        snapshotFlow { ReminderRowFilterInputs(state.tableRows, state.debouncedQuery) }
             .filteredRows(filterDispatcher)
-            .onEach { _state.filteredRows = it }
+            .onEach { state.filteredRows = it }
             .launchIn(viewModelScope)
     }
 
     // Write-through selections: skip a redundant persist when unchanged, then update Compose state.
     fun onSelectView(view: StatisticFragment) {
-        if (view == _state.activeView) return
+        if (view == state.activeView) return
         persistentDataDataSource.setActiveStatisticsFragment(view)
-        _state.activeView = view
+        state.activeView = view
     }
 
     fun onSelectRange(days: Int) {
-        if (days == _state.analysisDays) return
+        if (days == state.analysisDays) return
         persistentDataDataSource.setAnalysisDays(days)
-        _state.analysisDays = days
+        state.analysisDays = days
     }
 
     fun onSearchQueryChange(query: String) {
@@ -159,5 +186,6 @@ class StatisticsScreenViewModel @Inject constructor(
         private const val ALL_MEDICINES = -1
         private const val CALENDAR_PAST_MONTHS = 3
         private const val SEARCH_DEBOUNCE_MILLIS = 300L
+        private val LEVELS_REFRESH_INTERVAL = 5.minutes
     }
 }

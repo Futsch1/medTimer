@@ -22,12 +22,14 @@ import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
 import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
+import com.futsch1.medtimer.feature.ui.overview.model.overviewEventOrder
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.collections.immutable.toPersistentList
+import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentSet
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -38,7 +40,10 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -52,7 +57,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
-import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel(assistedFactory = OverviewViewModel.Factory::class)
 class OverviewViewModel @AssistedInject constructor(
@@ -64,6 +69,7 @@ class OverviewViewModel @AssistedInject constructor(
     private val reminderEventFactory: PastReminderEvent.Factory,
     private val simulatedReminderEventFactory: SimulatedReminderEvent.Factory,
     private val powerManager: PowerManager,
+    overviewDayRequests: OverviewDayRequests,
     @param:ApplicationContext private val context: Context,
     @param:IsDebugBuild private val isDebugBuild: Boolean,
     @Dispatcher(MedTimerDispatchers.Default) defaultDispatcher: CoroutineDispatcher,
@@ -77,26 +83,69 @@ class OverviewViewModel @AssistedInject constructor(
 
     private data class FilterState(
         val activeFilters: Set<OverviewFilter>,
-        val day: LocalDate,
-        val tick: Long
+        val day: LocalDate
     )
 
     val state: OverviewScreenState
         field = MutableOverviewScreenState()
 
     /** Selection state for the multi-select contextual bar. */
-    val selection = SelectionListController<OverviewEvent> { it.id }
+    val selection = SelectionListController<OverviewEvent> { it.stableKey }
 
     var initializedDay: LocalDate = LocalDate.now()
 
-    private val filterState = MutableStateFlow(FilterState(emptySet(), LocalDate.now(), 0L))
+    private var showsRequestedDay = false
+
+    private val filterState = MutableStateFlow(FilterState(emptySet(), LocalDate.now()))
+    private val relativeTimeRefresh = MutableStateFlow(0L)
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val relativeTimeMinuteFlow: Flow<Long?> = preferencesDataSource.preferences
+        .map { it.useRelativeDateTime }
+        .distinctUntilChanged()
+        .flatMapLatest { enabled -> if (enabled) minuteTickerFlow(relativeTimeRefresh) else flowOf(null) }
 
     // Expands from default 6-day window to Instant.EPOCH when user scrolls into past
     private val queryStart = MutableStateFlow(Instant.now().minus(Duration.of(6, ChronoUnit.DAYS)))
 
     fun selectDay(value: LocalDate) {
+        showsRequestedDay = false
+        state.scrollTargetEventIds = persistentSetOf()
+        setDay(value)
+    }
+
+    fun onScrolledToTarget() {
+        state.scrollTargetEventIds = persistentSetOf()
+    }
+
+    /** Scrolls the list to the first of [reminderEvents], clearing all filters when any of them would be hidden. */
+    private fun bringIntoView(reminderEvents: List<ReminderEvent>) {
+        val activeFilters = filterState.value.activeFilters
+        val anyHidden = reminderEvents.any {
+            !isListedWithFilters(
+                reminderEventFactory.create(it).state,
+                activeFilters
+            ) || tagFilterViewModel.filterEvents(listOf(it)).isEmpty()
+        }
+        if (anyHidden) {
+            setFilters(emptySet())
+            persistentDataDataSource.setCheckedFilters(emptySet())
+            tagFilterViewModel.clearTagFilter()
+        }
+        state.scrollTargetEventIds = reminderEvents.map { it.reminderEventId }.toPersistentSet()
+    }
+
+    private fun setDay(value: LocalDate) {
         state.day = value
         filterState.update { it.copy(day = value) }
+    }
+
+    /** A requested day is a one-off: once the app goes to the background, the overview returns to today on the next resume. */
+    fun onAppStopped() {
+        if (showsRequestedDay) {
+            showsRequestedDay = false
+            initializedDay = LocalDate.MIN
+        }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -148,15 +197,28 @@ class OverviewViewModel @AssistedInject constructor(
 
     init {
         selection.bind(viewModelScope, overviewEvents)
-        overviewEvents.onEach { state.events = it.toPersistentList() }.launchIn(viewModelScope)
+        // overviewEvents re-emits on every preference change, so the grouping follows the setting.
+        overviewEvents.onEach {
+            state.groups = groupOverviewEvents(it, preferencesDataSource.preferences.value.groupOverviewEvents)
+        }.launchIn(viewModelScope)
         simulatedRemindersRepository.simulatedThrough.onEach { state.simulatedThrough = it }.launchIn(viewModelScope)
-        preferencesDataSource.preferences.onEach { state.combineNotifications = it.combineNotifications }
+        preferencesDataSource.preferences.onEach { state.groupByReminderTime = it.groupOverviewEvents }
             .launchIn(viewModelScope)
+        relativeTimeMinuteFlow.onEach { state.relativeTimeMinute = it }.launchIn(viewModelScope)
         combine(preferencesDataSource.preferences, persistentDataDataSource.data) { _, _ -> }
             .onEach { refreshWarnings() }
             .launchIn(viewModelScope)
 
         setFilters(persistentDataDataSource.data.value.checkedFilters)
+
+        viewModelScope.launch {
+            overviewDayRequests.requests.collect { request ->
+                setDay(request.day)
+                initializedDay = LocalDate.now()
+                showsRequestedDay = true
+                bringIntoView(request.reminderEvents)
+            }
+        }
 
         viewModelScope.launch {
             simulatedRemindersRepository.simulatedReminders.collect { reminders ->
@@ -180,24 +242,20 @@ class OverviewViewModel @AssistedInject constructor(
             }
         }
 
-        if (preferencesDataSource.preferences.value.useRelativeDateTime) {
-            viewModelScope.launch {
-                while (true) {
-                    delay(60.seconds)
-                    update()
-                }
-            }
-        }
     }
 
     override fun onCleared() {
         simulatedRemindersRepository.releaseWindow("overview")
     }
 
-    fun update() {
-        filterState.update { it.copy(tick = it.tick + 1) }
+    fun refreshRelativeTime() {
+        state.relativeTimeMinute = if (preferencesDataSource.preferences.value.useRelativeDateTime) {
+            System.currentTimeMillis() / MILLIS_PER_MINUTE
+        } else {
+            null
+        }
+        relativeTimeRefresh.update { it + 1 }
     }
-
 
     fun toggleFilter(f: OverviewFilter) {
         setFilters(if (f in state.activeFilters) state.activeFilters - f else state.activeFilters + f)
@@ -209,9 +267,10 @@ class OverviewViewModel @AssistedInject constructor(
         filterState.update { it.copy(activeFilters = filters) }
     }
 
-    /** Long-pressing one event selects every event scheduled for the same time. */
+    /** Long-pressing one event selects every event of its group, so the selection matches the card on screen. */
     fun selectSameTimeEvents(event: OverviewEvent) {
-        selection.items.filter { it.timestamp == event.timestamp }.forEach(selection::toggleSelection)
+        state.groups.firstOrNull { group -> group.events.any { it.stableKey == event.stableKey } }
+            ?.events?.forEach(selection::toggleSelection)
     }
 
     fun refreshWarnings() {
@@ -236,6 +295,11 @@ class OverviewViewModel @AssistedInject constructor(
     fun dismissExactRemindersWarning() {
         persistentDataDataSource.setExactRemindersWarningShown(true)
         refreshWarnings()
+    }
+
+    fun enableExactReminders() {
+        preferencesDataSource.putBoolean(PreferencesDataSource.EXACT_REMINDERS, true)
+        dismissExactRemindersWarning()
     }
 
     private fun getFiltered(
@@ -263,20 +327,38 @@ class OverviewViewModel @AssistedInject constructor(
             }
         }
 
-        return filteredOverviewEvents.sortedWith(compareBy<OverviewEvent> { it.timestamp }.thenBy { it.id })
+        return filteredOverviewEvents.sortedWith(overviewEventOrder)
     }
 
     private fun isOverviewEventVisible(
         overviewEvent: OverviewEvent,
         filterState: FilterState
-    ): Boolean {
-        return filterState.activeFilters.isEmpty() || when (overviewEvent.state) {
-            OverviewState.PENDING -> OverviewFilter.SCHEDULED
-            OverviewState.RAISED, OverviewState.LOCATION -> OverviewFilter.RAISED
-            OverviewState.TAKEN -> OverviewFilter.TAKEN
-            OverviewState.SKIPPED -> OverviewFilter.SKIPPED
-        } in filterState.activeFilters
-    }
+    ): Boolean = isListedWithFilters(overviewEvent.state, filterState.activeFilters)
 
     private fun Instant.epochDay(): Long = atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
 }
+
+@OptIn(ExperimentalCoroutinesApi::class)
+internal fun minuteTickerFlow(
+    refreshes: Flow<Long>,
+    nowMillis: () -> Long = System::currentTimeMillis,
+): Flow<Long?> = refreshes.flatMapLatest {
+    flow {
+        while (true) {
+            val now = nowMillis()
+            emit(now / MILLIS_PER_MINUTE)
+            delay((MILLIS_PER_MINUTE - now % MILLIS_PER_MINUTE).milliseconds)
+        }
+    }
+}
+
+private const val MILLIS_PER_MINUTE = 60_000L
+
+/** Whether an event in [state] is listed while [activeFilters] are checked; no checked filter lists every event. */
+internal fun isListedWithFilters(state: OverviewState, activeFilters: Set<OverviewFilter>): Boolean =
+    activeFilters.isEmpty() || when (state) {
+        OverviewState.PENDING -> OverviewFilter.SCHEDULED
+        OverviewState.RAISED, OverviewState.LOCATION -> OverviewFilter.RAISED
+        OverviewState.TAKEN -> OverviewFilter.TAKEN
+        OverviewState.SKIPPED -> OverviewFilter.SKIPPED
+    } in activeFilters

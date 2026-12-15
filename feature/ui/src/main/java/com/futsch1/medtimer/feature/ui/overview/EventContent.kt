@@ -11,11 +11,9 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -32,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -54,29 +53,72 @@ import com.futsch1.medtimer.core.ui.R as CoreUiR
 
 private val DETAIL_ICON_SIZE = 16.dp
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-internal fun EventContent(content: OverviewEventContent, modifier: Modifier = Modifier) {
-    val time = content.time?.let { rememberFormattedTime(it, content.useRelativeTime) }
+internal fun EventContent(
+    content: OverviewEventContent,
+    modifier: Modifier = Modifier,
+    strikeThrough: Boolean = false,
+    mayHideTime: Boolean = false,
+    relativeTimeMinute: Long? = null,
+) {
+    val time = content.time?.let {
+        rememberFormattedTime(it, content.useRelativeTime, relativeTimeMinute = relativeTimeMinute)
+    }
     val takenTime =
         content.takenTime?.let {
-            rememberFormattedTime(it, content.useRelativeTime, sameDayAs = content.time ?: it)
+            rememberFormattedTime(
+                it,
+                content.useRelativeTime,
+                sameDayAs = content.time ?: it,
+                relativeTimeMinute = relativeTimeMinute,
+            )
         }
     val expirationDate = content.expirationDate?.let { rememberFormattedDate(it) }
     val interval = content.interval?.let {
         "(" + stringResource(CoreUiR.string.interval_time, formatDuration(it)) + ")"
     }
+    val skipTime = (mayHideTime && takenTime == null) || (time == null && takenTime == null)
 
     val fadeSpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
-    Column(modifier.animateContentSize(MaterialTheme.motionScheme.slowSpatialSpec())) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier.animateContentSize(MaterialTheme.motionScheme.slowSpatialSpec())
+    ) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
+            if (!skipTime)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Crossfade(content.reminderType, animationSpec = fadeSpec) {
+                        Icon(
+                            painter = painterResource(it.getIcon()),
+                            contentDescription = null,
+                            modifier = Modifier.size(DETAIL_ICON_SIZE),
+                        )
+                    }
+                    OptionalDetail(time, modifier = Modifier.weight(1.0f, fill = false)) { Text(it) }
+                    if (content.time != null && content.takenTime != null) {
+                        Icon(
+                            painter = painterResource(CoreUiR.drawable.arrow_right),
+                            contentDescription = null,
+                            modifier = Modifier.size(DETAIL_ICON_SIZE),
+                        )
+                    }
+                    OptionalDetail(takenTime, modifier = Modifier.weight(1.0f, fill = false)) { Text(it) }
+                }
+            OptionalDetail(interval) { Text(it) }
+            OptionalDetail(expirationDate) { Text(it) }
+        }
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            if (skipTime) {
                 Crossfade(content.reminderType, animationSpec = fadeSpec) {
                     Icon(
                         painter = painterResource(it.getIcon()),
@@ -84,30 +126,23 @@ internal fun EventContent(content: OverviewEventContent, modifier: Modifier = Mo
                         modifier = Modifier.size(DETAIL_ICON_SIZE),
                     )
                 }
-                OptionalDetail(time, modifier = Modifier.weight(1.0f, fill = false)) { Text(it) }
-                OptionalDetail(takenTime, modifier = Modifier.weight(1.0f)) { animatedTakenTime ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        if (content.time != null) {
-                            Icon(
-                                painter = painterResource(CoreUiR.drawable.arrow_right),
-                                contentDescription = null,
-                                modifier = Modifier.size(DETAIL_ICON_SIZE),
-                            )
-                        }
-                        Text(animatedTakenTime)
-                    }
-                }
             }
-            OptionalDetail(interval) { Text(it) }
-            OptionalDetail(expirationDate) { Text(it) }
+            Crossfade(content.medicineName to content.dose, animationSpec = fadeSpec) { (medicineName, dose) ->
+                Text(
+                    buildAnnotatedString {
+                        val decoration = if (strikeThrough) TextDecoration.LineThrough else null
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold, textDecoration = decoration)) {
+                            append(medicineName)
+                        }
+                        if (dose.isNotEmpty()) append(" ($dose)")
+                    },
+                )
+            }
         }
         OptionalDetail(content.stock) { stock ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Icon(
-                    painter = painterResource(CoreUiR.drawable.box_seam),
+                    painter = painterResource(CoreUiR.drawable.medication_pill_bottle),
                     contentDescription = null,
                     modifier = Modifier.size(DETAIL_ICON_SIZE),
                 )
@@ -122,16 +157,6 @@ internal fun EventContent(content: OverviewEventContent, modifier: Modifier = Mo
                 }
             }
         }
-        Crossfade(content.medicineName to content.dose, animationSpec = fadeSpec) { (medicineName, dose) ->
-            Text(
-                buildAnnotatedString {
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                        append(medicineName)
-                    }
-                    if (dose.isNotEmpty()) append(" ($dose)")
-                },
-            )
-        }
     }
 }
 
@@ -140,7 +165,6 @@ internal fun EventContent(content: OverviewEventContent, modifier: Modifier = Mo
  * it reveals downwards and hides upwards, so a part that wraps onto another line still reads as a vertical change.
  * The last non-null value is kept, so the exit animation has something to draw.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun <T : Any> OptionalDetail(value: T?, modifier: Modifier = Modifier, content: @Composable (T) -> Unit) {
     val fadeSpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
@@ -173,6 +197,24 @@ private fun MinimalEventContentPreview() {
                     medicineName = "Ibuprofen",
                     dose = "",
                 ),
+            )
+        }
+    }
+}
+
+@MedTimerPreview
+@Composable
+private fun SkipTimeContentPreview() {
+    MedTimerTheme {
+        Surface {
+            EventContent(
+                content = OverviewEventContent(
+                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
+                    time = PREVIEW_TIME,
+                    medicineName = "Ibuprofen",
+                    dose = "",
+                ),
+                mayHideTime = true
             )
         }
     }

@@ -1,5 +1,6 @@
 package com.futsch1.medtimer.feature.ui.overview.model
 
+import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
@@ -33,11 +34,8 @@ class SimulatedReminderEvent @AssistedInject constructor(
             .takeIf { scheduledReminder.reminder.reminderType == ReminderType.EXPIRATION_DATE },
         useRelativeTime = preferencesDataSource.preferences.value.useRelativeDateTime,
     )
-
-    override val id: Int = java.util.Objects.hash(
-        scheduledReminder.reminder.id,
-        scheduledReminder.timestamp.epochSecond
-    )
+    override val stableKey: String =
+        "scheduled:${scheduledReminder.reminder.id}:${scheduledReminder.timestamp.epochSecond}"
 
     override val timestamp: Long
         get() = scheduledReminder.timestamp.epochSecond
@@ -65,6 +63,10 @@ class SimulatedReminderEvent @AssistedInject constructor(
         ) {
             return null
         }
-        return StockChange(simulatedReminder.stockBefore, simulatedReminder.stockAfter, medicine.unit)
+        return StockChange(
+            simulatedReminder.stockBefore,
+            simulatedReminder.stockAfter,
+            MedicineHelper.getUnit(medicine)
+        )
     }
 }

@@ -54,6 +54,8 @@ internal class JSONMedicineBackupUnitTest {
                 productionDate = 1
                 expirationDate = 2
                 cannotBeSkipped = true
+                halfLifeHours = 120.0
+                timeToPeakHours = 48.0
             }
             tags = listOf(TagBackup("Tag A"))
         })
@@ -81,7 +83,9 @@ internal class JSONMedicineBackupUnitTest {
         "showNotificationAsAlarm": true,
         "productionDate": 1,
         "expirationDate": 2,
-        "cannotBeSkipped": true
+        "cannotBeSkipped": true,
+        "halfLifeHours": 120.0,
+        "timeToPeakHours": 48.0
       },
       "tags": [
         {
@@ -141,7 +145,7 @@ internal class JSONMedicineBackupUnitTest {
     ) {
         assertEquals(expected.size, actual.size)
         for (i in actual.indices) {
-            compareFullMedicine(actual.get(i), expected.get(i))
+            compareFullMedicine(actual[i], expected[i])
         }
     }
 
@@ -155,8 +159,8 @@ internal class JSONMedicineBackupUnitTest {
         )
         for (i in medicineWithReminders.reminders.indices) {
             compareReminder(
-                medicineWithReminders.reminders.get(i),
-                medicineWithReminders1.reminders.get(i)
+                medicineWithReminders.reminders[i],
+                medicineWithReminders1.reminders[i]
             )
         }
         assertEquals(
@@ -260,7 +264,9 @@ internal class JSONMedicineBackupUnitTest {
         "showNotificationAsAlarm": false,
         "productionDate": 0,
         "expirationDate": 0,
-        "cannotBeSkipped": false
+        "cannotBeSkipped": false,
+        "halfLifeHours": 0.0,
+        "timeToPeakHours": 0.0
       },
       "tags": [],
       "reminders": [
@@ -316,7 +322,9 @@ internal class JSONMedicineBackupUnitTest {
         "showNotificationAsAlarm": false,
         "productionDate": 0,
         "expirationDate": 0,
-        "cannotBeSkipped": false
+        "cannotBeSkipped": false,
+        "halfLifeHours": 0.0,
+        "timeToPeakHours": 0.0
       },
       "tags": [],
       "reminders": [

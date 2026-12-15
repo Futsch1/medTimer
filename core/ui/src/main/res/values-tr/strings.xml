@@ -1,8 +1,10 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="help">Yardım</string>
+    <string name="help_english_only">Yardım şu anda yalnızca İngilizce olarak kullanılabilir.</string>
     <string name="continuous_from">Sürekli aralık başlangıcı %1$s</string>
     <string name="continuous_interval_reminder">Sürekli aralık hatırlatıcısı</string>
-    <string name="continuous_interval_reminder_help">Belirtilen bir andan itibaren bir zaman aralığına (örneğin her 6 saatte bir) dayalı bir hatırlatıcı başlatın. Bu desen, manuel olarak devre dışı bırakılana kadar günün saati kısıtlamalarını göz ardı ederek süreklidir.</string>
+    <string name="continuous_interval_reminder_help">Bir başlangıç anından itibaren sabit bir süre sonra tekrarlayın; örneğin her 6 saatte bir.</string>
     <string name="cycle_reminder">Döngüsel hatırlatıcılar</string>
     <string name="cycle_start_date">İlk döngü başlangıcı</string>
     <string name="daily_from_to">Günlük aralık %1$s ile %2$s arası</string>
@@ -24,10 +26,10 @@
     <string name="skipped">Atlandı</string>
     <string name="taken">Alındı</string>
     <string name="time_based_reminder">Zaman bazlı hatırlatma</string>
-    <string name="time_based_reminder_help">Belirli zamanları (örneğin sabah 8:00) ayarlayın ve tekrar eden bir desen yapılandırın. Bu, belirli hafta günleri, ayın günleri veya karmaşık periyodik programlar (\"her 3 günde bir\" gibi) üzerinde hassas kontrol sağlar.</string>
+    <string name="time_based_reminder_help">Seçilen saatlerde hatırlatın; örneğin her gün saat 8:00’de.</string>
     <string name="weekday_limited">Bazı haftaiçi günleri ile sınırlı</string>
     <string name="windowed_interval_reminder">Pencereli aralık hatırlatıcısı</string>
-    <string name="windowed_interval_reminder_help">İlk hatırlatıcının her zaman başlangıç saatinde olduğu günlük bir aktif pencere (örneğin sabah 9\'dan akşam 9\'a kadar) tanımlayın. Sonraki hatırlatıcılar, bitiş saatine ulaşılana kadar sabit aralıklarla tetiklenir. Tam desen her gün sıfırlanır.</string>
+    <string name="windowed_interval_reminder_help">Günlük bir zaman aralığında tekrarlayın; örneğin 9:00 ile 21:00 arasında.</string>
     <plurals name="days">
         <item quantity="one">gün</item>
         <item quantity="other">gün</item>
@@ -63,7 +65,7 @@
     <string name="please_wait">Lütfen bekleyin…</string>
     <string name="notification_title">İlaç hatırlatıcısı</string>
     <string name="refill_amount">Yeniden doldur (%s)</string>
-    <string name="out_of_stock_notification">%1$s&amp;apos;dan sadece %2$s kaldı!\nİlacı yakında yeniden doldurmayı düşünün.</string>
+    <string name="out_of_stock_notification">%1$s\'dan sadece %2$s kaldı!\nİlacı yakında yeniden doldurmayı düşünün.</string>
     <string name="expiration_date_notification">%1$s ilacının son kullanma tarihi %2$s.\nİlacı değiştirmeyi düşünün.</string>
     <string name="widget_disabled_privacy">Widget\'lar gizlilik nedeniyle devre dışı — hatırlatıcıları görüntülemek için uygulamayı aç</string>
     <string name="recent_events">Son etkinlikler</string>
@@ -82,6 +84,11 @@
     <string name="ok">Tamam</string>
     <string name="cancel">İptal</string>
     <string name="confirm">Onayla</string>
+    <string name="confirm_all">Tümünü onayla</string>
+    <string name="taken_at">Alınma saati…</string>
+    <string name="taken_time_in_future">Alınma zamanı gelecekte olamaz</string>
+    <string name="taken_on_date">Alınma tarihi: %1$s</string>
+    <string name="change_date">Tarihi değiştir</string>
     <string name="are_you_sure_delete_medicine">İlacı silmek istediğinizden emin misiniz?</string>
     <string name="no_reminders">Hiç hatırlatıcı ayarlanmadı</string>
     <string name="version">Versiyon %s</string>
@@ -124,7 +131,9 @@
     <string name="log_additional_dose">Ek doz kaydet</string>
     <string name="dismiss_notification_action">Bildirim reddedildiğinde yapılacak işlem</string>
     <string name="skip_reminder">Dozu atla</string>
+    <string name="no_action">İşlem yok</string>
     <string name="snooze_duration">Erteleme süresi</string>
+    <string name="minutes_3">3 dakika</string>
     <string name="minutes_5">5 dakika</string>
     <string name="minutes_10">10 dakika</string>
     <string name="minutes_15">15 dakika</string>
@@ -143,10 +152,12 @@
     <string name="weekend_start_time">Başlangıç saati</string>
     <string name="weekend_end_time">Bitiş saati</string>
     <string name="custom">Özel…</string>
+    <string name="set_duration">Süre belirle…</string>
     <string name="advanced_settings">Gelişmiş ayarlar</string>
     <string name="cycle_pause_days">Ara günleri</string>
     <string name="reminders">Hatırlatıcılar</string>
     <string name="filter">Filtre</string>
+    <string name="search">Ara</string>
     <string name="seven_days">7 gün</string>
     <string name="analysis">Analiz</string>
     <string name="tabular_view">Tablolu görünüm</string>
@@ -163,11 +174,12 @@
     <string name="edit_event">Etkinliği düzenle</string>
     <string name="intro_welcome">MedTimer\'a hoş geldiniz!</string>
     <string name="intro_welcome_description">MedTimer, gizliliğe odaklanan ücretsiz ve açık kaynaklı bir ilaç hatırlatma uygulamasıdır.\n\nİlaç hatırlatıcı bildirimlerini gösterebilmesi için izne ihtiyaç duyar.</string>
-    <string name="intro_medicine_description">Aldığınız ve hatırlatılmasını istediğiniz ilaçları oluşturmak için İlaç sekmesini kullanın. Bir ilacı silmek için sola kaydırın.</string>
-    <string name="intro_reminder_description">Bir ilacın detaylarını düzenlemek ve almanız gereken ilaç dozları için hatırlatıcılar oluşturmak için ilacı seçin.\n\nHatırlatıcılar, günde belirli bir saatte bir kez görünmek kadar basit veya birkaç gün üst üste ve birkaç gün ara veren karmaşık programlar olabilir.</string>
-    <string name="intro_notification_description">Bir hatırlatıcı zamanı geldiğinde, bir bildirim görünür ve bu size bir dozu alındı olarak işaretleme (\"ALINDI\" düğmesine tıklayarak), atlama (bildirimi reddederek) veya belirli bir süre sonra tekrar hatırlatılma (\"ERTELE\") seçeneği sunar.</string>
-    <string name="intro_overview_description">Genel bakış ekranında, yaklaşan hatırlatıcıları ve son hatırlatıcı etkinliklerini görebilirsiniz. Hatırlatıcı etkinlikler sağa kaydırarak düzenlenebilir ve sola kaydırarak silinebilir.\n\nAyrıca, yapılandırılmış ilaçlardan birinin veya özel bir ilacın ek dozlarını manuel olarak kaydedebilirsiniz.</string>
-    <string name="intro_analysis_description">Uygulama tüm hatırlatıcı etkinliklerini saklar. Geçmiş dozlarınızı analiz ekranında analiz edebilir ve üç nokta menüsünden geçmişinizi dışa aktarabilirsiniz. Geçmiş, ilaçlar veya hatırlatıcılar silinse veya yeniden adlandırılsa bile kalacaktır.</string>
+    <string name="intro_setup">İlk hatırlatıcınızı ayarlayın</string>
+    <string name="intro_setup_description">Önce bir ilaç ekleyin, ardından bu ilaç için bir hatırlatıcı ekleyin. MedTimer bu bilgileri cihazınızda tutar ve ilaç verilerinizi hiçbir yere göndermez.\n\nEksiksiz kurulum adımları için Başlangıç bölümünü okuyun.</string>
+    <string name="intro_getting_started_link">Başlangıç</string>
+    <string name="intro_overview_orientation_description">Genel Bakış, seçilen gün için hatırlatıcıları gösterir. Hafta satırından bir gün seçin. Her hatırlatıcının yanındaki durum simgesi, hatırlatıcının beklemede mi, hatırlatılmış mı, alınmış mı, atlanmış mı yoksa eve gelene kadar ertelenmiş mi olduğunu gösterir. Hatırlatıcı durumunu değiştirmek için simgeye basabilirsiniz.</string>
+    <string name="intro_notifications">Bildirim izni</string>
+    <string name="intro_notifications_description">MedTimer, bir hatırlatıcının zamanı geldiğinde sizi uyarmak için bildirim iznine ihtiyaç duyar. Tanıtımı atlayabilir ve bildirimlere izin verip vermeyeceğinizi seçebilirsiniz; bunu daha sonra Android ayarlarından değiştirebilirsiniz.</string>
     <string name="show_intro">Uygulama tanıtımını göster</string>
     <string name="are_you_sure_delete_reminder_event">Hatırlatıcı etkinliğini silmek istediğinizden emin misiniz?</string>
     <string name="notification_importance">Bildirim önceliği</string>
@@ -211,14 +223,16 @@
     <string name="weeks_abbr">h</string>
     <string name="create_reminder">Hatırlatma oluşturun</string>
     <string name="interval">Aralık</string>
+    <string name="reset_interval">Aralığı sıfırla</string>
     <string name="interval_start_time">Aralık başlangıç zamanı</string>
     <string name="interval_start_reminded">Hatırlatıldığında aralık başlar</string>
     <string name="interval_start_processed">Aralık, alındığında veya atlandığında başlar</string>
     <string name="invalid_input">Geçersiz giriş</string>
     <string name="medicine_stock">İlaç stoğu</string>
     <string name="amount">Miktar</string>
+    <string name="remaining_stock">Kalan stok</string>
     <string name="reminder_threshold">Hatırlatma eşiği</string>
-    <string name="refill_size">Dolum boyutu</string>
+    <string name="refill_size">Yeniden doldurma miktarı</string>
     <string name="refill_now">Şimdi doldurun</string>
     <string name="variable_amount">Alındığında dozajı girin</string>
     <string name="tags">Etiketler</string>
@@ -230,13 +244,14 @@
     <string name="override_dnd_summary">Sadece titreşim açıksa bildirim sesi çalar veya titreşim veya sessiz olmadan rahatsız etmeyin</string>
     <string name="enable_dnd_dialog">Bildirim seslerinin her zaman çalınmasına izin vermek için, aşağıdaki menüde MedTimer için Rahatsız etmeyin erişimini etkinleştirin</string>
     <string name="app_authentication">Uygulamayı açmak için kimlik doğrulama gerektir</string>
-    <string name="login">Biyometrik kimlik doğrulama kullanarak MedTimer&amp;apos;a giriş yapın</string>
+    <string name="login">Biyometrik kimlik doğrulama kullanarak MedTimer\'a giriş yapın</string>
     <string name="privacy_settings">Gizlilik ayarları</string>
     <string name="hide_med_name">Bildirimde ilaç adını gizleme</string>
     <string name="disable_widget">Ana ekran widget\'larını devre dışı bırak</string>
     <string name="disable_widget_summary">Widget\'ların ana ekranda hassas ilaç bilgilerini görüntülemesini engelle</string>
     <string name="re_raise_event">Olayı yeniden tetiklemek</string>
     <string name="notification_reminder_settings">Bildirim ve hatırlatma ayarları</string>
+    <string name="notifications_missing_or_late">Bildirimler gelmiyor veya gecikiyor</string>
     <string name="display_settings">Ekran ayarları</string>
     <string name="use_relative_date_time_summary">Hatırlatıcılar için ilgili tarih/saati göster</string>
     <string name="use_relative_date_time">Göreceli tarih/saat</string>
@@ -246,7 +261,7 @@
     <string name="big_notifications">Büyük bildirim düğmeleri</string>
     <string name="reminded">Hatırlatıldı</string>
     <string name="estimated_run_out_date">Tahmini Bitiş Tarihi</string>
-    <string name="create_calendar_entry">Takvim girişi oluştur</string>
+    <string name="create_calendar_entry">Tahmini tükenme tarihini takvime ekle</string>
     <string name="notes">Notlar</string>
     <string name="automatically_taken">Otomatik olarak alındı olarak işaretle</string>
     <string name="sort">Sırala</string>
@@ -274,6 +289,8 @@
     <string name="reminder_status_summary">İlk veya son bildirim tarihini ayarlamak için bir anahtarı etkinleştirin. Tarih sınırı olmadan her ikisini de kapalı bırakın.</string>
     <string name="further_settings">Diğer ayarlar</string>
     <string name="alarm_settings">Alarm ayarları</string>
+    <string name="alarm_volume_ramp">Alarm sesini kademeli olarak artır</string>
+    <string name="off">Kapalı</string>
     <string name="no_alarm_sound_when_silent">Sessiz modda alarm sesi yok</string>
     <string name="no_vibration_when_silent">Sessiz modda titreşim yok</string>
     <string name="alarm_ringtone">Alarm zil sesi</string>
@@ -293,6 +310,7 @@
     <string name="show_taken_time_in_overview">Özet olarak geçen süreyi göster</string>
     <string name="show_reminded_time_in_overview">Genel bakışta hatırlatma zamanını göster</string>
     <string name="show_stock_changes_in_overview">Genel bakışta stok değişikliklerini göster</string>
+    <string name="group_overview_events">Genel bakışta girişleri hatırlatma zamanına göre grupla</string>
     <string name="expiration_settings">Son kullanma ayarları</string>
     <string name="remind_days_before_expiration">Son kullanma tarihinden önceki günleri hatırlat</string>
     <string name="medicine_stock_settings">İlaç stok ayarları</string>
@@ -308,6 +326,7 @@
     <string name="create_expiration_date_reminder">Son kullanma tarihi hatırlatıcısı oluştur</string>
     <string name="duplicate">Çoğalt</string>
     <string name="duplicate_including_reminders">Hatırlatıcılarla birlikte çoğalt</string>
+    <string name="duplicate_name">%1$s (kopya)</string>
     <string name="weekly">Haftalık</string>
     <string name="monthly">Aylık</string>
     <string name="automatic_backup">Otomatik yedekleme</string>
@@ -328,6 +347,7 @@
     <string name="home_location_error">Mevcut konumunuz belirlenemedi</string>
     <string name="exact_reminders_warning_title">Tam hatırlatıcılar devre dışı</string>
     <string name="exact_reminders_warning_summary">Hatırlatıcılar planlanandan birkaç dakika geç gönderilebilir. Tam hatırlatıcılara ihtiyaç duyuyorsanız (biraz daha fazla pil tüketimi pahasına), bunu bildirim ayarlarından etkinleştirebilirsiniz.</string>
+    <string name="enable">Etkinleştir</string>
     <string name="medicine_settings">İlaç ayarları</string>
     <string name="medicine_cannot_be_skipped">İlaç atlanamaz</string>
     <string name="medicine_cannot_be_skipped_summary">Etkinleştirilirse, bu ilaca ait tüm hatırlatıcılar yalnızca ilaç alındı olarak işaretlenerek kapatılabilir.</string>
@@ -341,9 +361,52 @@
     <string name="navigate_up" tools:ignore="MissingTranslation">Yukarı git</string>
     <string name="close" tools:ignore="MissingTranslation">Kapat</string>
     <string name="more_options" tools:ignore="MissingTranslation">Daha fazla seçenek</string>
-    <string name="recent_custom">Son özel kayıt</string>
+    <string name="recent_doses">Son dozlar</string>
     <string name="use_current_time">Şu anki saati kullan</string>
     <string name="back">Geri</string>
     <string name="enter_time">Alınan zamanı girin</string>
     <string name="medicine">İlaç</string>
+    <string name="levels">Düzeyler</string>
+    <string name="level_estimate">Düzey tahmini</string>
+    <string name="half_life">Yarılanma ömrü (saat)</string>
+    <string name="time_to_peak">Zirveye kadar süre (saat)</string>
+    <string name="half_life_summary">Analiz ekranında bu ilacın vücuttaki düzeyini zaman içinde tahmin etmek için ayarlayın</string>
+    <string name="time_to_peak_summary">Bir dozun alınmasından en yüksek düzeyine kadar geçen süre</string>
+    <string name="pk_disclaimer">Aldığınız dozlardan basit bir model kullanılarak tahmin edilen göreli düzey. Tıbbi tavsiye değildir.</string>
+    <string name="pk_empty">Tahmini düzeyini burada görmek için bir ilacın ayarlarında yarılanma ömrü ve zirveye kadar süre belirleyin.</string>
+    <string name="pk_settings_info">Düzeyler, birinci dereceden emilimli tek kompartmanlı bir modelle tahmin edilir. Hem yarılanma ömrü hem de zirveye kadar süre belirlenmelidir. Doz miktarları herhangi bir birim kullanabilir (ör. 2,5 mg), ancak bir ilacın tüm dozları aynı birimi kullanmalıdır.</string>
+    <string name="pk_ignored_doses">Okunabilir miktarı olmayan dozlar (ör. 2,5 mg) dahil edilmez: %1$d</string>
+    <string name="pk_extra_numbers">%1$s gösterilmiyor çünkü bazı dozların miktarında birden fazla sayı var, örneğin \"%2$s\". Bunları tek bir miktara değiştirin.</string>
+    <string name="pk_incomplete_number">%1$s gösterilmiyor çünkü bazı miktarlar telefonunuzun sayı biçimiyle tam olarak okunamıyor, örneğin \"%2$s\". Ondalıkları \"%3$s\" ile yazın.</string>
+    <string name="pk_unit_conflict">%1$s gösterilmiyor çünkü dozları farklı birimler kullanıyor: %2$s. Miktarları hepsi aynı birimi kullanacak şekilde değiştirin.</string>
+    <string name="inconclusive_dose_units_warning">Doz birimleri belirsiz: %1$s. Stok takibi ve düzey tahmini hatalı olabilir.</string>
+    <string name="pk_no_unit">birim yok</string>
+    <string name="custom_range">Özel</string>
+    <string name="setup_no_medicines_guidance">Önce bir ilaç, ardından onun için bir hatırlatıcı ekleyin. Tek başına bir ilaç bildirimleri planlamaz.</string>
+    <string name="setup_no_reminders_guidance">Tek başına bir ilaç bildirimleri planlamaz. Bildirimleri planlamak için hatırlatıcı ekleyin.</string>
+    <string name="setup_guidance_getting_started">Başlarken</string>
+    <string name="reminder_types_help">Hatırlatıcı türleri hakkında daha fazla bilgi</string>
+    <string name="stock_decrement_preview">Stok %1$s azalacak.</string>
+    <string name="stock_decrement_unreadable">Bu miktar geçersiz olduğu için stok azalması belirlenemiyor.</string>
+    <string name="quick_log">%1$s hızlı kayıt</string>
+    <string name="choose_medicine">Bir ilaç seçin</string>
+    <string name="no_amount">Miktar yok</string>
+    <string name="log_at_current_time">%1$s kaydet</string>
+    <string name="log_at_another_time">Başka bir saatte kaydet</string>
+    <string name="manual_dose_logged">Doz kaydedildi</string>
+    <string name="manual_dose_log_failed">Doz kaydedilemedi</string>
+    <string name="medicine_name_required">İlaç adı girin</string>
+    <string name="out_of_stock">Stok tükendi</string>
+    <string name="expired">Süresi doldu</string>
+    <string name="reminder">Hatırlatıcı</string>
+    <string name="save">Kaydet</string>
+    <string name="discard">Vazgeç</string>
+    <string name="save_changes_question">Değişiklikler kaydedilsin mi?</string>
+    <string name="switch_to_text_input">Metin girişine geç</string>
+    <string name="switch_to_calendar">Takvime geç</string>
+    <string name="event_saved">Olay kaydedildi</string>
+    <string name="copy_or_paste">Kopyala veya yapıştır</string>
+    <string name="copied">Kopyalandı</string>
+    <string name="paste_no_time">Zaman yapıştırılamadı</string>
+    <string name="paste_no_date">Tarih yapıştırılamadı</string>
 </resources>

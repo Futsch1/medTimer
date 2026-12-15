@@ -48,6 +48,7 @@ class BackupMapperTest {
             showTakenTimeInOverview = false,
             showRemindedTimeInOverview = true,
             showStockChangesInOverview = false,
+            groupOverviewEvents = false,
             systemLocale = true,
             theme = ThemeSetting.ALTERNATIVE,
             hideMedicineName = true,
@@ -55,6 +56,7 @@ class BackupMapperTest {
             useSecureWindow = true,
             disableWidget = true,
             alarmRingtone = Uri.parse("content://settings/ringtone"),
+            alarmVolumeRampSeconds = 30,
             noAlarmSoundWhenSilent = true,
             noVibrationWhenSilent = true,
             automaticBackupInterval = BackupInterval.WEEKLY,
@@ -84,6 +86,7 @@ class BackupMapperTest {
         assertEquals(false, backup.showTakenTimeInOverview)
         assertEquals(true, backup.showRemindedTimeInOverview)
         assertEquals(false, backup.showStockChangesInOverview)
+        assertEquals(false, backup.groupOverviewEvents)
         assertEquals(true, backup.systemLocale)
         assertEquals("ALTERNATIVE", backup.theme)
         assertEquals(true, backup.hideMedicineName)
@@ -91,6 +94,7 @@ class BackupMapperTest {
         assertEquals(true, backup.useSecureWindow)
         assertEquals(true, backup.disableWidget)
         assertEquals("content://settings/ringtone", backup.alarmRingtone)
+        assertEquals(30, backup.alarmVolumeRampSeconds)
         assertEquals(true, backup.noAlarmSoundWhenSilent)
         assertEquals(true, backup.noVibrationWhenSilent)
         assertEquals("WEEKLY", backup.automaticBackupInterval)
@@ -125,12 +129,14 @@ class BackupMapperTest {
         assertEquals(true, backup.showTakenTimeInOverview)
         assertEquals(true, backup.showRemindedTimeInOverview)
         assertEquals(true, backup.showStockChangesInOverview)
+        assertEquals(true, backup.groupOverviewEvents)
         assertEquals(false, backup.systemLocale)
         assertEquals("DEFAULT", backup.theme)
         assertEquals(false, backup.hideMedicineName)
         assertEquals(false, backup.appAuthentication)
         assertEquals(false, backup.useSecureWindow)
         assertEquals(false, backup.disableWidget)
+        assertEquals(0, backup.alarmVolumeRampSeconds)
         assertEquals(false, backup.noAlarmSoundWhenSilent)
         assertEquals(false, backup.noVibrationWhenSilent)
         assertEquals("NEVER", backup.automaticBackupInterval)
@@ -252,6 +258,7 @@ class BackupMapperTest {
             combineNotifications = true,
             useRelativeDateTime = true,
             showTakenTimeInOverview = false,
+            groupOverviewEvents = false,
             systemLocale = true,
             theme = "ALTERNATIVE",
             hideMedicineName = true,
@@ -266,7 +273,8 @@ class BackupMapperTest {
             locationBasedSnooze = true,
             homeLatitude = 48.137,
             homeLongitude = 11.575,
-            homeRadiusMeters = 200f
+            homeRadiusMeters = 200f,
+            alarmVolumeRampSeconds = 20
         )
         backup.applyTo(ds)
 
@@ -288,6 +296,7 @@ class BackupMapperTest {
         assertEquals(true, p.combineNotifications)
         assertEquals(true, p.useRelativeDateTime)
         assertEquals(false, p.showTakenTimeInOverview)
+        assertEquals(false, p.groupOverviewEvents)
         assertEquals(true, p.systemLocale)
         assertEquals(ThemeSetting.ALTERNATIVE, p.theme)
         assertEquals(true, p.hideMedicineName)
@@ -295,6 +304,7 @@ class BackupMapperTest {
         assertEquals(true, p.useSecureWindow)
         assertEquals(true, p.disableWidget)
         assertNotNull(p.alarmRingtone)
+        assertEquals(20, p.alarmVolumeRampSeconds)
         assertEquals(true, p.noAlarmSoundWhenSilent)
         assertEquals(true, p.noVibrationWhenSilent)
         assertEquals(BackupInterval.WEEKLY, p.automaticBackupInterval)
@@ -318,6 +328,7 @@ class BackupMapperTest {
         )
 
         ds.saveHomeLocation(HomeLocation(1.0, 2.0, 100f))
+        ds.putBoolean(PreferencesDataSource.GROUP_OVERVIEW_EVENTS, false)
 
         val backup = SettingsBackup(
             weekendStartTimeMinutes = 0, weekendEndTimeMinutes = 540,
@@ -340,6 +351,27 @@ class BackupMapperTest {
         backup.applyTo(ds)
 
         assertNull(ds.preferences.value.homeLocation)
+        // A backup from before the setting existed restores the default
+        assertEquals(true, ds.preferences.value.groupOverviewEvents)
+    }
+
+    @Test
+    fun `applyTo groups overview events when a backup holds null for the setting`() {
+        val freshPrefs = ApplicationProvider.getApplicationContext<Context>()
+            .getSharedPreferences("test_apply_null_grouping", Context.MODE_PRIVATE)
+        freshPrefs.edit().clear().commit()
+        val ds = PreferencesDataSource(
+            freshPrefs,
+            CoroutineScope(Dispatchers.Unconfined),
+            GsonBuilder().create()
+        )
+        ds.putBoolean(PreferencesDataSource.GROUP_OVERVIEW_EVENTS, false)
+
+        // Gson leaves fields that are missing in older backups null
+        UserPreferences.default().toSettingsBackup().copy(groupOverviewEvents = null).applyTo(ds)
+
+        assertEquals(true, ds.preferences.value.groupOverviewEvents)
+        assertEquals(false, ds.preferences.value.combineNotifications)
     }
 
     @Test
@@ -363,6 +395,7 @@ class BackupMapperTest {
             numberOfRepetitions = 4,
             repeatDelay = 25.minutes,
             snoozeDuration = 10.minutes,
+            alarmVolumeRampSeconds = 15,
             overrideDnd = true,
             stickyOnLockscreen = false,
             dismissNotificationAction = DismissNotificationAction.SNOOZE,
@@ -371,6 +404,7 @@ class BackupMapperTest {
             combineNotifications = true,
             useRelativeDateTime = false,
             showTakenTimeInOverview = false,
+            groupOverviewEvents = false,
             systemLocale = true,
             theme = ThemeSetting.ALTERNATIVE,
             hideMedicineName = false,
@@ -407,6 +441,7 @@ class BackupMapperTest {
         assertEquals(original.combineNotifications, result.combineNotifications)
         assertEquals(original.useRelativeDateTime, result.useRelativeDateTime)
         assertEquals(original.showTakenTimeInOverview, result.showTakenTimeInOverview)
+        assertEquals(original.groupOverviewEvents, result.groupOverviewEvents)
         assertEquals(original.systemLocale, result.systemLocale)
         assertEquals(original.theme, result.theme)
         assertEquals(original.hideMedicineName, result.hideMedicineName)
@@ -414,6 +449,7 @@ class BackupMapperTest {
         assertEquals(original.useSecureWindow, result.useSecureWindow)
         assertEquals(original.disableWidget, result.disableWidget)
         assertEquals(original.alarmRingtone, result.alarmRingtone)
+        assertEquals(original.alarmVolumeRampSeconds, result.alarmVolumeRampSeconds)
         assertEquals(original.noAlarmSoundWhenSilent, result.noAlarmSoundWhenSilent)
         assertEquals(original.noVibrationWhenSilent, result.noVibrationWhenSilent)
         assertEquals(original.automaticBackupInterval, result.automaticBackupInterval)

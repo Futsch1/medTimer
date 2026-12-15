@@ -1,8 +1,10 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="help">Βοήθεια</string>
+    <string name="help_english_only">Η βοήθεια είναι προς το παρόν διαθέσιμη μόνο στα Αγγλικά.</string>
     <string name="continuous_from">Συνεχές διάστημα που ξεκινά από %1$s</string>
     <string name="continuous_interval_reminder">Συνεχόμενη υπενθύμιση χρονικού διαστήματος</string>
-    <string name="continuous_interval_reminder_help">Ξεκινήστε μια υπενθύμιση με βάση ένα χρονικό διάστημα (π.χ. κάθε 6 ώρες) από μια καθορισμένη στιγμή. Αυτό το μοτίβο θα είναι συνεχές, αγνοώντας τους περιορισμούς της ώρας της ημέρας, έως ότου απενεργοποιηθεί χειροκίνητα.</string>
+    <string name="continuous_interval_reminder_help">Επαναλάβετε μετά από σταθερή διάρκεια από μια στιγμή έναρξης, π.χ. κάθε 6 ώρες.</string>
     <string name="cycle_reminder">Κυκλικές υπενθυμίσεις</string>
     <string name="cycle_start_date">Έναρξη πρώτου κύκλου</string>
     <string name="daily_from_to">Ημερήσιο διάστημα από %1$s έως %2$s</string>
@@ -24,10 +26,10 @@
     <string name="skipped">Παραλείφθηκε</string>
     <string name="taken">Ελήφθη</string>
     <string name="time_based_reminder">Ειδοποίηση βάσει ώρας</string>
-    <string name="time_based_reminder_help">Ορίστε συγκεκριμένες ώρες (π.χ. 8:00 π.μ.) και διαμορφώστε ένα επαναλαμβανόμενο μοτίβο. Αυτό σας δίνει τη δυνατότητα ακριβούς ελέγχου για συγκεκριμένες ημέρες της εβδομάδας, ημέρες του μήνα, ή σύνθετων περιοδικών προγραμμάτων (όπως \"κάθε 3 ημέρες\").</string>
+    <string name="time_based_reminder_help">Υπενθυμίστε σε επιλεγμένες ώρες, π.χ. κάθε μέρα στις 8:00 π.μ.</string>
     <string name="weekday_limited">Ισχύει μόνο για ορισμένες εργάσιμες ημέρες</string>
     <string name="windowed_interval_reminder">Υπενθύμιση με χρονικό διάστημα εντός ενός καθορισμένου ημερήσιου χρονικού παραθύρου</string>
-    <string name="windowed_interval_reminder_help">Ορίστε ένα καθημερινό ενεργό παράθυρο (π.χ. 9:00 π.μ. έως 9:00 μ.μ.) όπου η πρώτη υπενθύμιση είναι πάντα στην ώρα έναρξης. Οι επόμενες υπενθυμίσεις ενεργοποιούνται σε σταθερά χρονικά διαστήματα μέχρι να επιτευχθεί η ώρα λήξης. Ολόκληρο το μοτίβο επαναφέρεται κάθε μέρα.</string>
+    <string name="windowed_interval_reminder_help">Επαναλάβετε ανά διαστήματα μέσα σε ένα ημερήσιο χρονικό παράθυρο, π.χ. από τις 9:00 π.μ. έως τις 9:00 μ.μ.</string>
     <plurals name="days">
         <item quantity="one">ημέρα</item>
         <item quantity="other">ημέρες</item>
@@ -82,6 +84,11 @@
     <string name="ok">Εντάξει</string>
     <string name="cancel">Άκυρο</string>
     <string name="confirm">Επιβεβαίωση</string>
+    <string name="confirm_all">Επιβεβαίωση όλων</string>
+    <string name="taken_at">Ελήφθη στις…</string>
+    <string name="taken_time_in_future">Η ώρα λήψης δεν μπορεί να είναι στο μέλλον</string>
+    <string name="taken_on_date">Ελήφθη στις %1$s</string>
+    <string name="change_date">Αλλαγή ημερομηνίας</string>
     <string name="are_you_sure_delete_medicine">Σίγουρα θέλετε να διαγράψετε αυτή την αγωγή;</string>
     <string name="no_reminders">Δεν έχουν οριστεί υπενθυμίσεις</string>
     <string name="version">Έκδοση %s</string>
@@ -124,7 +131,9 @@
     <string name="log_additional_dose">Καταχώρηση επιπρόσθετης δόσης</string>
     <string name="dismiss_notification_action">Ενέργεια κατά την παράλειψη μίας ειδοποίησης</string>
     <string name="skip_reminder">Παράλειψη δόσης</string>
+    <string name="no_action">Καμία ενέργεια</string>
     <string name="snooze_duration">Διάρκεια αναβολής</string>
+    <string name="minutes_3">3 λεπτά</string>
     <string name="minutes_5">5 λεπτά</string>
     <string name="minutes_10">10 λεπτά</string>
     <string name="minutes_15">15 λεπτά</string>
@@ -143,10 +152,12 @@
     <string name="weekend_start_time">Ώρα έναρξης</string>
     <string name="weekend_end_time">Ώρα λήξης</string>
     <string name="custom">Προσαρμοσμένη…</string>
+    <string name="set_duration">Ορισμός διάρκειας…</string>
     <string name="advanced_settings">Σύνθετες ρυθμίσεις</string>
     <string name="cycle_pause_days">Ημέρες παύσης της αγωγής</string>
     <string name="reminders">Υπενθυμίσεις</string>
     <string name="filter">Κριτήρια αναζήτησης</string>
+    <string name="search">Αναζήτηση</string>
     <string name="seven_days">7 ημέρες</string>
     <string name="analysis">Ανάλυση</string>
     <string name="tabular_view">Προβολή σε μορφή πίνακα</string>
@@ -163,11 +174,12 @@
     <string name="edit_event">Επεξεργασία συμβάντος</string>
     <string name="intro_welcome">Καλοσήρθατε στο MedTimer!</string>
     <string name="intro_welcome_description">Το MedTimer είναι μία δωρεάν και ελεύθερη, ανοιχτού κώδικα εφαρμογή υπενθύμισης φαρμακευτικών αγωγών με έμφαση στην ιδιωτικότητα.\n\nΑπαιτεί την άδεια να εμφανίζει ειδοποιήσεις για την υπενθύμιση των φαρμακευτικών αγωγών.</string>
-    <string name="intro_medicine_description">Χρησιμοποιείστε την καρτέλα \"Φαρμακευτικές αγωγές\" για να προσθέσετε το φάρμακο που λαμβάνετε και θέλετε να σας υπενθυμίζεται. Μπορείτε να προσδώσετε σημάνσεις στα φάρμαкα και να διαχειριστείτε τα αποθέματά τους.</string>
-    <string name="intro_reminder_description">Επιλέξτε μία φαρμακευτική αγωγή για να επεξεργαστείτε τα στοιχεία της και να ορίσετε υπενθυμίσεις για τις διάφορες δόσεις που πρέπει να λαμβάνετε.\n\nΟι υπενθυμίσεις δύνανται να βασίζονται σε συγκεκριμένη ώρα, ή σε χρονικά διαστήματα, και μπορούν να περιορίζονται σε ορισμένες ημέρες.</string>
-    <string name="intro_notification_description">Μόλις ενεργοποιηθεί μια υπενθύμιση, θα εμφανιστεί μια ειδοποίηση που σας δίνει τη δυνατότητα να σημειώσετε μια δόση ως ληφθείσα (πατώντας το κουμπί «Ελήφθη»), να παραλείψετε τη δόση (απορρίπτοντας την ειδοποίηση) ή να γίνει ξανά υπενθύμιση μετά από κάποιο χρονικό διάστημα (επιλέγοντας «Αναβολή»).</string>
-    <string name="intro_overview_description">Στην οθόνη επισκόπησης μπορείτε να δείτε τις επερχόμενες υπενθυμίσεις και τα τελευταία συμβάντα υπενθυμίσεων. Μπορείτε να επεξεργαστείτε τα συμβάντα υπενθυμίσεων σύροντας προς τα δεξιά, και να τα διαγράψετε σύροντας προς τα αριστερά.\n\nΕπιπλέον, μπορείτε να καταχωρίσετε χειροκίνητα επιπρόσθετες δόσεις, εκτός των προγραμματισμένων, είτε για κάποια από τις διαμορφωμένες φαρμακευτικές αγωγές, είτε για κάποια προσαρμοσμένη, επιλέγοντας \"Καταχώρηση επιπρόσθετης δόσης\".</string>
-    <string name="intro_analysis_description">Η εφαρμογή αποθηκεύει όλα τα συμβάντα υπενθυμίσεων. Μπορείτε να αναλύσετε τις προηγούμενες δόσεις σας στην οθόνη ανάλυσης και να εξάγετε το ιστορικό σας μέσω του μενού επιλογών (τρεις τελείες). Το ιστορικό θα παραμείνει διαθέσιμο, ακόμη και αν φαρμακευτικές αγωγές ή υπενθυμίσεις διαγραφούν ή μετονομαστούν.</string>
+    <string name="intro_setup">Ρυθμίστε την πρώτη σας υπενθύμιση</string>
+    <string name="intro_setup_description">Προσθέστε πρώτα ένα φάρμακο και στη συνέχεια προσθέστε μια υπενθύμιση για αυτό. Το MedTimer διατηρεί αυτές τις πληροφορίες στη συσκευή σας και δεν στέλνει τα δεδομένα των φαρμάκων σας πουθενά.\n\nΓια τα πλήρη βήματα ρύθμισης, διαβάστε την ενότητα «Ξεκινώντας».</string>
+    <string name="intro_getting_started_link">Ξεκινώντας</string>
+    <string name="intro_overview_orientation_description">Η «Επισκόπηση» εμφανίζει τις υπενθυμίσεις για την επιλεγμένη ημέρα. Επιλέξτε μια ημέρα από τη γραμμή της εβδομάδας. Το εικονίδιο κατάστασης δίπλα σε κάθε υπενθύμιση δείχνει αν εκκρεμεί, έχει ήδη υπενθυμιστεί, έχει ληφθεί, έχει παραλειφθεί ή έχει αναβληθεί μέχρι να φτάσετε στο σπίτι. Πατήστε το για να αλλάξετε την κατάσταση της υπενθύμισης.</string>
+    <string name="intro_notifications">Άδεια ειδοποιήσεων</string>
+    <string name="intro_notifications_description">Το MedTimer χρειάζεται άδεια ειδοποιήσεων για να σας ειδοποιεί όταν έρθει η ώρα μιας υπενθύμισης. Μπορείτε να παραλείψετε την εισαγωγή και να επιλέξετε αν θα επιτρέπονται οι ειδοποιήσεις· μπορείτε να το αλλάξετε αργότερα στις ρυθμίσεις του Android.</string>
     <string name="show_intro">Προβολή εισαγωγικού οδηγού της εφαρμογής</string>
     <string name="are_you_sure_delete_reminder_event">Σίγουρα θέλετε να διαγράψετε το συμβάν υπενθύμισης;</string>
     <string name="notification_importance">Προτεραιότητα ειδοποίησης</string>
@@ -211,14 +223,16 @@
     <string name="weeks_abbr">ε</string>
     <string name="create_reminder">Δημιουργία υπενθύμισης</string>
     <string name="interval">Χρονικό διάστημα</string>
+    <string name="reset_interval">Επαναφορά διαστήματος</string>
     <string name="interval_start_time">Ώρα έναρξης χρονικού διαστήματος</string>
     <string name="interval_start_reminded">Το χρονικό διάστημα ξεκινά με την ενεργοποίηση της υπενθύμισης</string>
     <string name="interval_start_processed">Το χρονικό διάστημα ξεκίνα όταν επισημανθεί ότι η αγωγή λήφθηκε ή παραλήφθηκε</string>
     <string name="invalid_input">Μη έγκυρη καταχώριση</string>
     <string name="medicine_stock">Απόθεμα φαρμάκου</string>
     <string name="amount">Ποσότητα</string>
+    <string name="remaining_stock">Υπόλοιπο αποθέματος</string>
     <string name="reminder_threshold">Όριο αποθέματος για ενεργοποίηση υπενθύμισης</string>
-    <string name="refill_size">Μονάδες αναπλήρωσης</string>
+    <string name="refill_size">Ποσότητα αναπλήρωσης</string>
     <string name="refill_now">Αναπλήρωση τώρα</string>
     <string name="tags">Σημάνσεις</string>
     <string name="add_tag">Προσθήκη σήμανσης</string>
@@ -236,6 +250,7 @@
     <string name="disable_widget_summary">Αποτροπή εμφάνισης ευαίσθητων πληροφοριών φαρμάκων από γραφικά στοιχεία στην αρχική οθόνη</string>
     <string name="re_raise_event">Επανενεργοποίηση ειδοποίησης συμβάντος</string>
     <string name="notification_reminder_settings">Ρυθμίσεις ειδοποίησης και υπενθύμισης</string>
+    <string name="notifications_missing_or_late">Οι ειδοποιήσεις λείπουν ή καθυστερούν</string>
     <string name="display_settings">Ρυθμίσεις προβολής</string>
     <string name="use_relative_date_time_summary">Εμφάνιση του παρελθόντος χρόνου για τα συμβάντα υπενθυμίσεων</string>
     <string name="use_relative_date_time">Σχετική ημερομηνία/ώρα</string>
@@ -245,7 +260,7 @@
     <string name="big_notifications">Μεγεθυμένα πλήκτρα ειδοποιήσεων</string>
     <string name="reminded">Έγινε υπενθύμιση</string>
     <string name="estimated_run_out_date">Εκτιμώμενη ημερομηνία εξάντλησης αποθέματος</string>
-    <string name="create_calendar_entry">Δημιουργία καταχώρησης στο ημερολόγιο</string>
+    <string name="create_calendar_entry">Προσθήκη εκτιμώμενης ημερομηνίας εξάντλησης στο ημερολόγιο</string>
     <string name="variable_amount">Χειροκίνητη καταχώρηση της δόσης με τη λήψη της</string>
     <string name="notes">Σημειώσεις</string>
     <string name="automatically_taken">Αυτόματη σήμανση ως ληφθείσα</string>
@@ -274,6 +289,8 @@
     <string name="reminder_status_summary">Ενεργοποιήστε έναν διακόπτη για να ορίσετε την πρώτη ή τελευταία ημερομηνία ειδοποίησης. Αφήστε και τους δύο ανενεργούς για χωρίς όριο ημερομηνίας.</string>
     <string name="further_settings">Περαιτέρω ρυθμίσεις</string>
     <string name="alarm_settings">Ρυθμίσεις κατεπείγοντος</string>
+    <string name="alarm_volume_ramp">Σταδιακή αύξηση της έντασης του συναγερμού</string>
+    <string name="off">Ανενεργό</string>
     <string name="no_alarm_sound_when_silent">Χωρίς ήχο ειδοποίησης σε αθόρυβη λειτουργία</string>
     <string name="no_vibration_when_silent">Χωρίς δόνηση σε αθόρυβη λειτουργία</string>
     <string name="alarm_ringtone">Επιλογή ήχου ειδοποίησης</string>
@@ -293,6 +310,7 @@
     <string name="show_taken_time_in_overview">Ώρες λήψης αγωγών σε επισκόπηση</string>
     <string name="show_reminded_time_in_overview">Εμφάνιση ώρας υπενθύμισης στην επισκόπηση</string>
     <string name="show_stock_changes_in_overview">Εμφάνιση αλλαγών αποθέματος στην επισκόπηση</string>
+    <string name="group_overview_events">Ομαδοποίηση καταχωρίσεων ανά ώρα υπενθύμισης στην επισκόπηση</string>
     <string name="expiration_settings">Ρυθμίσεις λήξης</string>
     <string name="remind_days_before_expiration">Εισάγετε τιμή για υπενθύμιση μέρες πριν από τη λήξη</string>
     <string name="medicine_stock_settings">Ρυθμίσεις αποθέματος φαρμάκων</string>
@@ -308,6 +326,7 @@
     <string name="create_expiration_date_reminder">Δημιουργία υπενθύμισης ημερομηνίας λήξης</string>
     <string name="duplicate">Δημιουργία αντιγράφου</string>
     <string name="duplicate_including_reminders">Δημιουργία αντιγράφου συμπεριλαμβανομένων των υπενθυμίσεων</string>
+    <string name="duplicate_name">%1$s (αντίγραφο)</string>
     <string name="weekly">Εβδομαδιαία</string>
     <string name="monthly">Μηνιαία</string>
     <string name="automatic_backup">Αυτόματη δημιουργία αντιγράφων ασφαλείας</string>
@@ -328,6 +347,7 @@
     <string name="home_location_error">Δεν ήταν δυνατός ο προσδιορισμός της τρέχουσας τοποθεσίας σας</string>
     <string name="exact_reminders_warning_title">Οι ακριβείς υπενθυμίσεις είναι απενεργοποιημένες</string>
     <string name="exact_reminders_warning_summary">Οι υπενθυμίσεις ενδέχεται να εμφανιστούν μερικά λεπτά αργότερα από το προγραμματισμένο. Αν χρειάζεστε ακριβείς υπενθυμίσεις (με ελαφρώς αυξημένη κατανάλωση μπαταρίας), ενεργοποιήστε αυτήν την επιλογή στις ρυθμίσεις ειδοποιήσεων.</string>
+    <string name="enable">Ενεργοποίηση</string>
     <string name="medicine_settings">Ρυθμίσεις φαρμάκου</string>
     <string name="medicine_cannot_be_skipped">Το φάρμακο δεν μπορεί να παραλειφθεί</string>
     <string name="medicine_cannot_be_skipped_summary">Εάν είναι ενεργοποιημένο, όλες οι υπενθυμίσεις για αυτό το φάρμακο μπορούν να απορριφθούν μόνο σημειώνοντας το φάρμακο ως ληφθέν.</string>
@@ -341,9 +361,52 @@
     <string name="navigate_up" tools:ignore="MissingTranslation">Πλοήγηση επάνω</string>
     <string name="close" tools:ignore="MissingTranslation">Κλείσιμο</string>
     <string name="more_options" tools:ignore="MissingTranslation">Περισσότερες επιλογές</string>
-    <string name="recent_custom">Πρόσφατη προσαρμοσμένη καταχώριση</string>
+    <string name="recent_doses">Πρόσφατες δόσεις</string>
     <string name="use_current_time">Χρήση τρέχουσας ώρας</string>
     <string name="back">Πίσω</string>
     <string name="enter_time">Εισαγωγή ώρας λήψης</string>
     <string name="medicine">Φάρμακο</string>
+    <string name="levels">Επίπεδα</string>
+    <string name="level_estimate">Εκτίμηση επιπέδου</string>
+    <string name="half_life">Χρόνος ημιζωής (ώρες)</string>
+    <string name="time_to_peak">Χρόνος έως το μέγιστο (ώρες)</string>
+    <string name="half_life_summary">Ορίστε για εκτίμηση του επιπέδου αυτού του φαρμάκου στον οργανισμό με την πάροδο του χρόνου στην οθόνη ανάλυσης</string>
+    <string name="time_to_peak_summary">Χρόνος από τη λήψη μιας δόσης έως το υψηλότερο επίπεδό της</string>
+    <string name="pk_disclaimer">Σχετικό επίπεδο που εκτιμάται από τις δόσεις που λάβατε με ένα απλό μοντέλο. Δεν αποτελεί ιατρική συμβουλή.</string>
+    <string name="pk_empty">Ορίστε χρόνο ημιζωής και χρόνο έως το μέγιστο στις ρυθμίσεις ενός φαρμάκου για να δείτε εδώ το εκτιμώμενο επίπεδό του.</string>
+    <string name="pk_settings_info">Τα επίπεδα εκτιμώνται με μοντέλο ενός διαμερίσματος με απορρόφηση πρώτης τάξης. Πρέπει να οριστούν τόσο ο χρόνος ημιζωής όσο και ο χρόνος έως το μέγιστο. Οι ποσότητες των δόσεων μπορούν να έχουν οποιαδήποτε μονάδα (π.χ. 2.5 mg), αλλά όλες οι δόσεις ενός φαρμάκου πρέπει να χρησιμοποιούν την ίδια.</string>
+    <string name="pk_ignored_doses">Δόσεις χωρίς αναγνώσιμη ποσότητα (π.χ. 2.5 mg) δεν περιλαμβάνονται: %1$d</string>
+    <string name="pk_extra_numbers">Το %1$s δεν εμφανίζεται επειδή ορισμένες δόσεις περιέχουν περισσότερους από έναν αριθμούς στην ποσότητα, όπως \"%2$s\". Αλλάξτε τις σε μία ποσότητα.</string>
+    <string name="pk_incomplete_number">Το %1$s δεν εμφανίζεται επειδή ορισμένες ποσότητες δεν μπορούν να διαβαστούν πλήρως με τη μορφή αριθμών του τηλεφώνου σας, όπως \"%2$s\". Γράψτε τα δεκαδικά με \"%3$s\".</string>
+    <string name="pk_unit_conflict">Το %1$s δεν εμφανίζεται επειδή οι δόσεις του χρησιμοποιούν διαφορετικές μονάδες: %2$s. Αλλάξτε τις ποσότητες ώστε να χρησιμοποιούν όλες την ίδια μονάδα.</string>
+    <string name="inconclusive_dose_units_warning">Οι μονάδες των δόσεων δεν είναι σαφείς: %1$s. Η παρακολούθηση του αποθέματος και η εκτίμηση επιπέδου μπορεί να είναι ανακριβείς.</string>
+    <string name="pk_no_unit">χωρίς μονάδα</string>
+    <string name="custom_range">Προσαρμοσμένη</string>
+    <string name="setup_no_medicines_guidance">Προσθέστε πρώτα ένα φάρμακο και έπειτα μια υπενθύμιση για αυτό. Ένα φάρμακο από μόνο του δεν προγραμματίζει ειδοποιήσεις.</string>
+    <string name="setup_no_reminders_guidance">Ένα φάρμακο από μόνο του δεν προγραμματίζει ειδοποιήσεις. Προσθέστε μια υπενθύμιση για να προγραμματίσετε ειδοποιήσεις.</string>
+    <string name="setup_guidance_getting_started">Ξεκινώντας</string>
+    <string name="reminder_types_help">Μάθετε περισσότερα για τους τύπους υπενθυμίσεων</string>
+    <string name="stock_decrement_preview">Το απόθεμα θα μειωθεί κατά %1$s.</string>
+    <string name="stock_decrement_unreadable">Δεν είναι δυνατός ο υπολογισμός της μείωσης του αποθέματος, επειδή αυτή η ποσότητα δεν είναι έγκυρη.</string>
+    <string name="quick_log">Γρήγορη καταχώριση %1$s</string>
+    <string name="choose_medicine">Επιλέξτε φάρμακο</string>
+    <string name="no_amount">Χωρίς ποσότητα</string>
+    <string name="log_at_current_time">Καταχώριση %1$s</string>
+    <string name="log_at_another_time">Καταχώριση με άλλη ώρα</string>
+    <string name="manual_dose_logged">Η δόση καταχωρίστηκε</string>
+    <string name="manual_dose_log_failed">Δεν ήταν δυνατή η καταχώριση της δόσης</string>
+    <string name="medicine_name_required">Εισαγάγετε όνομα φαρμάκου</string>
+    <string name="out_of_stock">Εξαντλήθηκε το απόθεμα</string>
+    <string name="expired">Έληξε</string>
+    <string name="reminder">Υπενθύμιση</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="discard">Απόρριψη</string>
+    <string name="save_changes_question">Αποθήκευση αλλαγών;</string>
+    <string name="switch_to_text_input">Εναλλαγή σε εισαγωγή κειμένου</string>
+    <string name="switch_to_calendar">Εναλλαγή σε ημερολόγιο</string>
+    <string name="event_saved">Το συμβάν αποθηκεύτηκε</string>
+    <string name="copy_or_paste">Αντιγραφή ή επικόλληση</string>
+    <string name="copied">Αντιγράφηκε</string>
+    <string name="paste_no_time">Δεν ήταν δυνατή η επικόλληση της ώρας</string>
+    <string name="paste_no_date">Δεν ήταν δυνατή η επικόλληση της ημερομηνίας</string>
 </resources>

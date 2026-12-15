@@ -14,13 +14,14 @@ fun Medicine.toEntity(): MedicineEntity = MedicineEntity(
     iconId = iconId,
     amount = amount,
     refillSizes = if (refillSize != 0.0) mutableListOf(refillSize) else mutableListOf(),
-    unit = unit,
     sortOrder = sortOrder,
     notes = notes,
     showNotificationAsAlarm = showNotificationAsAlarm,
     productionDate = productionDate.toEpochDay(),
     expirationDate = expirationDate.toEpochDay(),
-    cannotBeSkipped = cannotBeSkipped
+    cannotBeSkipped = cannotBeSkipped,
+    halfLifeHours = halfLifeHours,
+    timeToPeakHours = timeToPeakHours
 )
 
 fun FullMedicineEntity.toModel(): Medicine {
@@ -33,7 +34,6 @@ fun FullMedicineEntity.toModel(): Medicine {
         iconId = medicine.iconId,
         amount = medicine.amount,
         refillSize = medicine.refillSizes?.firstOrNull() ?: 0.0,
-        unit = medicine.unit ?: "",
         notes = medicine.notes ?: "",
         showNotificationAsAlarm = medicine.showNotificationAsAlarm,
         productionDate = LocalDate.ofEpochDay(medicine.productionDate),
@@ -41,6 +41,8 @@ fun FullMedicineEntity.toModel(): Medicine {
         sortOrder = medicine.sortOrder,
         tags = tags.map { it.toModel() },
         reminders = reminders.map { it.toModel() },
-        cannotBeSkipped = medicine.cannotBeSkipped
+        cannotBeSkipped = medicine.cannotBeSkipped,
+        halfLifeHours = medicine.halfLifeHours,
+        timeToPeakHours = medicine.timeToPeakHours
     )
 }

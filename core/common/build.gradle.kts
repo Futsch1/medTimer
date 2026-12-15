@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.futsch1.medtimer.core.common"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         minSdk = 28
@@ -36,4 +38,5 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.espresso.idling.resource)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+    testImplementation(libs.junit4)
 }

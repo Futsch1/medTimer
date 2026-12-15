@@ -1,8 +1,10 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:ns0="http://schemas.android.com/tools">
+    <string name="help">Справка</string>
+    <string name="help_english_only">Справка в настоящее время доступна только на английском языке.</string>
     <string name="continuous_from">Непрерывный интервал, начиная с %1$s</string>
     <string name="continuous_interval_reminder">Напоминание о непрерывном интервале</string>
-    <string name="continuous_interval_reminder_help">Начните напоминание на основе временного интервала (например, каждые 6 часов) с указанного момента. Этот шаблон является непрерывным, игнорируя ограничения по времени суток, пока не будет отключен вручную.</string>
+    <string name="continuous_interval_reminder_help">Повторять через фиксированный промежуток времени от момента начала, например каждые 6 часов.</string>
     <string name="cycle_reminder">Цикличные напоминания</string>
     <string name="cycle_start_date">Дата начала цикла</string>
     <string name="daily_from_to">Ежедневный интервал от %1$s до %2$s</string>
@@ -24,24 +26,27 @@
     <string name="skipped">Пропущено</string>
     <string name="taken">Принято</string>
     <string name="time_based_reminder">Напоминание по времени</string>
-    <string name="time_based_reminder_help">Установите определенное время (например, 8:00) и настройте повторяющийся шаблон. Это обеспечивает точный контроль над определенными днями недели, днями месяца или сложными периодическими расписаниями (например, «каждые 3 дня»).</string>
+    <string name="time_based_reminder_help">Напоминать в выбранное время, например каждый день в 8:00.</string>
     <string name="weekday_limited">Ограничено до некоторых дней недели</string>
     <string name="windowed_interval_reminder">Напоминание об интервале в окне</string>
-    <string name="windowed_interval_reminder_help">Определите ежедневное активное окно (например, с 9:00 до 21:00), в котором первое напоминание всегда приходится на время начала. Последующие напоминания срабатывают через фиксированные промежутки времени до тех пор, пока не будет достигнуто время окончания. Полный шаблон сбрасывается каждый день.</string>
+    <string name="windowed_interval_reminder_help">Повторять с интервалами в течение ежедневного временного окна, например с 9:00 до 21:00.</string>
     <plurals name="days">
         <item quantity="one" ns0:ignore="ImpliedQuantity">день</item>
         <item quantity="few">дня</item>
         <item quantity="many">дней</item>
+        <item quantity="other">дней</item>
     </plurals>
     <plurals name="hours">
         <item quantity="one" ns0:ignore="ImpliedQuantity">час</item>
         <item quantity="few">часа</item>
         <item quantity="many">часов</item>
+        <item quantity="other">часов</item>
     </plurals>
     <plurals name="minutes">
         <item quantity="one" ns0:ignore="ImpliedQuantity">минута</item>
         <item quantity="few">минуты</item>
         <item quantity="many">минут</item>
+        <item quantity="other">минут</item>
     </plurals>
     <plurals name="sum_reminders">
         <item quantity="one">%1$d напоминание</item>
@@ -53,6 +58,7 @@
         <item quantity="one" ns0:ignore="ImpliedQuantity">неделя</item>
         <item quantity="few">недели</item>
         <item quantity="many">недель</item>
+        <item quantity="other">недель</item>
     </plurals>
     <string name="once">Один раз</string>
     <string name="daily">Ежедневно</string>
@@ -88,6 +94,11 @@
     <string name="ok">OK</string>
     <string name="cancel">Отменить</string>
     <string name="confirm">Подтвердить</string>
+    <string name="confirm_all">Подтвердить все</string>
+    <string name="taken_at">Принято в…</string>
+    <string name="taken_time_in_future">Время приёма не может быть в будущем</string>
+    <string name="taken_on_date">Принято %1$s</string>
+    <string name="change_date">Изменить дату</string>
     <string name="are_you_sure_delete_medicine">Вы точно хотите удалить лекарство?</string>
     <string name="no_reminders">Не установлено напоминаний</string>
     <string name="version">Версия %s</string>
@@ -130,7 +141,9 @@
     <string name="log_additional_dose">Записать дополнительную дозу</string>
     <string name="dismiss_notification_action">Действие при закрытии уведомления</string>
     <string name="skip_reminder">Пропустить дозу</string>
+    <string name="no_action">Без действия</string>
     <string name="snooze_duration">Время, на которое нужно отложить</string>
+    <string name="minutes_3">3 минуты</string>
     <string name="minutes_5">5 минут</string>
     <string name="minutes_10">10 минут</string>
     <string name="minutes_15">15 минут</string>
@@ -149,10 +162,12 @@
     <string name="weekend_start_time">Время начала</string>
     <string name="weekend_end_time">Время окончания</string>
     <string name="custom">Пользовательский…</string>
+    <string name="set_duration">Задать длительность…</string>
     <string name="advanced_settings">Продвинутые настройки</string>
     <string name="cycle_pause_days">Дни паузы</string>
     <string name="reminders">Напоминания</string>
     <string name="filter">Фильтр</string>
+    <string name="search">Поиск</string>
     <string name="seven_days">7 дней</string>
     <string name="analysis">Анализ</string>
     <string name="tabular_view">Табличный вид</string>
@@ -171,11 +186,12 @@
     <string name="edit_event">Изменить событие</string>
     <string name="intro_welcome">Добро пожаловать в MedTimer!</string>
     <string name="intro_welcome_description">MedTimer — это свободное приложение для напоминания о приеме лекарств с открытым исходным кодом, в котором особое внимание уделяется конфиденциальности.\n\nДля показа уведомлений о напоминаниях о приеме лекарств требуется разрешение.</string>
-    <string name="intro_medicine_description">Используйте вкладку «Лекарства» чтобы добавить лекарство которое вы принимаете и для которого хотите напоминание. Вы можете назначить метки лекарствам и настраивать их запасы.</string>
-    <string name="intro_reminder_description">Выберите лекарство, чтобы изменить его данные и добавить напоминания для различных доз лекарства которое вам нужно принимать.\n\nНапоминания могут быть временем или интервалами и могут быть ограничены конкретными днями.</string>
-    <string name="intro_notification_description">Когда наступит срок напоминания, появится уведомление, в котором вы сможете пометить дозу как принятую (нажав кнопку \"ПРИНЯТО\"), пропущенную (путем отклонения уведомления) или получить напоминание снова через некоторое время (\"ОТЛОЖИТЬ\").</string>
-    <string name="intro_overview_description">На экране обзора вы можете увидеть следующие напоминания и последние события напоминаний. События напоминаний можно редактировать, проводя пальцем вправо, и удалять, проводя пальцем влево.\n\nКроме того, вы можете вручную записывать дополнительные дозы одного из настроенных лекарств или пользовательского лекарства.</string>
-    <string name="intro_analysis_description">Приложение сохраняет все события напоминаний. Вы можете проанализировать свои прошлые дозы на экране анализа и экспортировать свою историю через меню (три точки). История останется, даже если лекарства или напоминания будут удалены или переименованы.</string>
+    <string name="intro_setup">Настройте первое напоминание</string>
+    <string name="intro_setup_description">Сначала добавьте лекарство, а затем создайте для него напоминание. MedTimer хранит эту информацию на вашем устройстве и никуда не отправляет данные о ваших лекарствах.\n\nЧтобы ознакомиться с полными инструкциями по настройке, прочитайте раздел «Начало работы».</string>
+    <string name="intro_getting_started_link">Начало работы</string>
+    <string name="intro_overview_orientation_description">В разделе «Обзор» отображаются напоминания для выбранного дня. Выберите день в строке недели. Значок состояния рядом с каждым напоминанием показывает, ожидает ли оно выполнения, было ли оно напомнено, принято, пропущено или отложено до возвращения домой. Нажмите на значок, чтобы изменить состояние напоминания.</string>
+    <string name="intro_notifications">Разрешение на уведомления</string>
+    <string name="intro_notifications_description">MedTimer необходимо разрешение на отправку уведомлений, чтобы сообщать вам о наступлении времени напоминания. Вы можете пропустить введение и выбрать, разрешать ли уведомления; изменить это решение можно позже в настройках Android.</string>
     <string name="show_intro">Показать описание приложения</string>
     <string name="are_you_sure_delete_reminder_event">Вы точно хотите удалить событие напоминания?</string>
     <string name="notification_importance">Приоритет напоминаний</string>
@@ -194,8 +210,8 @@
     <string name="every_day_of_month">Каждый день месяца</string>
     <string name="on_day_of_month">В %s числа месяца</string>
     <string name="never">Никогда</string>
-    <string name="medicines_tab_description">Вкладка "Лекарства</string>
-    <string name="overview_tab_description">Вкладка "Обзор</string>
+    <string name="medicines_tab_description">Вкладка \"Лекарства\"</string>
+    <string name="overview_tab_description">Вкладка \"Обзор\"</string>
     <string name="statistics_tab_description">Вкладка Статистика</string>
     <string name="previous_month">Предыдущий месяц</string>
     <string name="next_month">Следующий месяц</string>
@@ -219,14 +235,16 @@
     <string name="weeks_abbr">н</string>
     <string name="create_reminder">Создать напоминание</string>
     <string name="interval">Интервал</string>
+    <string name="reset_interval">Сбросить интервал</string>
     <string name="interval_start_time">Время начала интервала</string>
     <string name="interval_start_reminded">Интервал начинается с момента напоминания</string>
     <string name="interval_start_processed">Интервал начинается, когда он взят или пропущен</string>
     <string name="invalid_input">Недопустимый ввод</string>
     <string name="medicine_stock">Запас медикаментов</string>
     <string name="amount">Сумма</string>
+    <string name="remaining_stock">Остаток запаса</string>
     <string name="reminder_threshold">Порог напоминания</string>
-    <string name="refill_size">Размер заправки</string>
+    <string name="refill_size">Количество пополнения</string>
     <string name="refill_now">Пополнить сейчас</string>
     <string name="variable_amount">Укажите дозировку при приеме</string>
     <string name="tags">Теги</string>
@@ -236,7 +254,7 @@
     <string name="unlimited">Неограниченное количество</string>
     <string name="override_dnd">Всегда воспроизводите звук уведомления</string>
     <string name="override_dnd_summary">Воспроизводит звук уведомлений, если включена только вибрация или не беспокоить без вибрации или отключения звука</string>
-    <string name="enable_dnd_dialog">Чтобы разрешить постоянное воспроизведение звуков уведомлений, включите доступ &amp;quot;Не беспокоить&amp;quot; для MedTimer в следующем меню</string>
+    <string name="enable_dnd_dialog">Чтобы разрешить постоянное воспроизведение звуков уведомлений, включите доступ \"Не беспокоить\" для MedTimer в следующем меню</string>
     <string name="app_authentication">Требуйте аутентификации для открытия приложения</string>
     <string name="login">Вход в MedTimer с помощью биометрической аутентификации</string>
     <string name="privacy_settings">Настройки конфиденциальности</string>
@@ -245,6 +263,7 @@
     <string name="disable_widget_summary">Запретить виджетам отображать конфиденциальную информацию о лекарствах на главном экране</string>
     <string name="re_raise_event">Повторно вызвать событие</string>
     <string name="notification_reminder_settings">Настройки уведомлений и напоминаний</string>
+    <string name="notifications_missing_or_late">Уведомления не приходят или приходят с задержкой</string>
     <string name="display_settings">Настройки дисплея</string>
     <string name="use_relative_date_time_summary">Показывайте относительную дату/время для напоминаний</string>
     <string name="use_relative_date_time">Относительная дата/время</string>
@@ -254,7 +273,7 @@
     <string name="big_notifications">Большие кнопки уведомлений</string>
     <string name="reminded">Напомнили</string>
     <string name="estimated_run_out_date">Предполагаемая дата окончания</string>
-    <string name="create_calendar_entry">Создать запись в календаре</string>
+    <string name="create_calendar_entry">Добавить предполагаемую дату окончания запаса в календарь</string>
     <string name="notes">Заметки</string>
     <string name="automatically_taken">Автоматически помечайте как принятые</string>
     <string name="sort">Сортировать</string>
@@ -282,6 +301,8 @@
     <string name="reminder_status_summary">Включите переключатель, чтобы задать первую или последнюю дату уведомления. Оставьте оба выключенными для отсутствия ограничений.</string>
     <string name="further_settings">Дополнительные настройки</string>
     <string name="alarm_settings">Настройки будильника</string>
+    <string name="alarm_volume_ramp">Постепенно увеличивать громкость будильника</string>
+    <string name="off">Выкл.</string>
     <string name="no_alarm_sound_when_silent">Нет звука будильника в беззвучном режиме</string>
     <string name="no_vibration_when_silent">Нет вибрации в беззвучном режиме</string>
     <string name="alarm_ringtone">Мелодия будильника</string>
@@ -301,6 +322,7 @@
     <string name="show_taken_time_in_overview">Показать время приёма в обзоре</string>
     <string name="show_reminded_time_in_overview">Показать время напоминания в обзоре</string>
     <string name="show_stock_changes_in_overview">Показать изменения запасов в обзоре</string>
+    <string name="group_overview_events">Группировать записи по времени напоминания в обзоре</string>
     <string name="expiration_settings">Настройки срока годности</string>
     <string name="remind_days_before_expiration">Напоминать за дни до истечения срока годности</string>
     <string name="medicine_stock_settings">Настройки запасов лекарств</string>
@@ -316,6 +338,7 @@
     <string name="create_expiration_date_reminder">Создать напоминание о сроке годности</string>
     <string name="duplicate">Дублировать</string>
     <string name="duplicate_including_reminders">Дублировать вместе с напоминаниями</string>
+    <string name="duplicate_name">%1$s (копия)</string>
     <string name="weekly">Еженедельно</string>
     <string name="monthly">Ежемесячно</string>
     <string name="automatic_backup">Автоматическое резервное копирование</string>
@@ -336,6 +359,7 @@
     <string name="home_location_error">Не удалось определить ваше текущее местоположение</string>
     <string name="exact_reminders_warning_title">Точные напоминания отключены</string>
     <string name="exact_reminders_warning_summary">Напоминания могут срабатывать на несколько минут позже запланированного. Если вам нужны точные напоминания (за счёт незначительного увеличения расхода батареи), включите это в настройках уведомлений.</string>
+    <string name="enable">Включить</string>
     <string name="medicine_settings">Настройки лекарства</string>
     <string name="medicine_cannot_be_skipped">Лекарство нельзя пропустить</string>
     <string name="medicine_cannot_be_skipped_summary">Если включено, все напоминания об этом лекарстве можно закрыть только отметив лекарство как принятое.</string>
@@ -346,7 +370,7 @@
     <string name="next_week">Следующая неделя</string>
     <string name="stock_after_simulation_end">После %s</string>
     <string name="move_medicine">Переместить лекарство</string>
-    <string name="recent_custom">Последний пользовательский элемент</string>
+    <string name="recent_doses">Последние дозы</string>
     <string name="use_current_time">Использовать текущее время</string>
     <string name="navigate_up">Перейти назад</string>
     <string name="close">Закрыть</string>
@@ -354,4 +378,47 @@
     <string name="back">Назад</string>
     <string name="enter_time">Введите время приёма</string>
     <string name="medicine">Лекарство</string>
+    <string name="levels">Уровни</string>
+    <string name="level_estimate">Оценка уровня</string>
+    <string name="half_life">Период полувыведения (часы)</string>
+    <string name="time_to_peak">Время до пика (часы)</string>
+    <string name="half_life_summary">Укажите, чтобы оценивать уровень этого лекарства в организме с течением времени на экране анализа</string>
+    <string name="time_to_peak_summary">Время от приёма дозы до её максимального уровня</string>
+    <string name="pk_disclaimer">Относительный уровень, оценённый по принятым дозам с помощью простой модели. Не является медицинской рекомендацией.</string>
+    <string name="pk_empty">Укажите период полувыведения и время до пика в настройках лекарства, чтобы увидеть здесь его расчётный уровень.</string>
+    <string name="pk_settings_info">Уровни оцениваются по однокамерной модели с всасыванием первого порядка. Необходимо указать и период полувыведения, и время до пика. Количество дозы можно указывать в любой единице (например, 2,5 mg), но все дозы одного лекарства должны использовать одну и ту же.</string>
+    <string name="pk_ignored_doses">Дозы без читаемого количества (например, 2,5 mg) не учитываются: %1$d</string>
+    <string name="pk_extra_numbers">%1$s не отображается, так как некоторые дозы содержат в количестве больше одного числа, например \"%2$s\". Измените их на одно количество.</string>
+    <string name="pk_incomplete_number">%1$s не отображается, так как некоторые количества не удаётся полностью прочитать в числовом формате телефона, например \"%2$s\". Записывайте дробную часть через \"%3$s\".</string>
+    <string name="pk_unit_conflict">%1$s не отображается, так как его дозы указаны в разных единицах: %2$s. Измените количества, чтобы все они использовали одну единицу.</string>
+    <string name="inconclusive_dose_units_warning">Единицы доз указаны неоднозначно: %1$s. Отслеживание запасов и оценка уровня могут быть неточными.</string>
+    <string name="pk_no_unit">без единицы</string>
+    <string name="custom_range">Пользовательский</string>
+    <string name="setup_no_medicines_guidance">Сначала добавьте лекарство, а затем напоминание для него. Одно лекарство не планирует уведомления.</string>
+    <string name="setup_no_reminders_guidance">Одно лекарство не планирует уведомления. Добавьте напоминание, чтобы запланировать уведомления.</string>
+    <string name="setup_guidance_getting_started">Начало работы</string>
+    <string name="reminder_types_help">Подробнее о типах напоминаний</string>
+    <string name="stock_decrement_preview">Запас уменьшится на %1$s.</string>
+    <string name="stock_decrement_unreadable">Не удалось определить уменьшение запаса: указано недопустимое количество.</string>
+    <string name="quick_log">Быстрая запись на %1$s</string>
+    <string name="choose_medicine">Выберите лекарство</string>
+    <string name="no_amount">Без количества</string>
+    <string name="log_at_current_time">Записать на %1$s</string>
+    <string name="log_at_another_time">Записать на другое время</string>
+    <string name="manual_dose_logged">Доза записана</string>
+    <string name="manual_dose_log_failed">Не удалось записать дозу</string>
+    <string name="medicine_name_required">Введите название лекарства</string>
+    <string name="out_of_stock">Запас закончился</string>
+    <string name="expired">Просрочено</string>
+    <string name="reminder">Напоминание</string>
+    <string name="save">Сохранить</string>
+    <string name="discard">Отменить изменения</string>
+    <string name="save_changes_question">Сохранить изменения?</string>
+    <string name="switch_to_text_input">Переключиться на ввод текста</string>
+    <string name="switch_to_calendar">Переключиться на календарь</string>
+    <string name="event_saved">Событие сохранено</string>
+    <string name="copy_or_paste">Копировать или вставить</string>
+    <string name="copied">Скопировано</string>
+    <string name="paste_no_time">Не удалось вставить время</string>
+    <string name="paste_no_date">Не удалось вставить дату</string>
 </resources>

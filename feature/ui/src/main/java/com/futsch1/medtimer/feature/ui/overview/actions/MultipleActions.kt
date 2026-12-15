@@ -4,25 +4,29 @@ import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 
 class MultipleActions(
     val events: List<OverviewEvent>
-) : Actions {
+) : Actions() {
 
-    val allActions = events.map { ActionsFactory().createActions(it) }
+    val allActions = events.mapNotNull { ActionsFactory().createActions(it) }
     override suspend fun buttonClicked(visitor: ActionsVisitor) {
         for (action in allActions) {
-            action?.buttonClicked(visitor)
+            action.buttonClicked(visitor)
         }
     }
 
-    override val visibleButtons: MutableList<Button> = Button.entries.toMutableList()
+    override fun supportsIntention(intention: Intention): Boolean {
+        return (allActions.any { it.supportsIntention(intention) })
+    }
 
-    init {
-        // Show only buttons that are visible in all actions
-        for (action in allActions) {
-            for (button in Button.entries) {
-                if (action?.visibleButtons?.contains(button) == false) {
-                    visibleButtons.remove(button)
-                }
-            }
+    override fun buttonFor(intention: Intention): Button {
+        return when (intention) {
+            Intention.CONFIRM -> if (allActions.map { it.visibleButtons.contains(Button.TAKEN) }
+                    .any()) Button.TAKEN else Button.ACKNOWLEDGED
+
+            Intention.SKIP -> Button.SKIPPED
+            Intention.RESCHEDULE -> Button.RESCHEDULE
+            Intention.SET_TIME -> Button.TAKEN_AT
+            Intention.RERAISE -> Button.RERAISE
+            Intention.DELETE -> Button.DELETE
         }
     }
 }

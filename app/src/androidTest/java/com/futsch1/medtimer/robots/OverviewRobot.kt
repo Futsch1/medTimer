@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
@@ -41,6 +42,34 @@ class OverviewRobot(private val ui: ComposeUi) {
         list.await(LONG_TIMEOUT) { eventCount() >= expected }
     }
 
+    /**
+     * Counts the composed headers of groups with two or more events, like [eventCount] counts the
+     * composed events. A one-event group has no header.
+     */
+    fun groupCount(): Int = list.count(GROUP_TIME)
+
+    fun assertGroupCount(expected: Int) {
+        list.await { groupCount() == expected }
+    }
+
+    /** Opens the group at [index]'s overflow and confirms all its events. */
+    fun confirmAll(index: Int) {
+        list.scope(OverviewTestTags.group(index)).click(GROUP_MENU)
+        clickAction(CoreUiR.string.taken)
+    }
+
+    fun assertGroupTimeContains(index: Int, substring: String) {
+        val group = list.scope(OverviewTestTags.group(index))
+        var times = emptyList<String>()
+        val found = runCatching {
+            group.await {
+                times = group.textsUnder(GROUP_TIME)
+                times.any { it.contains(substring) }
+            }
+        }.isSuccess
+        assertTrue(found, "Group $index has no time containing '$substring': $times")
+    }
+
     fun clickEventState(index: Int) {
         scrollToEvent(index)
         stateButtonAtEvent(index).performClick()
@@ -49,6 +78,20 @@ class OverviewRobot(private val ui: ComposeUi) {
     fun clickEvent(index: Int) {
         scrollToEvent(index)
         eventCardAtEvent(index).performClick()
+    }
+
+    fun clickEventContaining(substring: String) {
+        list.scrollUntilText(EVENT_CARD, EVENT_TEXT, substring)
+        val index = currentIndexOf(substring)
+        assertTrue(index != null, "No Overview event contains '$substring': ${eventTexts()}")
+        list.nodeAt(EVENT_CARD, index).performClick()
+    }
+
+    fun clickEventStateContaining(substring: String) {
+        list.scrollUntilText(EVENT_CARD, EVENT_TEXT, substring)
+        val index = currentIndexOf(substring)
+        assertTrue(index != null, "No Overview event contains '$substring': ${eventTexts()}")
+        stateButton(index).performClick()
     }
 
     fun longClickEvent(index: Int) {
@@ -73,6 +116,21 @@ class OverviewRobot(private val ui: ComposeUi) {
     fun assertEventContains(substring: String) {
         list.await { allEventTexts().any { it.contains(substring) } }
     }
+
+    fun assertEventAtTime(eventText: String, time: String) {
+        list.scrollToIndex(0)
+        var visibleTexts = emptyList<String>()
+        val found = runCatching {
+            list.await(LONG_TIMEOUT) {
+                visibleTexts = eventTexts()
+                visibleTexts.any { it.contains(eventText) && it.contains(time) }
+            }
+        }.isSuccess
+        assertTrue(found, "No Overview event contains '$eventText' at '$time': $visibleTexts")
+    }
+
+    /** Unlike [assertEventContains], does not scroll the list: the event has to be in view where the list stands. */
+    fun assertEventInView(substring: String) = list.assertDisplayed(hasText(substring, substring = true))
 
     fun assertNoEventContains(substring: String) {
         list.self().assertExists()
@@ -105,6 +163,33 @@ class OverviewRobot(private val ui: ComposeUi) {
     fun assertActionAbsent(@StringRes labelRes: Int) =
         actionMenu.assertAbsent(hasText(ui.getString(labelRes)))
 
+    fun assertActionAbsentForEventContaining(substring: String, @StringRes labelRes: Int) {
+        list.scrollUntilText(EVENT_CARD, EVENT_TEXT, substring)
+        val index = currentIndexOf(substring)
+        assertTrue(index != null, "No Overview event contains '$substring': ${eventTexts()}")
+        stateButton(index).performClick()
+        assertActionAbsent(labelRes)
+        closeActionMenu()
+    }
+
+    /** The warning cards above the event list, found by their title. */
+    fun assertWarningShown(@StringRes titleRes: Int) = screen.assertDisplayed(hasText(ui.getString(titleRes)))
+
+    fun isWarningShown(@StringRes titleRes: Int) = screen.exists(hasText(ui.getString(titleRes)))
+
+    fun assertWarningGone(@StringRes titleRes: Int) = screen.await { !isWarningShown(titleRes) }
+
+    fun clickWarningButton(@StringRes titleRes: Int, @StringRes labelRes: Int) =
+        warning(titleRes).click(hasText(ui.getString(labelRes)))
+
+    private fun warning(@StringRes titleRes: Int) = screen.scope(
+        when (titleRes) {
+            CoreUiR.string.battery_optimization_warning_title -> OverviewTestTags.BATTERY_WARNING
+            CoreUiR.string.exact_reminders_warning_title -> OverviewTestTags.EXACT_REMINDERS_WARNING
+            else -> error("Unknown Overview warning title resource: $titleRes")
+        }
+    )
+
     fun logManualDose() = screen.click(hasTestTag(OverviewTestTags.LOG_MANUAL_DOSE))
 
     fun previousWeek() = screen.click(description(CoreUiR.string.previous_week))
@@ -119,6 +204,10 @@ class OverviewRobot(private val ui: ComposeUi) {
     }
 
     fun toggleFilter(filter: OverviewFilter) = screen.click(hasTestTag(OverviewTestTags.filter(filter)))
+
+    fun assertFilterOff(filter: OverviewFilter) {
+        screen.node(hasTestTag(OverviewTestTags.filter(filter))).assertIsOff()
+    }
 
     fun assertDaySelected(date: LocalDate) {
         screen.node(hasTestTag(OverviewTestTags.day(date))).assertIsSelected()
@@ -193,6 +282,8 @@ class OverviewRobot(private val ui: ComposeUi) {
         val EVENT_CARD = hasTestTag(OverviewTestTags.EVENT_CARD)
         val EVENT_STATE_BUTTON = hasTestTag(OverviewTestTags.EVENT_STATE_BUTTON)
         val EVENT_TEXT = hasTestTag(OverviewTestTags.EVENT_TEXT)
+        val GROUP_TIME = hasTestTag(OverviewTestTags.GROUP_TIME)
+        val GROUP_MENU = hasTestTag(OverviewTestTags.GROUP_MENU)
         val SELECTION_BAR = hasTestTag(OverviewTestTags.SELECTION_BAR)
         const val LONG_TIMEOUT = 20_000L
 

@@ -29,6 +29,7 @@ fun UserPreferences.toSettingsBackup(): SettingsBackup = SettingsBackup(
     showTakenTimeInOverview = showTakenTimeInOverview,
     showRemindedTimeInOverview = showRemindedTimeInOverview,
     showStockChangesInOverview = showStockChangesInOverview,
+    groupOverviewEvents = groupOverviewEvents,
     systemLocale = systemLocale,
     theme = theme.name,
     hideMedicineName = hideMedicineName,
@@ -44,6 +45,7 @@ fun UserPreferences.toSettingsBackup(): SettingsBackup = SettingsBackup(
     homeLatitude = homeLocation?.latitude,
     homeLongitude = homeLocation?.longitude,
     homeRadiusMeters = homeLocation?.radiusMeters,
+    alarmVolumeRampSeconds = alarmVolumeRampSeconds,
 )
 
 fun SettingsBackup.applyTo(preferencesDataSource: PreferencesDataSource) {
@@ -79,6 +81,10 @@ fun SettingsBackup.applyTo(preferencesDataSource: PreferencesDataSource) {
         PreferencesDataSource.SHOW_STOCK_CHANGES_IN_OVERVIEW,
         showStockChangesInOverview ?: true
     )
+    preferencesDataSource.putBoolean(
+        PreferencesDataSource.GROUP_OVERVIEW_EVENTS,
+        groupOverviewEvents ?: true
+    )
     preferencesDataSource.putBoolean(PreferencesDataSource.SYSTEM_LOCALE, systemLocale)
     preferencesDataSource.putString(
         PreferencesDataSource.THEME,
@@ -91,6 +97,10 @@ fun SettingsBackup.applyTo(preferencesDataSource: PreferencesDataSource) {
     preferencesDataSource.putString(PreferencesDataSource.ALARM_RINGTONE, alarmRingtone)
     preferencesDataSource.putBoolean(PreferencesDataSource.NO_ALARM_SOUND_WHEN_SILENT, noAlarmSoundWhenSilent)
     preferencesDataSource.putBoolean(PreferencesDataSource.NO_VIBRATION_WHEN_SILENT, noVibrationWhenSilent)
+    preferencesDataSource.putString(
+        PreferencesDataSource.ALARM_VOLUME_RAMP_SECONDS,
+        alarmVolumeRampSeconds.toString()
+    )
     preferencesDataSource.setAutomaticBackupInterval(BackupInterval.valueOf(automaticBackupInterval))
     automaticBackupDirectory?.let { preferencesDataSource.setAutomaticBackupDirectory(it.toUri()) }
     preferencesDataSource.putBoolean(PreferencesDataSource.LOCATION_SNOOZE_ENABLED, locationBasedSnooze)

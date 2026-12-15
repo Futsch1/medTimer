@@ -2,7 +2,6 @@ package com.futsch1.medtimer.feature.ui.overview
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,7 +25,6 @@ internal val ARC_SCRIM_BLEED = 32.dp
  * A composable of its own so that its per-frame alpha animation invalidates only itself, rather
  * than the scope hosting the buttons' own transitions.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun ArcScrim(expanded: Boolean) {
     val scrimColor = MaterialTheme.colorScheme.scrim

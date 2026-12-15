@@ -9,15 +9,14 @@ import android.text.Spanned
 import android.text.style.ImageSpan
 import androidx.core.content.ContextCompat
 import androidx.core.text.bold
-
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.common.helpers.TimeHelper
 import com.futsch1.medtimer.core.common.helpers.TintedImageSpan
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
-import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
+import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
 import javax.inject.Inject
@@ -82,13 +81,9 @@ class ReminderStringFormatter @Inject constructor(
 
     fun formatReminderForWidget(reminderEvent: ReminderEvent, isShort: Boolean): Spanned {
         val takenTime = (if (isShort)
-            timeFormatter.toConfigurableTimeString(
-                reminderEvent.remindedTimestamp, true
-            )
+            timeFormatter.toTimeString(reminderEvent.remindedTimestamp)
         else
-            timeFormatter.toConfigurableDateTimeString(
-                reminderEvent.remindedTimestamp
-            )) + ": "
+            timeFormatter.toDateTimeString(reminderEvent.remindedTimestamp)) + ": "
         val reminderTypeSpan = getReminderTypeSpan(reminderEvent)
 
         val amountStatusString =
@@ -104,13 +99,9 @@ class ReminderStringFormatter @Inject constructor(
         isShort: Boolean
     ): Spanned {
         val scheduledTime = (if (isShort)
-            timeFormatter.toConfigurableTimeString(
-                simulatedReminder.scheduledReminder.timestamp, true
-            )
+            timeFormatter.toTimeString(simulatedReminder.scheduledReminder.timestamp)
         else
-            timeFormatter.toConfigurableDateTimeString(
-                simulatedReminder.scheduledReminder.timestamp
-            )) + ": "
+            timeFormatter.toDateTimeString(simulatedReminder.scheduledReminder.timestamp)) + ": "
         val reminderTypeSpan = getReminderTypeSpan(simulatedReminder.scheduledReminder.reminder.reminderType)
 
         return SpannableStringBuilder().append(reminderTypeSpan).append(scheduledTime)
@@ -143,7 +134,7 @@ class ReminderStringFormatter @Inject constructor(
                 ReminderType.OUT_OF_STOCK -> {
                     MedicineHelper.formatAmount(
                         scheduledReminder.medicine.amount,
-                        scheduledReminder.medicine.unit
+                        scheduledReminder.medicine
                     )
                 }
 
@@ -174,7 +165,7 @@ class ReminderStringFormatter @Inject constructor(
                 || !simulatedReminder.scheduledReminder.medicine.isStockManagementActive()
             ) return SpannableStringBuilder()
 
-            val drawable = ContextCompat.getDrawable(context, R.drawable.box_seam)
+            val drawable = ContextCompat.getDrawable(context, R.drawable.medication_pill_bottle)
             if (drawable != null) {
                 span.append(", ")
                 val iconStart = span.length
@@ -186,13 +177,18 @@ class ReminderStringFormatter @Inject constructor(
                     Spanned.SPAN_INCLUSIVE_EXCLUSIVE
                 )
             }
-            span.append(MedicineHelper.formatAmount(simulatedReminder.stockBefore, simulatedReminder.scheduledReminder.medicine.unit))
+            span.append(
+                MedicineHelper.formatAmount(
+                    simulatedReminder.stockBefore,
+                    simulatedReminder.scheduledReminder.medicine
+                )
+            )
             if (simulatedReminder.stockAfter != simulatedReminder.stockBefore) {
                 span.append(" ➡ ")
                 span.append(
                     MedicineHelper.formatAmount(
                         simulatedReminder.stockAfter,
-                        simulatedReminder.scheduledReminder.medicine.unit
+                        simulatedReminder.scheduledReminder.medicine
                     )
                 )
             }
@@ -205,7 +201,7 @@ class ReminderStringFormatter @Inject constructor(
             reminderEvent.stockBefore == reminderEvent.stockAfter
         ) return SpannableStringBuilder()
         val span = SpannableStringBuilder()
-        val drawable = ContextCompat.getDrawable(context, R.drawable.box_seam)
+        val drawable = ContextCompat.getDrawable(context, R.drawable.medication_pill_bottle)
         if (drawable != null) {
             span.append(", ")
             val iconStart = span.length

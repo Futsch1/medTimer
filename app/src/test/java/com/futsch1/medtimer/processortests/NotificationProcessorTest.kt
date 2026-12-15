@@ -165,6 +165,27 @@ class NotificationProcessorTest {
     }
 
     @Test
+    fun backdatedTakenRecordsTheSuppliedTime() {
+        testReminderContext.instant = Instant.ofEpochSecond(10)
+        val reminderNotificationData = fillWithOneReminder(testReminderContext)
+        testReminderContext.repositoryFakes.reminderEvents[0].notificationId = 1
+        testReminderContext.notificationManagerFake.add(1, reminderEventIds = intArrayOf(1))
+
+        runBlocking {
+            notificationProcessor.processReminderEventsInNotification(
+                reminderNotificationData.reminderEventIds.toList(),
+                ReminderEvent.ReminderStatus.TAKEN,
+                Instant.ofEpochSecond(4)
+            )
+        }
+
+        assertEquals(ReminderEventEntity.ReminderEntityStatus.TAKEN, testReminderContext.repositoryFakes.reminderEvents[0].status)
+        // The supplied time wins over the current time
+        assertEquals(4, testReminderContext.repositoryFakes.reminderEvents[0].processedTimestamp)
+        verify(testReminderContext.notificationManagerFake.mock, times(1)).cancel(1)
+    }
+
+    @Test
     fun takenClearsPendingLocationSnooze() {
         testReminderContext.instant = Instant.ofEpochSecond(10)
         val reminderNotificationData = fillWithOneReminder(testReminderContext)
@@ -207,5 +228,27 @@ class NotificationProcessorTest {
         verify(testReminderContext.notificationManagerFake.mock, times(1)).notify(eq(1), any())
         // First reminder still raised
         assertEquals(ReminderEventEntity.ReminderEntityStatus.RAISED, testReminderContext.repositoryFakes.reminderEvents[0].status)
+    }
+
+    @Test
+    fun removeLastOpenFromStaleNotification() {
+        testReminderContext.instant = Instant.ofEpochSecond(10)
+        testReminderContext.notificationId = 2
+        fillWithTwoReminders(testReminderContext)
+        testReminderContext.repositoryFakes.reminderEvents[0].notificationId = 1
+        testReminderContext.repositoryFakes.reminderEvents[1].notificationId = 1
+        // The first event was already taken, but its re-posted notification is not shown yet
+        testReminderContext.repositoryFakes.reminderEvents[0].status = ReminderEventEntity.ReminderEntityStatus.TAKEN
+        testReminderContext.notificationManagerFake.add(1, intArrayOf(1, 2), intArrayOf(1, 2))
+
+        runBlocking {
+            notificationProcessor.processReminderEventsInNotification(
+                listOf(2),
+                ReminderEvent.ReminderStatus.TAKEN
+            )
+        }
+        // No event is open anymore, so the notification is removed instead of showing the taken one again
+        verify(testReminderContext.notificationManagerFake.mock, times(1)).cancel(1)
+        verify(testReminderContext.notificationManagerFake.mock, never()).notify(eq(1), any())
     }
 }

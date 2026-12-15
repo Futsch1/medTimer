@@ -46,10 +46,12 @@ class MaterialPickers {
 
     /** Until the picker's window is up, Espresso resolves the screen behind it as the root. */
     private fun awaitPicker(confirmButtonId: Int) {
-        val instrumentation = InstrumentationRegistry.getInstrumentation()
-        UiDevice.getInstance(instrumentation)
-            .wait(Until.hasObject(selector(confirmButtonId)), DISMISSAL_TIMEOUT)
+        if (!pickerAppears(confirmButtonId)) fail("The picker did not open")
     }
+
+    private fun pickerAppears(confirmButtonId: Int): Boolean =
+        UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+            .wait(Until.hasObject(selector(confirmButtonId)), DISMISSAL_TIMEOUT)
 
     /** A picker left standing swallows the next tap, so the dismissal is retried and then insisted on. */
     private fun confirmAndAwaitDismissal(buttonId: Int) {

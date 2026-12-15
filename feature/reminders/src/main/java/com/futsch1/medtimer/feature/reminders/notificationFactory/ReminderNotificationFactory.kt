@@ -45,7 +45,7 @@ abstract class ReminderNotificationFactory(
         )
 
     init {
-        val contentIntent: PendingIntent = getStartAppIntent()
+        val contentIntent: PendingIntent = getShowReminderDayPendingIntent(reminderNotification)
 
         builder.setSmallIcon(R.drawable.capsule)
         builder.setContentTitle(context.getString(R.string.notification_title))
@@ -106,7 +106,13 @@ abstract class ReminderNotificationFactory(
                 addSkippedAction()
             }
 
-            else -> {
+            DismissNotificationAction.TAKE -> {
+                addSkippedAction()
+                addSnoozeAction()
+            }
+
+            DismissNotificationAction.NO_ACTION -> {
+                addTakenAction()
                 addSkippedAction()
                 addSnoozeAction()
             }

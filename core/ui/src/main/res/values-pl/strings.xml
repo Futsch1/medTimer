@@ -1,8 +1,10 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="help">Pomoc</string>
+    <string name="help_english_only">Pomoc jest obecnie dostępna tylko w języku angielskim.</string>
     <string name="continuous_from">Ciągły odstęp rozpoczynający się od %1$s</string>
     <string name="continuous_interval_reminder">Przypomnienie co określony czas</string>
-    <string name="continuous_interval_reminder_help">Ustaw przypomnienie, które będzie się powtarzać co dany odstęp czasu (np. co 6 godzin), zaczynając od wybranego momentu. Będzie ono działać bez przerwy, bez względu na porę dnia, dopóki go nie wyłączysz.</string>
+    <string name="continuous_interval_reminder_help">Powtarzaj po określonym czasie od wybranego momentu, np. co 6 godzin.</string>
     <string name="cycle_reminder">Przypomnienia cykliczne</string>
     <string name="cycle_start_date">Pierwszy start cyklu</string>
     <string name="daily_from_to">Codzienny odstęp od %1$s do %2$s</string>
@@ -24,10 +26,10 @@
     <string name="skipped">Pominięto</string>
     <string name="taken">Przyjęto</string>
     <string name="time_based_reminder">Przypomnienie według harmonogramu</string>
-    <string name="time_based_reminder_help">Ustaw konkretne godziny (np. 8:00) i określ, jak często mają się powtarzać. Dzięki temu możesz dokładnie wybrać dni tygodnia, konkretne dni miesiąca albo bardziej złożone schematy (np. „co 3 dni”).</string>
+    <string name="time_based_reminder_help">Przypominaj o wybranych godzinach, np. codziennie o 8:00.</string>
     <string name="weekday_limited">Ograniczone do niektórych dni powszednich</string>
     <string name="windowed_interval_reminder">Przypomnienie w określonym przedziale czasu</string>
-    <string name="windowed_interval_reminder_help">Ustal dzienny przedział, w którym przypomnienia mają być aktywne (np. od 9:00 do 21:00). Pierwsze przypomnienie pojawi się zawsze o godzinie startu, a kolejne będą wyświetlane w stałych odstępach aż do godziny końcowej. Każdego dnia schemat zaczyna się od nowa.</string>
+    <string name="windowed_interval_reminder_help">Powtarzaj w odstępach w ramach dziennego przedziału czasu, np. od 9:00 do 21:00.</string>
     <plurals name="days">
         <item quantity="one">dzień</item>
         <item quantity="few">dni</item>
@@ -99,11 +101,17 @@
     <string name="time">Czas</string>
     <string name="ok">OK</string>
     <string name="filter">Filtruj</string>
+    <string name="search">Szukaj</string>
     <string name="tab_medicine">Lekarstwa</string>
     <string name="add_reminder">Dodaj przypomnienie</string>
     <string name="delete">Usuń</string>
     <string name="cancel">Anuluj</string>
     <string name="confirm">Potwierdź</string>
+    <string name="confirm_all">Potwierdź wszystkie</string>
+    <string name="taken_at">Przyjęto o…</string>
+    <string name="taken_time_in_future">Czas przyjęcia nie może być w przyszłości</string>
+    <string name="taken_on_date">Przyjęto %1$s</string>
+    <string name="change_date">Zmień datę</string>
     <string name="are_you_sure_delete_reminder">Czy na pewno chcesz usunąć to przypomnienie?</string>
     <string name="app_version">Wersja aplikacji</string>
     <string name="are_you_sure_delete_events">Spowoduje to trwałe usunięcie całej historii leków. Tej operacji nie można cofnąć.</string>
@@ -139,7 +147,9 @@
     <string name="log_additional_dose">Zarejestruj dodatkową dawkę</string>
     <string name="dismiss_notification_action">Działanie przy odrzuceniu powiadomienia</string>
     <string name="skip_reminder">Pomiń dawkę</string>
+    <string name="no_action">Brak działania</string>
     <string name="snooze_duration">Czas drzemki</string>
+    <string name="minutes_3">3 minuty</string>
     <string name="minutes_5">5 minut</string>
     <string name="minutes_15">15 minut</string>
     <string name="minutes_30">30 minut</string>
@@ -168,8 +178,6 @@
     <string name="name">Nazwa</string>
     <string name="event_data">Dane zdarzeń</string>
     <string name="backup">Kopia zapasowa</string>
-    <string name="intro_medicine_description">Użyj zakładki „Lekarstwa”, aby utworzyć lek, który przyjmujesz i chcesz otrzymać przypomnienie. Możesz przypisać tagi do leków i skonfigurować ich zapasy.</string>
-    <string name="intro_reminder_description">Wybierz lek, aby edytować jego szczegóły i utworzyć przypomnienia dla różnych dawek, które musisz przyjąć.\n\nPrzypomnienia mogą być oparte na czasie lub odstępach oraz ograniczone do określonych dni.</string>
     <string name="show_intro">Pokaż intro aplikacji</string>
     <string name="are_you_sure_delete_reminder_event">Czy na pewno chcesz usunąć wydarzenie przypomnienia?</string>
     <string name="notification_importance">Priorytet powiadomień</string>
@@ -193,7 +201,7 @@
     <string name="create_reminder">Utwórz przypomnienie</string>
     <string name="medicine_stock">Zapasy leków</string>
     <string name="reminder_threshold">Próg przypomnienia</string>
-    <string name="refill_size">Rozmiar uzupełnienia</string>
+    <string name="refill_size">Ilość do uzupełnienia</string>
     <string name="are_you_sure_delete_tag">Czy na pewno chcesz usunąć ten tag?</string>
     <string name="unit">Jednostka</string>
     <string name="unlimited">Nieograniczony</string>
@@ -201,17 +209,23 @@
     <string name="login">Odblokuj MedTimer</string>
     <string name="re_raise_event">Ponów zdarzenie</string>
     <string name="minutes_10">10 minut</string>
-    <string name="intro_notification_description">Gdy nadejdzie termin przypomnienia, pojawi się powiadomienie, które umożliwi Ci oznaczenie dawki jako przyjętej (poprzez kliknięcie przycisku „PRZYJĘTO”), pominięcie jej (poprzez odrzucenie powiadomienia) lub ponowne wyświetlenie przypomnienia po pewnym czasie („DRZEMKA”).</string>
     <string name="tab_settings">Ustawienia</string>
     <string name="add_medicine">Dodaj lek</string>
     <string name="dosage">Dawkowanie</string>
     <string name="no_reminders">Nie ustawiono przypomnień</string>
+    <string name="reset_interval">Resetuj interwał</string>
     <string name="interval_start_time">Czas rozpoczęcia</string>
     <string name="interval_start_reminded">Odstęp czasu rozpoczyna się od momentu przypomnienia</string>
     <string name="interval_start_processed">Odstęp czasu rozpoczyna się zarówno po przyjęciu dawki, jak i po pominięciu dawki</string>
     <string name="privacy_settings">Prywatność</string>
     <string name="are_you_sure_delete_medicine">Czy na pewno chcesz usunąć ten lek?</string>
     <string name="intro_welcome_description">MedTimer to darmowa i otwartoźródłowa aplikacja przypominająca o zażyciu leków, która kładzie nacisk na prywatność.\n\nWymagane jest zezwolenie na wyświetlanie powiadomień przypominających o lekach.</string>
+    <string name="intro_setup">Skonfiguruj swoje pierwsze przypomnienie</string>
+    <string name="intro_setup_description">Najpierw dodaj lek, a następnie dodaj dla niego przypomnienie. MedTimer przechowuje te informacje na urządzeniu i nie wysyła danych o lekach w żadne miejsce.\n\nAby poznać wszystkie kroki konfiguracji, przeczytaj sekcję Pierwsze kroki.</string>
+    <string name="intro_getting_started_link">Pierwsze kroki</string>
+    <string name="intro_overview_orientation_description">Widok przeglądu pokazuje przypomnienia dla wybranego dnia. Wybierz dzień z wiersza tygodnia. Ikona stanu obok każdego przypomnienia pokazuje, czy jest ono oczekujące, przypomniane, przyjęte, pominięte lub odłożone do powrotu do domu. Możesz ją nacisnąć, aby zmienić stan przypomnienia.</string>
+    <string name="intro_notifications">Zezwolenie na powiadomienia</string>
+    <string name="intro_notifications_description">MedTimer potrzebuje zezwolenia na powiadomienia, aby ostrzegać Cię, gdy nadejdzie pora przypomnienia. Możesz pominąć wprowadzenie i wybrać, czy zezwolić na powiadomienia; później możesz zmienić to w ustawieniach Androida.</string>
     <string name="clear_events">Wyczyść całą historię</string>
     <string name="exact_reminders">Dokładne przypomnienia</string>
     <string name="hide_med_name">Ukryj nazwę leku w powiadomieniu</string>
@@ -221,14 +235,15 @@
     <string name="exact_reminders_summary">Przypomnienia są zaplanowane na dokładny czas (zwiększa to zużycie baterii)</string>
     <string name="edit_event">Edytuj zdarzenie</string>
     <string name="period_start">Aktywne od</string>
-    <string name="intro_overview_description">Na ekranie przeglądu możesz zobaczyć nadchodzące przypomnienia i ostatnie wydarzenia przypomnień. Wydarzenia przypomnień można edytować, przesuwając w prawo i usuwać, przesuwając w lewo.\n\nCo więcej, możesz ręcznie wprowadzić dodatkowe dawki jednego ze skonfigurowanych lub niestandardowych leków.</string>
     <string name="repeat_reminders_summary">Automatyczne powtarza przypomnienie, dopóki nie zostanie oznaczone jako przyjęto lub pominięto</string>
     <string name="delete_re_raise_event">Czy chcesz usunąć to zdarzenie i ponownie wysłać powiadomienie?</string>
     <string name="amount">Ilość</string>
+    <string name="remaining_stock">Pozostały zapas</string>
     <string name="interval_based_reminder">Przypomnienie oparte na odstępach czasu</string>
     <string name="tags">Tagi</string>
     <string name="friday">Piątek</string>
     <string name="custom">Niestandardowe…</string>
+    <string name="set_duration">Ustaw czas trwania…</string>
     <string name="next_month">Następny miesiąc</string>
     <string name="minutes_1">1 minuta</string>
     <string name="advanced_settings">Zaawansowane</string>
@@ -238,7 +253,6 @@
     <string name="hours_abbr">g</string>
     <string name="days_abbr">d</string>
     <string name="weeks_abbr">t</string>
-    <string name="intro_analysis_description">Aplikacja przechowuje wszystkie zdarzenia przypominające. Możesz analizować swoje poprzednie dawki na ekranie analizy i eksportować historię za pomocą menu kebab (trzy kropki). Historia zostanie zachowana, nawet jeśli leki lub przypomnienia zostaną usunięte lub przemianowane.</string>
     <string name="notification_settings_high">Wysoki priorytet</string>
     <string name="notification_settings_out_of_stock">Ustawienia przypomnienia o wyczerpaniu zapasów</string>
     <string name="notification_settings_default">Domyślny priorytet</string>
@@ -249,6 +263,7 @@
     <string name="enable_dnd_dialog">Aby umożliwić ciągłe odtwarzanie dźwięków powiadomień, włącz opcję Nie przeszkadzać dla MedTimer w następującym menu</string>
     <string name="add_tag">Dodaj tag</string>
     <string name="notification_reminder_settings">Powiadomienia i przypomnienia</string>
+    <string name="notifications_missing_or_late">Brakujące lub opóźnione powiadomienia</string>
     <string name="display_settings">Wyświetlanie</string>
     <string name="use_relative_date_time_summary">Wyświetlanie względnej daty/godziny dla przypomnień</string>
     <string name="use_relative_date_time">Względna data/godzina</string>
@@ -258,7 +273,7 @@
     <string name="big_notifications">Duże przyciski powiadomień</string>
     <string name="reminded">Przypomniano</string>
     <string name="estimated_run_out_date">Szacowana data wyczerpania</string>
-    <string name="create_calendar_entry">Utwórz wpis w kalendarzu</string>
+    <string name="create_calendar_entry">Dodaj szacowaną datę wyczerpania do kalendarza</string>
     <string name="notes">Notatki</string>
     <string name="automatically_taken">Automatycznie oznacz jako pobrane</string>
     <string name="sort">Sortuj</string>
@@ -286,6 +301,8 @@
     <string name="reminder_status_summary">Włącz przełącznik, aby ustawić pierwszy lub ostatni dzień powiadomień. Pozostaw oba wyłączone, aby nie ustawiać limitu dat.</string>
     <string name="further_settings">Dalsze ustawienia</string>
     <string name="alarm_settings">Ustawienia alarmu</string>
+    <string name="alarm_volume_ramp">Stopniowe zwiększanie głośności alarmu</string>
+    <string name="off">Wył.</string>
     <string name="no_alarm_sound_when_silent">Bez dźwięku w trybie cichym</string>
     <string name="no_vibration_when_silent">Bez wibracji w trybie cichym</string>
     <string name="alarm_ringtone">Dzwonek alarmu</string>
@@ -305,6 +322,7 @@
     <string name="show_taken_time_in_overview">Pokaż godzinę przyjęcia w przeglądzie</string>
     <string name="show_reminded_time_in_overview">Pokaż czas przypomnienia w przeglądzie</string>
     <string name="show_stock_changes_in_overview">Pokaż zmiany stanu zapasów w przeglądzie</string>
+    <string name="group_overview_events">Grupuj wpisy w przeglądzie według godziny przypomnienia</string>
     <string name="expiration_settings">Ustawienia wygaśnięcia</string>
     <string name="remind_days_before_expiration">Przypomnij dni przed wygaśnięciem</string>
     <string name="medicine_stock_settings">Ustawienia zapasów leków</string>
@@ -320,6 +338,7 @@
     <string name="create_expiration_date_reminder">Utwórz przypomnienie o dacie wygaśnięcia</string>
     <string name="duplicate">Duplikuj</string>
     <string name="duplicate_including_reminders">Duplikuj wraz z przypomnieniami</string>
+    <string name="duplicate_name">%1$s (kopia)</string>
     <string name="weekly">Tygodniowo</string>
     <string name="monthly">Miesięcznie</string>
     <string name="automatic_backup">Automatyczna kopia zapasowa</string>
@@ -340,6 +359,7 @@
     <string name="home_location_error">Nie można określić bieżącej lokalizacji</string>
     <string name="exact_reminders_warning_title">Dokładne przypomnienia są wyłączone</string>
     <string name="exact_reminders_warning_summary">Przypomnienia mogą być wyświetlane kilka minut później niż zaplanowano. Jeśli potrzebujesz dokładnych przypomnień (kosztem nieznacznie zwiększonego zużycia baterii), włącz tę opcję w ustawieniach powiadomień.</string>
+    <string name="enable">Włącz</string>
     <string name="medicine_settings">Ustawienia leku</string>
     <string name="medicine_cannot_be_skipped">Lek nie może być pominięty</string>
     <string name="medicine_cannot_be_skipped_summary">Jeśli włączone, wszystkie przypomnienia dla tego leku można odrzucić tylko przez oznaczenie leku jako przyjętego.</string>
@@ -353,9 +373,52 @@
     <string name="navigate_up" tools:ignore="MissingTranslation">Przejdź wyżej</string>
     <string name="close" tools:ignore="MissingTranslation">Zamknij</string>
     <string name="more_options" tools:ignore="MissingTranslation">Więcej opcji</string>
-    <string name="recent_custom">Ostatni niestandardowy wpis</string>
+    <string name="recent_doses">Ostatnie dawki</string>
     <string name="use_current_time">Użyj bieżącej godziny</string>
     <string name="back">Wstecz</string>
     <string name="enter_time">Wprowadź czas zażycia</string>
     <string name="medicine">Lek</string>
+    <string name="levels">Poziomy</string>
+    <string name="level_estimate">Szacowanie poziomu</string>
+    <string name="half_life">Okres półtrwania (godziny)</string>
+    <string name="time_to_peak">Czas do szczytu (godziny)</string>
+    <string name="half_life_summary">Ustaw, aby oszacować poziom tego leku w organizmie w czasie na ekranie analizy</string>
+    <string name="time_to_peak_summary">Czas od przyjęcia dawki do osiągnięcia najwyższego poziomu</string>
+    <string name="pk_disclaimer">Względny poziom oszacowany na podstawie przyjętych dawek przy użyciu prostego modelu. To nie jest porada medyczna.</string>
+    <string name="pk_empty">Ustaw okres półtrwania i czas do szczytu w ustawieniach leku, aby zobaczyć tutaj jego szacowany poziom.</string>
+    <string name="pk_settings_info">Poziomy są szacowane za pomocą modelu jednokompartmentowego z wchłanianiem pierwszego rzędu. Należy ustawić zarówno okres półtrwania, jak i czas do szczytu. Ilości dawek mogą być w dowolnej jednostce (np. 2,5 mg), ale wszystkie dawki leku muszą używać tej samej.</string>
+    <string name="pk_ignored_doses">Dawki bez czytelnej ilości (np. 2,5 mg) nie są uwzględniane: %1$d</string>
+    <string name="pk_extra_numbers">%1$s nie jest wyświetlany, ponieważ niektóre dawki zawierają w ilości więcej niż jedną liczbę, np. \"%2$s\". Zmień je na jedną ilość.</string>
+    <string name="pk_incomplete_number">%1$s nie jest wyświetlany, ponieważ niektórych ilości nie można w pełni odczytać w formacie liczb telefonu, np. \"%2$s\". Wpisuj miejsca dziesiętne ze znakiem \"%3$s\".</string>
+    <string name="pk_unit_conflict">%1$s nie jest wyświetlany, ponieważ jego dawki używają różnych jednostek: %2$s. Zmień ilości tak, aby wszystkie używały tej samej jednostki.</string>
+    <string name="inconclusive_dose_units_warning">Jednostki dawek są niejednoznaczne: %1$s. Śledzenie zapasów i szacowanie poziomu mogą być niedokładne.</string>
+    <string name="pk_no_unit">brak jednostki</string>
+    <string name="custom_range">Niestandardowe</string>
+    <string name="setup_no_medicines_guidance">Najpierw dodaj lek, a następnie przypomnienie do niego. Sam lek nie zaplanuje powiadomień.</string>
+    <string name="setup_no_reminders_guidance">Sam lek nie zaplanuje powiadomień. Dodaj przypomnienie, aby zaplanować powiadomienia.</string>
+    <string name="setup_guidance_getting_started">Pierwsze kroki</string>
+    <string name="reminder_types_help">Dowiedz się więcej o typach przypomnień</string>
+    <string name="stock_decrement_preview">Zapas zmniejszy się o %1$s.</string>
+    <string name="stock_decrement_unreadable">Nie można określić ubytku zapasu, ponieważ ta ilość jest nieprawidłowa.</string>
+    <string name="quick_log">Szybki zapis o %1$s</string>
+    <string name="choose_medicine">Wybierz lek</string>
+    <string name="no_amount">Bez ilości</string>
+    <string name="log_at_current_time">Zapisz o %1$s</string>
+    <string name="log_at_another_time">Zapisz o innej godzinie</string>
+    <string name="manual_dose_logged">Dawka zapisana</string>
+    <string name="manual_dose_log_failed">Nie udało się zapisać dawki</string>
+    <string name="medicine_name_required">Wpisz nazwę leku</string>
+    <string name="out_of_stock">Brak zapasu</string>
+    <string name="expired">Przeterminowany</string>
+    <string name="reminder">Przypomnienie</string>
+    <string name="save">Zapisz</string>
+    <string name="discard">Odrzuć</string>
+    <string name="save_changes_question">Zapisać zmiany?</string>
+    <string name="switch_to_text_input">Przełącz na wprowadzanie tekstu</string>
+    <string name="switch_to_calendar">Przełącz na kalendarz</string>
+    <string name="event_saved">Zdarzenie zapisane</string>
+    <string name="copy_or_paste">Kopiuj lub wklej</string>
+    <string name="copied">Skopiowano</string>
+    <string name="paste_no_time">Nie udało się wkleić godziny</string>
+    <string name="paste_no_date">Nie udało się wkleić daty</string>
 </resources>

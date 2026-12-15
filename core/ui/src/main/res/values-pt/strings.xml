@@ -1,8 +1,10 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="help">Ajuda</string>
+    <string name="help_english_only">A ajuda está atualmente disponível apenas em inglês.</string>
     <string name="continuous_from">Intervalo contínuo a partir de %1$s</string>
     <string name="continuous_interval_reminder">Lembrete de intervalo contínuo</string>
-    <string name="continuous_interval_reminder_help">Inicie um lembrete com base em um intervalo de tempo (por exemplo, a cada 6 horas) a partir de um momento especificado. Este padrão é contínuo, ignorando as restrições de horário do dia, até ser desativado manualmente.</string>
+    <string name="continuous_interval_reminder_help">Repetir após um período fixo a partir de um momento inicial, por exemplo, a cada 6 horas.</string>
     <string name="cycle_reminder">Lembrete cíclico</string>
     <string name="cycle_start_date">Início do primeiro ciclo</string>
     <string name="daily_from_to">Intervalo diário de %1$s a %2$s</string>
@@ -24,10 +26,10 @@
     <string name="skipped">Pulado</string>
     <string name="taken">Tomado</string>
     <string name="time_based_reminder">Lembrete baseado em horário</string>
-    <string name="time_based_reminder_help">Defina horários específicos (por exemplo, 8:00) e configure um padrão recorrente. Isso permite um controle preciso sobre dias específicos da semana, dias do mês ou programações periódicas complexas (como \'a cada 3 dias\').</string>
+    <string name="time_based_reminder_help">Lembrar nos horários escolhidos, por exemplo, todos os dias às 8:00.</string>
     <string name="weekday_limited">Limitado a alguns dias da semana</string>
     <string name="windowed_interval_reminder">Lembrete de intervalo com janela</string>
-    <string name="windowed_interval_reminder_help">Defina uma janela ativa diária (por exemplo, das 9h às 21h) em que o primeiro lembrete é sempre no horário de início. Os lembretes subsequentes são disparados em intervalos fixos até que o horário de término seja alcançado. O padrão completo é redefinido todos os dias.</string>
+    <string name="windowed_interval_reminder_help">Repetir em intervalos durante uma janela diária, por exemplo, das 9:00 às 21:00.</string>
     <plurals name="days" tools:ignore="UnusedQuantity">
         <item quantity="one" tools:ignore="ImpliedQuantity">dia</item>
         <item quantity="other">dias</item>
@@ -84,6 +86,11 @@
     <string name="dosage">Dosagem</string>
     <string name="ok">OK</string>
     <string name="confirm">Confirmar</string>
+    <string name="confirm_all">Confirmar tudo</string>
+    <string name="taken_at">Tomado às…</string>
+    <string name="taken_time_in_future">A hora da toma não pode estar no futuro</string>
+    <string name="taken_on_date">Tomado em %1$s</string>
+    <string name="change_date">Alterar data</string>
     <string name="are_you_sure_delete_medicine">Tem certeza de que deseja excluir o medicamento?</string>
     <string name="add_medicine">Adicionar medicamento</string>
     <string name="delete">Excluir</string>
@@ -122,7 +129,9 @@
     <string name="log_additional_dose">Registrar dose adicional</string>
     <string name="dismiss_notification_action">Ação ao descartar notificações</string>
     <string name="skip_reminder">Pular dose</string>
+    <string name="no_action">Nenhuma ação</string>
     <string name="snooze_duration">Duração do adiamento</string>
+    <string name="minutes_3">3 minutos</string>
     <string name="minutes_5">5 minutos</string>
     <string name="minutes_30">30 minutos</string>
     <string name="minutes_60">60 minutos</string>
@@ -139,10 +148,12 @@
     <string name="weekend_start_time">Hora de início</string>
     <string name="weekend_end_time">Hora de fim</string>
     <string name="custom">Personalizado…</string>
+    <string name="set_duration">Definir duração…</string>
     <string name="advanced_settings">Configurações avançadas</string>
     <string name="cycle_pause_days">Dias de pausa</string>
     <string name="reminders">Lembretes</string>
     <string name="filter">Filtro</string>
+    <string name="search">Pesquisar</string>
     <string name="seven_days">7 dias</string>
     <string name="analysis">Análise</string>
     <string name="tabular_view">Visualização em tabela</string>
@@ -157,7 +168,6 @@
     <string name="event_data">Registro dos eventos</string>
     <string name="backup">Backup</string>
     <string name="intro_welcome">Bem-vindo ao MedTimer!</string>
-    <string name="intro_analysis_description">O aplicativo armazena todos os eventos de lembrete. Você pode analisar suas doses anteriores na tela de análise e exportar seu histórico através do menu kebab (três pontos). O histórico permanecerá mesmo que medicamentos ou lembretes sejam excluídos ou renomeados.</string>
     <string name="show_intro">Mostrar introdução do aplicativo</string>
     <string name="notification_importance">Prioridade da notificação</string>
     <string name="notification_settings_default">Prioridade padrão das configurações de notificação</string>
@@ -187,7 +197,7 @@
     <string name="interval_start_processed">O intervalo começa ao marcar como tomado ou pulado</string>
     <string name="medicine_stock">Estoque de medicamentos</string>
     <string name="amount">Quantia</string>
-    <string name="refill_size">Quantidade da reposição</string>
+    <string name="refill_size">Quantidade de reposição</string>
     <string name="refill_now">Repor agora</string>
     <string name="are_you_sure_delete_tag">Tem certeza de que deseja excluir esta etiqueta?</string>
     <string name="add_tag">Adicionar etiqueta</string>
@@ -209,8 +219,8 @@
     <string name="generate_test_data">Gerar dados de teste</string>
     <string name="minutes_15">15 minutos</string>
     <string name="notification_reminder_settings">Configurações de notificações e lembretes</string>
+    <string name="notifications_missing_or_late">Notificações em falta ou atrasadas</string>
     <string name="time_between_repetitions">Tempo entre repetições</string>
-    <string name="intro_reminder_description">Selecione um medicamento para editar seus detalhes e criar lembretes para as diferentes doses que você precisa tomar.\n\nOs lembretes podem ser baseados em tempo ou intervalo e podem ser limitados a dias específicos.</string>
     <string name="edit_event">Editar evento</string>
     <string name="are_you_sure_delete_reminder_event">Tem certeza de que deseja excluir este evento de lembrete?</string>
     <string name="period_end">Ativo até</string>
@@ -224,6 +234,7 @@
     <string name="use_relative_date_time_summary">Mostrar data/hora relativa para lembretes</string>
     <string name="every_day_of_month">Todos os dias do mês</string>
     <string name="delete_re_raise_event">Deseja excluir este evento e reativar a notificação?</string>
+    <string name="reset_interval">Repor intervalo</string>
     <string name="interval_start_time">Hora de início do intervalo</string>
     <string name="unlimited">Ilimitado</string>
     <string name="privacy_settings">Configurações de privacidade</string>
@@ -237,13 +248,16 @@
     <string name="days_abbr">d</string>
     <string name="weeks_abbr">s</string>
     <string name="intro_welcome_description">O MedTimer é um aplicativo de lembrete de medicamentos gratuito e de código aberto com foco na privacidade.\n\nEle requer permissão de exibir notificações para criar lembretes de medicamentos.</string>
+    <string name="intro_setup">Configure o seu primeiro lembrete</string>
+    <string name="intro_setup_description">Adicione primeiro um medicamento e, em seguida, adicione um lembrete para ele. O MedTimer mantém estas informações no seu dispositivo e não envia os seus dados de medicação para lado nenhum.\n\nPara consultar todos os passos de configuração, leia Introdução.</string>
+    <string name="intro_getting_started_link">Introdução</string>
+    <string name="intro_overview_orientation_description">A visão geral mostra os lembretes do dia selecionado. Selecione um dia na linha da semana. O ícone de estado junto a cada lembrete mostra se está pendente, se foi emitido um lembrete, tomado, ignorado ou adiado até chegar a casa. Pode premir o ícone para alterar o estado do lembrete.</string>
+    <string name="intro_notifications">Permissão para notificações</string>
+    <string name="intro_notifications_description">O MedTimer precisa de permissão para enviar notificações e avisar quando chegar a hora de um lembrete. Pode ignorar a introdução e escolher se pretende permitir notificações; pode alterar esta opção mais tarde nas definições do Android.</string>
     <string name="number_of_repetitions">Número de repetições</string>
-    <string name="intro_notification_description">Quando o horário de um lembrete chegar, uma notificação aparecerá oferecendo-lhe a opção de marcar a dose como tomada (clicando no botão \"TOMADO\"), pular (descartando a notificação) ou ser lembrado novamente após algum tempo (\"ADIAR\").</string>
     <string name="enable_dnd_dialog">Para permitir que os sons de notificação sejam sempre reproduzidos, ative o acesso ao Não perturbe pelo MedTimer no menu a seguir</string>
-    <string name="intro_overview_description">Na tela de visão geral, você pode ver os próximos lembretes e os últimos eventos de lembrete. Os eventos de lembrete podem ser editados deslizando para a direita e excluídos deslizando para a esquerda.\n\nAlém disso, você pode registrar manualmente doses adicionais de um dos medicamentos configurados ou de um personalizado.</string>
     <string name="invalid_input">Entrada inválida</string>
     <string name="login">Faça login no MedTimer usando autenticação biométrica</string>
-    <string name="intro_medicine_description">Use a aba \"Medicamento\" para adicionar o medicamento que você está tomando e deseja lembrar. Você pode atribuir etiquetas aos medicamentos e configurar seus estoques.</string>
     <string name="unit">Unidade</string>
     <string name="app_authentication">Exigir autenticação para abrir o aplicativo</string>
     <string name="variable_amount">Inserir a dosagem ao tomar</string>
@@ -252,7 +266,7 @@
     <string name="reminded">Notificado</string>
     <string name="total">Total</string>
     <string name="estimated_run_out_date">Data prevista para o fim do estoque</string>
-    <string name="create_calendar_entry">Criar entrada na agenda</string>
+    <string name="create_calendar_entry">Adicionar data estimada de esgotamento à agenda</string>
     <string name="notes">Anotações</string>
     <string name="automatically_taken">Marcar automaticamente como tomado</string>
     <string name="sort">Classificar</string>
@@ -280,6 +294,8 @@
     <string name="reminder_status_summary">Ative um interruptor para definir a primeira ou última data de notificação. Deixe ambos desativados para sem limite de data.</string>
     <string name="further_settings">Configurações adicionais</string>
     <string name="alarm_settings">Configurações de alarme</string>
+    <string name="alarm_volume_ramp">Aumentar o volume do alarme gradualmente</string>
+    <string name="off">Desativado</string>
     <string name="no_alarm_sound_when_silent">Sem som de alarme no modo silencioso</string>
     <string name="no_vibration_when_silent">Sem vibração no modo silencioso</string>
     <string name="alarm_ringtone">Toque do alarme</string>
@@ -299,6 +315,7 @@
     <string name="show_taken_time_in_overview">Mostrar hora da toma na visão geral</string>
     <string name="show_reminded_time_in_overview">Mostrar hora do lembrete na visão geral</string>
     <string name="show_stock_changes_in_overview">Mostrar alterações de stock na visão geral</string>
+    <string name="group_overview_events">Agrupar entradas por hora do lembrete na visão geral</string>
     <string name="expiration_settings">Configurações de vencimento</string>
     <string name="remind_days_before_expiration">Lembrar dias antes do vencimento</string>
     <string name="medicine_stock_settings">Configurações de estoque de medicamentos</string>
@@ -314,6 +331,7 @@
     <string name="create_expiration_date_reminder">Criar lembrete de data de vencimento</string>
     <string name="duplicate">Duplicar</string>
     <string name="duplicate_including_reminders">Duplicar incluindo lembretes</string>
+    <string name="duplicate_name">%1$s (cópia)</string>
     <string name="weekly">Semanal</string>
     <string name="monthly">Mensal</string>
     <string name="automatic_backup">Cópia de segurança automática</string>
@@ -334,6 +352,7 @@
     <string name="home_location_error">Não foi possível determinar a sua localização atual</string>
     <string name="exact_reminders_warning_title">Lembretes exatos estão desativados</string>
     <string name="exact_reminders_warning_summary">Os lembretes podem ser acionados alguns minutos depois do horário agendado. Se precisar de lembretes exatos (com um pequeno aumento no consumo de bateria), ative isso nas configurações de notificação.</string>
+    <string name="enable">Ativar</string>
     <string name="medicine_settings">Configurações do medicamento</string>
     <string name="medicine_cannot_be_skipped">Medicamento não pode ser ignorado</string>
     <string name="medicine_cannot_be_skipped_summary">Se ativado, todos os lembretes deste medicamento só podem ser dispensados marcando o medicamento como tomado.</string>
@@ -344,7 +363,7 @@
     <string name="next_week">Próxima semana</string>
     <string name="stock_after_simulation_end">Após %s</string>
     <string name="move_medicine">Mover medicamento</string>
-    <string name="recent_custom">Último item personalizado</string>
+    <string name="recent_doses">Doses recentes</string>
     <string name="use_current_time">Usar a hora atual</string>
     <string name="navigate_up">Navegar para cima</string>
     <string name="close">Fechar</string>
@@ -352,4 +371,45 @@
     <string name="back">Voltar</string>
     <string name="enter_time">Insira o horário tomado</string>
     <string name="medicine">Medicamento</string>
+    <string name="levels">Níveis</string>
+    <string name="level_estimate">Estimativa do nível</string>
+    <string name="half_life">Semivida (horas)</string>
+    <string name="time_to_peak">Tempo até ao pico (horas)</string>
+    <string name="half_life_summary">Defina para estimar o nível deste medicamento no corpo ao longo do tempo no ecrã de análise</string>
+    <string name="time_to_peak_summary">Tempo desde a toma de uma dose até ao seu nível mais alto</string>
+    <string name="pk_disclaimer">Nível relativo estimado a partir das doses tomadas com um modelo simples. Não é aconselhamento médico.</string>
+    <string name="pk_empty">Defina uma semivida e um tempo até ao pico nas definições de um medicamento para ver aqui o seu nível estimado.</string>
+    <string name="pk_settings_info">Os níveis são estimados com um modelo monocompartimental com absorção de primeira ordem. É necessário definir a semivida e o tempo até ao pico. As quantidades das doses podem usar qualquer unidade (p. ex. 2,5 mg), mas todas as doses de um medicamento têm de usar a mesma.</string>
+    <string name="pk_ignored_doses">As doses sem quantidade legível (p. ex. 2,5 mg) não são incluídas: %1$d</string>
+    <string name="pk_extra_numbers">%1$s não é mostrado porque algumas doses contêm mais de um número na quantidade, como \"%2$s\". Altere-as para uma única quantidade.</string>
+    <string name="pk_incomplete_number">%1$s não é mostrado porque algumas quantidades não podem ser lidas por completo com o formato numérico do telemóvel, como \"%2$s\". Escreva as casas decimais com \"%3$s\".</string>
+    <string name="pk_unit_conflict">%1$s não é mostrado porque as suas doses usam unidades diferentes: %2$s. Altere as quantidades para que usem todas a mesma unidade.</string>
+    <string name="inconclusive_dose_units_warning">As unidades das doses são inconclusivas: %1$s. O monitoramento do estoque e a estimativa do nível podem ser imprecisos.</string>
+    <string name="pk_no_unit">sem unidade</string>
+    <string name="custom_range">Personalizado</string>
+    <string name="setup_no_medicines_guidance">Adicione primeiro um medicamento e, em seguida, um lembrete para ele. Um medicamento por si só não agenda notificações.</string>
+    <string name="setup_no_reminders_guidance">Um medicamento por si só não agenda notificações. Adicione um lembrete para agendar notificações.</string>
+    <string name="setup_guidance_getting_started">Primeiros passos</string>
+    <string name="reminder_types_help">Saiba mais sobre os tipos de lembrete</string>
+    <string name="quick_log">Registro rápido %1$s</string>
+    <string name="choose_medicine">Escolha um medicamento</string>
+    <string name="no_amount">Sem quantidade</string>
+    <string name="log_at_current_time">Registrar %1$s</string>
+    <string name="log_at_another_time">Registrar em outro horário</string>
+    <string name="manual_dose_logged">Dose registrada</string>
+    <string name="manual_dose_log_failed">Não foi possível registrar a dose</string>
+    <string name="medicine_name_required">Insira o nome de um medicamento</string>
+    <string name="out_of_stock">Estoque esgotado</string>
+    <string name="expired">Vencido</string>
+    <string name="reminder">Lembrete</string>
+    <string name="save">Guardar</string>
+    <string name="discard">Descartar</string>
+    <string name="save_changes_question">Guardar as alterações?</string>
+    <string name="switch_to_text_input">Mudar para introdução de texto</string>
+    <string name="switch_to_calendar">Mudar para calendário</string>
+    <string name="event_saved">Evento guardado</string>
+    <string name="copy_or_paste">Copiar ou colar</string>
+    <string name="copied">Copiado</string>
+    <string name="paste_no_time">Não foi possível colar o horário</string>
+    <string name="paste_no_date">Não foi possível colar a data</string>
 </resources>

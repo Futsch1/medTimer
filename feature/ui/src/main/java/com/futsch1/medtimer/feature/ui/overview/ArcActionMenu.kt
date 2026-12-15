@@ -1,8 +1,6 @@
 package com.futsch1.medtimer.feature.ui.overview
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.clickable
@@ -15,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SmallFloatingActionButton
@@ -79,13 +76,14 @@ private val ARC_Y_STEP = 48.dp
 /** Angular step shaping the horizontal bulge only (via cosine); see [ARC_Y_STEP] for vertical spacing. */
 private const val ARC_STEP_ANGLE_DEG = 45f
 
-private val ARC_ENTER_STAGGER_DELAY = 70.milliseconds
-private val ARC_EXIT_STAGGER_DELAY = 40.milliseconds
+private val ARC_ENTER_STAGGER_DELAY = 23.milliseconds
+private val ARC_EXIT_STAGGER_DELAY = 13.milliseconds
 private val ARC_EXIT_DURATION = 220.milliseconds
 
 /** Display order top-to-bottom; buttons not visible for a given event are simply skipped. */
 private val ARC_BUTTON_TOP_TO_BOTTOM_ORDER = listOf(
     Button.TAKEN,
+    Button.TAKEN_AT,
     Button.SKIPPED,
     Button.ACKNOWLEDGED,
     Button.RERAISE,
@@ -96,12 +94,16 @@ private val ARC_BUTTON_TOP_TO_BOTTOM_ORDER = listOf(
 /**
  * Fans [buttons] out along an arc to the right of the anchor (mirrored left in RTL), over a
  * radial scrim radiating from that same point.
- * Buttons reveal bottom-most first and collapse in reverse before the popup unmounts.
+ * Buttons reveal top-most first, so the primary action (Taken) shows up immediately, and collapse
+ * in reverse before the popup unmounts.
  * Runs in a window-sized popup, with everything positioned against [anchorCoordinates] — the state
  * button's own measured position — rather than by anchoring the popup window itself.
  *
  * [anchorContent] restates the anchor's own visual centred on that point and above the scrim, so
  * it keeps reading as undimmed without the scrim having to cut a hole around it; see [ArcScrim].
+ *
+ * [fanTowardsStart] fans the arc to the left of the anchor instead (to the right in RTL), for an
+ * anchor at the end edge of the screen such as a group header's overflow button.
  */
 @Composable
 internal fun ArcActionMenu(
@@ -111,6 +113,7 @@ internal fun ArcActionMenu(
     anchorContent: @Composable () -> Unit,
     onDismissRequest: () -> Unit,
     onAction: (Button) -> Unit,
+    fanTowardsStart: Boolean = false,
 ) {
     if (buttons.isEmpty()) return
 
@@ -172,6 +175,7 @@ internal fun ArcActionMenu(
                     anchorContent = anchorContent,
                     onDismissRequest = onDismissRequest,
                     onAction = onAction,
+                    fanTowardsStart = fanTowardsStart,
                 )
             }
         }
@@ -199,7 +203,6 @@ private object WindowOriginPositionProvider : PopupPositionProvider {
  * The arc's visual content,
  * factored out from [ArcActionMenu] so previews can render it fully revealed without going through the popup/stagger lifecycle.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ArcActionButtons(
     buttons: List<Button>,
@@ -209,6 +212,7 @@ private fun ArcActionButtons(
     anchorContent: @Composable () -> Unit,
     onDismissRequest: () -> Unit,
     onAction: (Button) -> Unit,
+    fanTowardsStart: Boolean = false,
 ) {
     val density = LocalDensity.current
     val radiusXPx = with(density) { ARC_RADIUS_X.toPx() }
@@ -228,8 +232,9 @@ private fun ArcActionButtons(
             ArcScrim(expanded)
             orderedButtons.forEachIndexed { index, button ->
                 AnimatedVisibility(
-                    visible = index < revealedCount,
-                    enter = fadeIn(spring(stiffness = Spring.StiffnessLow)),
+                    // orderedButtons runs bottom-most first, so count the reveal from its end.
+                    visible = index >= orderedButtons.size - revealedCount,
+                    enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
                     exit = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()),
                 ) {
                     SmallFloatingActionButton(onClick = { onAction(button) }) {
@@ -238,7 +243,7 @@ private fun ArcActionButtons(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.padding(horizontal = 16.dp),
                         ) {
-                            Icon(painterResource(button.iconRes), contentDescription = null)
+                            Icon(painterResource(button.intention.iconRes), contentDescription = null)
                             Text(
                                 stringResource(button.labelRes),
                                 maxLines = 1,
@@ -280,7 +285,7 @@ private fun ArcActionButtons(
                 (anchorCenter.x - scrimRadius).roundToInt(),
                 (anchorCenter.y - scrimRadius).roundToInt(),
             )
-            placeArcTargets(targets, anchorCenter, layoutDirection)
+            placeArcTargets(targets, anchorCenter, fanRight = (layoutDirection == LayoutDirection.Ltr) != fanTowardsStart)
             anchor.place(
                 (anchorCenter.x - anchor.width / 2f).roundToInt(),
                 (anchorCenter.y - anchor.height / 2f).roundToInt(),
@@ -312,17 +317,17 @@ private fun arcHalfHeight(yPositions: List<Float>, targets: List<ArcTarget>): In
 }
 
 /**
- * Places each button relative to [anchorCenter], mirroring about the anchor in RTL. `placeRelative`
- * is deliberately avoided: the container spans the whole window, so it would mirror about the
- * screen's centre rather than the anchor's.
+ * Places each button relative to [anchorCenter], to its right for [fanRight] and mirrored about
+ * the anchor otherwise. `placeRelative` is deliberately avoided: the container spans the whole
+ * window, so it would mirror about the screen's centre rather than the anchor's.
  */
 private fun Placeable.PlacementScope.placeArcTargets(
     targets: List<ArcTarget>,
     anchorCenter: Offset,
-    layoutDirection: LayoutDirection,
+    fanRight: Boolean,
 ) {
     targets.forEach { (startX, centerY, placeable) ->
-        val x = if (layoutDirection == LayoutDirection.Ltr) {
+        val x = if (fanRight) {
             anchorCenter.x + startX
         } else {
             anchorCenter.x - startX - placeable.width

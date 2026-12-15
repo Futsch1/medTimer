@@ -16,20 +16,24 @@ Order of preference:
 2. **JVM unit tests with Robolectric** when an Android framework class is genuinely needed (Context, Resources, Looper).
    Still fast, still no emulator.
 3. **Instrumented tests** (`app/src/androidTest/`) as a last resort.
-   They're slow, flaky, and run in CI (`compatibilityTest.yml` on API 28 and 36, plus `JacocoDebugCodeCoverage` in `test.yml`).
+   They're slow, flaky, and run in CI (the reusable `instrumentedTests.yml` workflow, plus `JacocoDebugCodeCoverage` in `test.yml`).
    **When you add or change an instrumented test, run that specific test locally** against an emulator before pushing — relying on CI alone wastes a slow
    round-trip when the test fails for an obvious reason.
    **Do not run the full instrumented suite locally** — it takes too long; let CI handle the broader matrix.
 
-## Test-driven where possible
+## Add tests for value, not volume
 
-A test-first approach is preferred for both bug fixes and new features:
+Add a test when it protects important behavior, covers meaningful logic or risk, or is likely to catch a future regression. Tests have a maintenance cost, so do not add them merely to increase test count or coverage.
+A feature or change does not automatically require a test for every path.
 
-- **Bug fixes:** write a failing test that reproduces the bug before the fix.
-  This proves the fix works and prevents regression.
-- **Features:** write tests alongside the code, not after.
-  If a feature ships without tests, capture _why_ in the PR (e.g. "UI-only change, manually verified on emulator").
-- Pure refactors and translation-only PRs are exempt — the existing tests are what protect the refactor.
+Prioritize logic-intensive and boundary-sensitive functionality, especially core medication-reminder behavior. Test observable outcomes and meaningful edge cases. Do not spend tests on straightforward code, trivial getters/setters, obvious wiring, or behavior that is simpler and more reliably validated another way.
+Coverage is a signal, not a target; see [Coverage](#coverage).
+
+Use test-first development when it helps establish the expected behavior:
+
+- **Bug fixes:** add a failing regression test when the bug involves meaningful logic and the failure can be reproduced reliably in a test. For trivial fixes or issues that cannot usefully be represented in a test, don't force one.
+- **Features:** add focused tests for the important behavior and risks introduced, not mechanically for every branch or UI detail.
+- Pure refactors and translation-only changes usually need no new tests when existing tests sufficiently protect the behavior.
 
 ## Test behavior, not implementation (black box)
 
@@ -59,9 +63,12 @@ Test where the risk and logic are:
 
 Don't write tests for:
 
+- Straightforward or obvious code whose behavior is already clear and carries little regression risk.
 - Trivial wiring (`@HiltViewModel` plumbing, manifest declarations).
 - Logicless data classes (`data class` with `val`s only).
 - Generated code.
+
+Before adding a test, ask whether it exercises meaningful behavior or protects against a plausible regression, whether its assertions will remain useful through refactoring, and whether that value justifies its ongoing maintenance. If not, leave it out.
 
 ## Structure and naming
 
@@ -108,18 +115,21 @@ Conventions:
 - **UIAutomator** for cross-app interactions (notifications, settings screens) where Espresso can't reach.
 - Name tests for the user-visible behavior, not the Fragment class name.
 - Keep instrumented tests **independent** — each test sets up its own state via repository or intent, doesn't rely on test order.
+- **Prefer merging closely related scenarios into an existing instrumented test method** when they share setup and form one coherent user-visible flow; this avoids repeating emulator and app setup. Keep the method focused, and don't combine unrelated behaviors just to reduce the test count.
 - **Arrange through `seed`, not through the UI.**
   `MedTimerTestBase.seed` (see `harness/Seed.kt`) writes the fixture straight into the repositories, exactly as the UI would;
   the app schedules and redraws off that write like any other.
-  Only a test that *owns* a creation flow clicks through it — everything else seeds.
+  Only a test that _owns_ a creation flow clicks through it — everything else seeds.
   Removing the last UI coverage of a flow is not a speed-up — move it to the test that owns it instead.
 - **Never make a test depend on what today is.** Derive times from now — `laterToday()`, `aboutToFire()`, `earlierToday()` on `MedTimerTestBase` — and
   dates from `LocalDate.now()`. A literal like `LocalTime.of(20, 0)` only means "in the future" on a device whose clock happens to cooperate, and the
   suite no longer pins one. `MedTimerTestHarness` fails any test started outside 03:00–21:00, which is what gives those helpers room to reach forwards and
   backwards inside the same day. Reaching a day outside the week on screen goes through `OverviewRobot.selectDay`, not `clickDay`.
 - **Run a new or changed instrumented test locally before pushing** (e.g.
-  `./gradlew :app:connectedFullDebugAndroidTest --tests com.futsch1.medtimer.DeleteTest.shouldDeleteMedicineAndReminder`) — this catches obvious failures
-  without burning a CI cycle. **Do not run the full suite locally**; CI covers the broader matrix (`compatibilityTest.yml`, `test.yml`).
+  `./gradlew :app:connectedFullDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.futsch1.medtimer.DeleteTest#shouldDeleteMedicineAndReminder`) — this catches obvious failures
+  without burning a CI cycle. This task filters through the AndroidJUnitRunner `class` argument; Gradle's `--tests` option is not supported.
+  For a focused diagnostic rerun of a test annotated with `@AllowFlaky`, temporarily set only that test's `attempts` to `1`, then restore its original value immediately after the run; do not keep this diagnostic-only edit.
+  **Do not run the full suite locally**; CI covers the broader matrix (`instrumentedTests.yml`, `test.yml`).
 - **Method names must not contain spaces.** DEX 040 (which permits spaces in `SimpleName`) requires `minSdk = 30`, and this project's `minSdk = 28`. Use
   `camelCase` for instrumented test functions (e.g. `shouldDeleteMedicineAndReminder`); the backtick form is reserved for JVM unit tests only.
 
@@ -139,13 +149,14 @@ When Compose lands (see [jetpack-compose.md](jetpack-compose.md)), Compose tests
 
 ## Robot pattern
 
-Instrumented tests read as user intent; how the UI is driven lives in a robot under `app/src/androidTest/.../robots/`.
+Instrumented tests read as user intent; UI interactions are implemented through robots under `app/src/androidTest/.../robots/`.
 
 - **No test file imports Espresso, Barista, UIAutomator, or any `R.id`.** `@AllowFlaky` is the one exception — it is a JUnit rule, not an interaction.
-- **Robot methods name outcomes, not taps.** A dialog raised on the way to an outcome belongs to the robot that opened it; `DialogRobot` is for the tests where
-  the dialog itself is the subject.
+- **Keep the flow visible in the test when its sequence or an intermediate state is under test.** The test should orchestrate the actions and assertions in order; robots provide reusable navigation, focused actions, and focused assertions.
+  Avoid scenario-specific helpers that hide a sequence the test is meant to verify (for example, a helper that opens a form, enters a value, submits, and asserts the resulting error).
+- **Task-level robot helpers are fine for routine flows whose individual steps are not the behavior under test.** A dialog raised during such a helper belongs to the robot that owns the surrounding screen; use `DialogRobot` when the dialog itself is the subject.
 - **A robot method leaves you where it found you.** Navigation depth is never a test's concern, so `pressBack()` does not appear in a test file.
-- **`inX { }` when the caller has to stay on an inner screen** — the block runs with the screen up and the robot still owns entry and exit.
+- **`inX { }` when the test needs to stay on an inner screen** — the helper can own entering and leaving that screen, while the block keeps the test's interactions visible.
 - `Robots` builds the graph; `MedTimerTestBase` exposes it and holds nothing that touches the UI.
 
 ## Selectors in instrumented tests

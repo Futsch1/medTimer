@@ -34,6 +34,9 @@ class BasicUITest : MedTimerTestBase() {
         medicineEditor.setAmount(" 2 ")
 
         medicines.clickItem(0)
+        navigation.toOverview()
+        navigation.toMedicines()
+        navigation.assertMedicinesShown()
         medicineEditor.assertAmount("2")
         reminders.duplicate(0)
 
@@ -48,6 +51,10 @@ class BasicUITest : MedTimerTestBase() {
 
         navigation.toOverview()
         overview.assertEventContains("Test2 (2)")
+
+        help.open()
+        help.assertHelpDisplayed()
+        help.pressBack()
     }
 
     @Test
@@ -124,7 +131,16 @@ class BasicUITest : MedTimerTestBase() {
     fun appIntro() {
         appIntro.show()
         appIntro.assertPage(R.string.intro_welcome, R.string.intro_welcome_description)
-        appIntro.skip()
+        appIntro.next()
+        appIntro.assertPage(R.string.intro_setup, R.string.intro_setup_description)
+        appIntro.openGettingStarted()
+        help.assertHelpDisplayed()
+        help.pressBack()
+        appIntro.next()
+        appIntro.assertPage(R.string.tab_overview, R.string.intro_overview_orientation_description)
+        appIntro.next()
+        appIntro.assertPage(R.string.intro_notifications, R.string.intro_notifications_description)
+        appIntro.done()
 
         navigation.assertOverviewShown()
     }

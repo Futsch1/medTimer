@@ -21,18 +21,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
 
 @HiltViewModel(assistedFactory = MedicinesScreenViewModel.Factory::class)
 class MedicinesScreenViewModel @AssistedInject constructor(
-    medicineRepository: MedicineRepository,
+    private val medicineRepository: MedicineRepository,
     @Assisted val tagFilterViewModel: TagFilterViewModel,
     private val medicineIcons: MedicineIcons,
     private val medicineStringFormatter: MedicineStringFormatter,
-    private val simulatedRemindersRepository: SimulatedReminders,
-    @Dispatcher(MedTimerDispatchers.IO) ioDispatcher: CoroutineDispatcher,
+    simulatedRemindersRepository: SimulatedReminders,
+    @Dispatcher(MedTimerDispatchers.IO) private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -41,34 +42,38 @@ class MedicinesScreenViewModel @AssistedInject constructor(
     }
 
     private val liveMedicines = medicineRepository.getAllFlow()
-
-    val medicines: StateFlow<List<Medicine>> =
+    private val filteredMedicines =
         combine(liveMedicines, tagFilterViewModel.validTagIds) { medicines, tagIds ->
-            tagFilterViewModel.getFiltered(medicines, tagIds ?: emptySet())
-        }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+            medicines to tagFilterViewModel.getFiltered(medicines, tagIds ?: emptySet())
+        }
 
-    private val _state = MutableMedicineScreenState()
-    val state: MedicineScreenState get() = _state
+    val medicines: StateFlow<List<Medicine>> = filteredMedicines
+        .map { it.second }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    val state: MedicineScreenState
+        field = MutableMedicineScreenState()
 
     init {
         combine(
-            medicines,
-            simulatedRemindersRepository.stockRunOutDates
-        ) { medicines, stockRunOutDates ->
-            medicines.map { medicine ->
+            filteredMedicines,
+            simulatedRemindersRepository.stockRunOutDates,
+            simulatedRemindersRepository.simulatedThrough
+        ) { medicineLists, stockRunOutDates, simulatedThrough ->
+            val allMedicines = medicineLists.first
+            medicineLists.second.map { medicine ->
                 MedicineScreenItem(
                     medicine.id,
                     medicine.name,
-                    medicineStringFormatter.getReminderTimes(medicine).toImmutableList(),
+                    medicineStringFormatter.getReminderTimes(medicine, allMedicines).toImmutableList(),
                     StockState(
                         if (medicine.isStockManagementActive()) medicineStringFormatter.getStockText(
                             medicine
                         ) else null,
                         medicine.isOutOfStock(),
-                        medicineStringFormatter.getStockRunOutText
-                            (
+                        medicineStringFormatter.getStockRunOutText(
                             stockRunOutDates.getOrDefault(medicine.id, null),
-                            simulatedRemindersRepository.simulatedThrough.value
+                            simulatedThrough
                         )
                     ),
                     if (medicine.iconId != 0) medicineIcons.getIconBitmapUntinted(medicine.iconId) else null,
@@ -77,6 +82,9 @@ class MedicinesScreenViewModel @AssistedInject constructor(
                     medicine.reminders.isNotEmpty() && medicine.reminders.none { it.active }
                 )
             }
-        }.flowOn(ioDispatcher).onEach { _state.medicines = it.toImmutableList() }.launchIn(viewModelScope)
+        }.flowOn(ioDispatcher).onEach { medicines ->
+            state.medicines = medicines.toImmutableList()
+            state.isLoaded = true
+        }.launchIn(viewModelScope)
     }
 }

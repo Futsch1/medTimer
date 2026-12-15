@@ -21,11 +21,14 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
+import androidx.navigation.NavGraph
 import androidx.navigation.NavOptions
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.fragment.NavHostFragment
 import com.futsch1.medtimer.core.common.ActivityCodes
 import com.futsch1.medtimer.core.common.LogTags
 import com.futsch1.medtimer.core.common.di.ApplicationScope
+import com.futsch1.medtimer.core.common.di.IsDebugBuild
 import com.futsch1.medtimer.core.common.helpers.hasBiometrics
 import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
@@ -36,6 +39,7 @@ import com.futsch1.medtimer.feature.reminders.ReminderSchedulerService
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import com.futsch1.medtimer.feature.ui.RequestPostNotificationPermission
 import com.futsch1.medtimer.feature.ui.overview.OverviewFragment
+import com.futsch1.medtimer.feature.ui.overview.ReminderNotificationTapHandler
 import com.futsch1.medtimer.feature.ui.overview.VariableAmountHandler
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -45,6 +49,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private var navHostFragment: NavHostFragment? = null
+    private var showOverviewWhenContentBound = false
 
     @Inject
     lateinit var autostartService: AutostartService
@@ -64,6 +69,9 @@ class MainActivity : AppCompatActivity() {
     lateinit var customSnoozeHandler: CustomSnoozeHandler
 
     @Inject
+    lateinit var reminderNotificationTapHandler: ReminderNotificationTapHandler
+
+    @Inject
     lateinit var biometricsFactory: Biometrics.Factory
 
     @Inject
@@ -77,6 +85,11 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var commandBus: ReminderCommandBus
+
+    @Inject
+    @JvmField
+    @IsDebugBuild
+    var isDebugBuild: Boolean = false
 
     @Inject
     @ApplicationScope
@@ -107,7 +120,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showIntro() {
-        if (!persistentDataDataSource.data.value.introShown && !BuildConfig.DEBUG) {
+        if (!persistentDataDataSource.data.value.introShown && !isDebugBuild) {
             Log.d(LogTags.MAIN, "Show MedTimer intro")
             startActivity(Intent(applicationContext, MedTimerAppIntro::class.java))
             persistentDataDataSource.setIntroShown(true)
@@ -182,9 +195,13 @@ class MainActivity : AppCompatActivity() {
     private fun onContentBound(navHostFragment: NavHostFragment) {
         this.navHostFragment = navHostFragment
         updateCurrentTab(navHostFragment)
+        if (showOverviewWhenContentBound) {
+            showOverviewWhenContentBound = false
+            navigateToTab(navHostFragment.navController, com.futsch1.medtimer.feature.ui.R.id.overviewTab)
+        }
     }
 
-    private var currentTabId = com.futsch1.medtimer.feature.ui.R.id.overviewFragment
+    private var currentTabId = com.futsch1.medtimer.feature.ui.R.id.overviewTab
 
     private fun updateCurrentTab(navHostFragment: NavHostFragment) {
         navHostFragment.navController.addOnDestinationChangedListener { _, destination, _ ->
@@ -193,27 +210,43 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onNavItemClick(navController: NavController, destinationId: Int) {
-        val currentDestination = navController.currentDestination
+        val reselected = navigateToTab(navController, destinationId)
+        if (reselected && destinationId == com.futsch1.medtimer.feature.ui.R.id.overviewTab) {
+            navHostFragment?.childFragmentManager?.fragments
+                ?.filterIsInstance<OverviewFragment>()
+                ?.lastOrNull()
+                ?.jumpToToday()
+        }
+    }
+
+    /** Shows the tab's root, keeping the other tabs' back stacks; returns whether the tab was already the current one. */
+    private fun navigateToTab(navController: NavController, destinationId: Int): Boolean {
         if (currentTabId == destinationId) {
-            if (currentDestination?.id != destinationId) {
-                navController.popBackStack(destinationId, false)
+            val tabStartDestinationId =
+                (navController.graph.findNode(destinationId) as? NavGraph)?.findStartDestination()?.id ?: destinationId
+            if (navController.currentDestination?.id != tabStartDestinationId) {
+                navController.popBackStack(tabStartDestinationId, false)
             }
-            if (destinationId == com.futsch1.medtimer.feature.ui.R.id.overviewFragment) {
-                navHostFragment?.childFragmentManager?.fragments
-                    ?.filterIsInstance<OverviewFragment>()
-                    ?.lastOrNull()
-                    ?.jumpToToday()
-            }
-            return
+            return true
         }
 
         navController.popBackStack(com.futsch1.medtimer.feature.ui.R.id.preferencesFragment, true)
         val options = NavOptions.Builder()
             .setLaunchSingleTop(true)
             .setRestoreState(true)
-            .setPopUpTo(navController.graph.startDestinationId, inclusive = false, saveState = true)
+            .setPopUpTo(navController.graph.findStartDestination().id, inclusive = false, saveState = true)
             .build()
         navController.navigate(destinationId, null, options)
+        return false
+    }
+
+    private fun showOverviewTab() {
+        val navController = navHostFragment?.navController
+        if (navController == null) {
+            showOverviewWhenContentBound = true
+        } else {
+            navigateToTab(navController, com.futsch1.medtimer.feature.ui.R.id.overviewTab)
+        }
     }
 
     private suspend fun checkForceStopped() {
@@ -250,6 +283,11 @@ class MainActivity : AppCompatActivity() {
 
             ActivityCodes.CUSTOM_SNOOZE_ACTIVITY -> {
                 customSnoozeHandler.show(this, intent)
+            }
+
+            ActivityCodes.SHOW_REMINDER_DAY_ACTIVITY -> {
+                reminderNotificationTapHandler.handle(intent)
+                showOverviewTab()
             }
         }
     }

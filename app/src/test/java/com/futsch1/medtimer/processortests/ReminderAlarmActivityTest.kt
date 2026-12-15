@@ -29,6 +29,7 @@ import com.futsch1.medtimer.database.toModel.toEntity
 import com.futsch1.medtimer.feature.reminders.R as RemindersR
 import com.futsch1.medtimer.feature.reminders.alarm.ReminderAlarmActivity
 import com.futsch1.medtimer.feature.reminders.api.notificationData.ReminderNotificationData
+import com.futsch1.medtimer.feature.reminders.api.notificationData.toReminderNotificationData
 import com.futsch1.medtimer.feature.reminders.notificationData.ReminderNotification
 import com.futsch1.medtimer.feature.reminders.notificationData.ReminderNotificationFactory
 import com.futsch1.medtimer.feature.reminders.notificationData.ReminderNotificationPart
@@ -63,7 +64,7 @@ import kotlin.test.assertTrue
  */
 @HiltAndroidTest
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36], application = HiltTestApplication::class)
+@Config(sdk = [28, 36], application = HiltTestApplication::class)
 @UninstallModules(
     DatabaseModule::class,
     DatastoreModule::class,
@@ -176,10 +177,34 @@ class ReminderAlarmActivityTest {
         val controller = startedAlarm()
 
         controller.newIntent(alarmIntent(reminderId = 2, reminderEventId = 2))
-        controller.pause()
+        controller.pause().stop().restart().start().resume()
 
         assertTrue(awaitAlarmTitle(controller.get(), SECOND_MEDICINE))
         assertFalse(controller.get().isFinishing)
+    }
+
+    @Test
+    fun `a pause for intent delivery does not retarget the visible alarm`() {
+        val controller = startedAlarm()
+
+        controller.pause()
+        controller.newIntent(alarmIntent(reminderId = 2, reminderEventId = 2))
+        controller.resume()
+
+        assertEquals(1, controller.get().intent.extras!!.toReminderNotificationData().reminderEventIds.single())
+        assertTrue(awaitAlarmTitle(controller.get(), FIRST_MEDICINE))
+    }
+
+    @Test
+    fun `the latest alarm replaces the pending one after the screen stops`() {
+        val controller = startedAlarm()
+        controller.newIntent(alarmIntent(reminderId = 1, reminderEventId = 1))
+        controller.pause().stop()
+        controller.newIntent(alarmIntent(reminderId = 2, reminderEventId = 2))
+        controller.restart().start().resume()
+
+        assertTrue(awaitAlarmTitle(controller.get(), SECOND_MEDICINE))
+        assertEquals(2, controller.get().intent.extras!!.toReminderNotificationData().reminderEventIds.single())
     }
 
     private fun startedAlarm(): ActivityController<ReminderAlarmActivity> {

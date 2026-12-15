@@ -8,7 +8,9 @@ plugins {
 
 android {
     namespace = "com.futsch1.medtimer.feature.ui"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         minSdk = 28
@@ -70,6 +72,7 @@ dependencies {
     implementation(project(":feature:reminders:api"))
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

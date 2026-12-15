@@ -6,12 +6,11 @@ import androidx.core.text.color
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import java.text.NumberFormat
-import java.text.ParseException
 import java.util.regex.Pattern
 
 object MedicineHelper {
     private val CYCLIC_COUNT: Pattern = Pattern.compile(" (\\(\\d+/\\d+)\\)")
-    private val AMOUNT_PATTERN: Pattern = Pattern.compile("(?:\\d|\\.\\d)[.,\\s\\d]*")
+
     // NumberFormat is not thread-safe; ThreadLocal gives each thread its own instance at zero per-call cost
     private val numberFormat: ThreadLocal<NumberFormat> = ThreadLocal.withInitial { NumberFormat.getNumberInstance() }
 
@@ -54,24 +53,20 @@ object MedicineHelper {
         return builder
     }
 
+    fun getUnit(medicine: Medicine): String {
+        val doseAmounts = medicine.reminders
+            .filter { it.active && !it.isOutOfStockOrExpirationReminder }
+            .map { it.amount }
+        return DoseAmountParser.summarize(doseAmounts).unit ?: ""
+    }
+
+    fun formatAmount(amount: Double, medicine: Medicine): String = formatAmount(amount, getUnit(medicine))
+
     fun formatAmount(amount: Double, unit: String): String {
         val fmt = numberFormat.get() ?: return ""
         fmt.minimumFractionDigits = 0
         fmt.maximumFractionDigits = 2
-        return fmt.format(amount) + if (unit.isEmpty()) "" else " $unit"
-    }
-
-    fun parseAmount(amount: String?): Double? {
-        val matcher = AMOUNT_PATTERN.matcher(amount ?: "")
-
-        return if (matcher.find() && matcher.group(0) != null) {
-            try {
-                numberFormat.get()?.parse(matcher.group(0)!!.replace(" ", ""))?.toDouble()
-            } catch (_: ParseException) {
-                null
-            }
-        } else {
-            null
-        }
+        val displayUnit = DoseUnitInflector.inflect(unit, amount)
+        return fmt.format(amount) + if (displayUnit.isEmpty()) "" else " $displayUnit"
     }
 }

@@ -1,13 +1,18 @@
 package com.futsch1.medtimer
 
 import android.os.Build
+import androidx.test.platform.app.InstrumentationRegistry
 import com.adevinta.android.barista.rule.flaky.AllowFlaky
+import com.futsch1.medtimer.core.domain.model.OverviewFilter
+import com.futsch1.medtimer.core.ui.Interval
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.utilities.assertSecondaryAlarmAfter
 import com.futsch1.medtimer.utilities.awaitNextSecond
 import com.futsch1.medtimer.utilities.fireNextAlarmsAfter
 import com.futsch1.medtimer.utilities.scheduleRemindersNow
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Test
+import java.time.Instant
 import java.time.LocalDate
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -37,7 +42,8 @@ class NotificationTest : MedTimerTestBase() {
         }
 
         medicines.clickItem(0)
-        medicineSettings.setColorAndIcon(hex = "deadbe", iconPosition = 1)
+        medicineSettings.setColor(hex = "deadbe")
+        medicineEditor.selectIcon(position = 1)
 
         navigation.toOverview()
 
@@ -47,6 +53,41 @@ class NotificationTest : MedTimerTestBase() {
         awaitAndDismissNotification()
         scheduleRemindersNow()
         awaitAndDismissNotification()
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun tappingNotificationOpensOverviewOnReminderDay() {
+        seed.medicine(TEST_MED) { reminder("1", aboutToFire()) }
+
+        val today = LocalDate.now()
+        overview.selectDay(today.minusDays(7))
+        navigation.toMedicines()
+
+        scheduleRemindersNow()
+        notifications.inShade { open(TEST_MED) }
+
+        // Day selection lands asynchronously; the event only appears once the overview shows today.
+        overview.assertEventContains(TEST_MED)
+        navigation.assertOverviewShown()
+        overview.assertDaySelected(today)
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun tappingNotificationRevealsReminderHiddenByFilterAndScroll() {
+        seed.takenDoses("Medicine B", 20)
+        seed.medicine(TEST_MED) { reminder("1", aboutToFire()) }
+
+        overview.toggleFilter(OverviewFilter.TAKEN)
+        navigation.toMedicines()
+
+        scheduleRemindersNow()
+        notifications.inShade { open(TEST_MED) }
+
+        // The harness turns off scrolling to the open event, so only scrolling to the target brings it below the doses into view.
+        overview.assertEventInView(TEST_MED)
+        overview.assertFilterOff(OverviewFilter.TAKEN)
     }
 
     @Test
@@ -84,6 +125,26 @@ class NotificationTest : MedTimerTestBase() {
         // Check overview and next reminders
         navigation.toOverview()
         overview.assertEventState(0, R.string.taken)
+
+        // Dismiss without changing the reminder state; explicit actions remain available.
+        settings.inSection(R.string.notification_reminder_settings) {
+            preferences.click(R.string.dismiss_notification_action)
+            dialogs.clickItem(R.string.no_action)
+        }
+        menus.clickAppOption(R.string.clear_events)
+        dialogs.confirm()
+
+        navigation.toAnalysis()
+        notifications.inShade {
+            assertShows(TEST_MED)
+            assertShowsAction(TEST_MED, R.string.taken)
+            assertShowsAction(TEST_MED, R.string.skipped)
+            assertShowsAction(TEST_MED, R.string.snooze)
+            dismiss(TEST_MED)
+        }
+
+        navigation.toOverview()
+        overview.assertEventState(0, R.string.reminded)
     }
 
     @Test
@@ -111,11 +172,9 @@ class NotificationTest : MedTimerTestBase() {
 
         scheduleRemindersNow()
 
-        notifications.inShade {
-            assertShows(TEST_MED)
-            assertShows(FIRST_REMINDER)
-            assertShows(SECOND_REMINDER)
-        }
+        notifications.assertPosted(TEST_MED)
+        notifications.assertPosted(FIRST_REMINDER)
+        notifications.assertPosted(SECOND_REMINDER)
         navigation.toOverview()
 
         // Read before the repeat is armed, after which it can land at any moment.
@@ -128,41 +187,9 @@ class NotificationTest : MedTimerTestBase() {
 
         notifications.awaitRaisedAgain(SECOND_REMINDER, firstRaise, timeoutMillis = REPEAT_TIMEOUT_MILLIS)
 
-        notifications.inShade {
-            assertShows(TEST_MED)
-            assertHidden(FIRST_REMINDER)
-            assertShows(SECOND_REMINDER)
-        }
-    }
-
-    @Test
-    @AllowFlaky(attempts = 3)
-    fun variableAmount() {
-        settings.click(R.string.display_settings, R.string.combine_notifications)
-
-        seed.medicine(TEST_MED) { reminder("1", laterToday()) }
-
-        medicines.clickItem(0)
-        reminders.inSettingsOf(0) { toggleVariableAmount() }
-        menus.clickEditMedicineOption(R.string.duplicate_including_reminders)
-
-        medicines.clickItem(1)
-        medicineEditor.rename(SECOND_ONE)
-
-        navigation.toAnalysis()
-
-        notifications.inShade {
-            scheduleRemindersNow()
-            assertShows(TEST_MED)
-            clickAction(R.string.taken)
-        }
-
-        enterVariableAmount(TEST_MED, TEST_VARIABLE_AMOUNT)
-        enterVariableAmount(SECOND_ONE, TEST_ANOTHER_VARIABLE_AMOUNT)
-
-        navigation.toOverview()
-        overview.assertEventContains(TEST_VARIABLE_AMOUNT)
-        overview.assertEventContains(TEST_ANOTHER_VARIABLE_AMOUNT)
+        notifications.assertPosted(TEST_MED)
+        notifications.assertNotPosted(FIRST_REMINDER)
+        notifications.assertPosted(SECOND_REMINDER)
     }
 
     @Test
@@ -173,9 +200,10 @@ class NotificationTest : MedTimerTestBase() {
             preferences.click(R.string.combine_notifications)
         }
 
-        val medicineId = seed.medicine(TEST_MED) { reminder("1", laterToday(), variableAmount = true) }
+        val medicineId = seed.medicine(TEST_MED) { reminder("1", laterToday()) }
 
         medicines.clickItem(0)
+        reminders.inSettingsOf(0) { toggleVariableAmount() }
         menus.clickEditMedicineOption(R.string.duplicate_including_reminders)
         seed.remindersOf(medicineId) { reminder("Not variable", laterToday()) }
 
@@ -187,7 +215,7 @@ class NotificationTest : MedTimerTestBase() {
         notifications.inShade {
             scheduleRemindersNow()
             assertShows(TEST_MED)
-            clickAction(R.string.taken)
+            clickAction(TEST_MED, R.string.taken)
         }
 
         enterVariableAmount(TEST_MED, TEST_VARIABLE_AMOUNT)
@@ -204,6 +232,91 @@ class NotificationTest : MedTimerTestBase() {
         dialogs.enterTextAndConfirm("Test variable amount again")
 
         overview.assertEventContains("Test variable amount again")
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun takenAtAsksForTheAmountOfAVariableDose() {
+        val reminderTime = laterToday()
+        seed.medicine(TEST_MED) { reminder("1", reminderTime, variableAmount = true) }
+        seed.medicine(TEST_MED_2) { reminder("1", reminderTime) }
+
+        navigation.toOverview()
+        // Long-pressing a grouped event selects the whole group.
+        overview.longClickEvent(0)
+        overview.assertSelectionCount(2)
+        overview.clickSelectionAction(R.string.taken_at)
+
+        val takenTime = earlierToday()
+        composePickers.pickTime(takenTime)
+        enterVariableAmount(TEST_MED, "10")
+
+        overview.assertEventState(0, R.string.taken)
+        overview.assertEventState(1, R.string.taken)
+
+        val takenInstant = frozenToday().atTime(takenTime).atZone(timeAccess.systemZone()).toInstant()
+        val takenTimeString = timeFormatter().toTimeString(takenInstant)
+        val takenDateString = timeFormatter().toDateString(takenInstant)
+        eventEditor.forEventContaining(TEST_MED) {
+            assertAmount("10")
+            assertTakenAt(takenTimeString, takenDateString)
+        }
+        eventEditor.forEventContaining(TEST_MED_2) {
+            assertTakenAt(takenTimeString, takenDateString)
+        }
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun takenAtPickerSurvivesActivityRecreation() {
+        seed.medicine(TEST_MED) { reminder("1", laterToday()) }
+
+        navigation.toOverview()
+        overview.clickEventState(0)
+        overview.clickAction(R.string.taken_at)
+
+        recreateActivity()
+
+        val takenTime = earlierToday()
+        composePickers.pickTime(takenTime)
+
+        overview.assertEventState(0, R.string.taken)
+        val takenInstant = frozenToday().atTime(takenTime).atZone(timeAccess.systemZone()).toInstant()
+        eventEditor.forEventContaining(TEST_MED) {
+            assertTakenAt(timeFormatter().toTimeString(takenInstant), timeFormatter().toDateString(takenInstant))
+        }
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun setSnoozeDuration() {
+        val twoHours = Interval(120).toTranslatedString(InstrumentationRegistry.getInstrumentation().targetContext)
+
+        settings.inSection(R.string.snooze_settings) {
+            preferences.click(R.string.snooze_duration)
+            dialogs.clickItem(R.string.set_duration)
+            dialogs.enterTextAndConfirm("120")
+            preferences.assertSummary(R.string.snooze_duration, twoHours)
+        }
+
+        settings.inSection(R.string.snooze_settings) {
+            preferences.assertSummary(R.string.snooze_duration, twoHours)
+            preferences.click(R.string.snooze_duration)
+            dialogs.clickItem(R.string.set_duration)
+            dialogs.awaitInput()
+            dialogs.assertContains("120")
+            dialogs.confirm()
+        }
+
+        seed.medicine(TEST_MED) { intervalReminder("1", 2.hours) }
+
+        navigation.toAnalysis()
+        val snoozed = Instant.now()
+        notifications.inShade {
+            assertShows(TEST_MED)
+            clickAction(TEST_MED, R.string.snooze)
+        }
+        assertSecondaryAlarmAfter(snoozed, 120.minutes)
     }
 
     @Test
@@ -227,7 +340,9 @@ class NotificationTest : MedTimerTestBase() {
         }
 
         dialogs.awaitInput()
+        val firstSnooze = Instant.now()
         dialogs.enterTextAndConfirm("5")
+        assertSecondaryAlarmAfter(firstSnooze, 5.minutes)
 
         navigation.toOverview()
 
@@ -243,14 +358,16 @@ class NotificationTest : MedTimerTestBase() {
         notifications.inShade {
             awaitShade()
             assertShows(TEST_MED)
-            assertShowsAction(R.string.skipped)
+            assertShowsAction(TEST_MED, R.string.skipped)
             assertNoAction(R.string.taken)
-            assertShowsAction(R.string.snooze)
-            clickAction(R.string.snooze)
+            assertShowsAction(TEST_MED, R.string.snooze)
+            clickAction(TEST_MED, R.string.snooze)
         }
 
         dialogs.awaitInput()
+        val secondSnooze = Instant.now()
         dialogs.enterTextAndConfirm("13")
+        assertSecondaryAlarmAfter(secondSnooze, 13.minutes)
 
         navigation.toOverview()
         overview.assertEventState(1, R.string.reminded)
@@ -264,7 +381,7 @@ class NotificationTest : MedTimerTestBase() {
         seed.medicine(TEST_MED) { intervalReminder("1", 2.hours) }
         medicines.assertNameContains(TEST_MED)
 
-        notifications.inShade { assertShows("T*******") }
+        notifications.assertPosted("T*******")
     }
 
     @Test
@@ -276,7 +393,7 @@ class NotificationTest : MedTimerTestBase() {
 
         notifications.inShade {
             assertShows(TEST_MED)
-            expandFor(actionLabel(R.string.taken))
+            expandFor(TEST_MED, actionLabel(R.string.taken))
             assertShowsButton("takenButton")
             assertShowsButton("skippedButton")
             assertShowsButton("snoozeButton")
@@ -299,10 +416,11 @@ class NotificationTest : MedTimerTestBase() {
             scheduleRemindersNow()
             assertShows(TEST_MED)
             assertShows(SECOND_ONE)
-            clickAction(R.string.taken)
+            clickAction(TEST_MED, R.string.taken)
         }
 
         navigation.toOverview()
+        overview.assertGroupCount(1)
         overview.assertEventState(0, R.string.taken)
         overview.assertEventState(1, R.string.taken)
 
@@ -311,6 +429,56 @@ class NotificationTest : MedTimerTestBase() {
 
         overview.assertEventState(0, R.string.skipped)
         overview.assertEventState(1, R.string.skipped)
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun sameTimeRemindersConfirmAll() {
+        val notificationTime = aboutToFire()
+
+        seed.medicine(TEST_MED) {
+            reminder("1", notificationTime)
+            reminder(SECOND_ONE, notificationTime)
+        }
+        scheduleRemindersNow(repeats = 1)
+
+        navigation.toOverview()
+        overview.assertGroupCount(1)
+        overview.assertEventState(0, R.string.reminded)
+        overview.assertEventState(1, R.string.reminded)
+
+        overview.confirmAll(0)
+
+        overview.assertEventState(0, R.string.taken)
+        overview.assertEventState(1, R.string.taken)
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun takingCombinedRemindersFromOverviewRemovesNotification() {
+        settings.click(R.string.display_settings, R.string.combine_notifications)
+
+        val notificationTime = aboutToFire()
+
+        seed.medicine(TEST_MED) {
+            reminder("1", notificationTime)
+            reminder(SECOND_ONE, notificationTime)
+        }
+
+        scheduleRemindersNow()
+        notifications.assertPosted(TEST_MED)
+        notifications.assertPosted(SECOND_ONE)
+
+        navigation.toOverview()
+        // A long click selects both doses in the same-time group
+        overview.longClickEvent(0)
+        overview.assertSelectionCount(2)
+        overview.clickSelectionAction(R.string.taken)
+
+        overview.assertEventState(0, R.string.taken)
+        overview.assertEventState(1, R.string.taken)
+
+        notifications.assertRemoved(TEST_MED)
     }
 
     @Test
@@ -327,7 +495,7 @@ class NotificationTest : MedTimerTestBase() {
         scheduleRemindersNow()
         overview.assertEventState(0, R.string.taken)
 
-        notifications.inShade { assertHidden(actionLabel(R.string.taken)) }
+        notifications.assertNoPostedAction(R.string.taken)
     }
 
     @Test
@@ -374,9 +542,9 @@ class NotificationTest : MedTimerTestBase() {
         overview.clickEventState(0)
         overview.clickAction(R.string.reschedule_reminder)
 
-        pickers.pickTime(earlierToday())
+        composePickers.pickTime(earlierToday())
 
-        notifications.inShade { assertShows(TEST_MED) }
+        notifications.assertPosted(TEST_MED)
     }
 
     @Test
@@ -389,8 +557,8 @@ class NotificationTest : MedTimerTestBase() {
 
         notifications.inShade {
             assertShows(TEST_MED)
-            assertShowsAction(R.string.taken)
-            assertShowsAction(R.string.snooze)
+            assertShowsAction(TEST_MED, R.string.taken)
+            assertShowsAction(TEST_MED, R.string.snooze)
             assertNoAction(R.string.skipped)
             dismiss(TEST_MED)
         }
@@ -407,7 +575,7 @@ class NotificationTest : MedTimerTestBase() {
 
         notifications.inShade {
             assertShows(TEST_MED_2)
-            expandFor(actionLabel(R.string.taken))
+            expandFor(TEST_MED_2, actionLabel(R.string.taken))
             assertShowsButton("takenButton")
             assertNoButton("skippedButton")
             assertShowsButton("snoozeButton")

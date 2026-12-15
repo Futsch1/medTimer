@@ -9,7 +9,7 @@ permissions:
 jobs:
   monkey-test:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       target_api_level: 36
       profile: medium_phone
@@ -28,12 +28,13 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up JDK 21
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: "21"
           distribution: temurin
-          cache: gradle
-      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-overwrite-existing: true
 
       - name: Enable KVM group perms
         run: |
@@ -82,9 +83,9 @@ jobs:
             ./gradlew packageFullDebug
             adb shell input keyevent 3
             adb shell settings put secure long_press_timeout 1500
-            adb uninstall com.futsch1.medtimer || true
+            adb uninstall com.futsch1.medtimer.debug || true
             adb install -g app/build/outputs/apk/full/debug/MedTimer-full-debug.apk
-            adb shell monkey -p com.futsch1.medtimer -v 10000 --throttle 20
+            adb shell monkey -p com.futsch1.medtimer.debug -v 10000 --throttle 20
           disk-size: 6000M
           heap-size: 600M
           ram-size: 4096M

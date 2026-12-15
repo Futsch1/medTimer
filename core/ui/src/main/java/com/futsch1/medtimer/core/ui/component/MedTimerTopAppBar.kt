@@ -2,7 +2,6 @@ package com.futsch1.medtimer.core.ui.component
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +23,6 @@ import com.futsch1.medtimer.core.ui.ScreenTestTags
  * The app shell pads the top system-bar inset for the whole content area, so the bar must not pad it
  * again — hence the fixed empty [WindowInsets].
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MedTimerTopAppBar(
     title: String,

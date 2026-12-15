@@ -1,5 +1,6 @@
 package com.futsch1.medtimer
 
+import androidx.test.platform.app.InstrumentationRegistry
 import com.adevinta.android.barista.rule.flaky.AllowFlaky
 import com.futsch1.medtimer.core.ui.R
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -54,30 +55,59 @@ class TagTest : MedTimerTestBase() {
         }
 
         menus.clickEditMedicineOption(R.string.duplicate)
+        medicines.assertNameContains(InstrumentationRegistry.getInstrumentation().targetContext.getString(R.string.duplicate_name, "Test 2"))
         medicines.clickItem(2)
         tags.inMedicineTags { assertChecked(NEW_TAG) }
     }
 
     @Test
     @AllowFlaky(attempts = 3)
-    fun medicineVisibility() {
+    fun tagDialogsStayOpenWhenTheActivityIsRecreated() {
         seed.medicine("Test")
+        medicines.clickItem(0)
+
+        tags.inMedicineTags {
+            add(NEW_TAG)
+            recreateActivity()
+            assertChecked(NEW_TAG)
+            startAdding(ANOTHER_TAG)
+            recreateActivity()
+            confirmAdding(ANOTHER_TAG)
+            assertChecked(ANOTHER_TAG)
+        }
+
+        medicines.showList()
+        tags.inFilter {
+            toggle(NEW_TAG)
+            recreateActivity()
+            assertChecked(NEW_TAG)
+            assertNotChecked(ANOTHER_TAG)
+        }
+        medicines.assertNameContains("Test")
+        tags.inFilter { toggle(NEW_TAG) }
+    }
+
+    @Test
+    @AllowFlaky(attempts = 3)
+    fun activateAndOverviewVisibility() {
+        // Tag before any dose is raised: a reminder event keeps the tags its medicine had when it was raised.
+        val test = seed.medicine("Test")
         medicines.clickItem(0)
         tags.inMedicineTags { add("Tag1") }
 
-        seed.medicine("Else")
+        val other = seed.medicine("Else")
         medicines.clickItem(1)
         tags.inMedicineTags { add("Tag2") }
 
-        medicines.assertNameContains("Test")
-        medicines.assertNameContains("Else")
+        seed.remindersOf(test) { intervalReminder("Amount1", 1.hours) }
+        seed.remindersOf(other) { intervalReminder("Amount2", 1.hours) }
 
+        medicines.showList()
         tags.inFilter {
             toggle("Tag1")
             assertChecked("Tag1")
             assertNotChecked("Tag2")
         }
-
         medicines.assertNameContains("Test")
         medicines.assertNameNotContains("Else")
 
@@ -87,24 +117,13 @@ class TagTest : MedTimerTestBase() {
             assertNotChecked("Tag1")
             assertChecked("Tag2")
         }
-
         medicines.assertNameNotContains("Test")
         medicines.assertNameContains("Else")
-    }
+        tags.inFilter { toggle("Tag2") }
+        medicines.assertNameContains("Test")
+        medicines.assertNameContains("Else")
 
-    @Test
-    @AllowFlaky(attempts = 3)
-    fun activateAndOverviewVisibility() {
-        seed.medicine("Test") { intervalReminder("Amount1", 1.hours) }
-        medicines.clickItem(0)
-        tags.inMedicineTags { add("Tag1") }
-
-        seed.medicine("Else") { intervalReminder("Amount2", 1.hours) }
-        medicines.clickItem(1)
-        tags.inMedicineTags { add("Tag2") }
-
-        // First, deactivate all of Test
-        medicines.showList()
+        // Deactivating a tag also deactivates only its medicines.
         tags.inFilter { toggle("Tag1") }
 
         menus.clickMedicinesOption(R.string.deactivate_all)

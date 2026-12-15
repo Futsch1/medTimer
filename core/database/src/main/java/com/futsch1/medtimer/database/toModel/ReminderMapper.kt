@@ -12,7 +12,7 @@ fun ReminderEntity.toModel(): Reminder =
     Reminder(
         id = reminderId,
         medicineRelId = medicineRelId,
-        time = ReminderTime(timeInMinutes, intervalStart != 0L || windowedInterval),
+        time = ReminderTime(timeInMinutes, intervalStart != 0L || windowedInterval || linkedReminderId != 0),
         createdTime = Instant.ofEpochSecond(createdTimestamp),
         consecutiveDays = consecutiveDays,
         pauseDays = pauseDays,
