@@ -56,6 +56,9 @@ class ReminderAlarmActivity : AppCompatActivity() {
     @Volatile
     private var rampJob: Job? = null
 
+    private var alarmVisible = false
+    private var pendingAlarm: Intent? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -75,17 +78,52 @@ class ReminderAlarmActivity : AppCompatActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        pendingAlarm = intent
+        if (!alarmVisible && !supportFragmentManager.isStateSaved) {
+            showPendingAlarm()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        showPendingAlarm()
+    }
+
     override fun onResume() {
         super.onResume()
+        alarmVisible = true
         lifecycleScope.launch(alarmExecutor) {
             startAlarm()
         }
+    }
+
+    override fun onStop() {
+        alarmVisible = false
+        super.onStop()
     }
 
     override fun onPause() {
         super.onPause()
         lifecycleScope.launch(alarmExecutor) {
             pauseAlarm()
+        }
+    }
+
+    private fun showPendingAlarm() {
+        val arriving = pendingAlarm ?: return
+        pendingAlarm = null
+        val extras = arriving.extras ?: return
+        setIntent(arriving)
+        val alarmFragment =
+            supportFragmentManager.findFragmentById(R.id.alarmFragmentContainer) as? AlarmFragment
+        if (alarmFragment == null) {
+            addAlarmFragment(arriving)
+        } else {
+            // Updating the running fragment keeps the alarm open. Removing it would close
+            // the screen through its onDestroyView.
+            alarmFragment.showReminderNotificationData(extras)
         }
     }
 

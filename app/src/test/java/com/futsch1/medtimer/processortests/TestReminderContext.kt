@@ -6,6 +6,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Build
 import android.os.Bundle
 import android.service.notification.StatusBarNotification
 import android.text.SpannableStringBuilder
@@ -166,7 +167,9 @@ class TestReminderContext {
     init {
         `when`(contextMock.packageName).thenReturn("com.futsch1.medtimer")
 
-        `when`(alarmManagerMock.canScheduleExactAlarms()).thenReturn(true)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            `when`(alarmManagerMock.canScheduleExactAlarms()).thenReturn(true)
+        }
 
         `when`(localPreferencesMock.getInt(eq("notificationId"), anyInt())).thenAnswer { notificationId }
         val editMock = mock<SharedPreferences.Editor>()
