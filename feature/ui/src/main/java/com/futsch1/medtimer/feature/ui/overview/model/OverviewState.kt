@@ -12,16 +12,20 @@ enum class OverviewState {
 }
 
 fun OverviewState.toString(context: Context): String {
+    return context.getString(getStringResource())
+}
+
+fun OverviewState.getStringResource(): Int {
     return when (this) {
-        OverviewState.PENDING -> context.getString(R.string.please_wait)
-        OverviewState.TAKEN -> context.getString(R.string.taken)
-        OverviewState.SKIPPED -> context.getString(R.string.skipped)
-        OverviewState.RAISED -> context.getString(R.string.reminded)
-        OverviewState.LOCATION -> context.getString(R.string.snooze_until_home)
+        OverviewState.PENDING -> R.string.please_wait
+        OverviewState.TAKEN -> R.string.taken
+        OverviewState.SKIPPED -> R.string.skipped
+        OverviewState.RAISED -> R.string.reminded
+        OverviewState.LOCATION -> R.string.snooze_until_home
     }
 }
 
-fun OverviewState.getImage(): Int {
+fun OverviewState.getDrawableResource(): Int {
     return when (this) {
         OverviewState.PENDING -> R.drawable.alarm
         OverviewState.TAKEN -> R.drawable.check2_circle

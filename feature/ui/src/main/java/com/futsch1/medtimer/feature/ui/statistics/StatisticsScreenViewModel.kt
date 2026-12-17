@@ -144,7 +144,7 @@ class StatisticsScreenViewModel @Inject constructor(
             .structuredEventsFlow(ALL_MEDICINES, CALENDAR_PAST_MONTHS)
             .map { it.toImmutableMap() }
             .flowOn(ioDispatcher)
-            .onEach { state.calendarDayEvents = it }
+            .onEach { state.events = it }
             .launchIn(viewModelScope)
 
         // Table text filter: the field reflects every keystroke immediately via `query`, while only

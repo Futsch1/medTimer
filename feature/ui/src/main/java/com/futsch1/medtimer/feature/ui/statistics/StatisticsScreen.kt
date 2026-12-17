@@ -152,7 +152,7 @@ fun StatisticsScreen(
                         onEditEvent = onEditEvent,
                     )
 
-                    StatisticFragment.CALENDAR -> CalendarContent(dayEvents = state.calendarDayEvents)
+                    StatisticFragment.CALENDAR -> CalendarContent(dayEvents = state.events)
                     StatisticFragment.LEVELS -> state.levels?.let {
                         LevelsContent(it, zoomResetKey = levelsZoomResetKey, onCustomZoomChange = { custom -> levelsCustomZoom = custom })
                     }

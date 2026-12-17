@@ -30,9 +30,15 @@ import com.futsch1.medtimer.core.ui.getIcon
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.formatDuration
+import com.futsch1.medtimer.feature.ui.overview.EventContent
+import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
+import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
+import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
+import com.futsch1.medtimer.feature.ui.overview.model.StockChange
 import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
@@ -43,11 +49,9 @@ object CalendarTestTags {
 @Composable
 fun DayEventsCard(
     date: LocalDate,
-    events: List<CalendarDayEvent>,
+    events: List<OverviewEventContent>,
     modifier: Modifier = Modifier,
 ) {
-    val timeFormatter = remember { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT) }
-    val dateTimeFormatter = remember { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT) }
     val dateFormatter = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -68,167 +72,69 @@ fun DayEventsCard(
                 )
                 return@Column
             }
-            val skippedLabel = stringResource(R.string.skipped)
-            val raisedLabel = stringResource(R.string.raised)
-            val takenLabel = stringResource(R.string.taken)
-            val bodySmall = MaterialTheme.typography.bodySmall
-            // Reminded and taken times are formatted here so the structured model stays free of strings;
-            // a same-day timestamp shows the time only, otherwise the full date and time.
-            val formattedTimes = remember(events, date) {
-                events.map { event ->
-                    fun format(time: LocalDateTime) =
-                        time.format(if (time.toLocalDate() == date) timeFormatter else dateTimeFormatter)
-                    format(event.time) to event.takenTime?.let(::format)
-                }
-            }
-            events.forEachIndexed { index, event ->
-                val statusLabel = when (event.status) {
-                    CalendarDayEvent.Status.TAKEN -> takenLabel
-                    CalendarDayEvent.Status.SKIPPED -> skippedLabel
-                    CalendarDayEvent.Status.RAISED -> raisedLabel
-                    CalendarDayEvent.Status.SCHEDULED -> null
-                }
-                val (remindedTime, takenTime) = formattedTimes[index]
-                val intervalText = event.interval?.let {
-                    "(${
-                        stringResource(
-                            R.string.interval_time,
-                            formatDuration(it)
-                        )
-                    })"
-                }
+            events.forEach { event ->
                 // A divider before every row, including the first, separates the date title from the
                 // events and the events from each other — matching the legacy calendar's per-row divider.
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                EventRow(
-                    time = remindedTime,
-                    takenTime = takenTime,
-                    intervalText = intervalText,
-                    statusIcon = statusIconRes(event.status),
-                    statusLabel = statusLabel,
-                    typeIcon = event.reminderType.getIcon(),
-                    amount = event.amount,
-                    medicineName = event.medicineName,
-                    textStyle = bodySmall,
+                EventContent(
+                    content = event,
+                    showStatusIcon = true
                 )
             }
         }
     }
 }
 
-@Composable
-@Suppress("kotlin:S107")
-private fun EventRow(
-    time: String,
-    takenTime: String?,
-    intervalText: String?,
-    @DrawableRes statusIcon: Int?,
-    statusLabel: String?,
-    @DrawableRes typeIcon: Int,
-    amount: String,
-    medicineName: String,
-    textStyle: TextStyle,
-) {
-    val iconTint = MaterialTheme.colorScheme.onSurfaceVariant
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp)
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            if (statusIcon != null) {
-                Icon(
-                    painter = painterResource(statusIcon),
-                    contentDescription = statusLabel,
-                    tint = iconTint,
-                    modifier = Modifier.size(16.dp),
-                )
-            }
-            Icon(
-                painter = painterResource(typeIcon),
-                contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(16.dp),
-            )
-            Text(text = time, style = textStyle)
-            // The taken time follows the reminded time after an arrow, e.g. "8:00 → 8:42".
-            if (takenTime != null) {
-                Icon(
-                    painter = painterResource(R.drawable.arrow_right),
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(16.dp),
-                )
-                Text(text = takenTime, style = textStyle)
-            }
-            if (intervalText != null) {
-                Text(text = intervalText, style = textStyle)
-            }
-        }
-        // Medicine name on its own row; the status suffix stays unstyled next to the bold name.
-        Row {
-            Text(text = medicineName, style = textStyle, fontWeight = FontWeight.Bold)
-            if (amount.isNotEmpty()) {
-                Text(text = " ($amount)", style = textStyle)
-            }
-        }
-    }
-}
+private val PREVIEW_DATE = LocalDate.of(2026, 5, 28)
+private val PREVIEW_TIME: Instant = PREVIEW_DATE.atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
 
-// The reminder-type icon comes from the shared ReminderType.getIcon() mapping in :core:ui so the
-// calendar matches the rest of the app; only the status icons are calendar-local.
-@DrawableRes
-private fun statusIconRes(status: CalendarDayEvent.Status): Int? = when (status) {
-    CalendarDayEvent.Status.TAKEN -> R.drawable.check2_circle
-    CalendarDayEvent.Status.SKIPPED -> R.drawable.x_circle
-    CalendarDayEvent.Status.RAISED -> R.drawable.bell
-    CalendarDayEvent.Status.SCHEDULED -> null
+internal fun getPreviewEvents(): List<OverviewEventContent> {
+    return listOf(
+        OverviewEventContent(
+            state = OverviewState.TAKEN,
+            reminderType = ReminderType.CONTINUOUS_INTERVAL,
+            time = PREVIEW_TIME,
+            medicineName = "Ibuprofen",
+            dose = "",
+            useRelativeTime = true,
+            takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
+        ),
+        OverviewEventContent(
+            state = OverviewState.TAKEN,
+            reminderType = ReminderType.TIME_BASED,
+            time = PREVIEW_TIME,
+            medicineName = "Vitamin D + Vitamin C + Vitamin E",
+            dose = "1 tablet",
+            takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
+            interval = Duration.ofMinutes(150),
+        ),
+        OverviewEventContent(
+            state = OverviewState.TAKEN,
+            reminderType = ReminderType.CONTINUOUS_INTERVAL,
+            time = PREVIEW_TIME,
+            medicineName = "Paracetamol",
+            dose = "500 mg",
+            stock = StockChange(before = 12.0, after = 11.0, unit = "pcs"),
+        ),
+        OverviewEventContent(
+            state = OverviewState.SKIPPED,
+            reminderType = ReminderType.EXPIRATION_DATE,
+            time = PREVIEW_TIME,
+            medicineName = "Amoxicillin",
+            dose = "250 mg",
+            expirationDate = LocalDate.of(2026, 12, 1),
+        ),
+    )
 }
 
 @MedTimerPreview
 @Composable
 private fun DayEventsCardPreview() {
-    val date = LocalDate.of(2026, 5, 28)
     MedTimerTheme {
         Surface {
             DayEventsCard(
-                date = date,
-                events = listOf(
-                    CalendarDayEvent(
-                        date.atTime(8, 0),
-                        "1 tablet",
-                        "Vitamin X 500 mg",
-                        CalendarDayEvent.Status.TAKEN,
-                        ReminderType.CONTINUOUS_INTERVAL,
-                        takenTime = date.atTime(8, 42),
-                        interval = Duration.ofMinutes(150),
-                    ),
-                    CalendarDayEvent(
-                        date.atTime(12, 30),
-                        "2 ml",
-                        "Medicine A",
-                        CalendarDayEvent.Status.SKIPPED,
-                        ReminderType.CONTINUOUS_INTERVAL
-                    ),
-                    CalendarDayEvent(
-                        date.atTime(18, 0),
-                        "1 dose",
-                        "Linked Med",
-                        CalendarDayEvent.Status.RAISED,
-                        ReminderType.LINKED
-                    ),
-                    CalendarDayEvent(
-                        date.atTime(20, 0),
-                        "1 capsule",
-                        "Supplement B",
-                        CalendarDayEvent.Status.SCHEDULED,
-                        ReminderType.WINDOWED_INTERVAL
-                    ),
-                ),
+                date = PREVIEW_DATE,
+                events = getPreviewEvents()
             )
         }
     }

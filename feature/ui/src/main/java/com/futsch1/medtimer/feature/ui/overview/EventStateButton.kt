@@ -38,7 +38,7 @@ import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.overview.actions.Actions
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.getImage
+import com.futsch1.medtimer.feature.ui.overview.model.getDrawableResource
 import com.futsch1.medtimer.feature.ui.overview.model.toString
 
 @Composable
@@ -105,7 +105,7 @@ internal fun EventStateButtonFace(state: OverviewState, modifier: Modifier = Mod
                 .padding(8.dp),
         ) { animatedState ->
             Icon(
-                painter = painterResource(animatedState.getImage()),
+                painter = painterResource(animatedState.getDrawableResource()),
                 contentDescription = animatedState.toString(context),
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
             )

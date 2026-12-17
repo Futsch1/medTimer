@@ -15,25 +15,27 @@ class PastReminderEvent @AssistedInject constructor(
     preferencesDataSource: PreferencesDataSource,
     val persistentDataDataSource: PersistentDataDataSource,
     private val timeAccess: TimeAccess,
-    @Assisted val reminderEvent: ReminderEvent
+    @Assisted val reminderEvent: ReminderEvent,
+    @Assisted val ignorePreferences: Boolean
 ) :
     OverviewEvent(preferencesDataSource) {
 
     @AssistedFactory
     fun interface Factory {
-        fun create(reminderEvent: ReminderEvent): PastReminderEvent
+        fun create(reminderEvent: ReminderEvent, ignorePreferences: Boolean): PastReminderEvent
     }
 
     private val preferences = preferencesDataSource.preferences.value
 
     override val content: OverviewEventContent = OverviewEventContent(
+        state = mapReminderEventState(reminderEvent),
         reminderType = reminderEvent.reminderType,
-        time = reminderEvent.remindedTimestamp.takeIf { preferences.showRemindedTimeInOverview },
+        time = reminderEvent.remindedTimestamp.takeIf { preferences.showRemindedTimeInOverview || ignorePreferences },
         medicineName = reminderEvent.medicineName,
         dose = reminderEvent.amount,
         takenTime = takenTime(reminderEvent),
         interval = interval(reminderEvent),
-        stock = stockChange(reminderEvent).takeIf { preferences.showStockChangesInOverview },
+        stock = stockChange(reminderEvent).takeIf { preferences.showStockChangesInOverview || ignorePreferences },
         useRelativeTime = preferences.useRelativeDateTime,
     )
 
@@ -45,8 +47,6 @@ class PastReminderEvent @AssistedInject constructor(
         get() = reminderEvent.iconId
     override val color: Int?
         get() = if (reminderEvent.useColor) reminderEvent.color else null
-    override val state: OverviewState
-        get() = mapReminderEventState(reminderEvent)
     override val reminderId: Int
         get() = reminderEvent.reminderId
     override val cannotSkipMedicine: Boolean
@@ -54,7 +54,7 @@ class PastReminderEvent @AssistedInject constructor(
 
     private fun takenTime(reminderEvent: ReminderEvent) =
         reminderEvent.processedTimestamp.takeIf {
-            it.epochSecond != 0L && reminderEvent.isTaken && preferences.showTakenTimeInOverview
+            it.epochSecond != 0L && reminderEvent.isTaken && (preferences.showTakenTimeInOverview || ignorePreferences)
         }
 
     private fun interval(reminderEvent: ReminderEvent): Duration? {

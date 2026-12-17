@@ -16,6 +16,7 @@ import java.time.LocalDate
  * for expiration reminders.
  */
 data class OverviewEventContent(
+    val state: OverviewState,
     val reminderType: ReminderType,
     val time: Instant?,
     val medicineName: String,

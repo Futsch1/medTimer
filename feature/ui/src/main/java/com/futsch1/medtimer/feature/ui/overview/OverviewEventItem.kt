@@ -91,7 +91,6 @@ enum class OverviewGroupPosition {
 @SuppressWarnings("kotlin:S107")
 fun OverviewEventItem(
     content: OverviewEventContent,
-    state: OverviewState,
     color: Int?,
     icon: ImageBitmap?,
     isSelected: Boolean,
@@ -107,7 +106,7 @@ fun OverviewEventItem(
     relativeTimeMinute: Long? = null,
 ) {
     // Fade resolved content and surface without compositing the Card's elevation shadow.
-    val resolvedAlpha = if (state.isResolved) RESOLVED_ALPHA else 1f
+    val resolvedAlpha = if (content.state.isResolved) RESOLVED_ALPHA else 1f
     val containerColor = eventContainerColor(isSelected)
 
     Row(
@@ -122,7 +121,7 @@ fun OverviewEventItem(
                 .onGloballyPositioned(onRailAnchor),
         ) {
             EventStateButton(
-                state = state,
+                state = content.state,
                 actions = actions,
                 onAction = onAction,
             )
@@ -148,7 +147,7 @@ fun OverviewEventItem(
             ) {
                 EventContent(
                     content = content,
-                    strikeThrough = state.isResolved,
+                    strikeThrough = content.state.isResolved,
                     mayHideTime = position != OverviewGroupPosition.ONLY,
                     relativeTimeMinute = relativeTimeMinute,
                     modifier = Modifier
@@ -229,6 +228,7 @@ private fun OverviewEventItemPreviewBase(color: Int?, isSelected: Boolean, withI
         Surface {
             OverviewEventItem(
                 content = OverviewEventContent(
+                    state = OverviewState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME,
                     medicineName = "Vitamin D",
@@ -237,7 +237,6 @@ private fun OverviewEventItemPreviewBase(color: Int?, isSelected: Boolean, withI
                     interval = Duration.ofMinutes(150),
                     stock = StockChange(before = 12.0, after = 11.0, unit = "pcs"),
                 ),
-                state = OverviewState.TAKEN,
                 color = color,
                 icon = previewMedicineIcon().takeIf { withIcon },
                 isSelected = isSelected,
@@ -259,6 +258,7 @@ private fun OverviewEventItemPreviewSimple() {
         Surface {
             OverviewEventItem(
                 content = OverviewEventContent(
+                    state = OverviewState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME,
                     medicineName = "Vitamin D",
@@ -266,7 +266,6 @@ private fun OverviewEventItemPreviewSimple() {
                     takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
                     interval = null
                 ),
-                state = OverviewState.TAKEN,
                 color = null,
                 icon = null,
                 isSelected = false,

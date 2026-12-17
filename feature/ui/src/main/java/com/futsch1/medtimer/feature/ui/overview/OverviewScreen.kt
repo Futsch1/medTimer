@@ -297,7 +297,6 @@ private class PreviewOverviewEvent(
     override val reminderId: Int,
     override val timestamp: Long,
     override val content: OverviewEventContent,
-    override val state: OverviewState,
     preferencesDataSource: PreferencesDataSource,
 ) : OverviewEvent(preferencesDataSource) {
     override val icon = 0
@@ -319,13 +318,13 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                 reminderId = 1,
                 timestamp = PREVIEW_TIME.epochSecond,
                 content = OverviewEventContent(
+                    state = OverviewState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME,
                     medicineName = "Vitamin D",
                     dose = "1 tablet",
                     takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
                 ),
-                state = OverviewState.TAKEN,
                 preferencesDataSource = preferencesDataSource,
             ),
             PreviewOverviewEvent(
@@ -333,12 +332,12 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                 reminderId = 2,
                 timestamp = PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
                 content = OverviewEventContent(
+                    state = OverviewState.RAISED,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Ibuprofen",
                     dose = "2 tablets",
                 ),
-                state = OverviewState.RAISED,
                 preferencesDataSource = preferencesDataSource,
             ),
             PreviewOverviewEvent(
@@ -346,12 +345,12 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                 reminderId = 3,
                 timestamp = PREVIEW_TIME.plus(Duration.ofHours(8)).epochSecond,
                 content = OverviewEventContent(
+                    state = OverviewState.SKIPPED,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME.plus(Duration.ofHours(8)),
                     medicineName = "Antibiotic",
                     dose = "1 capsule",
                 ),
-                state = OverviewState.SKIPPED,
                 preferencesDataSource = preferencesDataSource,
             ),
         )

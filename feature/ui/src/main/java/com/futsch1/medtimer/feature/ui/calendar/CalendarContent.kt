@@ -50,6 +50,8 @@ import androidx.window.core.layout.computeWindowSizeClass
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.currentLocale
+import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
+import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
 import com.futsch1.medtimer.feature.ui.rememberFirstDayOfWeek
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
@@ -65,7 +67,7 @@ import java.time.format.TextStyle
 
 @Composable
 fun CalendarContent(
-    dayEvents: Map<LocalDate, List<CalendarDayEvent>>,
+    dayEvents: Map<LocalDate, List<OverviewEventContent>>,
     modifier: Modifier = Modifier,
     pastMonths: Int = 3,
     futureMonths: Int = 0,
@@ -234,22 +236,7 @@ private fun CalendarContentPreview() {
         Surface {
             CalendarContent(
                 dayEvents = mapOf(
-                    today to listOf(
-                        CalendarDayEvent(
-                            today.atTime(8, 0),
-                            "1 tablet",
-                            "Vitamin X 500 mg",
-                            CalendarDayEvent.Status.TAKEN
-                        ),
-                    ),
-                    today.minusDays(2) to listOf(
-                        CalendarDayEvent(
-                            today.minusDays(2).atTime(20, 0),
-                            "2 ml",
-                            "Medicine A",
-                            CalendarDayEvent.Status.SKIPPED
-                        ),
-                    ),
+                    today to getPreviewEvents(),
                 ),
             )
         }
@@ -270,22 +257,7 @@ private fun CalendarContentLandscapePreview() {
             CompositionLocalProvider(LocalConfiguration provides landscapeConfiguration) {
                 CalendarContent(
                     dayEvents = mapOf(
-                        today to listOf(
-                            CalendarDayEvent(
-                                today.atTime(8, 0),
-                                "1 tablet",
-                                "Vitamin X 500 mg",
-                                CalendarDayEvent.Status.TAKEN
-                            ),
-                        ),
-                        today.minusDays(2) to listOf(
-                            CalendarDayEvent(
-                                today.minusDays(2).atTime(20, 0),
-                                "2 ml",
-                                "Medicine A",
-                                CalendarDayEvent.Status.SKIPPED
-                            ),
-                        ),
+                        today to getPreviewEvents(),
                     ),
                     windowAdaptiveInfo = WindowAdaptiveInfo(
                         windowSizeClass = BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 900f, heightDp = 480f),

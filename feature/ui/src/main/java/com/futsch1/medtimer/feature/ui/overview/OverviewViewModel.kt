@@ -123,7 +123,7 @@ class OverviewViewModel @AssistedInject constructor(
         val activeFilters = filterState.value.activeFilters
         val anyHidden = reminderEvents.any {
             !isListedWithFilters(
-                reminderEventFactory.create(it).state,
+                reminderEventFactory.create(it, false).state,
                 activeFilters
             ) || tagFilterViewModel.filterEvents(listOf(it)).isEmpty()
         }
@@ -310,7 +310,7 @@ class OverviewViewModel @AssistedInject constructor(
         val filteredOverviewEvents = mutableListOf<OverviewEvent>()
 
         for (reminderEvent in events) {
-            val overviewEvent = reminderEventFactory.create(reminderEvent)
+            val overviewEvent = reminderEventFactory.create(reminderEvent, false)
             if (isOverviewEventVisible(overviewEvent, filterState)) {
                 filteredOverviewEvents.add(overviewEvent)
             }
@@ -321,7 +321,7 @@ class OverviewViewModel @AssistedInject constructor(
         for (simulatedReminder in reminders) {
             val scheduledReminder = simulatedReminder.scheduledReminder
             val slot = scheduledReminder.reminder.id to scheduledReminder.timestamp.epochSecond
-            val overviewEvent = simulatedReminderEventFactory.create(simulatedReminder)
+            val overviewEvent = simulatedReminderEventFactory.create(simulatedReminder, false)
             if (slot !in coveredSlots && isOverviewEventVisible(overviewEvent, filterState)) {
                 filteredOverviewEvents.add(overviewEvent)
             }

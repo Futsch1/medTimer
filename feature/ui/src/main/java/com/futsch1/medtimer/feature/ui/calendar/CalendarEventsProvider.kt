@@ -1,47 +1,37 @@
 package com.futsch1.medtimer.feature.ui.calendar
 
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
-import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
+import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
+import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
-import java.time.Duration
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import javax.inject.Inject
-
-// A reminder pinned to a calendar day: a past event from the repository, or a future one the
-// scheduler simulated. The map key carries the day; renderers read the source to produce their leaf.
-sealed interface CalendarEntry {
-    data class Past(val event: ReminderEvent) : CalendarEntry
-    data class Future(val simulatedReminder: SimulatedReminder) : CalendarEntry
-}
 
 // Shared data flow for Statistics and medicine Compose calendars. Both sources are bounded to the
 // calendar's displayed months before entries are bucketed by day.
 class CalendarEventsProvider @Inject constructor(
     private val medicineRepository: MedicineRepository,
     private val reminderEventRepository: ReminderEventRepository,
-    private val preferencesDataSource: PreferencesDataSource,
     private val simulatedRemindersRepository: SimulatedReminders,
+    private val reminderEventFactory: PastReminderEvent.Factory,
+    private val simulatedReminderEventFactory: SimulatedReminderEvent.Factory
 ) {
 
-    // Combines a Room-backed past-events flow (re-emits on DB writes) with the simulated future
-    // reminders flow. Both sources drive reactivity independently.
-    fun entriesFlow(
+    fun structuredEventsFlow(
         medicineId: Int,
         pastMonths: Int
-    ): Flow<Map<LocalDate, List<CalendarEntry>>> {
+    ): Flow<Map<LocalDate, List<OverviewEventContent>>> {
         val currentMonth = YearMonth.now()
         val zone = ZoneId.systemDefault()
         val startInstant = currentMonth.minusMonths(pastMonths.toLong())
@@ -61,30 +51,20 @@ class CalendarEventsProvider @Inject constructor(
         }
     }
 
-    // The Compose calendar's leaf: the typed CalendarDayEvent stream over the entries flow.
-    fun structuredEventsFlow(
-        medicineId: Int,
-        pastMonths: Int
-    ): Flow<Map<LocalDate, List<CalendarDayEvent>>> =
-        entriesFlow(medicineId, pastMonths).map { it.toCalendarDayEvents() }
-
     suspend fun getStructuredEvents(
         medicineId: Int,
         pastMonths: Int
-    ): Map<LocalDate, List<CalendarDayEvent>> =
+    ): Map<LocalDate, List<OverviewEventContent>> =
         structuredEventsFlow(medicineId, pastMonths).first()
-
-    private fun Map<LocalDate, List<CalendarEntry>>.toCalendarDayEvents(): Map<LocalDate, List<CalendarDayEvent>> =
-        mapValues { (_, entries) -> entries.map { it.toCalendarDayEvent() } }
 
     private fun buildEntriesByDay(
         pastEvents: List<ReminderEvent>,
         simulatedReminders: List<SimulatedReminder>,
         medicine: Medicine?
-    ): Map<LocalDate, List<CalendarEntry>> {
+    ): Map<LocalDate, List<OverviewEventContent>> {
         val zone = ZoneId.systemDefault()
 
-        val entriesByDay = LinkedHashMap<LocalDate, MutableList<CalendarEntry>>()
+        val entriesByDay = LinkedHashMap<LocalDate, MutableList<OverviewEventContent>>()
 
         for (reminderEvent in pastEvents) {
             if (medicine == null ||
@@ -92,7 +72,7 @@ class CalendarEventsProvider @Inject constructor(
             ) {
                 val day = reminderEvent.remindedTimestamp.atZone(zone).toLocalDate()
                 entriesByDay.getOrPut(day) { mutableListOf() }
-                    .add(CalendarEntry.Past(reminderEvent))
+                    .add(reminderEventFactory.create(reminderEvent, true).content)
             }
         }
 
@@ -103,63 +83,9 @@ class CalendarEventsProvider @Inject constructor(
                     .getOrPut(
                         simulatedReminder.scheduledReminder.timestamp.atZone(zone).toLocalDate()
                     ) { mutableListOf() }
-                    .add(CalendarEntry.Future(simulatedReminder))
+                    .add(simulatedReminderEventFactory.create(simulatedReminder, true).content)
             }
 
         return entriesByDay
-    }
-
-    private fun CalendarEntry.toCalendarDayEvent(): CalendarDayEvent = when (this) {
-        is CalendarEntry.Past -> event.toCalendarDayEvent()
-        is CalendarEntry.Future -> simulatedReminder.scheduledReminder.toCalendarDayEvent()
-    }
-
-    private fun ReminderEvent.toCalendarDayEvent(): CalendarDayEvent {
-        val zone = ZoneId.systemDefault()
-        val eventStatus = when (status) {
-            ReminderEvent.ReminderStatus.SKIPPED -> CalendarDayEvent.Status.SKIPPED
-            ReminderEvent.ReminderStatus.RAISED -> CalendarDayEvent.Status.RAISED
-            else -> CalendarDayEvent.Status.TAKEN
-        }
-        return CalendarDayEvent(
-            time = LocalDateTime.ofInstant(remindedTimestamp, zone),
-            amount = amount,
-            medicineName = medicineName,
-            status = eventStatus,
-            reminderType = reminderType,
-            takenTime = takenTime(zone),
-            interval = interval(),
-        )
-    }
-
-    // The processed (taken) time, shown after the arrow — only for taken events and only when the user
-    // opted into seeing taken times, mirroring the legacy overview formatter's showTakenTimeInOverview gate.
-    private fun ReminderEvent.takenTime(zone: ZoneId): LocalDateTime? {
-        val isTaken =
-            status == ReminderEvent.ReminderStatus.TAKEN || status == ReminderEvent.ReminderStatus.ACKNOWLEDGED
-        val show = processedTimestamp.epochSecond != 0L && isTaken &&
-                preferencesDataSource.preferences.value.showTakenTimeInOverview
-        return if (show) LocalDateTime.ofInstant(processedTimestamp, zone) else null
-    }
-
-    // Elapsed time from the last interval reminder to when the dose was taken (interval-type reminders only),
-    // matching the legacy formatter's getLastIntervalTime computation.
-    private fun ReminderEvent.interval(): Duration? {
-        val durationMillis =
-            processedTimestamp.epochSecond * 1000L - lastIntervalReminderTimeInMinutes * 60_000L
-        val show = lastIntervalReminderTimeInMinutes > 0 &&
-                status == ReminderEvent.ReminderStatus.TAKEN && durationMillis >= 0
-        return if (show) Duration.ofMillis(durationMillis) else null
-    }
-
-    private fun ScheduledReminder.toCalendarDayEvent(): CalendarDayEvent {
-        val zone = ZoneId.systemDefault()
-        return CalendarDayEvent(
-            time = LocalDateTime.ofInstant(timestamp, zone),
-            amount = reminder.amount,
-            medicineName = medicine.name,
-            status = CalendarDayEvent.Status.SCHEDULED,
-            reminderType = reminder.reminderType,
-        )
     }
 }

@@ -37,7 +37,7 @@ class CalendarScreenViewModel @Inject constructor(
             .structuredEventsFlow(medicineId, CALENDAR_PAST_MONTHS)
             .map { it.toImmutableMap() }
             .flowOn(ioDispatcher)
-            .onEach { state.calendarDayEvents = it }
+            .onEach { state.eventContent = it }
             .launchIn(viewModelScope)
         state.pastMonths = CALENDAR_PAST_MONTHS
         state.futureMonths = CALENDAR_FUTURE_MONTHS

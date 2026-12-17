@@ -8,18 +8,20 @@ abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataS
     abstract val content: OverviewEventContent
     abstract val icon: Int
     abstract val color: Int?
-    abstract val state: OverviewState
     abstract val reminderId: Int
     abstract val cannotSkipMedicine: Boolean
 
     val cannotBeSkipped: Boolean
         get() = preferencesDataSource.preferences.value.cannotSkipReminders || cannotSkipMedicine
 
+    val state: OverviewState
+        get() = content.state
+
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
         other as OverviewEvent
-        return stableKey == other.stableKey && timestamp == other.timestamp && content == other.content && icon == other.icon && color == other.color && state == other.state
+        return stableKey == other.stableKey && timestamp == other.timestamp && content == other.content && icon == other.icon && color == other.color
     }
 
     override fun hashCode(): Int {
@@ -28,7 +30,6 @@ abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataS
         result = 31 * result + content.hashCode()
         result = 31 * result + icon
         result = 31 * result + (color ?: 0)
-        result = 31 * result + state.hashCode()
         return result
     }
 }

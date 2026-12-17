@@ -168,7 +168,6 @@ fun OverviewEventList(
                     OverviewEventItem(
                         content = event.content,
                         relativeTimeMinute = relativeTimeMinute,
-                        state = event.state,
                         color = event.color,
                         icon = rememberOverviewEventIcon(event.icon),
                         isSelected = selection.isSelected(event),
@@ -231,7 +230,7 @@ private fun InitialScrollEffect(
         }
         scrolled = true
         val groupIndex = groups.indexOfFirst { group ->
-            group.events.any { it.state == OverviewState.PENDING || it.state == OverviewState.RAISED }
+            group.events.any { it.content.state == OverviewState.PENDING || it.content.state == OverviewState.RAISED }
         }
         if (groupIndex >= 0) {
             listState.scrollToItem(groupStartIndices[groupIndex])
@@ -319,7 +318,6 @@ private class EventListPreviewEvent(
     override val reminderId: Int,
     override val timestamp: Long,
     override val content: OverviewEventContent,
-    override val state: OverviewState,
     preferencesDataSource: PreferencesDataSource,
     override val icon: Int = 0,
     override val color: Int? = null,
@@ -341,6 +339,7 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 reminderId = 1,
                 timestamp = EVENT_LIST_PREVIEW_TIME.epochSecond,
                 content = OverviewEventContent(
+                    state = OverviewState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME,
                     medicineName = "Vitamin D",
@@ -349,7 +348,6 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     interval = Duration.ofMinutes(150),
                     stock = StockChange(before = 12.0, after = 11.0, unit = "tablets"),
                 ),
-                state = OverviewState.TAKEN,
                 icon = PREVIEW_CAPSULE_ICON_ID,
                 preferencesDataSource = preferencesDataSource,
             ),
@@ -358,12 +356,12 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 reminderId = 2,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
                 content = OverviewEventContent(
+                    state = OverviewState.RAISED,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Ibuprofen for occasional headaches",
                     dose = "2 tablets",
                 ),
-                state = OverviewState.RAISED,
                 color = 0xFF64B5F6.toInt(),
                 preferencesDataSource = preferencesDataSource,
             ),
@@ -372,13 +370,13 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 reminderId = 4,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
                 content = OverviewEventContent(
+                    state = OverviewState.PENDING,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Magnesium",
                     dose = "1 tablet",
                     stock = StockChange(before = 8.0, after = 7.0, unit = "tablets"),
                 ),
-                state = OverviewState.PENDING,
                 icon = PREVIEW_CAPSULE_ICON_ID,
                 color = 0xFF81C784.toInt(),
                 preferencesDataSource = preferencesDataSource,
@@ -388,12 +386,12 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 reminderId = 5,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
                 content = OverviewEventContent(
+                    state = OverviewState.SKIPPED,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Selen",
                     dose = "3 tablets",
                 ),
-                state = OverviewState.SKIPPED,
                 preferencesDataSource = preferencesDataSource,
             ),
             EventListPreviewEvent(
@@ -401,13 +399,13 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 reminderId = 3,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)).epochSecond,
                 content = OverviewEventContent(
+                    state = OverviewState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)),
                     medicineName = "Antibiotic",
                     dose = "1 capsule",
                     takenTime = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)).plus(Duration.ofMinutes(12)),
                 ),
-                state = OverviewState.TAKEN,
                 icon = PREVIEW_BOTTLE_ICON_ID,
                 color = 0xFFFFD54F.toInt(),
                 preferencesDataSource = preferencesDataSource,

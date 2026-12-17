@@ -11,24 +11,26 @@ import dagger.assisted.AssistedInject
 
 class SimulatedReminderEvent @AssistedInject constructor(
     preferencesDataSource: PreferencesDataSource,
-    @Assisted private val simulatedReminder: SimulatedReminder
+    @Assisted private val simulatedReminder: SimulatedReminder,
+    @Assisted private val ignorePreferences: Boolean
 ) :
     OverviewEvent(preferencesDataSource) {
 
     @AssistedFactory
     fun interface Factory {
-        fun create(simulatedReminder: SimulatedReminder): SimulatedReminderEvent
+        fun create(simulatedReminder: SimulatedReminder, ignorePreferences: Boolean): SimulatedReminderEvent
     }
 
     val scheduledReminder = simulatedReminder.scheduledReminder
 
     override val content: OverviewEventContent = OverviewEventContent(
+        state = OverviewState.PENDING,
         reminderType = scheduledReminder.reminder.reminderType,
-        time = scheduledReminder.timestamp.takeIf { preferencesDataSource.preferences.value.showRemindedTimeInOverview },
+        time = scheduledReminder.timestamp.takeIf { preferencesDataSource.preferences.value.showRemindedTimeInOverview || ignorePreferences },
         medicineName = scheduledReminder.medicine.name,
         dose = dose(scheduledReminder),
         stock = projectedStock(simulatedReminder).takeIf {
-            preferencesDataSource.preferences.value.showStockChangesInOverview
+            preferencesDataSource.preferences.value.showStockChangesInOverview || ignorePreferences
         },
         expirationDate = scheduledReminder.medicine.expirationDate
             .takeIf { scheduledReminder.reminder.reminderType == ReminderType.EXPIRATION_DATE },
@@ -43,8 +45,6 @@ class SimulatedReminderEvent @AssistedInject constructor(
         get() = scheduledReminder.medicine.iconId
     override val color: Int?
         get() = if (scheduledReminder.medicine.useColor) scheduledReminder.medicine.color else null
-    override val state: OverviewState
-        get() = OverviewState.PENDING
     override val reminderId: Int
         get() = scheduledReminder.reminder.id
     override val cannotSkipMedicine: Boolean

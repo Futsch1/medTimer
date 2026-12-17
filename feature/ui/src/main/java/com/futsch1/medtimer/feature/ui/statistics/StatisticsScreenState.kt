@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.futsch1.medtimer.core.domain.model.StatisticFragment
 import com.futsch1.medtimer.core.ui.component.SortableTableRow
-import com.futsch1.medtimer.feature.ui.calendar.CalendarDayEvent
+import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
@@ -32,7 +32,7 @@ interface StatisticsScreenState {
     /** Rows for the Table view, already filtered by [query] off the main thread. */
     val filteredRows: ImmutableList<SortableTableRow>
 
-    val calendarDayEvents: ImmutableMap<LocalDate, List<CalendarDayEvent>>
+    val events: ImmutableMap<LocalDate, List<OverviewEventContent>>
 }
 
 /**
@@ -54,7 +54,7 @@ class MutableStatisticsScreenState(
     override var charts by mutableStateOf<ChartsState?>(null)
     override var levels by mutableStateOf<LevelsState?>(null)
     override var query by mutableStateOf("")
-    override var calendarDayEvents by mutableStateOf<ImmutableMap<LocalDate, List<CalendarDayEvent>>>(persistentMapOf())
+    override var events by mutableStateOf<ImmutableMap<LocalDate, List<OverviewEventContent>>>(persistentMapOf())
 
     /**
      * The presented table rows before the in-screen text filter. Internal to the holder — the UI only
