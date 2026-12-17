@@ -3,8 +3,6 @@ package com.futsch1.medtimer.feature.ui.overview.actions
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.FragmentActivity
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
@@ -12,18 +10,18 @@ import com.futsch1.medtimer.core.domain.model.ReminderEvent.ReminderStatus
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
-import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
 import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEventPreferences
 import com.futsch1.medtimer.feature.ui.overview.VariableAmountHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -53,8 +51,6 @@ class ActionsVisitorMixedActionsTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val reminderEventRepository: ReminderEventRepository = mock()
     private val reminderEventCreator: ReminderEventCreator = mock()
-    private val preferencesDataSource: PreferencesDataSource = mock()
-    private val persistentDataDataSource: PersistentDataDataSource = mock()
     private val timeAccess: TimeAccess = mock()
     private val commandBus: ReminderCommandBus = mock()
 
@@ -66,8 +62,6 @@ class ActionsVisitorMixedActionsTest {
         Dispatchers.setMain(testDispatcher)
         activity = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
         activity.setTheme(com.google.android.material.R.style.Theme_MaterialComponents_Light_NoActionBar)
-        whenever(preferencesDataSource.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
-        whenever(persistentDataDataSource.getPendingLocationSnoozes()).thenReturn(emptyList())
         whenever(timeAccess.now()).thenReturn(Instant.ofEpochSecond(36_060))
         actionsVisitor = ActionsVisitor(
             reminderEventRepository,
@@ -201,9 +195,8 @@ class ActionsVisitorMixedActionsTest {
     )
 
     private fun scheduledEvent(reminder: ScheduledReminder) = SimulatedReminderEvent(
-        preferencesDataSource,
         SimulatedReminder(reminder, 0.0, 0.0),
-        false,
+        SimulatedReminderEventPreferences(),
     )
 
     private fun pastEvent(
@@ -213,11 +206,10 @@ class ActionsVisitorMixedActionsTest {
         cannotBeSkipped: Boolean = false,
         remindedTimestamp: Instant = Instant.ofEpochSecond(36_000),
     ) = PastReminderEvent(
-        preferencesDataSource,
-        persistentDataDataSource,
         timeAccess,
         reminderEvent(id, type, status, cannotBeSkipped, remindedTimestamp),
-        false,
+        PastReminderEventPreferences(),
+        emptyList(),
     )
 
     private fun reminderEvent(

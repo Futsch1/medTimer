@@ -1,14 +1,11 @@
 package com.futsch1.medtimer.feature.ui.overview.model
 
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
-import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
 import com.futsch1.medtimer.feature.ui.event.StockChange
-import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,16 +27,12 @@ import kotlin.test.assertNull
 @Config(sdk = [28])
 class PastReminderEventTest {
 
-    private val preferencesDataSource: PreferencesDataSource = mock()
-    private val persistentDataDataSource: PersistentDataDataSource = mock()
     private val timeAccess: TimeAccess = mock()
 
     private val currentDay = LocalDate.ofEpochDay(CURRENT_EPOCH_DAY)
 
     @Before
     fun setUp() {
-        whenever(preferencesDataSource.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
-        whenever(persistentDataDataSource.getPendingLocationSnoozes()).thenReturn(emptyList())
         whenever(timeAccess.systemZone()).thenReturn(UTC)
         whenever(timeAccess.localDate()).thenReturn(currentDay)
         whenever(timeAccess.now()).thenReturn(onDay(currentDay))
@@ -137,7 +130,7 @@ class PastReminderEventTest {
     }
 
     private fun shownStock(event: ReminderEvent) =
-        PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, event, false).content.stock
+        PastReminderEvent(timeAccess, event, PastReminderEventPreferences(), emptyList()).content.stock
 
     private fun event(
         amount: String,

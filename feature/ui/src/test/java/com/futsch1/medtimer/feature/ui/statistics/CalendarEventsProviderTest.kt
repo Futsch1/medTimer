@@ -1,15 +1,12 @@
 package com.futsch1.medtimer.feature.ui.statistics
 
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
-import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
@@ -22,7 +19,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.kotlin.any
-import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
@@ -39,8 +35,6 @@ class CalendarEventsProviderTest {
 
     private val medicineRepository: MedicineRepository = mock()
     private val reminderEventRepository: ReminderEventRepository = mock()
-    private val preferencesDataSource: PreferencesDataSource = mock()
-    private val persistentDataDataSource: PersistentDataDataSource = mock()
     private val timeAccess: TimeAccess = mock()
     private val simulatedRemindersRepository: SimulatedReminders = mock()
     private val reminderEventFactory: PastReminderEvent.Factory = mock()
@@ -51,27 +45,20 @@ class CalendarEventsProviderTest {
     init {
         whenever(simulatedRemindersRepository.simulatedReminders).thenReturn(simulatedRemindersFlow)
         whenever(medicineRepository.getFlow(any())).thenReturn(flowOf(null))
-        whenever(persistentDataDataSource.getPendingLocationSnoozes()).thenReturn(emptyList())
         whenever(timeAccess.now()).thenReturn(Instant.now())
         whenever(timeAccess.systemZone()).thenReturn(ZoneId.systemDefault())
         whenever(timeAccess.localDate()).thenReturn(LocalDate.now())
-        whenever(reminderEventFactory.create(any(), any())).thenAnswer {
+        whenever(reminderEventFactory.create(any(), any(), any())).thenAnswer {
             PastReminderEvent(
-                preferencesDataSource,
-                persistentDataDataSource,
                 timeAccess,
                 it.getArgument<ReminderEvent>(0),
                 it.getArgument(1),
+                it.getArgument(2),
             )
         }
         whenever(simulatedReminderEventFactory.create(any(), any())).thenAnswer {
-            SimulatedReminderEvent(
-                preferencesDataSource,
-                it.getArgument(0),
-                it.getArgument(1),
-            )
+            SimulatedReminderEvent(it.getArgument(0), it.getArgument(1))
         }
-        stubPreferences(showTakenTime = false)
     }
 
     private val provider = CalendarEventsProvider(
@@ -152,9 +139,8 @@ class CalendarEventsProviderTest {
         }
 
     @Test
-    fun `getStructuredEvents carries the taken time when the user opted to show taken times`() =
+    fun `getStructuredEvents carries the taken time when event preferences show it`() =
         runTest {
-            stubPreferences(showTakenTime = true)
             whenever(medicineRepository.getAll()).thenReturn(emptyList())
             val processed =
                 LocalDate.now().minusDays(1).atTime(13, 5).atZone(ZoneId.systemDefault())
@@ -227,12 +213,6 @@ class CalendarEventsProviderTest {
         processedTimestamp = processedTimestamp,
         lastIntervalReminderTimeInMinutes = lastIntervalReminderTimeInMinutes,
     )
-
-    private fun stubPreferences(showTakenTime: Boolean) {
-        val preferences =
-            mock<UserPreferences> { on { showTakenTimeInOverview } doReturn showTakenTime }
-        whenever(preferencesDataSource.preferences).thenReturn(MutableStateFlow(preferences))
-    }
 
     private companion object {
         const val ALL_MEDICINES = -1

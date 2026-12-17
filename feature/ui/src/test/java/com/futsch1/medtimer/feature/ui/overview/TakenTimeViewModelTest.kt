@@ -1,19 +1,17 @@
 package com.futsch1.medtimer.feature.ui.overview
 
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
-import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.ui.TimeFormatter
 import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEventPreferences
 import com.futsch1.medtimer.feature.ui.overview.TakenTimePickerState.Step
 import com.futsch1.medtimer.feature.ui.overview.actions.TakenTimeRequest
 import com.futsch1.medtimer.feature.ui.overview.actions.VisitedEvent
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -49,13 +47,9 @@ class TakenTimeViewModelTest {
 
     private val timeAccess: TimeAccess = mock()
     private val timeFormatter: TimeFormatter = mock()
-    private val preferencesDataSource: PreferencesDataSource = mock<PreferencesDataSource>().also {
-        whenever(it.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
-    }
     private val simulatedReminderEvent = SimulatedReminderEvent(
-        preferencesDataSource,
         SimulatedReminder(ScheduledReminder(Medicine.default(), Reminder.default(), now), 0.0, 0.0),
-        false,
+        SimulatedReminderEventPreferences(),
     )
     private val request = TakenTimeRequest(listOf(VisitedEvent.Scheduled(simulatedReminderEvent)))
 

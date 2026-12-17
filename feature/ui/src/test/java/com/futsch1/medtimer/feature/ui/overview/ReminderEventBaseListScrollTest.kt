@@ -10,13 +10,11 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
-import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
 import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import kotlinx.collections.immutable.ImmutableList
@@ -24,12 +22,10 @@ import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
-import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.mock
-import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.Instant
@@ -43,14 +39,8 @@ class ReminderEventBaseListScrollTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    private val preferencesDataSource: PreferencesDataSource = mock<PreferencesDataSource>().also {
-        whenever(it.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
-    }
-
     private fun takenEvents(count: Int): ImmutableList<ReminderEventBase> = (1..count).map { id ->
         PastReminderEvent(
-            preferencesDataSource,
-            mock<PersistentDataDataSource>(),
             mock<TimeAccess>(),
             ReminderEvent.default().copy(
                 reminderEventId = id,
@@ -58,7 +48,8 @@ class ReminderEventBaseListScrollTest {
                 status = ReminderEvent.ReminderStatus.TAKEN,
                 remindedTimestamp = Instant.ofEpochSecond(id * 60L),
             ),
-            ignorePreferences = false,
+            PastReminderEventPreferences(),
+            emptyList(),
         )
     }.toPersistentList()
 
