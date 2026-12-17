@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.map
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.YearMonth
 import java.time.ZoneId
 import javax.inject.Inject
 
@@ -26,10 +27,8 @@ sealed interface CalendarEntry {
     data class Future(val simulatedReminder: SimulatedReminder) : CalendarEntry
 }
 
-// The single calendar-month traversal: load events once, bucket past reminders and simulated future
-// reminders by day. Callers collect entriesFlow and map to their own leaf — CalendarDayEvent for the
-// Compose calendar (structuredEventsFlow) and the Spanned builder in CalendarEventsViewModel for the
-// legacy XML CalendarFragment. They differ only at the leaf; windowing, filtering, and reactivity live here.
+// Shared data flow for Statistics and medicine Compose calendars. Both sources are bounded to the
+// calendar's displayed months before entries are bucketed by day.
 class CalendarEventsProvider @Inject constructor(
     private val medicineRepository: MedicineRepository,
     private val reminderEventRepository: ReminderEventRepository,
@@ -43,10 +42,10 @@ class CalendarEventsProvider @Inject constructor(
         medicineId: Int,
         pastMonths: Int
     ): Flow<Map<LocalDate, List<CalendarEntry>>> {
+        val currentMonth = YearMonth.now()
         val zone = ZoneId.systemDefault()
-        val startInstant = LocalDate.now()
-            .minusMonths(pastMonths.toLong())
-            .withDayOfMonth(1)
+        val startInstant = currentMonth.minusMonths(pastMonths.toLong())
+            .atDay(1)
             .atStartOfDay(zone)
             .toInstant()
 

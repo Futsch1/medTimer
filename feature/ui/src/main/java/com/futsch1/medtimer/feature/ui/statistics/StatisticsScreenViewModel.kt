@@ -138,8 +138,8 @@ class StatisticsScreenViewModel @Inject constructor(
             .onEach { state.tableRows = it }
             .launchIn(viewModelScope)
 
-        // The provider re-reads its own time window on each emission of the shared event flow, so the
-        // events payload is only a change trigger — the provider owns the calendar's reactivity.
+        // The provider combines its own Room history, simulation, and medicine flows; other Statistics views
+        // continue to share reminderEvents above.
         calendarEventsProvider
             .structuredEventsFlow(ALL_MEDICINES, CALENDAR_PAST_MONTHS)
             .map { it.toImmutableMap() }
