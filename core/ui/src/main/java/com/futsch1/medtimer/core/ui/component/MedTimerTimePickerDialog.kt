@@ -34,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.helpers.withPrimaryLocale
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import java.time.LocalTime
@@ -182,6 +183,7 @@ private fun TimePickerConfirmButton(state: TimePickerState, onConfirm: (LocalTim
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun MedTimerTimePickerDialogPreview() {

@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.event.getDrawableResource
@@ -113,30 +114,35 @@ internal fun EventStateButtonFace(state: ReminderEventState, modifier: Modifier 
     }
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Pending")
 @Composable
 private fun EventStateButtonPendingPreview() {
     EventStateButtonPreview(ReminderEventState.PENDING)
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Raised")
 @Composable
 private fun EventStateButtonRaisedPreview() {
     EventStateButtonPreview(ReminderEventState.RAISED)
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Taken")
 @Composable
 private fun EventStateButtonTakenPreview() {
     EventStateButtonPreview(ReminderEventState.TAKEN)
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Skipped")
 @Composable
 private fun EventStateButtonSkippedPreview() {
     EventStateButtonPreview(ReminderEventState.SKIPPED)
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Location")
 @Composable
 private fun EventStateButtonLocationPreview() {

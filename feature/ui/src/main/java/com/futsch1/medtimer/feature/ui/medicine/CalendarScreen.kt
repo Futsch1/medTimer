@@ -1,6 +1,7 @@
 package com.futsch1.medtimer.feature.ui.medicine
 
 import androidx.compose.runtime.Composable
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.feature.ui.calendar.CalendarContent
 import com.futsch1.medtimer.feature.ui.calendar.CalendarDayEvent
@@ -22,6 +23,7 @@ fun CalendarScreen(state: CalendarScreenState) {
     )
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun CalendarScreenPreview() {

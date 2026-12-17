@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass.Companion.BREAKPOINTS_V1
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOWER_BOUND
 import androidx.window.core.layout.computeWindowSizeClass
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.currentLocale
@@ -228,6 +229,7 @@ private fun WeekDaysRow(firstDayOfWeek: DayOfWeek) {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun CalendarContentPreview() {
@@ -243,6 +245,7 @@ private fun CalendarContentPreview() {
     }
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "Calendar — tablet landscape", widthDp = 900, heightDp = 480)
 @Composable
 private fun CalendarContentLandscapePreview() {

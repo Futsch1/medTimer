@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.SystemDateTimeFormat
@@ -186,6 +187,7 @@ private fun <T : Any> PickerField(
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun PickerFieldsPreview() {

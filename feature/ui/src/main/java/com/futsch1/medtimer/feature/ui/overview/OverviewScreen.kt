@@ -41,6 +41,7 @@ import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.OverviewFilter
 import com.futsch1.medtimer.core.ui.ScreenTestTags
 import com.futsch1.medtimer.core.ui.list.SelectionListController
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
@@ -285,6 +286,7 @@ fun OverviewScreen(
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewScreenPreview() {

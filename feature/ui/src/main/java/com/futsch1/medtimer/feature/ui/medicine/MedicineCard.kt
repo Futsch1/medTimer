@@ -38,6 +38,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.component.MedicineSwatch
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import kotlinx.collections.immutable.persistentListOf
@@ -172,6 +173,7 @@ private fun MedicineTags(tags: List<String>) {
 private const val MAX_VISIBLE_TAGS = 5
 
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 fun MedicineCardPreview() {

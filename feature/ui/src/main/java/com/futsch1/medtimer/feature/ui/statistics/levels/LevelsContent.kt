@@ -35,6 +35,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.statistics.StatisticsTestTags
@@ -290,6 +291,7 @@ private val DOSE_LABEL_PADDING_V = 1.dp
 private const val MAX_PERCENT = 100.0
 private const val MIN_VISIBLE_HOURS = 6.0
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun LevelsContentPreview() {

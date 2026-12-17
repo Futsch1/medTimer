@@ -14,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 
@@ -49,6 +50,7 @@ fun SeededTextField(
     )
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun SeededTextFieldPreview() {

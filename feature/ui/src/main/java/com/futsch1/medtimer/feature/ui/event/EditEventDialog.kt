@@ -45,6 +45,7 @@ import com.futsch1.medtimer.core.ui.component.TimePickerField
 import com.futsch1.medtimer.core.ui.component.prefersFullScreenDialog
 import com.futsch1.medtimer.core.ui.component.rememberDialogViewModelStoreOwner
 import com.futsch1.medtimer.core.ui.component.rememberSaveChangesPromptState
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import java.time.LocalDate
@@ -339,6 +340,7 @@ private fun TimestampSection(
 }
 
 /** A preview cannot show the dialog window, so it shows the dialog body. */
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun EditEventContentPreview() {

@@ -33,6 +33,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.futsch1.medtimer.core.ui.component.MedicineSwatch
 import com.futsch1.medtimer.core.ui.component.SelectableCard
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.event.EventContent
@@ -177,30 +178,35 @@ private fun previewMedicineIcon(): ImageBitmap? {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemPreview() {
     OverviewEventItemPreviewBase(color = null, isSelected = false)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemVividColorPreview() {
     OverviewEventItemPreviewBase(color = 0xFF00FF00.toInt(), isSelected = false)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemVividBlueColorPreview() {
     OverviewEventItemPreviewBase(color = 0xFF0000FF.toInt(), isSelected = false)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemColorWithoutIconPreview() {
     OverviewEventItemPreviewBase(color = 0xFFFF0000.toInt(), isSelected = false, withIcon = false)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemSelectedPreview() {
@@ -208,6 +214,7 @@ private fun OverviewEventItemSelectedPreview() {
 }
 
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemSimplePreview() {

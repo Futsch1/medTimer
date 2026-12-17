@@ -51,6 +51,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.ui.list.SelectionListController
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
@@ -304,6 +305,7 @@ private fun rememberOverviewEventIcon(iconId: Int): ImageBitmap? {
 private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> =
     remember { groupOverviewEvents(previewReminderEventBases(), groupByReminderTime = true) }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventListPreview() {

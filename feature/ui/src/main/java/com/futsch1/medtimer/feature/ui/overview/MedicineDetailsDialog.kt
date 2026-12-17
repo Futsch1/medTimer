@@ -35,6 +35,7 @@ import com.futsch1.medtimer.core.ui.component.MedicineSwatch
 import com.futsch1.medtimer.core.ui.component.rememberDialogViewModelStoreOwner
 import com.futsch1.medtimer.core.ui.component.ScrollableAlertDialog
 import com.futsch1.medtimer.core.ui.getIcon
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
@@ -212,6 +213,7 @@ private fun RowIcon(@DrawableRes icon: Int) {
     Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(ROW_ICON_SIZE))
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Preview(name = "Two columns", widthDp = 560, showBackground = true)
 @Composable

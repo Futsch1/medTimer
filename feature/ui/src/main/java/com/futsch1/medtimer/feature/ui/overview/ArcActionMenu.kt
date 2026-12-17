@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
@@ -383,18 +384,21 @@ private fun arcStartX(slot: Float, radiusXPx: Float): Float {
     return (radiusXPx * cos(Math.toRadians(angle.toDouble()))).toFloat()
 }
 
+@CoverageExcludedGenerated
 @Preview(widthDp = 360, heightDp = 360, name = "ArcActionMenu —2 buttons")
 @Composable
 private fun ArcActionMenuTwoButtonsPreview() {
     ArcActionMenuPreview(listOf(Button.TAKEN, Button.SKIPPED))
 }
 
+@CoverageExcludedGenerated
 @Preview(widthDp = 360, heightDp = 360, name = "ArcActionMenu —3 buttons")
 @Composable
 private fun ArcActionMenuThreeButtonsPreview() {
     ArcActionMenuPreview(listOf(Button.TAKEN, Button.RERAISE, Button.DELETE))
 }
 
+@CoverageExcludedGenerated
 @Preview(widthDp = 360, heightDp = 360, name = "ArcActionMenu —4 buttons")
 @Composable
 private fun ArcActionMenuFourButtonsPreview() {

@@ -24,6 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedTime
@@ -114,6 +115,7 @@ private fun GroupMenuButton(buttons: List<Button>, onAction: (Button) -> Unit) {
     )
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewGroupHeaderPreview() {

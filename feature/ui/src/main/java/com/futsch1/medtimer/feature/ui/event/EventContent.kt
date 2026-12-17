@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.ui.getIcon
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.formatDuration
@@ -194,6 +195,7 @@ private fun <T : Any> OptionalDetail(value: T?, modifier: Modifier = Modifier, c
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun MinimalEventContentPreview() {
@@ -206,6 +208,7 @@ private fun MinimalEventContentPreview() {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun SkipTimeContentPreview() {
@@ -220,6 +223,7 @@ private fun SkipTimeContentPreview() {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun TakenWithIntervalEventContentPreview() {
@@ -232,6 +236,7 @@ private fun TakenWithIntervalEventContentPreview() {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun StockChangeEventContentPreview() {
@@ -244,6 +249,7 @@ private fun StockChangeEventContentPreview() {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun ExpirationEventContentPreview() {
@@ -256,6 +262,7 @@ private fun ExpirationEventContentPreview() {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun RelativeTimeEventContentPreview() {

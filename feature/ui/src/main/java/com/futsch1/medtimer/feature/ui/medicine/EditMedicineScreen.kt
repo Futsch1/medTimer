@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.component.MedicineSwatch
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
@@ -376,6 +377,7 @@ object EditMedicineTestTags {
     const val MENU_BUTTON = "edit_medicine_menu_button"
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun EditMedicineScreenPreview() {
