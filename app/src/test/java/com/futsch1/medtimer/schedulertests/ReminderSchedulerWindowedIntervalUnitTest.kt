@@ -397,4 +397,79 @@ class ReminderSchedulerWindowedIntervalUnitTest {
 
         assertReminded(scheduledReminders, TestHelper.on(2, 16 * 60 + 40), medicine.toMedicine(), reminder)
     }
+
+    @Test
+    fun `should schedule next window when last event is after window end`() {
+        val mockTimeAccess: TimeAccess = Mockito.mock()
+        Mockito.`when`(mockTimeAccess.systemZone()).thenReturn(ZoneId.of("Z"))
+        Mockito.`when`(mockTimeAccess.localDate()).thenReturn(LocalDate.EPOCH)
+        val scheduler = ReminderSchedulerUnitTest.getScheduler(mockTimeAccess)
+
+        val medicine = TestHelper.buildTestMedicine(1, "Test")
+        val reminder = TestHelper.buildReminder(1, 1, "1", 120, 1).copy(
+            intervalStart = Instant.ofEpochSecond(1),
+            windowedInterval = true,
+            intervalStartsFromProcessed = false,
+            intervalStartTimeOfDay = LocalTime.of(8, 0),
+            intervalEndTimeOfDay = LocalTime.of(20, 0)
+        )
+        medicine.reminders.add(reminder)
+
+        val eventAfterEnd = TestHelper.buildReminderEvent(1, TestHelper.on(1, 21 * 60))
+        val scheduledReminders = scheduler.schedule(listOf(medicine.toMedicine()), listOf(eventAfterEnd))
+
+        assertReminded(scheduledReminders, TestHelper.on(2, 8 * 60), medicine.toMedicine(), reminder)
+    }
+
+    @Test
+    fun `should not schedule before reminded time when windowed interval is taken early`() {
+        val mockTimeAccess: TimeAccess = Mockito.mock()
+        Mockito.`when`(mockTimeAccess.systemZone()).thenReturn(ZoneId.of("Z"))
+        Mockito.`when`(mockTimeAccess.localDate()).thenReturn(LocalDate.EPOCH)
+        val scheduler = ReminderSchedulerUnitTest.getScheduler(mockTimeAccess)
+
+        val medicine = TestHelper.buildTestMedicine(1, "Test")
+        val reminder = TestHelper.buildReminder(1, 1, "1", 120, 1).copy(
+            intervalStart = Instant.ofEpochSecond(1),
+            windowedInterval = true,
+            intervalStartsFromProcessed = true,
+            intervalStartTimeOfDay = LocalTime.of(8, 0),
+            intervalEndTimeOfDay = LocalTime.of(20, 0)
+        )
+        medicine.reminders.add(reminder)
+
+        val earlyTakenEvent = TestHelper.buildReminderEvent(1, TestHelper.on(1, 12 * 60)).copy(
+            processedTimestamp = TestHelper.on(1, 9 * 60 + 30),
+            status = ReminderEvent.ReminderStatus.TAKEN
+        )
+        val scheduledReminders = scheduler.schedule(listOf(medicine.toMedicine()), listOf(earlyTakenEvent))
+
+        assertReminded(scheduledReminders, TestHelper.on(1, 14 * 60), medicine.toMedicine(), reminder)
+    }
+
+    @Test
+    fun `should schedule after future edited event in windowed interval`() {
+        val mockTimeAccess: TimeAccess = Mockito.mock()
+        Mockito.`when`(mockTimeAccess.systemZone()).thenReturn(ZoneId.of("Z"))
+        Mockito.`when`(mockTimeAccess.localDate()).thenReturn(LocalDate.EPOCH)
+        val scheduler = ReminderSchedulerUnitTest.getScheduler(mockTimeAccess)
+
+        val medicine = TestHelper.buildTestMedicine(1, "Test")
+        val reminder = TestHelper.buildReminder(1, 1, "1", 120, 1).copy(
+            intervalStart = Instant.ofEpochSecond(1),
+            windowedInterval = true,
+            intervalStartsFromProcessed = true,
+            intervalStartTimeOfDay = LocalTime.of(8, 0),
+            intervalEndTimeOfDay = LocalTime.of(20, 0)
+        )
+        medicine.reminders.add(reminder)
+
+        val futureEditedEvent = TestHelper.buildReminderEvent(1, TestHelper.on(3, 15 * 60)).copy(
+            processedTimestamp = TestHelper.on(1, 10 * 60),
+            status = ReminderEvent.ReminderStatus.TAKEN
+        )
+        val scheduledReminders = scheduler.schedule(listOf(medicine.toMedicine()), listOf(futureEditedEvent))
+
+        assertReminded(scheduledReminders, TestHelper.on(3, 17 * 60), medicine.toMedicine(), reminder)
+    }
 }

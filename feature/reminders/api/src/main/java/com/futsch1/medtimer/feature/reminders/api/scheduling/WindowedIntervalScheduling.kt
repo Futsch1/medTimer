@@ -46,7 +46,7 @@ class WindowedIntervalScheduling(
         val lastReminderEvent: ReminderEvent? =
             findLastReminderEvent()
         return if (lastReminderEvent != null) {
-            getNextIntervalTimeFromReminderEvent(lastReminderEvent)
+            getNextWindowedIntervalTimeFromReminderEvent(lastReminderEvent)
         } else {
             getStartInstant(timeAccess.localDate())
         }
@@ -62,39 +62,41 @@ class WindowedIntervalScheduling(
         }
     }
 
-    private fun getNextIntervalTimeFromReminderEvent(lastReminderEvent: ReminderEvent): Instant? {
+    private fun getNextWindowedIntervalTimeFromReminderEvent(lastReminderEvent: ReminderEvent): Instant? {
         val lastRemindedInstant = lastReminderEvent.remindedTimestamp
+        val nextTime = getNextIntervalTimeFromReminderEvent(lastReminderEvent) ?: return null
 
-        val instant =
-            if (reminder.intervalStartsFromProcessed) {
-                if (lastReminderEvent.processedTimestamp != Instant.EPOCH)
-                    lastReminderEvent.processedTimestamp
-                else null
-            } else
-                lastRemindedInstant
+        val interval = Interval(reminder, timeAccess.localDate(), timeAccess)
+        val previousInterval = Interval(reminder, timeAccess.localDate().minusDays(1), timeAccess)
 
-        val nextTime = instant?.plusSeconds(reminder.time.seconds)
-        // If the next interval is after the end time of this reminder's end time, go to the start of the next day
-        return if (nextTime != null) {
-            val interval = Interval(reminder, timeAccess.localDate(), timeAccess)
-            val previousInterval = Interval(reminder, timeAccess.localDate().minusDays(1), timeAccess)
-            // Check if we had a long pause, in this case, restart from today
-            if (instant.isBefore(interval.startInstant.minus(1, ChronoUnit.DAYS))) {
-                interval.startInstant
-            } else {
-                when {
-                    // If the last reminder was raised in the last interval and the next time is also in the last interval, use it
-                    previousInterval.isInInterval(lastRemindedInstant) && previousInterval.isInInterval(nextTime) -> nextTime
-                    // If the last reminder was not raised in this interval, we start on the interval start
-                    !interval.isInInterval(lastRemindedInstant) -> interval.startInstant
-                    // The next reminder is in the current interval, just schedule it
-                    interval.isInInterval(nextTime) -> nextTime
-                    // The next reminder must be after the current interval, so move it to the next day
-                    else -> interval.startInstant.plus(1, ChronoUnit.DAYS)
-                }
-            }
-        } else {
-            nextTime
+        return scheduleForIntervals(lastRemindedInstant, nextTime, interval, previousInterval)
+            ?: scheduleAfterFutureWindow(lastRemindedInstant, nextTime)
+    }
+
+    private fun scheduleForIntervals(
+        lastRemindedInstant: Instant,
+        nextTime: Instant,
+        interval: Interval,
+        previousInterval: Interval
+    ): Instant? {
+        return when {
+            // If the last reminder was raised in the last interval and the next time is also in the last interval, use it
+            previousInterval.isInInterval(lastRemindedInstant) && previousInterval.isInInterval(nextTime) -> nextTime
+            // If the last reminder was before the current interval started, start on the interval start
+            lastRemindedInstant.isBefore(interval.startInstant) -> interval.startInstant
+            // The last reminder is in the current interval: advance within it or move to the next day
+            interval.isInInterval(lastRemindedInstant) ->
+                if (interval.isInInterval(nextTime)) nextTime else interval.startInstant.plus(1, ChronoUnit.DAYS)
+            // The last reminder is already past the current interval (e.g. weekend mode, reschedule, or edited timestamp)
+            else -> null
         }
+    }
+
+    private fun scheduleAfterFutureWindow(lastRemindedInstant: Instant, nextTime: Instant): Instant {
+        val eventDate = lastRemindedInstant.atZone(timeAccess.systemZone()).toLocalDate()
+        val eventInterval = Interval(reminder, eventDate, timeAccess)
+        val eventPreviousInterval = Interval(reminder, eventDate.minusDays(1), timeAccess)
+        return scheduleForIntervals(lastRemindedInstant, nextTime, eventInterval, eventPreviousInterval)
+            ?: eventInterval.startInstant.plus(1, ChronoUnit.DAYS)
     }
 }
