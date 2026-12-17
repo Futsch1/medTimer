@@ -27,10 +27,10 @@ import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.SystemDateTimeFormat
 import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
 import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
@@ -50,7 +50,7 @@ import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
-class OverviewEventListGroupTest {
+class ReminderEventBaseListGroupTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -59,8 +59,8 @@ class OverviewEventListGroupTest {
     private val ten = nine + 3_600
 
     private fun setList(
-        events: List<OverviewEvent>,
-        onAction: (Button, List<OverviewEvent>) -> Unit = { _, _ -> },
+        events: List<ReminderEventBase>,
+        onAction: (Button, List<ReminderEventBase>) -> Unit = { _, _ -> },
         groupByReminderTime: Boolean = true,
     ) {
         composeTestRule.setContent {

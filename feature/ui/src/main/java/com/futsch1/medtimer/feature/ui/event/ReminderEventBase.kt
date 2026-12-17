@@ -1,10 +1,6 @@
-package com.futsch1.medtimer.feature.ui.overview.model
+package com.futsch1.medtimer.feature.ui.event
 
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
-import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
-import com.futsch1.medtimer.feature.ui.event.ReminderEventState
-
-abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataSource) {
+abstract class ReminderEventBase(private val remindersCannotBeSkipped: Boolean) {
     abstract val stableKey: String
     abstract val timestamp: Long
     abstract val content: ReminderEventContent
@@ -14,7 +10,7 @@ abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataS
     abstract val cannotSkipMedicine: Boolean
 
     val cannotBeSkipped: Boolean
-        get() = preferencesDataSource.preferences.value.cannotSkipReminders || cannotSkipMedicine
+        get() = remindersCannotBeSkipped || cannotSkipMedicine
 
     val state: ReminderEventState
         get() = content.state
@@ -22,7 +18,7 @@ abstract class OverviewEvent(private val preferencesDataSource: PreferencesDataS
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
-        other as OverviewEvent
+        other as ReminderEventBase
         return stableKey == other.stableKey && timestamp == other.timestamp && content == other.content && icon == other.icon && color == other.color
     }
 

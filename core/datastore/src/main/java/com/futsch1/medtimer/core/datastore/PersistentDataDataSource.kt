@@ -51,6 +51,17 @@ class PersistentDataDataSource @Inject constructor(
         }
     }.stateIn(scope, started = SharingStarted.Eagerly, initialValue = getPersistentData())
 
+    val pendingSnoozes: StateFlow<List<PendingSnooze>> = callbackFlow {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == PENDING_SNOOZES) trySend(getPendingLocationSnoozes())
+        }
+
+        medTimerSharedPreferences.registerOnSharedPreferenceChangeListener(listener)
+        trySend(getPendingLocationSnoozes())
+
+        awaitClose { medTimerSharedPreferences.unregisterOnSharedPreferenceChangeListener(listener) }
+    }.stateIn(scope, started = SharingStarted.Eagerly, initialValue = getPendingLocationSnoozes())
+
     @Synchronized
     fun addManualDose(manualDose: ManualDose) {
         val doses = getCustomDoses().apply { addDose(manualDose) }

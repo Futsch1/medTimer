@@ -8,8 +8,10 @@ import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
 import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
 import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
 import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEventPreferences
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -72,7 +74,13 @@ class CalendarEventsProvider @Inject constructor(
             ) {
                 val day = reminderEvent.remindedTimestamp.atZone(zone).toLocalDate()
                 entriesByDay.getOrPut(day) { mutableListOf() }
-                    .add(reminderEventFactory.create(reminderEvent, true).content)
+                    .add(
+                        reminderEventFactory.create(
+                            reminderEvent,
+                            PastReminderEventPreferences(),
+                            emptyList()
+                        ).content
+                    )
             }
         }
 
@@ -83,7 +91,12 @@ class CalendarEventsProvider @Inject constructor(
                     .getOrPut(
                         simulatedReminder.scheduledReminder.timestamp.atZone(zone).toLocalDate()
                     ) { mutableListOf() }
-                    .add(simulatedReminderEventFactory.create(simulatedReminder, true).content)
+                    .add(
+                        simulatedReminderEventFactory.create(
+                            simulatedReminder,
+                            SimulatedReminderEventPreferences()
+                        ).content
+                    )
             }
 
         return entriesByDay

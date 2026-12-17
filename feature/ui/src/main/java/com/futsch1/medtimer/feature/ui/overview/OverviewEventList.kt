@@ -56,13 +56,13 @@ import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
 import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
 import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.event.StockChange
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsFactory
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.actions.MultipleActions
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewGroup
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import com.google.gson.Gson
@@ -97,10 +97,10 @@ var overviewEventListScrollToNowEnabled = true
 @Composable
 fun OverviewEventList(
     groups: ImmutableList<OverviewGroup>,
-    selection: SelectionListController<OverviewEvent>,
-    onEventClick: (OverviewEvent) -> Unit,
-    onEnterSelectionMode: (OverviewEvent) -> Unit,
-    onAction: (Button, List<OverviewEvent>) -> Unit,
+    selection: SelectionListController<ReminderEventBase>,
+    onEventClick: (ReminderEventBase) -> Unit,
+    onEnterSelectionMode: (ReminderEventBase) -> Unit,
+    onAction: (Button, List<ReminderEventBase>) -> Unit,
     modifier: Modifier = Modifier,
     scrollTargetEventIds: ImmutableSet<Int> = persistentSetOf(),
     onScrolledToTarget: () -> Unit = {},
@@ -319,20 +319,14 @@ private class EventListPreviewEvent(
     override val reminderId: Int,
     override val timestamp: Long,
     override val content: ReminderEventContent,
-    preferencesDataSource: PreferencesDataSource,
     override val icon: Int = 0,
     override val color: Int? = null,
-) : OverviewEvent(preferencesDataSource) {
+) : ReminderEventBase(false) {
     override val cannotSkipMedicine = false
 }
 
 @Composable
 private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
-    val context = LocalContext.current
-    val preferencesDataSource = remember {
-        val prefs = context.getSharedPreferences("overview_event_list_preview", Context.MODE_PRIVATE)
-        PreferencesDataSource(prefs, CoroutineScope(Dispatchers.Unconfined), Gson())
-    }
     return remember {
         listOf(
             EventListPreviewEvent(
@@ -349,8 +343,7 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     interval = Duration.ofMinutes(150),
                     stock = StockChange(before = 12.0, after = 11.0, unit = "tablets"),
                 ),
-                icon = PREVIEW_CAPSULE_ICON_ID,
-                preferencesDataSource = preferencesDataSource,
+                icon = PREVIEW_CAPSULE_ICON_ID
             ),
             EventListPreviewEvent(
                 stableKey = "preview:2",
@@ -363,8 +356,7 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     medicineName = "Ibuprofen for occasional headaches",
                     dose = "2 tablets",
                 ),
-                color = 0xFF64B5F6.toInt(),
-                preferencesDataSource = preferencesDataSource,
+                color = 0xFF64B5F6.toInt()
             ),
             EventListPreviewEvent(
                 stableKey = "preview:4",
@@ -379,8 +371,7 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     stock = StockChange(before = 8.0, after = 7.0, unit = "tablets"),
                 ),
                 icon = PREVIEW_CAPSULE_ICON_ID,
-                color = 0xFF81C784.toInt(),
-                preferencesDataSource = preferencesDataSource,
+                color = 0xFF81C784.toInt()
             ),
             EventListPreviewEvent(
                 stableKey = "preview:5",
@@ -392,8 +383,7 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Selen",
                     dose = "3 tablets",
-                ),
-                preferencesDataSource = preferencesDataSource,
+                )
             ),
             EventListPreviewEvent(
                 stableKey = "preview:3",
@@ -408,8 +398,7 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                     takenTime = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)).plus(Duration.ofMinutes(12)),
                 ),
                 icon = PREVIEW_BOTTLE_ICON_ID,
-                color = 0xFFFFD54F.toInt(),
-                preferencesDataSource = preferencesDataSource,
+                color = 0xFFFFD54F.toInt()
             ),
         ).let { groupOverviewEvents(it, groupByReminderTime = true) }
     }
@@ -418,7 +407,7 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
 @MedTimerPreview
 @Composable
 private fun OverviewEventListPreview() {
-    val selection = remember { SelectionListController<OverviewEvent> { it.stableKey } }
+    val selection = remember { SelectionListController<ReminderEventBase> { it.stableKey } }
     MedTimerTheme {
         Surface {
             OverviewEventList(

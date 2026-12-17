@@ -3,22 +3,22 @@ package com.futsch1.medtimer.feature.ui.overview
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.UserPreferences
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
 import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
 import com.futsch1.medtimer.feature.ui.event.ReminderEventState
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import java.time.Instant
 
-/** A minimal [OverviewEvent] for tests that only care about its time, its name and its state. */
+/** A minimal [ReminderEventBase] for tests that only care about its time, its name and its state. */
 internal class TestOverviewEvent(
     id: Int,
     override val timestamp: Long,
     medicineName: String,
     state: ReminderEventState = ReminderEventState.PENDING,
     override val reminderId: Int = id,
-) : OverviewEvent(testPreferencesDataSource()) {
+) : ReminderEventBase(testPreferencesDataSource()) {
     override val stableKey = "test:$id"
     override val content = ReminderEventContent(
         state = state,

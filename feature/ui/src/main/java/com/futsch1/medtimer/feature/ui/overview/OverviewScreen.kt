@@ -46,11 +46,11 @@ import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders.Companion.DEFAULT_SIMULATION_DAYS
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
 import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
 import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.actions.MultipleActions
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewGroup
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import com.google.gson.Gson
@@ -85,8 +85,8 @@ internal fun overviewDaySlideDirection(
 @Composable
 fun OverviewScreen(
     viewModel: OverviewViewModel,
-    onEventClick: (OverviewEvent) -> Unit,
-    onAction: (Button, List<OverviewEvent>) -> Unit,
+    onEventClick: (ReminderEventBase) -> Unit,
+    onAction: (Button, List<ReminderEventBase>) -> Unit,
     onLogManualDose: () -> Unit,
     topBarActions: @Composable RowScope.() -> Unit,
     modifier: Modifier = Modifier,
@@ -137,15 +137,15 @@ private fun requestExactAlarmPermissionIfNeeded(context: Context) {
 @SuppressWarnings("kotlin:S107")
 fun OverviewScreen(
     state: OverviewScreenState,
-    selection: SelectionListController<OverviewEvent>,
+    selection: SelectionListController<ReminderEventBase>,
     onDaySelected: (LocalDate) -> Unit,
     onToggleFilter: (OverviewFilter) -> Unit,
     onDismissBatteryWarning: () -> Unit,
     onDismissExactRemindersWarning: () -> Unit,
     onEnableExactReminders: () -> Unit,
-    onEnterSelectionMode: (OverviewEvent) -> Unit,
-    onEventClick: (OverviewEvent) -> Unit,
-    onAction: (Button, List<OverviewEvent>) -> Unit,
+    onEnterSelectionMode: (ReminderEventBase) -> Unit,
+    onEventClick: (ReminderEventBase) -> Unit,
+    onAction: (Button, List<ReminderEventBase>) -> Unit,
     onScrolledToTarget: () -> Unit,
     onLogManualDose: () -> Unit,
     topBarActions: @Composable RowScope.() -> Unit,
@@ -299,21 +299,15 @@ private class PreviewOverviewEvent(
     override val stableKey: String,
     override val reminderId: Int,
     override val timestamp: Long,
-    override val content: ReminderEventContent,
-    preferencesDataSource: PreferencesDataSource,
-) : OverviewEvent(preferencesDataSource) {
+    override val content: ReminderEventContent
+) : ReminderEventBase(false) {
     override val icon = 0
     override val color: Int? = null
     override val cannotSkipMedicine = false
 }
 
 @Composable
-private fun rememberPreviewEvents(): List<OverviewEvent> {
-    val context = LocalContext.current
-    val preferencesDataSource = remember {
-        val prefs = context.getSharedPreferences("overview_screen_preview", Context.MODE_PRIVATE)
-        PreferencesDataSource(prefs, CoroutineScope(Dispatchers.Unconfined), Gson())
-    }
+private fun rememberPreviewEvents(): List<ReminderEventBase> {
     return remember {
         listOf(
             PreviewOverviewEvent(
@@ -327,8 +321,7 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                     medicineName = "Vitamin D",
                     dose = "1 tablet",
                     takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                ),
-                preferencesDataSource = preferencesDataSource,
+                )
             ),
             PreviewOverviewEvent(
                 stableKey = "preview:2",
@@ -340,8 +333,7 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                     time = PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Ibuprofen",
                     dose = "2 tablets",
-                ),
-                preferencesDataSource = preferencesDataSource,
+                )
             ),
             PreviewOverviewEvent(
                 stableKey = "preview:3",
@@ -353,8 +345,7 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                     time = PREVIEW_TIME.plus(Duration.ofHours(8)),
                     medicineName = "Antibiotic",
                     dose = "1 capsule",
-                ),
-                preferencesDataSource = preferencesDataSource,
+                )
             ),
         )
     }
@@ -365,7 +356,7 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
 private fun OverviewScreenPreview() {
     val state = remember { MutableOverviewScreenState() }
     state.groups = groupOverviewEvents(rememberPreviewEvents(), groupByReminderTime = true)
-    val selection = remember { SelectionListController<OverviewEvent> { it.stableKey } }
+    val selection = remember { SelectionListController<ReminderEventBase> { it.stableKey } }
     MedTimerTheme {
         Surface {
             OverviewScreen(

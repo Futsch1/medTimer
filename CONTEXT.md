@@ -12,8 +12,8 @@ The screen where the user reviews their medication-adherence history. The featur
 `Statistics*` naming — `StatisticsFragment`, `StatisticsProvider`, the `StatisticFragment` enum, the
 `…feature.ui.statistics` package, and the `active_statistics_fragment` preference key. The **tab is
 labeled "Analysis" in the UI** (the pre-existing `@string/analysis` string); this code-vs-UI split is
-intentional and is **not** being unified.
-_Note_: an earlier plan to rename `Statistic*` code symbols to `Analysis*` was **cancelled**
+intentional and is **not** being unified. _Note_: an earlier plan to rename `Statistic*` code symbols to `Analysis*` was
+**cancelled**
 (2026-05-29) — do not rename these symbols or their translations.
 
 **Statistics screen state** (`StatisticsScreenState`):
@@ -54,8 +54,7 @@ One of the four Statistics views — a sortable, filterable table of reminder ev
 Table presenter** (`ReminderTablePresenter`) owns the row contract — the cell order (taken timestamp,
 medicine name, amount, reminded timestamp) and the timestamp formatting — turning filtered reminder
 events into render-ready rows. Pure and JVM-testable, mirroring the Charts presenter; the ViewModel
-applies the tag filter before handing the events to it.
-_Avoid_: Table (when ambiguous), grid.
+applies the tag filter before handing the events to it. _Avoid_: Table (when ambiguous), grid.
 
 **Calendar**:
 One of the four Statistics views — a month calendar marking reminder events per day, with a
@@ -67,8 +66,8 @@ The look-back window the Charts and Levels use. The actual options are **1 / 2 /
 (`R.array.analysis_days_values`). Persisted across sessions. The Reminder Table is not range-limited,
 and the Statistics Calendar uses a month window rather than this range. The range and active view are
 persisted selections held in `StatisticsScreenState`; `StatisticsScreenViewModel` seeds them from
-persistence and writes changes through to `PersistentDataDataSource`, skipping unchanged values.
-_Avoid_: days, time span (in user-facing text "Analysis" owns this; the underlying setting key is
+persistence and writes changes through to `PersistentDataDataSource`, skipping unchanged values. _Avoid_: days, time
+span (in user-facing text "Analysis" owns this; the underlying setting key is
 `analysisDays`).
 
 ### Reminder events
@@ -77,16 +76,20 @@ _Avoid_: days, time span (in user-facing text "Analysis" owns this; the underlyi
 A record that a scheduled reminder reached a terminal state for a given medicine at a given time.
 
 **Taken / Skipped**:
-The two Reminder Event states the Analysis feature aggregates and visualizes.
-_Avoid_: done/dismissed, completed/missed.
+The two Reminder Event states the Analysis feature aggregates and visualizes. _Avoid_: done/dismissed, completed/missed.
 
 **Reminder group**:
-The reminder events of one day that share one reminder timestamp. The Overview shows a reminder group as one card. A group of two or more events has a time header with `Confirm all` and an overflow menu for the whole group. A one-event group has no header. “Same time” means an identical timestamp, through `groupBySameTime`; there is no tolerance window. Grouping follows the `group_overview_events` setting, not `combine_notifications`. With the setting off, every event forms its own group. In code the type is `OverviewGroup`, and the events stay `ReminderEvent` and `OverviewEvent`.
+The reminder events of one day that share one reminder timestamp. The Overview shows a reminder group as one card. A
+group of two or more events has a time header with `Confirm all` and an overflow menu for the whole group. A one-event
+group has no header. “Same time” means an identical timestamp, through `groupBySameTime`; there is no tolerance window.
+Grouping follows the `group_overview_events` setting, not `combine_notifications`. With the setting off, every event
+forms its own group. In code the type is `OverviewGroup`, and the events stay `ReminderEvent` and `ReminderEventBase`.
 _Avoid_: task, batch, slot.
 
 **Taken time**:
-The `processedTimestamp` of a Taken reminder event: the time the dose was really taken. It can differ from the time the dose was logged. `Taken at...` records a picked time, and never a time in the future. Without a picked time, the event records the time of logging.
-_Avoid_: processed time (in user-facing text), log time.
+The `processedTimestamp` of a Taken reminder event: the time the dose was really taken. It can differ from the time the
+dose was logged. `Taken at...` records a picked time, and never a time in the future. Without a picked time, the event
+records the time of logging. _Avoid_: processed time (in user-facing text), log time.
 
 **Tag filter**:
 A global filter on medicines by tag. The Reminder Table respects it; Charts and Levels do not. The
@@ -96,32 +99,39 @@ shows only its selected medicine.
 ### Reminder schedules
 
 **Linked reminder**:
-A follow-up reminder scheduled relative to a preceding reminder being processed. It can belong to a different medicine than its trigger, and linked reminders can be chained.
-_Avoid_: same-medicine-only reminder.
+A follow-up reminder scheduled relative to a preceding reminder being processed. It can belong to a different medicine
+than its trigger, and linked reminders can be chained. _Avoid_: same-medicine-only reminder.
 
 ### Manual dosing
 
 **Recent dose**:
-A distinct combination of medicine name, linked medicine (if any), and amount from a previously logged additional dose. The medicine name is required; the amount may be blank.
+A distinct combination of medicine name, linked medicine (if any), and amount from a previously logged additional dose.
+The medicine name is required; the amount may be blank.
 
 **Interval-reset target**:
-The single interval reminder a manually logged dose is explicitly associated with when that dose should restart the reminder's interval. A manual dose without a target does not reset an interval.
+The single interval reminder a manually logged dose is explicitly associated with when that dose should restart the
+reminder's interval. A manual dose without a target does not reset an interval.
 
 ### Stock and simulation
 
 **Dose amount**:
-The quantity recorded for a medicine dose, expressed in the user's chosen unit (for example, mg or capsules). For a given medicine, stock is tracked in that same unit and reduced by the dose amount; the app does not convert between units or track physical packaging separately. A missing unit is unspecified, not interchangeable with a named unit. When a dose includes an explanatory amount, only its primary quantity affects the stock decrement.
+The quantity recorded for a medicine dose, expressed in the user's chosen unit (for example, mg or capsules). For a
+given medicine, stock is tracked in that same unit and reduced by the dose amount; the app does not convert between
+units or track physical packaging separately. A missing unit is unspecified, not interchangeable with a named unit. When
+a dose includes an explanatory amount, only its primary quantity affects the stock decrement.
 
 **Stock**:
-The remaining dose-equivalent quantity of a medicine, expressed in the same unit as its dose amounts. It is not inherently a count of tablets, capsules, or packages; users may choose one of those as the dose unit when that matches how they record doses.
+The remaining dose-equivalent quantity of a medicine, expressed in the same unit as its dose amounts. It is not
+inherently a count of tablets, capsules, or packages; users may choose one of those as the dose unit when that matches
+how they record doses.
 
 **Stock run-out date**:
 The predicted date a medicine's remaining stock reaches zero, derived from the scheduling simulation.
 Exposed as `SimulatedRemindersRepository.stockRunOutDates: StateFlow<Map<Int, LocalDate?>>`. A `null`
 value means the stock does not run out within the active simulation window; the UI renders this as
 "After [simulatedThrough date]". Medicine-list display is deferred to the Compose migration; stock
-settings consumes this signal today.
-_Avoid_: expiry date (that is the physical expiration, a separate field), depletion date.
+settings consumes this signal today. _Avoid_: expiry date (that is the physical expiration, a separate field), depletion
+date.
 
 **Simulation window**:
 The time horizon, in days from today, that `SimulatedRemindersRepository` simulates into the future.
@@ -129,8 +139,7 @@ Dynamic: each UI consumer registers its required number of days via `requestWind
 the repository uses the maximum of all active registrations, falling back to `DEFAULT_SIMULATION_DAYS`
 (28) when no consumer is registered. A consumer releases its claim via `releaseWindow(consumerId)`.
 The window grows immediately on a new maximum; it shrinks on the next natural trigger (alarm or DB
-change), not immediately on release.
-_Avoid_: forecast horizon, lookahead period.
+change), not immediately on release. _Avoid_: forecast horizon, lookahead period.
 
 ## Flagged ambiguities
 

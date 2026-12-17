@@ -25,6 +25,7 @@ import com.futsch1.medtimer.feature.ui.TagFilterViewModel
 import com.futsch1.medtimer.feature.ui.event.EventDialog
 import com.futsch1.medtimer.feature.ui.event.EventDialogHost
 import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
 import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.event.rememberEventDialogState
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsFactory
@@ -34,7 +35,6 @@ import com.futsch1.medtimer.feature.ui.overview.actions.MultipleActions
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseDialog
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseSaveResult
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseViewModel
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.withCreationCallback
 import kotlinx.coroutines.launch
@@ -174,7 +174,7 @@ class OverviewFragment : Fragment() {
         appOptionsActions.onDestroy()
     }
 
-    private fun onEventClick(event: OverviewEvent, openDialog: (EventDialog) -> Unit) {
+    private fun onEventClick(event: ReminderEventBase, openDialog: (EventDialog) -> Unit) {
         val editable = event is PastReminderEvent &&
                 event.state != ReminderEventState.RAISED &&
                 event.state != ReminderEventState.PENDING &&
@@ -186,7 +186,7 @@ class OverviewFragment : Fragment() {
         }
     }
 
-    private fun onAction(button: Button, events: List<OverviewEvent>) {
+    private fun onAction(button: Button, events: List<ReminderEventBase>) {
         val actions = if (events.size == 1) {
             ActionsFactory().createActions(events.first())
         } else {
