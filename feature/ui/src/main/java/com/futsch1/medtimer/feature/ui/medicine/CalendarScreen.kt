@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.feature.ui.calendar.CalendarContent
 import com.futsch1.medtimer.feature.ui.calendar.CalendarDayEvent
-import com.futsch1.medtimer.feature.ui.calendar.getPreviewEvents
+import com.futsch1.medtimer.feature.ui.event.previewReminderEventContents
 import kotlinx.collections.immutable.toImmutableMap
 import java.time.LocalDate
 
@@ -29,8 +29,8 @@ private fun CalendarScreenPreview() {
 
     val state = MutableCalendarScreenState().apply {
         eventContent = mapOf(
-            today to getPreviewEvents(),
-            today.minusDays(2) to getPreviewEvents(),
+            today to previewReminderEventContents(),
+            today.minusDays(2) to previewReminderEventContents(),
         ).toImmutableMap()
     }
     CalendarScreen(state)

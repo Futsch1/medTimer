@@ -38,17 +38,12 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
-import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.getIcon
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.formatDuration
 import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
 import com.futsch1.medtimer.core.ui.time.rememberFormattedTime
-import java.time.Duration
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 
 private val DETAIL_ICON_SIZE = 16.dp
@@ -199,21 +194,13 @@ private fun <T : Any> OptionalDetail(value: T?, modifier: Modifier = Modifier, c
     }
 }
 
-private val PREVIEW_TIME: Instant = LocalDate.of(2026, 5, 28).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
-
 @MedTimerPreview
 @Composable
 private fun MinimalEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = ReminderEventContent(
-                    state = ReminderEventState.TAKEN,
-                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
-                    time = PREVIEW_TIME,
-                    medicineName = "Ibuprofen",
-                    dose = "",
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Ibuprofen" && !it.useRelativeTime },
             )
         }
     }
@@ -225,13 +212,7 @@ private fun SkipTimeContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = ReminderEventContent(
-                    state = ReminderEventState.TAKEN,
-                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
-                    time = PREVIEW_TIME,
-                    medicineName = "Ibuprofen",
-                    dose = "",
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Ibuprofen" && !it.useRelativeTime },
                 mayHideTime = true,
                 showStatusIcon = true
             )
@@ -245,15 +226,7 @@ private fun TakenWithIntervalEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = ReminderEventContent(
-                    state = ReminderEventState.TAKEN,
-                    reminderType = ReminderType.TIME_BASED,
-                    time = PREVIEW_TIME,
-                    medicineName = "Vitamin D + Vitamin C + Vitamin E",
-                    dose = "1 tablet",
-                    takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                    interval = Duration.ofMinutes(150),
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Vitamin D" },
             )
         }
     }
@@ -265,14 +238,7 @@ private fun StockChangeEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = ReminderEventContent(
-                    state = ReminderEventState.TAKEN,
-                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
-                    time = PREVIEW_TIME,
-                    medicineName = "Paracetamol",
-                    dose = "500 mg",
-                    stock = StockChange(before = 12.0, after = 11.0, unit = "pcs"),
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Paracetamol" },
             )
         }
     }
@@ -284,14 +250,7 @@ private fun ExpirationEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = ReminderEventContent(
-                    state = ReminderEventState.TAKEN,
-                    reminderType = ReminderType.EXPIRATION_DATE,
-                    time = PREVIEW_TIME,
-                    medicineName = "Amoxicillin",
-                    dose = "250 mg",
-                    expirationDate = LocalDate.of(2026, 12, 1),
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Amoxicillin" },
             )
         }
     }
@@ -303,15 +262,7 @@ private fun RelativeTimeEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = ReminderEventContent(
-                    state = ReminderEventState.TAKEN,
-                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
-                    time = PREVIEW_TIME,
-                    medicineName = "Ibuprofen",
-                    dose = "",
-                    useRelativeTime = true,
-                    takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                ),
+                content = previewReminderEventContents().first { it.useRelativeTime },
             )
         }
     }

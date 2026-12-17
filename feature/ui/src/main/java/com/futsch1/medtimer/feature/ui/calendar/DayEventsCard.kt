@@ -15,18 +15,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
-import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
-import com.futsch1.medtimer.feature.ui.event.ReminderEventState
-import com.futsch1.medtimer.feature.ui.event.StockChange
 import com.futsch1.medtimer.feature.ui.event.EventContent
-import java.time.Duration
-import java.time.Instant
+import com.futsch1.medtimer.feature.ui.event.PREVIEW_EVENT_DATE
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.previewReminderEventContents
 import java.time.LocalDate
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
@@ -73,56 +69,14 @@ fun DayEventsCard(
     }
 }
 
-private val PREVIEW_DATE = LocalDate.of(2026, 5, 28)
-private val PREVIEW_TIME: Instant = PREVIEW_DATE.atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
-
-internal fun getPreviewEvents(): List<ReminderEventContent> {
-    return listOf(
-        ReminderEventContent(
-            state = ReminderEventState.TAKEN,
-            reminderType = ReminderType.CONTINUOUS_INTERVAL,
-            time = PREVIEW_TIME,
-            medicineName = "Ibuprofen",
-            dose = "",
-            useRelativeTime = true,
-            takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-        ),
-        ReminderEventContent(
-            state = ReminderEventState.TAKEN,
-            reminderType = ReminderType.TIME_BASED,
-            time = PREVIEW_TIME,
-            medicineName = "Vitamin D + Vitamin C + Vitamin E",
-            dose = "1 tablet",
-            takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-            interval = Duration.ofMinutes(150),
-        ),
-        ReminderEventContent(
-            state = ReminderEventState.TAKEN,
-            reminderType = ReminderType.CONTINUOUS_INTERVAL,
-            time = PREVIEW_TIME,
-            medicineName = "Paracetamol",
-            dose = "500 mg",
-            stock = StockChange(before = 12.0, after = 11.0, unit = "pcs"),
-        ),
-        ReminderEventContent(
-            state = ReminderEventState.SKIPPED,
-            reminderType = ReminderType.EXPIRATION_DATE,
-            time = PREVIEW_TIME,
-            medicineName = "Amoxicillin",
-            dose = "250 mg",
-            expirationDate = LocalDate.of(2026, 12, 1),
-        ),
-    )
-}
-
 @MedTimerPreview
 @Composable
 private fun DayEventsCardPreview() {
     MedTimerTheme {
         Surface {
             DayEventsCard(
-                date = PREVIEW_DATE,
-                events = getPreviewEvents()
+                date = PREVIEW_EVENT_DATE,
+                events = previewReminderEventContents()
             )
         }
     }

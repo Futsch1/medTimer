@@ -31,22 +31,16 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
-import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.component.MedicineSwatch
 import com.futsch1.medtimer.core.ui.component.SelectableCard
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.event.EventContent
 import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
-import com.futsch1.medtimer.feature.ui.event.ReminderEventState
-import com.futsch1.medtimer.feature.ui.event.StockChange
+import com.futsch1.medtimer.feature.ui.event.previewReminderEventContents
 import com.futsch1.medtimer.feature.ui.overview.actions.Actions
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.model.isResolved
-import java.time.Duration
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 
 internal val EVENT_STATE_BUTTON_SIZE = 48.dp
@@ -174,8 +168,6 @@ fun OverviewEventItem(
     }
 }
 
-private val PREVIEW_TIME: Instant = LocalDate.of(2026, 5, 28).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
-
 // At runtime the icon comes from the medicine icon pack, which previews cannot load.
 @Composable
 private fun previewMedicineIcon(): ImageBitmap? {
@@ -228,16 +220,7 @@ private fun OverviewEventItemPreviewBase(color: Int?, isSelected: Boolean, withI
     MedTimerTheme {
         Surface {
             OverviewEventItem(
-                content = ReminderEventContent(
-                    state = ReminderEventState.TAKEN,
-                    reminderType = ReminderType.TIME_BASED,
-                    time = PREVIEW_TIME,
-                    medicineName = "Vitamin D",
-                    dose = "1 tablet",
-                    takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                    interval = Duration.ofMinutes(150),
-                    stock = StockChange(before = 12.0, after = 11.0, unit = "pcs"),
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Vitamin D" },
                 color = color,
                 icon = previewMedicineIcon().takeIf { withIcon },
                 isSelected = isSelected,
@@ -258,15 +241,7 @@ private fun OverviewEventItemPreviewSimple() {
     MedTimerTheme {
         Surface {
             OverviewEventItem(
-                content = ReminderEventContent(
-                    state = ReminderEventState.TAKEN,
-                    reminderType = ReminderType.TIME_BASED,
-                    time = PREVIEW_TIME,
-                    medicineName = "Vitamin D",
-                    dose = "1 tablet",
-                    takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                    interval = null
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Antibiotic" },
                 color = null,
                 icon = null,
                 isSelected = false,

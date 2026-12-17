@@ -51,6 +51,7 @@ import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.currentLocale
 import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.previewReminderEventContents
 import com.futsch1.medtimer.feature.ui.rememberFirstDayOfWeek
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
@@ -235,7 +236,7 @@ private fun CalendarContentPreview() {
         Surface {
             CalendarContent(
                 dayEvents = mapOf(
-                    today to getPreviewEvents(),
+                    today to previewReminderEventContents(),
                 ),
             )
         }
@@ -256,7 +257,7 @@ private fun CalendarContentLandscapePreview() {
             CompositionLocalProvider(LocalConfiguration provides landscapeConfiguration) {
                 CalendarContent(
                     dayEvents = mapOf(
-                        today to getPreviewEvents(),
+                        today to previewReminderEventContents(),
                     ),
                     windowAdaptiveInfo = WindowAdaptiveInfo(
                         windowSizeClass = BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 900f, heightDp = 480f),

@@ -188,10 +188,10 @@ class OverviewFragment : Fragment() {
 
     private fun onAction(button: Button, events: List<ReminderEventBase>) {
         val actions = if (events.size == 1) {
-            ActionsFactory().createActions(events.first())
+            ActionsFactory().createActions(events.first()) ?: return
         } else {
             MultipleActions(events)
-        } ?: return
+        }
         lifecycleScope.launch {
             actionsVisitor.startVisit(button).use {
                 actions.buttonClicked(actionsVisitor)
