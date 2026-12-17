@@ -1,7 +1,6 @@
-package com.futsch1.medtimer.feature.ui.overview.model
+package com.futsch1.medtimer.feature.ui.event
 
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
@@ -9,30 +8,41 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
+data class SimulatedReminderEventPreferences(
+    val showReminderTime: Boolean = true,
+    val showStockChanges: Boolean = true,
+    val useRelativeDateTime: Boolean = false,
+    val remindersCannotBeSkipped: Boolean = false
+)
+
 class SimulatedReminderEvent @AssistedInject constructor(
-    preferencesDataSource: PreferencesDataSource,
-    @Assisted private val simulatedReminder: SimulatedReminder
+    @Assisted private val simulatedReminder: SimulatedReminder,
+    @Assisted private val simulatedReminderEventPreferences: SimulatedReminderEventPreferences
 ) :
-    OverviewEvent(preferencesDataSource) {
+    ReminderEventBase(simulatedReminderEventPreferences.remindersCannotBeSkipped) {
 
     @AssistedFactory
     fun interface Factory {
-        fun create(simulatedReminder: SimulatedReminder): SimulatedReminderEvent
+        fun create(
+            simulatedReminder: SimulatedReminder,
+            simulatedReminderEventPreferences: SimulatedReminderEventPreferences
+        ): SimulatedReminderEvent
     }
 
     val scheduledReminder = simulatedReminder.scheduledReminder
 
-    override val content: OverviewEventContent = OverviewEventContent(
+    override val content: ReminderEventContent = ReminderEventContent(
+        state = ReminderEventState.PENDING,
         reminderType = scheduledReminder.reminder.reminderType,
-        time = scheduledReminder.timestamp.takeIf { preferencesDataSource.preferences.value.showRemindedTimeInOverview },
+        time = scheduledReminder.timestamp.takeIf { simulatedReminderEventPreferences.showReminderTime },
         medicineName = scheduledReminder.medicine.name,
         dose = dose(scheduledReminder),
         stock = projectedStock(simulatedReminder).takeIf {
-            preferencesDataSource.preferences.value.showStockChangesInOverview
+            simulatedReminderEventPreferences.showStockChanges
         },
         expirationDate = scheduledReminder.medicine.expirationDate
             .takeIf { scheduledReminder.reminder.reminderType == ReminderType.EXPIRATION_DATE },
-        useRelativeTime = preferencesDataSource.preferences.value.useRelativeDateTime,
+        useRelativeTime = simulatedReminderEventPreferences.useRelativeDateTime,
     )
     override val stableKey: String =
         "scheduled:${scheduledReminder.reminder.id}:${scheduledReminder.timestamp.epochSecond}"
@@ -43,8 +53,6 @@ class SimulatedReminderEvent @AssistedInject constructor(
         get() = scheduledReminder.medicine.iconId
     override val color: Int?
         get() = if (scheduledReminder.medicine.useColor) scheduledReminder.medicine.color else null
-    override val state: OverviewState
-        get() = OverviewState.PENDING
     override val reminderId: Int
         get() = scheduledReminder.reminder.id
     override val cannotSkipMedicine: Boolean

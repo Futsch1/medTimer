@@ -12,6 +12,7 @@ import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.TagRepository
 import com.futsch1.medtimer.core.ui.filter.TagEventFilter
+import com.futsch1.medtimer.feature.ui.calendar.CalendarEventsProvider
 import com.futsch1.medtimer.feature.ui.statistics.charts.ChartsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderRowFilter
@@ -137,13 +138,13 @@ class StatisticsScreenViewModel @Inject constructor(
             .onEach { state.tableRows = it }
             .launchIn(viewModelScope)
 
-        // The provider re-reads its own time window on each emission of the shared event flow, so the
-        // events payload is only a change trigger — the provider owns the calendar's reactivity.
+        // The provider combines its own Room history, simulation, and medicine flows; other Statistics views
+        // continue to share reminderEvents above.
         calendarEventsProvider
             .structuredEventsFlow(ALL_MEDICINES, CALENDAR_PAST_MONTHS)
             .map { it.toImmutableMap() }
             .flowOn(ioDispatcher)
-            .onEach { state.calendarDayEvents = it }
+            .onEach { state.events = it }
             .launchIn(viewModelScope)
 
         // Table text filter: the field reflects every keystroke immediately via `query`, while only

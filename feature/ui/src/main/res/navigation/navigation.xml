@@ -51,16 +51,10 @@
         </fragment>
         <fragment
             android:id="@+id/calendarFragment"
-            android:name="com.futsch1.medtimer.feature.ui.statistics.CalendarFragment"
+            android:name="com.futsch1.medtimer.feature.ui.medicine.CalendarFragment"
             android:label="@string/calendar">
             <argument
                 android:name="medicineId"
-                app:argType="integer" />
-            <argument
-                android:name="pastMonths"
-                app:argType="integer" />
-            <argument
-                android:name="futureMonths"
                 app:argType="integer" />
         </fragment>
         <fragment

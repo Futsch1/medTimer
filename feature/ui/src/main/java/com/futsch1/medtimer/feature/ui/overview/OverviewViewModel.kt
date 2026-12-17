@@ -11,19 +11,23 @@ import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.OverviewFilter
+import com.futsch1.medtimer.core.domain.model.PendingSnooze
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
+import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
 import com.futsch1.medtimer.feature.ui.TagFilterViewModel
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEventPreferences
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
-import com.futsch1.medtimer.feature.ui.overview.model.overviewEventOrder
+import com.futsch1.medtimer.feature.ui.overview.model.reminderEventBaseOrder
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -90,7 +94,7 @@ class OverviewViewModel @AssistedInject constructor(
         field = MutableOverviewScreenState()
 
     /** Selection state for the multi-select contextual bar. */
-    val selection = SelectionListController<OverviewEvent> { it.stableKey }
+    val selection = SelectionListController<ReminderEventBase> { it.stableKey }
 
     var initializedDay: LocalDate = LocalDate.now()
 
@@ -123,7 +127,7 @@ class OverviewViewModel @AssistedInject constructor(
         val activeFilters = filterState.value.activeFilters
         val anyHidden = reminderEvents.any {
             !isListedWithFilters(
-                reminderEventFactory.create(it).state,
+                reminderEventFactory.create(it, PastReminderEventPreferences(), emptyList()).state,
                 activeFilters
             ) || tagFilterViewModel.filterEvents(listOf(it)).isEmpty()
         }
@@ -183,22 +187,23 @@ class OverviewViewModel @AssistedInject constructor(
     private val simulatedRemindersByDay: Flow<Map<Long, List<SimulatedReminder>>> =
         simulatedReminders.map { reminders -> reminders.groupBy { it.scheduledReminder.timestamp.epochDay() } }
 
-    val overviewEvents: SharedFlow<List<OverviewEvent>> =
+    val reminderEventsForUi: SharedFlow<List<ReminderEventBase>> =
         combine(
             reminderEventsByDay,
             simulatedRemindersByDay,
             filterState,
-            preferencesDataSource.preferences
-        ) { eventsByDay, remindersByDay, fs, _ ->
+            preferencesDataSource.preferences,
+            persistentDataDataSource.pendingSnoozes
+        ) { eventsByDay, remindersByDay, fs, preferences, pendingSnoozes ->
             val day = fs.day.toEpochDay()
-            getFiltered(eventsByDay[day].orEmpty(), remindersByDay[day].orEmpty(), fs)
+            getFiltered(eventsByDay[day].orEmpty(), remindersByDay[day].orEmpty(), fs, preferences, pendingSnoozes)
         }.flowOn(defaultDispatcher)
             .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
 
     init {
-        selection.bind(viewModelScope, overviewEvents)
+        selection.bind(viewModelScope, reminderEventsForUi)
         // overviewEvents re-emits on every preference change, so the grouping follows the setting.
-        overviewEvents.onEach {
+        reminderEventsForUi.onEach {
             state.groups = groupOverviewEvents(it, preferencesDataSource.preferences.value.groupOverviewEvents)
         }.launchIn(viewModelScope)
         simulatedRemindersRepository.simulatedThrough.onEach { state.simulatedThrough = it }.launchIn(viewModelScope)
@@ -268,7 +273,7 @@ class OverviewViewModel @AssistedInject constructor(
     }
 
     /** Long-pressing one event selects every event of its group, so the selection matches the card on screen. */
-    fun selectSameTimeEvents(event: OverviewEvent) {
+    fun selectSameTimeEvents(event: ReminderEventBase) {
         state.groups.firstOrNull { group -> group.events.any { it.stableKey == event.stableKey } }
             ?.events?.forEach(selection::toggleSelection)
     }
@@ -305,35 +310,56 @@ class OverviewViewModel @AssistedInject constructor(
     private fun getFiltered(
         events: List<ReminderEvent>,
         reminders: List<SimulatedReminder>,
-        filterState: FilterState
-    ): List<OverviewEvent> {
-        val filteredOverviewEvents = mutableListOf<OverviewEvent>()
+        filterState: FilterState,
+        preferences: UserPreferences,
+        pendingSnoozes: List<PendingSnooze>
+    ): List<ReminderEventBase> {
+        val filteredReminderEventBases = mutableListOf<ReminderEventBase>()
+
+        val pastReminderEventPreferences = PastReminderEventPreferences(
+            showRemindedTime = preferences.showRemindedTimeInOverview,
+            showStockChanges = preferences.showStockChangesInOverview,
+            showTakenTime = preferences.showTakenTimeInOverview,
+            useRelativeDateTime = preferences.useRelativeDateTime,
+            remindersCannotBeSkipped = preferences.cannotSkipReminders
+        )
 
         for (reminderEvent in events) {
-            val overviewEvent = reminderEventFactory.create(reminderEvent)
+            val overviewEvent = reminderEventFactory.create(
+                reminderEvent,
+                pastReminderEventPreferences,
+                pendingSnoozes
+            )
             if (isOverviewEventVisible(overviewEvent, filterState)) {
-                filteredOverviewEvents.add(overviewEvent)
+                filteredReminderEventBases.add(overviewEvent)
             }
         }
 
         val coveredSlots = events.map { it.reminderId to it.remindedTimestamp.epochSecond }.toSet()
+        val simulatedReminderEventPreferences = SimulatedReminderEventPreferences(
+            showReminderTime = preferences.showRemindedTimeInOverview,
+            showStockChanges = preferences.showStockChangesInOverview,
+            useRelativeDateTime = preferences.useRelativeDateTime,
+            remindersCannotBeSkipped = preferences.cannotSkipReminders
+        )
 
         for (simulatedReminder in reminders) {
             val scheduledReminder = simulatedReminder.scheduledReminder
             val slot = scheduledReminder.reminder.id to scheduledReminder.timestamp.epochSecond
-            val overviewEvent = simulatedReminderEventFactory.create(simulatedReminder)
+            val overviewEvent =
+                simulatedReminderEventFactory.create(simulatedReminder, simulatedReminderEventPreferences)
             if (slot !in coveredSlots && isOverviewEventVisible(overviewEvent, filterState)) {
-                filteredOverviewEvents.add(overviewEvent)
+                filteredReminderEventBases.add(overviewEvent)
             }
         }
 
-        return filteredOverviewEvents.sortedWith(overviewEventOrder)
+        return filteredReminderEventBases.sortedWith(reminderEventBaseOrder)
     }
 
     private fun isOverviewEventVisible(
-        overviewEvent: OverviewEvent,
+        reminderEventBase: ReminderEventBase,
         filterState: FilterState
-    ): Boolean = isListedWithFilters(overviewEvent.state, filterState.activeFilters)
+    ): Boolean = isListedWithFilters(reminderEventBase.state, filterState.activeFilters)
 
     private fun Instant.epochDay(): Long = atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
 }
@@ -355,10 +381,10 @@ internal fun minuteTickerFlow(
 private const val MILLIS_PER_MINUTE = 60_000L
 
 /** Whether an event in [state] is listed while [activeFilters] are checked; no checked filter lists every event. */
-internal fun isListedWithFilters(state: OverviewState, activeFilters: Set<OverviewFilter>): Boolean =
+internal fun isListedWithFilters(state: ReminderEventState, activeFilters: Set<OverviewFilter>): Boolean =
     activeFilters.isEmpty() || when (state) {
-        OverviewState.PENDING -> OverviewFilter.SCHEDULED
-        OverviewState.RAISED, OverviewState.LOCATION -> OverviewFilter.RAISED
-        OverviewState.TAKEN -> OverviewFilter.TAKEN
-        OverviewState.SKIPPED -> OverviewFilter.SKIPPED
+        ReminderEventState.PENDING -> OverviewFilter.SCHEDULED
+        ReminderEventState.RAISED, ReminderEventState.LOCATION -> OverviewFilter.RAISED
+        ReminderEventState.TAKEN -> OverviewFilter.TAKEN
+        ReminderEventState.SKIPPED -> OverviewFilter.SKIPPED
     } in activeFilters

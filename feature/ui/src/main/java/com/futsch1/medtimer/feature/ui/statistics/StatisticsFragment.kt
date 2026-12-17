@@ -20,9 +20,9 @@ import com.futsch1.medtimer.feature.ui.AppOptionsActionsFactory
 import com.futsch1.medtimer.feature.ui.AppOptionsMenuHost
 import com.futsch1.medtimer.feature.ui.AppOptionsViewModel
 import com.futsch1.medtimer.feature.ui.TagFilterViewModel
-import com.futsch1.medtimer.feature.ui.overview.EventDialog
-import com.futsch1.medtimer.feature.ui.overview.EventDialogHost
-import com.futsch1.medtimer.feature.ui.overview.rememberEventDialogState
+import com.futsch1.medtimer.feature.ui.event.EventDialog
+import com.futsch1.medtimer.feature.ui.event.EventDialogHost
+import com.futsch1.medtimer.feature.ui.event.rememberEventDialogState
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import com.futsch1.medtimer.core.ui.R as CoreUiR

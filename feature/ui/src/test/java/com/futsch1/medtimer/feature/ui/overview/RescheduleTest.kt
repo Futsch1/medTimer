@@ -2,7 +2,6 @@ package com.futsch1.medtimer.feature.ui.overview
 
 import androidx.fragment.app.FragmentActivity
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
@@ -15,13 +14,15 @@ import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEventPreferences
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsVisitor
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.actions.ReminderEventCreator
 import com.futsch1.medtimer.feature.ui.overview.actions.RescheduleRequest
 import com.futsch1.medtimer.feature.ui.overview.actions.Rescheduler
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -61,7 +62,6 @@ class RescheduleTest {
     private val reminderEventRepository: ReminderEventRepository = mock()
     private val reminderEventCreator: ReminderEventCreator = mock()
     private val preferencesDataSource: PreferencesDataSource = mock()
-    private val persistentDataDataSource: PersistentDataDataSource = mock()
     private val timeAccess: TimeAccess = mock()
     private val commandBus: ReminderCommandBus = mock()
 
@@ -79,9 +79,14 @@ class RescheduleTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         whenever(preferencesDataSource.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
-        whenever(persistentDataDataSource.getPendingLocationSnoozes()).thenReturn(emptyList())
         whenever(timeAccess.now()).thenReturn(remindedAt.plusSeconds(60))
-        val rescheduler = Rescheduler(reminderEventRepository, reminderEventCreator, preferencesDataSource, commandBus, CoroutineScope(testDispatcher))
+        val rescheduler = Rescheduler(
+            reminderEventRepository,
+            reminderEventCreator,
+            preferencesDataSource,
+            commandBus,
+            CoroutineScope(testDispatcher)
+        )
         viewModel = RescheduleViewModel(rescheduler)
     }
 
@@ -91,11 +96,11 @@ class RescheduleTest {
     }
 
     private fun pastReminderEvent(event: ReminderEvent = reminderEvent) =
-        PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, event)
+        PastReminderEvent(timeAccess, event, PastReminderEventPreferences(), emptyList())
 
     private fun simulatedReminderEvent(scheduledReminder: ScheduledReminder) = SimulatedReminderEvent(
-        preferencesDataSource,
         SimulatedReminder(scheduledReminder, 0.0, 0.0),
+        SimulatedReminderEventPreferences(),
     )
 
     @Test

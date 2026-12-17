@@ -37,9 +37,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.domain.model.StatisticFragment
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
-import com.futsch1.medtimer.feature.ui.statistics.calendar.CalendarContent
+import com.futsch1.medtimer.feature.ui.calendar.CalendarContent
 import com.futsch1.medtimer.feature.ui.statistics.charts.ChartsContent
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsContent
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderTable
@@ -152,7 +153,7 @@ fun StatisticsScreen(
                         onEditEvent = onEditEvent,
                     )
 
-                    StatisticFragment.CALENDAR -> CalendarContent(dayEvents = state.calendarDayEvents)
+                    StatisticFragment.CALENDAR -> CalendarContent(dayEvents = state.events)
                     StatisticFragment.LEVELS -> state.levels?.let {
                         LevelsContent(it, zoomResetKey = levelsZoomResetKey, onCustomZoomChange = { custom -> levelsCustomZoom = custom })
                     }
@@ -188,6 +189,7 @@ private fun ViewChip(iconRes: Int, labelRes: Int, view: StatisticFragment, activ
     )
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun StatisticsScreenPreview() {

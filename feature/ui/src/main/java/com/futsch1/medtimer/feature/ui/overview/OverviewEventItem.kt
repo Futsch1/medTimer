@@ -31,21 +31,17 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
-import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.component.MedicineSwatch
 import com.futsch1.medtimer.core.ui.component.SelectableCard
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.event.EventContent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.previewReminderEventContents
 import com.futsch1.medtimer.feature.ui.overview.actions.Actions
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.StockChange
 import com.futsch1.medtimer.feature.ui.overview.model.isResolved
-import java.time.Duration
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 
 internal val EVENT_STATE_BUTTON_SIZE = 48.dp
@@ -90,8 +86,7 @@ enum class OverviewGroupPosition {
 @Composable
 @SuppressWarnings("kotlin:S107")
 fun OverviewEventItem(
-    content: OverviewEventContent,
-    state: OverviewState,
+    content: ReminderEventContent,
     color: Int?,
     icon: ImageBitmap?,
     isSelected: Boolean,
@@ -107,7 +102,7 @@ fun OverviewEventItem(
     relativeTimeMinute: Long? = null,
 ) {
     // Fade resolved content and surface without compositing the Card's elevation shadow.
-    val resolvedAlpha = if (state.isResolved) RESOLVED_ALPHA else 1f
+    val resolvedAlpha = if (content.state.isResolved) RESOLVED_ALPHA else 1f
     val containerColor = eventContainerColor(isSelected)
 
     Row(
@@ -122,7 +117,7 @@ fun OverviewEventItem(
                 .onGloballyPositioned(onRailAnchor),
         ) {
             EventStateButton(
-                state = state,
+                state = content.state,
                 actions = actions,
                 onAction = onAction,
             )
@@ -148,7 +143,7 @@ fun OverviewEventItem(
             ) {
                 EventContent(
                     content = content,
-                    strikeThrough = state.isResolved,
+                    strikeThrough = content.state.isResolved,
                     mayHideTime = position != OverviewGroupPosition.ONLY,
                     relativeTimeMinute = relativeTimeMinute,
                     modifier = Modifier
@@ -174,8 +169,6 @@ fun OverviewEventItem(
     }
 }
 
-private val PREVIEW_TIME: Instant = LocalDate.of(2026, 5, 28).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
-
 // At runtime the icon comes from the medicine icon pack, which previews cannot load.
 @Composable
 private fun previewMedicineIcon(): ImageBitmap? {
@@ -185,30 +178,35 @@ private fun previewMedicineIcon(): ImageBitmap? {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemPreview() {
     OverviewEventItemPreviewBase(color = null, isSelected = false)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemVividColorPreview() {
     OverviewEventItemPreviewBase(color = 0xFF00FF00.toInt(), isSelected = false)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemVividBlueColorPreview() {
     OverviewEventItemPreviewBase(color = 0xFF0000FF.toInt(), isSelected = false)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemColorWithoutIconPreview() {
     OverviewEventItemPreviewBase(color = 0xFFFF0000.toInt(), isSelected = false, withIcon = false)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemSelectedPreview() {
@@ -216,6 +214,7 @@ private fun OverviewEventItemSelectedPreview() {
 }
 
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventItemSimplePreview() {
@@ -228,16 +227,7 @@ private fun OverviewEventItemPreviewBase(color: Int?, isSelected: Boolean, withI
     MedTimerTheme {
         Surface {
             OverviewEventItem(
-                content = OverviewEventContent(
-                    reminderType = ReminderType.TIME_BASED,
-                    time = PREVIEW_TIME,
-                    medicineName = "Vitamin D",
-                    dose = "1 tablet",
-                    takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                    interval = Duration.ofMinutes(150),
-                    stock = StockChange(before = 12.0, after = 11.0, unit = "pcs"),
-                ),
-                state = OverviewState.TAKEN,
+                content = previewReminderEventContents().first { it.medicineName == "Vitamin D" },
                 color = color,
                 icon = previewMedicineIcon().takeIf { withIcon },
                 isSelected = isSelected,
@@ -258,15 +248,7 @@ private fun OverviewEventItemPreviewSimple() {
     MedTimerTheme {
         Surface {
             OverviewEventItem(
-                content = OverviewEventContent(
-                    reminderType = ReminderType.TIME_BASED,
-                    time = PREVIEW_TIME,
-                    medicineName = "Vitamin D",
-                    dose = "1 tablet",
-                    takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                    interval = null
-                ),
-                state = OverviewState.TAKEN,
+                content = previewReminderEventContents().first { it.medicineName == "Antibiotic" },
                 color = null,
                 icon = null,
                 isSelected = false,

@@ -6,7 +6,7 @@ import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
-import java.time.Instant
+import com.futsch1.medtimer.feature.ui.event.EditEventDialogViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +30,7 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import java.time.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class EditEventDialogViewModelTest {
@@ -66,7 +67,9 @@ class EditEventDialogViewModelTest {
         dispatcher: CoroutineDispatcher = UnconfinedTestDispatcher(),
     ): EditEventDialogViewModel {
         whenever(reminderEventRepository.getFlow(EVENT_ID)).thenReturn(flowOf(event))
-        whenever(reminderRepository.fetch(REMINDER_ID)).thenReturn(Reminder.default().copy(id = REMINDER_ID, medicineRelId = MEDICINE_ID))
+        whenever(reminderRepository.fetch(REMINDER_ID)).thenReturn(
+            Reminder.default().copy(id = REMINDER_ID, medicineRelId = MEDICINE_ID)
+        )
         whenever(commandBus.processStockHandling(any(), any(), any())).thenReturn(0.0)
         return EditEventDialogViewModel(
             EVENT_ID,
@@ -129,7 +132,12 @@ class EditEventDialogViewModelTest {
     @Test
     fun `should deduct the dose from stock when a skipped dose is changed to taken`() = runTest {
         val viewModel = viewModelFor(
-            takenEvent(amount = "2").copy(status = ReminderEvent.ReminderStatus.SKIPPED, stockHandled = false, stockBefore = 30.0, stockAfter = 30.0)
+            takenEvent(amount = "2").copy(
+                status = ReminderEvent.ReminderStatus.SKIPPED,
+                stockHandled = false,
+                stockBefore = 30.0,
+                stockAfter = 30.0
+            )
         )
 
         viewModel.setStatus(ReminderEvent.ReminderStatus.TAKEN)

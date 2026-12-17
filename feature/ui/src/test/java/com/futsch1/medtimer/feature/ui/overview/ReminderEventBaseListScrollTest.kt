@@ -10,26 +10,22 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
-import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
-import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.mock
-import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.Instant
@@ -38,32 +34,28 @@ import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
-class OverviewEventListScrollTest {
+class ReminderEventBaseListScrollTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    private val preferencesDataSource: PreferencesDataSource = mock<PreferencesDataSource>().also {
-        whenever(it.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
-    }
-
-    private fun takenEvents(count: Int): ImmutableList<OverviewEvent> = (1..count).map { id ->
+    private fun takenEvents(count: Int): ImmutableList<ReminderEventBase> = (1..count).map { id ->
         PastReminderEvent(
-            preferencesDataSource,
-            mock<PersistentDataDataSource>(),
             mock<TimeAccess>(),
             ReminderEvent.default().copy(
                 reminderEventId = id,
                 medicineName = "Medicine A",
                 status = ReminderEvent.ReminderStatus.TAKEN,
                 remindedTimestamp = Instant.ofEpochSecond(id * 60L),
-            )
+            ),
+            PastReminderEventPreferences(),
+            emptyList(),
         )
     }.toPersistentList()
 
     private var scrolledToTargetCount = 0
 
-    private fun setList(events: () -> ImmutableList<OverviewEvent>, targets: () -> ImmutableSet<Int>) {
+    private fun setList(events: () -> ImmutableList<ReminderEventBase>, targets: () -> ImmutableSet<Int>) {
         composeTestRule.setContent {
             MedTimerTheme {
                 Box(Modifier.height(300.dp)) {
@@ -95,7 +87,7 @@ class OverviewEventListScrollTest {
 
     @Test
     fun `waits for the target events to arrive before scrolling`() {
-        var events by mutableStateOf<ImmutableList<OverviewEvent>>(persistentListOf())
+        var events by mutableStateOf<ImmutableList<ReminderEventBase>>(persistentListOf())
         setList({ events }, { persistentSetOf(35) })
         assertEquals(0, scrolledToTargetCount)
 

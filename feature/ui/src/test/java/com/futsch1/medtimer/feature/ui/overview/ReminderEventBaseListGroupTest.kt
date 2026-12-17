@@ -15,24 +15,22 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
-import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.SystemDateTimeFormat
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEventPreferences
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
-import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -50,7 +48,7 @@ import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
-class OverviewEventListGroupTest {
+class ReminderEventBaseListGroupTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -59,8 +57,8 @@ class OverviewEventListGroupTest {
     private val ten = nine + 3_600
 
     private fun setList(
-        events: List<OverviewEvent>,
-        onAction: (Button, List<OverviewEvent>) -> Unit = { _, _ -> },
+        events: List<ReminderEventBase>,
+        onAction: (Button, List<ReminderEventBase>) -> Unit = { _, _ -> },
         groupByReminderTime: Boolean = true,
     ) {
         composeTestRule.setContent {
@@ -192,9 +190,9 @@ class OverviewEventListGroupTest {
     fun `taken and skipped rows strike through the medicine name and open rows do not`() {
         setList(
             listOf(
-                TestOverviewEvent(id = 1, timestamp = nine, medicineName = "One", state = OverviewState.TAKEN),
-                TestOverviewEvent(id = 2, timestamp = nine, medicineName = "Two", state = OverviewState.SKIPPED),
-                TestOverviewEvent(id = 3, timestamp = nine, medicineName = "Three", state = OverviewState.RAISED),
+                TestOverviewEvent(id = 1, timestamp = nine, medicineName = "One", state = ReminderEventState.TAKEN),
+                TestOverviewEvent(id = 2, timestamp = nine, medicineName = "Two", state = ReminderEventState.SKIPPED),
+                TestOverviewEvent(id = 3, timestamp = nine, medicineName = "Three", state = ReminderEventState.RAISED),
             ),
         )
 
@@ -204,9 +202,6 @@ class OverviewEventListGroupTest {
     }
 
     private fun simulatedEvent(reminderId: Int, timestamp: Long) = SimulatedReminderEvent(
-        mock<PreferencesDataSource>().also {
-            whenever(it.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
-        },
         SimulatedReminder(
             ScheduledReminder(
                 Medicine.default(),
@@ -216,18 +211,13 @@ class OverviewEventListGroupTest {
             stockBefore = 0.0,
             stockAfter = 0.0,
         ),
+        SimulatedReminderEventPreferences(),
     )
 
     private fun pastEvent(id: Int, timestamp: Long): PastReminderEvent {
-        val preferences: PreferencesDataSource = mock()
-        val persistentData: PersistentDataDataSource = mock()
         val timeAccess: TimeAccess = mock()
-        whenever(preferences.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
-        whenever(persistentData.getPendingLocationSnoozes()).thenReturn(emptyList())
         whenever(timeAccess.now()).thenReturn(Instant.ofEpochSecond(timestamp + 60))
         return PastReminderEvent(
-            preferences,
-            persistentData,
             timeAccess,
             ReminderEvent.default().copy(
                 reminderEventId = id,
@@ -235,6 +225,8 @@ class OverviewEventListGroupTest {
                 medicineName = "Medicine $id",
                 remindedTimestamp = Instant.ofEpochSecond(timestamp),
             ),
+            PastReminderEventPreferences(),
+            emptyList(),
         )
     }
 

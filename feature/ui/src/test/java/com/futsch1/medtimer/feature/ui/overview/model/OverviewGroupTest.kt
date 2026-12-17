@@ -1,5 +1,6 @@
 package com.futsch1.medtimer.feature.ui.overview.model
 
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.overview.TestOverviewEvent
 import org.junit.Test
 import kotlin.test.assertEquals
@@ -42,9 +43,15 @@ class OverviewGroupTest {
     fun `should order the events of one time by reminder whatever their ids`() {
         val first = TestOverviewEvent(id = 900, timestamp = 32_400, medicineName = "A", reminderId = 1)
         val second = TestOverviewEvent(id = 901, timestamp = 32_400, medicineName = "B", reminderId = 2)
-        val third = TestOverviewEvent(id = 41, timestamp = 32_400, medicineName = "C", state = OverviewState.TAKEN, reminderId = 3)
+        val third = TestOverviewEvent(
+            id = 41,
+            timestamp = 32_400,
+            medicineName = "C",
+            state = ReminderEventState.TAKEN,
+            reminderId = 3
+        )
 
-        val sorted = listOf(third, second, first).sortedWith(overviewEventOrder)
+        val sorted = listOf(third, second, first).sortedWith(reminderEventBaseOrder)
 
         assertEquals(listOf(1, 2, 3), sorted.map { it.reminderId })
     }
@@ -55,7 +62,7 @@ class OverviewGroupTest {
         val earlier = TestOverviewEvent(id = 5, timestamp = 32_400, medicineName = "A", reminderId = 1)
         val sooner = TestOverviewEvent(id = 9, timestamp = 28_800, medicineName = "B", reminderId = 2)
 
-        val sorted = listOf(later, earlier, sooner).sortedWith(overviewEventOrder)
+        val sorted = listOf(later, earlier, sooner).sortedWith(reminderEventBaseOrder)
 
         assertEquals(listOf("test:9", "test:5", "test:7"), sorted.map { it.stableKey })
     }
@@ -63,20 +70,28 @@ class OverviewGroupTest {
     @Test
     fun `should keep a taken dose in its reminder slot inside its group`() {
         val a = TestOverviewEvent(id = 900, timestamp = 32_400, medicineName = "A", reminderId = 1)
-        val b = TestOverviewEvent(id = 42, timestamp = 32_400, medicineName = "B", state = OverviewState.TAKEN, reminderId = 2)
+        val b = TestOverviewEvent(
+            id = 42,
+            timestamp = 32_400,
+            medicineName = "B",
+            state = ReminderEventState.TAKEN,
+            reminderId = 2
+        )
         val c = TestOverviewEvent(id = 902, timestamp = 32_400, medicineName = "C", reminderId = 3)
-        val events = listOf(c, b, a).sortedWith(overviewEventOrder)
+        val events = listOf(c, b, a).sortedWith(reminderEventBaseOrder)
 
         val groups = groupOverviewEvents(events, groupByReminderTime = true)
 
-        assertEquals(listOf(listOf("A", "B", "C")), groups.map { group -> group.events.map { it.content.medicineName } })
+        assertEquals(
+            listOf(listOf("A", "B", "C")),
+            groups.map { group -> group.events.map { it.content.medicineName } })
     }
 
     @Test
     fun `should treat taken and skipped as resolved and everything else as open`() {
         assertEquals(
-            setOf(OverviewState.TAKEN, OverviewState.SKIPPED),
-            OverviewState.entries.filter { it.isResolved }.toSet(),
+            setOf(ReminderEventState.TAKEN, ReminderEventState.SKIPPED),
+            ReminderEventState.entries.filter { it.isResolved }.toSet(),
         )
     }
 }

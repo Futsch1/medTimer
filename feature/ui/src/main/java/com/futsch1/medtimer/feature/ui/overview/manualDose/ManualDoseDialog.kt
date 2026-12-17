@@ -56,6 +56,7 @@ import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.component.MedTimerTimePickerDialog
 import com.futsch1.medtimer.core.ui.component.MedicineSwatch
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
@@ -836,18 +837,21 @@ fun previewState(step: ManualDoseStep): ManualDoseState = ManualDoseState(
     step = step,
 )
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 fun ManualDosePreviewMedicine() {
     ManualDosePreview(ManualDoseStep.MEDICINE)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 fun ManualDosePreviewAmount() {
     ManualDosePreview(ManualDoseStep.AMOUNT)
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 fun ManualDosePreviewTime() {

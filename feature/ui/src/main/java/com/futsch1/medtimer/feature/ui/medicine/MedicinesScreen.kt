@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import kotlinx.collections.immutable.ImmutableList
@@ -277,6 +278,7 @@ object MedicineTestTags {
     const val ADD_MEDICINE = "add_medicine"
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 fun MedicinesScreenPreview() {

@@ -1,7 +1,17 @@
 package com.futsch1.medtimer.feature.ui.medicine
 
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.stringResource
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.fragment.findNavController
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
@@ -10,7 +20,16 @@ import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.core.ui.Interval
+import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.TimeFormatter
+import com.futsch1.medtimer.core.ui.component.MedTimerTopAppBar
+import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.AppOptionsActions
+import com.futsch1.medtimer.feature.ui.AppOptionsActionsFactory
+import com.futsch1.medtimer.feature.ui.AppOptionsMenuHost
+import com.futsch1.medtimer.feature.ui.AppOptionsViewModel
+import com.futsch1.medtimer.feature.ui.TagFilterViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
@@ -155,3 +174,53 @@ private fun NewReminderDraft.intervalMinutes(maxMinutes: Int): Int {
     return Interval(value, intervalUnit).minutesValue.coerceAtMost(maxMinutes)
 }
 
+@AndroidEntryPoint
+class CalendarFragment : Fragment() {
+    private val calendarScreenViewModel: CalendarScreenViewModel by viewModels()
+
+    private val tagFilterViewModel: TagFilterViewModel by viewModels()
+    private val appOptionsViewModel: AppOptionsViewModel by viewModels()
+
+    @Inject
+    lateinit var appOptionsActionsFactory: AppOptionsActionsFactory
+
+    private lateinit var appOptionsActions: AppOptionsActions
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        appOptionsActions = appOptionsActionsFactory.create(this)
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        val navController = findNavController()
+        return ComposeView(requireContext()).apply {
+            setContent {
+                MedTimerTheme {
+                    Column {
+                        MedTimerTopAppBar(
+                            title = stringResource(R.string.calendar),
+                            onNavigateUp = { navController.navigateUp() },
+                            actions = {
+                                AppOptionsMenuHost(
+                                    fragment = this@CalendarFragment,
+                                    actions = appOptionsActions,
+                                    optionsViewModel = appOptionsViewModel,
+                                    tagFilterViewModel = tagFilterViewModel,
+                                    showTagFilter = false,
+                                )
+                            },
+                        )
+                        CalendarScreen(
+                            viewModel = calendarScreenViewModel
+                        )
+                    }
+
+                }
+            }
+        }
+    }
+}

@@ -1,8 +1,9 @@
-package com.futsch1.medtimer.feature.ui.overview
+package com.futsch1.medtimer.feature.ui.event
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,30 +38,25 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
-import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.getIcon
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.formatDuration
 import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
 import com.futsch1.medtimer.core.ui.time.rememberFormattedTime
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
-import com.futsch1.medtimer.feature.ui.overview.model.StockChange
-import java.time.Duration
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 
 private val DETAIL_ICON_SIZE = 16.dp
 
 @Composable
-internal fun EventContent(
-    content: OverviewEventContent,
+fun EventContent(
+    content: ReminderEventContent,
     modifier: Modifier = Modifier,
     strikeThrough: Boolean = false,
     mayHideTime: Boolean = false,
     relativeTimeMinute: Long? = null,
+    showStatusIcon: Boolean = false
 ) {
     val time = content.time?.let {
         rememberFormattedTime(it, content.useRelativeTime, relativeTimeMinute = relativeTimeMinute)
@@ -93,13 +90,7 @@ internal fun EventContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Crossfade(content.reminderType, animationSpec = fadeSpec) {
-                        Icon(
-                            painter = painterResource(it.getIcon()),
-                            contentDescription = null,
-                            modifier = Modifier.size(DETAIL_ICON_SIZE),
-                        )
-                    }
+                    StatusAndTypeIcon(content, fadeSpec, showStatusIcon)
                     OptionalDetail(time, modifier = Modifier.weight(1.0f, fill = false)) { Text(it) }
                     if (content.time != null && content.takenTime != null) {
                         Icon(
@@ -119,13 +110,7 @@ internal fun EventContent(
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             if (skipTime) {
-                Crossfade(content.reminderType, animationSpec = fadeSpec) {
-                    Icon(
-                        painter = painterResource(it.getIcon()),
-                        contentDescription = null,
-                        modifier = Modifier.size(DETAIL_ICON_SIZE),
-                    )
-                }
+                StatusAndTypeIcon(content, fadeSpec, showStatusIcon)
             }
             Crossfade(content.medicineName to content.dose, animationSpec = fadeSpec) { (medicineName, dose) ->
                 Text(
@@ -160,6 +145,33 @@ internal fun EventContent(
     }
 }
 
+@Composable
+private fun StatusAndTypeIcon(
+    content: ReminderEventContent,
+    fadeSpec: FiniteAnimationSpec<Float>,
+    showStatusIcon: Boolean = false
+) {
+    if (showStatusIcon) {
+        Crossfade(content.state, animationSpec = fadeSpec) {
+            Icon(
+                painter = painterResource(it.getDrawableResource()),
+                contentDescription = stringResource(it.getStringResource()),
+                modifier = Modifier
+                    .size(DETAIL_ICON_SIZE)
+                    .padding(end = 2.dp),
+            )
+        }
+    }
+    Crossfade(content.reminderType, animationSpec = fadeSpec) {
+        Icon(
+            painter = painterResource(it.getIcon()),
+            contentDescription = null,
+            modifier = Modifier.size(DETAIL_ICON_SIZE),
+        )
+    }
+
+}
+
 /**
  * A detail that comes and goes:
  * it reveals downwards and hides upwards, so a part that wraps onto another line still reads as a vertical change.
@@ -183,112 +195,81 @@ private fun <T : Any> OptionalDetail(value: T?, modifier: Modifier = Modifier, c
     }
 }
 
-private val PREVIEW_TIME: Instant = LocalDate.of(2026, 5, 28).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
-
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun MinimalEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
-                    time = PREVIEW_TIME,
-                    medicineName = "Ibuprofen",
-                    dose = "",
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Ibuprofen" && !it.useRelativeTime },
             )
         }
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun SkipTimeContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
-                    time = PREVIEW_TIME,
-                    medicineName = "Ibuprofen",
-                    dose = "",
-                ),
-                mayHideTime = true
+                content = previewReminderEventContents().first { it.medicineName == "Ibuprofen" && !it.useRelativeTime },
+                mayHideTime = true,
+                showStatusIcon = true
             )
         }
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun TakenWithIntervalEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    reminderType = ReminderType.TIME_BASED,
-                    time = PREVIEW_TIME,
-                    medicineName = "Vitamin D + Vitamin C + Vitamin E",
-                    dose = "1 tablet",
-                    takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                    interval = Duration.ofMinutes(150),
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Vitamin D" },
             )
         }
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun StockChangeEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
-                    time = PREVIEW_TIME,
-                    medicineName = "Paracetamol",
-                    dose = "500 mg",
-                    stock = StockChange(before = 12.0, after = 11.0, unit = "pcs"),
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Paracetamol" },
             )
         }
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun ExpirationEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    reminderType = ReminderType.EXPIRATION_DATE,
-                    time = PREVIEW_TIME,
-                    medicineName = "Amoxicillin",
-                    dose = "250 mg",
-                    expirationDate = LocalDate.of(2026, 12, 1),
-                ),
+                content = previewReminderEventContents().first { it.medicineName == "Amoxicillin" },
             )
         }
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun RelativeTimeEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    reminderType = ReminderType.CONTINUOUS_INTERVAL,
-                    time = PREVIEW_TIME,
-                    medicineName = "Ibuprofen",
-                    dose = "",
-                    useRelativeTime = true,
-                    takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                ),
+                content = previewReminderEventContents().first { it.useRelativeTime },
             )
         }
     }

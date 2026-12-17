@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 
@@ -115,6 +116,7 @@ private val FIELD_ICON_SIZE = 20.dp
 private fun labelCutoutPadding(): Dp =
     with(LocalDensity.current) { MaterialTheme.typography.bodySmall.lineHeight.toDp() / 2 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun EditValueFieldPreview() {

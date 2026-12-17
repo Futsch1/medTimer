@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.overview
+package com.futsch1.medtimer.feature.ui.event
 
 import android.widget.Toast
 import androidx.annotation.DrawableRes
@@ -45,6 +45,7 @@ import com.futsch1.medtimer.core.ui.component.TimePickerField
 import com.futsch1.medtimer.core.ui.component.prefersFullScreenDialog
 import com.futsch1.medtimer.core.ui.component.rememberDialogViewModelStoreOwner
 import com.futsch1.medtimer.core.ui.component.rememberSaveChangesPromptState
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import java.time.LocalDate
@@ -138,7 +139,11 @@ fun EditEventDialog(
             onDismissRequest = savePrompt::onDismissRequest,
             confirmButton = { SaveButton(save) },
             dismissButton = {
-                TextButton(onClick = onDismissRequest, modifier = Modifier.testTag(EditEventTestTags.CANCEL)) { Text(stringResource(R.string.cancel)) }
+                TextButton(onClick = onDismissRequest, modifier = Modifier.testTag(EditEventTestTags.CANCEL)) {
+                    Text(
+                        stringResource(R.string.cancel)
+                    )
+                }
             },
             modifier = Modifier.testTag(EditEventTestTags.DIALOG),
             title = { Text(stringResource(R.string.edit_event)) },
@@ -166,7 +171,10 @@ private fun rememberSaveAndClose(viewModel: EditEventDialogViewModel, onClose: (
 
 @Composable
 private fun SaveButton(onClick: () -> Unit) {
-    TextButton(onClick = onClick, modifier = Modifier.testTag(EditEventTestTags.SAVE)) { Text(stringResource(R.string.save)) }
+    TextButton(
+        onClick = onClick,
+        modifier = Modifier.testTag(EditEventTestTags.SAVE)
+    ) { Text(stringResource(R.string.save)) }
 }
 
 @Composable
@@ -185,7 +193,12 @@ private fun EditEventContent(
     if (state.canToggleStatus) {
         StatusToggle(state.status, onStatusChange)
     }
-    SeededTextField(state.medicineName, onMedicineNameChange, Modifier.testTag(EditEventTestTags.NAME), label = stringResource(R.string.medicine_name))
+    SeededTextField(
+        state.medicineName,
+        onMedicineNameChange,
+        Modifier.testTag(EditEventTestTags.NAME),
+        label = stringResource(R.string.medicine_name)
+    )
     // An acknowledged event has no dose, so the amount field has no label.
     SeededTextField(
         state.amount,
@@ -234,7 +247,12 @@ private fun processedLabel(status: ReminderStatus): Int? = when (status) {
     else -> null
 }
 
-private data class StatusOption(val status: ReminderStatus, @param:StringRes val label: Int, @param:DrawableRes val icon: Int, val testTag: String)
+private data class StatusOption(
+    val status: ReminderStatus,
+    @param:StringRes val label: Int,
+    @param:DrawableRes val icon: Int,
+    val testTag: String
+)
 
 private val STATUS_OPTIONS = listOf(
     StatusOption(ReminderStatus.TAKEN, R.string.taken, R.drawable.check2_circle, EditEventTestTags.STATUS_TAKEN),
@@ -322,6 +340,7 @@ private fun TimestampSection(
 }
 
 /** A preview cannot show the dialog window, so it shows the dialog body. */
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun EditEventContentPreview() {

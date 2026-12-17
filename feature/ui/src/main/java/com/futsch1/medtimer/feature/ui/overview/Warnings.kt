@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 
@@ -128,6 +129,7 @@ private fun WarningCard(
     }
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "Warnings — both")
 @Composable
 private fun WarningsBothPreview() {
@@ -144,6 +146,7 @@ private fun WarningsBothPreview() {
     }
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "Warnings — exact reminders only")
 @Composable
 private fun WarningsExactRemindersPreview() {

@@ -1,18 +1,26 @@
 # User guidance — task 1 evidence inventory
 
-**Audience:** Contributors reviewing the beginner and notification drafts.
-**Snapshot:** 2026-10-10, source revision `e756cf57`.
-**Scope:** [Task 1](user-guidance-tasks.md#task-1--inventory-behavior-and-draft-content), governed by the [agreed plan](user-guidance.md).
+**Audience:** Contributors reviewing the beginner and notification drafts. **Snapshot:** 2026-10-10, source revision
+`e756cf57`. **Scope:** [Task 1](user-guidance-tasks.md#task-1--inventory-behavior-and-draft-content), governed by
+the [agreed plan](user-guidance.md).
 
 ## Deliverables and verification boundary
 
-- [Getting started draft](user-guidance-getting-started-draft.md): complete medicine → reminder → type choice → upcoming-time path.
-- [Notifications missing or late draft](user-guidance-notifications-draft.md): scheduling checks separated from delivery checks, with unverified Android claims flagged inline.
-- This inventory holds implementation references, defaults, migration candidates, and gaps; those do not belong in the user instructions.
+- [Getting started draft](user-guidance-getting-started-draft.md): complete medicine → reminder → type choice →
+  upcoming-time path.
+- [Notifications missing or late draft](user-guidance-notifications-draft.md): scheduling checks separated from delivery
+  checks, with unverified Android claims flagged inline.
+- This inventory holds implementation references, defaults, migration candidates, and gaps; those do not belong in the
+  user instructions.
 
-These are review drafts alongside the plan, **not a settled production source layout**. Task 2 selects the reader, canonical layout, destinations, and packaging. No app behavior, resource strings, reader dependencies, or existing user instructions were changed. [Use cases](../../UseCases.md) remains available as existing documentation pending section-by-section review, not proof of current behavior.
+These are review drafts alongside the plan, **not a settled production source layout**. Task 2 selects the reader,
+canonical layout, destinations, and packaging. No app behavior, resource strings, reader dependencies, or existing user
+instructions were changed. [Use cases](../../UseCases.md) remains available as existing documentation pending
+section-by-section review, not proof of current behavior.
 
-The walkthrough below follows source and creation-owning tests. It was **not performed live**: `adb devices -l` returned no connected devices. Do not mark the live walkthrough or task 1 wholly complete until it is verified. Debug-only tests do not establish release first-launch, warning, permission, or delivery behavior.
+The walkthrough below follows source and creation-owning tests. It was **not performed live**: `adb devices -l` returned
+no connected devices. Do not mark the live walkthrough or task 1 wholly complete until it is verified. Debug-only tests
+do not establish release first-launch, warning, permission, or delivery behavior.
 
 ## Beginner walkthrough: current labels, navigation, and defaults
 
@@ -28,9 +36,15 @@ The walkthrough below follows source and creation-owning tests. It was **not per
 | Check upcoming              | Go to **Overview**, select the expected date, compare name, dosage, and time. Daily reminder creation after the chosen time produces the next day's occurrence. Overview merges recorded events with simulated upcoming reminders; a preview is not confirmation of delivery.                                             | `getFiltered` in [OverviewViewModel][overview-vm], [SimulatedReminderEvent][simulated-event], `scheduleSameDayReminder` / `scheduleEmptyLists` in [ReminderSchedulerUnitTest][scheduler-test] |
 | Avoid false “missing setup” | Day selection, status filters, and tag filters can hide a valid schedule. Status labels: **Taken**, **Skipped**, **Raised**, **Scheduled**. No active status filters shows all states; otherwise pending previews require Scheduled. Time display is optional for existing users.                                         | [OverviewFilterRow][filters], `isOverviewEventVisible` in [OverviewViewModel][overview-vm], [SimulatedReminderEvent][simulated-event], [display settings][display-settings]                   |
 
-The draft uses synthetic **Medicine A**, dosage **1**, and **08:00** solely to demonstrate daily fixed-time setup. It expressly makes no clinical recommendation. If the time is already past, the reader checks tomorrow rather than expecting an immediate notification.
+The draft uses synthetic **Medicine A**, dosage **1**, and **08:00** solely to demonstrate daily fixed-time setup. It
+expressly makes no clinical recommendation. If the time is already past, the reader checks tomorrow rather than
+expecting an immediate notification.
 
-Interval defaults: continuous start is set from the current instant; creation interval editor starts at 12 hours. Windowed start/end defaults are 08:00/23:00. “Interval starts when reminded” is initially selected. **Unresolved:** the windowed creation dialog displays the start-condition radio group, but `NewReminderDialog` copies `intervalStartsFromProcessed` only for continuous intervals. Verify windowed creation versus later editing before publishing detailed interval steps; do not silently fix it in documentation work.
+Interval defaults: continuous start is set from the current instant; creation interval editor starts at 12 hours.
+Windowed start/end defaults are 08:00/23:00. “Interval starts when reminded” is initially selected. **Unresolved:** the
+windowed creation dialog displays the start-condition radio group, but `NewReminderDialog` copies
+`intervalStartsFromProcessed` only for continuous intervals. Verify windowed creation versus later editing before
+publishing detailed interval steps; do not silently fix it in documentation work.
 
 ## Which tests actually own creation?
 
@@ -44,11 +58,14 @@ Interval defaults: continuous start is set from the current instant; creation in
 | `ScreenshotsTest.screenshotsTest`                                                                   | Uses existing Screengrab/locale harness and debug **Generate test data** action for populated store captures.                  | First-use setup, creation, empty states, or focused English help screenshot provenance.  |
 | JVM scheduler tests                                                                                 | Time calculations, empty medicine behavior, and next-day scheduling using synthetic models.                                    | UI labels or real Android delivery.                                                      |
 
-Test files: [BasicUITest][basic-test], [ReminderTest][reminder-test], [MedicineHandlingTest][medicine-test], [NotificationTest][notification-test], [ScreenshotsTest][screenshots-test], [Seed][seed]. Keep the existing UI ownership when adding focused documentation scenarios.
+Test
+files: [BasicUITest][basic-test], [ReminderTest][reminder-test], [MedicineHandlingTest][medicine-test], [NotificationTest][notification-test], [ScreenshotsTest][screenshots-test], [Seed][seed].
+Keep the existing UI ownership when adding focused documentation scenarios.
 
 ## Notification and Android settings inventory
 
-Main overflow **Settings** → **Notification and reminder settings** is the current permanent route after warnings disappear. Settings and processing are shared by both flavors. No bundled Help entry exists yet.
+Main overflow **Settings** → **Notification and reminder settings** is the current permanent route after warnings
+disappear. Settings and processing are shared by both flavors. No bundled Help entry exists yet.
 
 | Setting or behavior     | Current default / implementation                                                                                                                                                                                                                                             | Evidence and boundary                                                                                                                                                                                                |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -66,20 +83,34 @@ Main overflow **Settings** → **Notification and reminder settings** is the cur
 
 ### Warnings, dismissal, and intro
 
-- Battery warning: visible only when warnings are not suppressed, exemption is absent, and persistent dismissal flag is false.
-- Exact-reminders warning: visible only when warnings are not suppressed, **app preference** is false, and persistent dismissal flag is false. It does not independently read system exact-alarm permission.
-- Both **OK** actions persist dismissal. Exact warning **Enable** sets the app preference, persists dismissal, and requests system exact-alarm access if needed. Disappearance is not proof of system permission or delivery.
-- Debug builds suppress both warnings. [ExactRemindersWarningTest][warning-test] injects `@IsDebugBuild = false` to exercise the warning, but the harness pregrants exact-alarm and notification permissions; that does not cover denied system permission.
-- Release first launch starts the six-slide intro when `introShown` is false, then immediately persists `introShown = true`. Later launches check notification permission. Debug first launch bypasses the intro.
-- Slides: welcome, Medicine, Reminders, Show notifications, Overview, Analysis. On Android 13+, AppIntro registers notification permission for slide index 1. **Skip** explicitly calls the permission helper then finishes; **Done** finishes and relies on AppIntro's permission flow. Live skip/complete/deny behavior must be confirmed before modifying it.
-- The main overflow **Show intro** replay action is debug-only. `BasicUITest.appIntro` replays, checks welcome, skips, and checks Overview; it is not release first-launch or denied-permission coverage.
-- Permission-helper denial writes persistent `showNotifications = false`. Repository search found no current consumption of that field by notification display; do **not** document it as an available global “Show notifications” switch or claim it independently disables delivery. The intro title is not a settings control.
+- Battery warning: visible only when warnings are not suppressed, exemption is absent, and persistent dismissal flag is
+  false.
+- Exact-reminders warning: visible only when warnings are not suppressed, **app preference** is false, and persistent
+  dismissal flag is false. It does not independently read system exact-alarm permission.
+- Both **OK** actions persist dismissal. Exact warning **Enable** sets the app preference, persists dismissal, and
+  requests system exact-alarm access if needed. Disappearance is not proof of system permission or delivery.
+- Debug builds suppress both warnings. [ExactRemindersWarningTest][warning-test] injects `@IsDebugBuild = false` to
+  exercise the warning, but the harness pregrants exact-alarm and notification permissions; that does not cover denied
+  system permission.
+- Release first launch starts the six-slide intro when `introShown` is false, then immediately persists
+  `introShown = true`. Later launches check notification permission. Debug first launch bypasses the intro.
+- Slides: welcome, Medicine, Reminders, Show notifications, Overview, Analysis. On Android 13+, AppIntro registers
+  notification permission for slide index 1. **Skip** explicitly calls the permission helper then finishes; **Done**
+  finishes and relies on AppIntro's permission flow. Live skip/complete/deny behavior must be confirmed before modifying
+  it.
+- The main overflow **Show intro** replay action is debug-only. `BasicUITest.appIntro` replays, checks welcome, skips,
+  and checks Overview; it is not release first-launch or denied-permission coverage.
+- Permission-helper denial writes persistent `showNotifications = false`. Repository search found no current consumption
+  of that field by notification display; do **not** document it as an available global “Show notifications” switch or
+  claim it independently disables delivery. The intro title is not a settings control.
 
-Evidence: [OverviewWarnings][warning-state], [Warnings UI][warnings-ui], [OverviewViewModel][overview-vm], [OverviewScreen][overview-screen], [PersistentDataDataSource][persistent], [MainActivity][main], [MedTimerAppIntro][intro], [AppOptionsMenu][menu], [test harness][harness]. Task 2 must choose release-like verification for intro and warnings without weakening production checks.
+Evidence: [OverviewWarnings][warning-state], [Warnings UI][warnings-ui], [OverviewViewModel][overview-vm], [OverviewScreen][overview-screen], [PersistentDataDataSource][persistent], [MainActivity][main], [MedTimerAppIntro][intro], [AppOptionsMenu][menu], [test harness][harness].
+Task 2 must choose release-like verification for intro and warnings without weakening production checks.
 
 ## Existing use-case migration candidates
 
-All sections remain at [docs/UseCases.md](../../UseCases.md). This is a candidate map, not verified replacement coverage; no section is retired in task 1.
+All sections remain at [docs/UseCases.md](../../UseCases.md). This is a candidate map, not verified replacement
+coverage; no section is retired in task 1.
 
 | Existing section                                                                       | Proposed destination / review need                                                                                                         |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -106,16 +137,28 @@ All sections remain at [docs/UseCases.md](../../UseCases.md). This is a candidat
 
 Before treating the drafts as publishable:
 
-1. Perform the fresh synthetic daily setup live, including interrupt/resume, type choice, time picker, creation feedback, and the next-day Overview check. Confirm ordinary Android Back and main navigation on phone/tablet.
-2. Confirm existing-user filters and hidden-time behavior. Verify the draft's route through **Settings → Display settings → Show reminded time in overview** when time is hidden.
-3. Verify Android notification denial/regrant, exact-alarm grant/revoke, battery exemption, DND, and full-screen alarms on supported versions. Do not promise a fixed delay, guaranteed delivery, or exhaustive manufacturer coverage.
-4. Verify release intro first launch, skip, Done, and notification request behavior; verify persistent warning dismissal and access to troubleshooting afterward. Existing pregranting/debug harness is insufficient for these cases.
-5. Resolve the windowed creation start-condition claim before detailed interval instructions; keep advanced topics outside the first beginner slice.
-6. Task 2 must settle reader/layout/internal links, language notice, offline and release packaging, large text, screen-reader usability, and Back. These drafts do not claim bundled Help exists.
-7. Task 4 needs English-only captures of: no medicines; name creation dialog; medicine without reminders; type chooser; time-based reminder entry with synthetic dosage/time; created reminder; Overview with expected upcoming date/time. Capture interrupted/resumed setup if its UI differs. Notification-settings and release warning captures can follow with task 8.
-8. Existing numeric-name store captures and `docs/*.png` have not been visually revalidated or approved for the new guide. Do not copy them as current beginner evidence. Reuse Screengrab, LocaleTestRule, harness, and robots; assert state before capture. Commit approved images later, with provenance and a focused capture command.
+1. Perform the fresh synthetic daily setup live, including interrupt/resume, type choice, time picker, creation
+   feedback, and the next-day Overview check. Confirm ordinary Android Back and main navigation on phone/tablet.
+2. Confirm existing-user filters and hidden-time behavior. Verify the draft's route through **Settings → Display
+   settings → Show reminded time in overview** when time is hidden.
+3. Verify Android notification denial/regrant, exact-alarm grant/revoke, battery exemption, DND, and full-screen alarms
+   on supported versions. Do not promise a fixed delay, guaranteed delivery, or exhaustive manufacturer coverage.
+4. Verify release intro first launch, skip, Done, and notification request behavior; verify persistent warning dismissal
+   and access to troubleshooting afterward. Existing pregranting/debug harness is insufficient for these cases.
+5. Resolve the windowed creation start-condition claim before detailed interval instructions; keep advanced topics
+   outside the first beginner slice.
+6. Task 2 must settle reader/layout/internal links, language notice, offline and release packaging, large text,
+   screen-reader usability, and Back. These drafts do not claim bundled Help exists.
+7. Task 4 needs English-only captures of: no medicines; name creation dialog; medicine without reminders; type chooser;
+   time-based reminder entry with synthetic dosage/time; created reminder; Overview with expected upcoming date/time.
+   Capture interrupted/resumed setup if its UI differs. Notification-settings and release warning captures can follow
+   with task 8.
+8. Existing numeric-name store captures and `docs/*.png` have not been visually revalidated or approved for the new
+   guide. Do not copy them as current beginner evidence. Reuse Screengrab, LocaleTestRule, harness, and robots; assert
+   state before capture. Commit approved images later, with provenance and a focused capture command.
 
-None of these gaps requires complete feature documentation before the reader spike. Keep unverified claims visible; do not mark blocked checks passed.
+None of these gaps requires complete feature documentation before the reader spike. Keep unverified claims visible; do
+not mark blocked checks passed.
 
 ## Verification performed
 
@@ -131,7 +174,10 @@ adb devices -l
   --tests 'com.futsch1.medtimer.processortests.AlarmProcessorTest' --console=plain
 ```
 
-Result: **BUILD SUCCESSFUL**; 24 tests, zero failures/errors/skips (8 warning-state, 2 warning-button, 12 scheduler, 2 alarm-processor). Alarm tests verify requested API calls, not actual delivery. No new/changed instrumented tests, full instrumented suite, coverage run, reader/build assets, or app changes. Both-flavor/release packaging and build/lint gates remain for implementation/release tasks, not claimed by this documentation-only inventory.
+Result: **BUILD SUCCESSFUL**; 24 tests, zero failures/errors/skips (8 warning-state, 2 warning-button, 12 scheduler, 2
+alarm-processor). Alarm tests verify requested API calls, not actual delivery. No new/changed instrumented tests, full
+instrumented suite, coverage run, reader/build assets, or app changes. Both-flavor/release packaging and build/lint
+gates remain for implementation/release tasks, not claimed by this documentation-only inventory.
 
 _Last reviewed: 2026-10-10._
 
@@ -147,7 +193,7 @@ _Last reviewed: 2026-10-10._
 [standard-scheduling]: ../../../feature/reminders/api/src/main/java/com/futsch1/medtimer/feature/reminders/api/scheduling/StandardScheduling.kt
 [overview-vm]: ../../../feature/ui/src/main/java/com/futsch1/medtimer/feature/ui/overview/OverviewViewModel.kt
 [overview-screen]: ../../../feature/ui/src/main/java/com/futsch1/medtimer/feature/ui/overview/OverviewScreen.kt
-[simulated-event]: ../../../feature/ui/src/main/java/com/futsch1/medtimer/feature/ui/overview/model/SimulatedReminderEvent.kt
+[simulated-event]: ../../../feature/ui/src/main/java/com/futsch1/medtimer/feature/ui/event/SimulatedReminderEvent.kt
 [filters]: ../../../feature/ui/src/main/java/com/futsch1/medtimer/feature/ui/overview/OverviewFilterRow.kt
 [display-settings]: ../../../feature/ui/src/main/res/xml/display_settings.xml
 [medicines-robot]: ../../../app/src/androidTest/java/com/futsch1/medtimer/robots/MedicinesRobot.kt

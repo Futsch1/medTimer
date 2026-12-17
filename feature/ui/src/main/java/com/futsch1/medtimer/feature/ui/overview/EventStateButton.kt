@@ -34,16 +34,17 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.getDrawableResource
+import com.futsch1.medtimer.feature.ui.event.toString
 import com.futsch1.medtimer.feature.ui.overview.actions.Actions
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.getImage
-import com.futsch1.medtimer.feature.ui.overview.model.toString
 
 @Composable
 internal fun EventStateButton(
-    state: OverviewState,
+    state: ReminderEventState,
     actions: Actions?,
     onAction: (Button) -> Unit,
     modifier: Modifier = Modifier,
@@ -80,7 +81,7 @@ internal fun EventStateButton(
  * the scrim while the real button sits dimmed underneath in the host window.
  */
 @Composable
-internal fun EventStateButtonFace(state: OverviewState, modifier: Modifier = Modifier) {
+internal fun EventStateButtonFace(state: ReminderEventState, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val slideSpec = MaterialTheme.motionScheme.slowSpatialSpec<IntOffset>()
     val fadeSpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
@@ -105,7 +106,7 @@ internal fun EventStateButtonFace(state: OverviewState, modifier: Modifier = Mod
                 .padding(8.dp),
         ) { animatedState ->
             Icon(
-                painter = painterResource(animatedState.getImage()),
+                painter = painterResource(animatedState.getDrawableResource()),
                 contentDescription = animatedState.toString(context),
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
             )
@@ -113,38 +114,43 @@ internal fun EventStateButtonFace(state: OverviewState, modifier: Modifier = Mod
     }
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Pending")
 @Composable
 private fun EventStateButtonPendingPreview() {
-    EventStateButtonPreview(OverviewState.PENDING)
+    EventStateButtonPreview(ReminderEventState.PENDING)
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Raised")
 @Composable
 private fun EventStateButtonRaisedPreview() {
-    EventStateButtonPreview(OverviewState.RAISED)
+    EventStateButtonPreview(ReminderEventState.RAISED)
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Taken")
 @Composable
 private fun EventStateButtonTakenPreview() {
-    EventStateButtonPreview(OverviewState.TAKEN)
+    EventStateButtonPreview(ReminderEventState.TAKEN)
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Skipped")
 @Composable
 private fun EventStateButtonSkippedPreview() {
-    EventStateButtonPreview(OverviewState.SKIPPED)
+    EventStateButtonPreview(ReminderEventState.SKIPPED)
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "EventStateButton — Location")
 @Composable
 private fun EventStateButtonLocationPreview() {
-    EventStateButtonPreview(OverviewState.LOCATION)
+    EventStateButtonPreview(ReminderEventState.LOCATION)
 }
 
 @Composable
-private fun EventStateButtonPreview(state: OverviewState) {
+private fun EventStateButtonPreview(state: ReminderEventState) {
     MedTimerTheme {
         Surface {
             EventStateButton(

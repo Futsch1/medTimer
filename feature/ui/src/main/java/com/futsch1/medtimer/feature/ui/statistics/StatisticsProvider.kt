@@ -28,14 +28,10 @@ class StatisticsProvider @Inject constructor() {
         days: Int,
         status: ReminderEvent.ReminderStatus
     ): Boolean {
-        if (event.status != status) {
-            return false
-        }
-
-        return days == 0 || wasAfter(
+        return event.status == status && (days == 0 || wasAfter(
             event.remindedTimestamp,
             LocalDate.now().minusDays(days.toLong())
-        )
+        ))
     }
 
     private fun wasAfter(instant: Instant, date: LocalDate): Boolean {

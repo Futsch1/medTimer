@@ -1,9 +1,9 @@
 package com.futsch1.medtimer.feature.ui.overview.actions
 
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
 
 class MultipleActions(
-    val events: List<OverviewEvent>
+    val events: List<ReminderEventBase>
 ) : Actions() {
 
     val allActions = events.mapNotNull { ActionsFactory().createActions(it) }

@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import kotlinx.collections.immutable.ImmutableList
@@ -224,6 +225,7 @@ fun DefaultDataCell(text: String, width: Dp) {
     )
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun SortableTablePreview() {

@@ -34,6 +34,7 @@ import com.futsch1.medtimer.core.ui.component.SortableTable
 import com.futsch1.medtimer.core.ui.component.SortableTableCell
 import com.futsch1.medtimer.core.ui.component.SortableTableColumn
 import com.futsch1.medtimer.core.ui.component.SortableTableRow
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.statistics.StatisticsTestTags
@@ -134,6 +135,7 @@ private fun sampleRow(id: Long, taken: String, name: String, dosage: String, rem
         ),
     )
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun ReminderTablePreview() {

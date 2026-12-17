@@ -18,9 +18,11 @@ class Robots(rule: ComposeTestRule) {
     val navigation = NavigationRobot(ui)
     val menus = MenuRobot(ui)
 
+    private val calendarEvents = CalendarEventsRobot(ui)
+
     val overview = OverviewRobot(ui)
     val medicines = MedicinesRobot(ui, navigation)
-    val statistics = StatisticsRobot(ui)
+    val statistics = StatisticsRobot(ui, calendarEvents)
     val settings = SettingsRobot(menus, preferences)
     val notifications = NotificationShadeRobot()
     val toast = ToastRobot()
@@ -34,7 +36,7 @@ class Robots(rule: ComposeTestRule) {
     val manualDose = ManualDoseRobot(ui, overview, composePickers)
     val tags = TagsRobot(menus, dialogs)
     val notes = MedicineNotesRobot(menus, ui)
-    val calendar = MedicineCalendarRobot(menus)
+    val calendar = MedicineCalendarRobot(menus, calendarEvents)
     val appIntro = AppIntroRobot(ui, menus)
     val alarm = AlarmScreenRobot()
     val shareSheet = ShareSheetRobot()

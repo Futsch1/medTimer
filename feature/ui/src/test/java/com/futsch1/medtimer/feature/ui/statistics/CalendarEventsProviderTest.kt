@@ -1,34 +1,32 @@
 package com.futsch1.medtimer.feature.ui.statistics
 
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
+import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
-import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
-import com.futsch1.medtimer.core.domain.model.UserPreferences
+import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
-import com.futsch1.medtimer.feature.ui.statistics.calendar.CalendarDayEvent
+import com.futsch1.medtimer.feature.ui.calendar.CalendarEventsProvider
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.kotlin.any
-import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
-import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 // Covers the shared past-event traversal through its structured renderer and future-entry bucketing
@@ -37,22 +35,38 @@ class CalendarEventsProviderTest {
 
     private val medicineRepository: MedicineRepository = mock()
     private val reminderEventRepository: ReminderEventRepository = mock()
-    private val preferencesDataSource: PreferencesDataSource = mock()
+    private val timeAccess: TimeAccess = mock()
     private val simulatedRemindersRepository: SimulatedReminders = mock()
+    private val reminderEventFactory: PastReminderEvent.Factory = mock()
+    private val simulatedReminderEventFactory: SimulatedReminderEvent.Factory = mock()
 
     private val simulatedRemindersFlow = MutableStateFlow<List<SimulatedReminder>>(emptyList())
 
     init {
         whenever(simulatedRemindersRepository.simulatedReminders).thenReturn(simulatedRemindersFlow)
         whenever(medicineRepository.getFlow(any())).thenReturn(flowOf(null))
-        stubPreferences(showTakenTime = false)
+        whenever(timeAccess.now()).thenReturn(Instant.now())
+        whenever(timeAccess.systemZone()).thenReturn(ZoneId.systemDefault())
+        whenever(timeAccess.localDate()).thenReturn(LocalDate.now())
+        whenever(reminderEventFactory.create(any(), any(), any())).thenAnswer {
+            PastReminderEvent(
+                timeAccess,
+                it.getArgument<ReminderEvent>(0),
+                it.getArgument(1),
+                it.getArgument(2),
+            )
+        }
+        whenever(simulatedReminderEventFactory.create(any(), any())).thenAnswer {
+            SimulatedReminderEvent(it.getArgument(0), it.getArgument(1))
+        }
     }
 
     private val provider = CalendarEventsProvider(
         medicineRepository,
         reminderEventRepository,
-        preferencesDataSource,
         simulatedRemindersRepository,
+        reminderEventFactory,
+        simulatedReminderEventFactory,
     )
 
     @Test
@@ -82,9 +96,9 @@ class CalendarEventsProviderTest {
         val dayTwo = today.minusDays(2)
         assertEquals(setOf(dayOne, dayTwo), result.keys)
         assertEquals(1, result.getValue(dayOne).size)
-        assertEquals(CalendarDayEvent.Status.TAKEN, result.getValue(dayOne)[0].status)
+        assertEquals(ReminderEventState.TAKEN, result.getValue(dayOne)[0].state)
         assertEquals("Vitamin X", result.getValue(dayOne)[0].medicineName)
-        assertEquals(CalendarDayEvent.Status.SKIPPED, result.getValue(dayTwo)[0].status)
+        assertEquals(ReminderEventState.SKIPPED, result.getValue(dayTwo)[0].state)
     }
 
     @Test
@@ -125,9 +139,8 @@ class CalendarEventsProviderTest {
         }
 
     @Test
-    fun `getStructuredEvents carries the taken time when the user opted to show taken times`() =
+    fun `getStructuredEvents carries the taken time when event preferences show it`() =
         runTest {
-            stubPreferences(showTakenTime = true)
             whenever(medicineRepository.getAll()).thenReturn(emptyList())
             val processed =
                 LocalDate.now().minusDays(1).atTime(13, 5).atZone(ZoneId.systemDefault())
@@ -149,40 +162,7 @@ class CalendarEventsProviderTest {
                 provider.getStructuredEvents(ALL_MEDICINES, pastMonths = 3)
                     .getValue(LocalDate.now().minusDays(1))[0]
 
-            assertEquals(
-                LocalDateTime.ofInstant(processed, ZoneId.systemDefault()),
-                structured.takenTime
-            )
-        }
-
-    @Test
-    fun `getStructuredEvents computes the interval and omits the taken time when taken times are hidden`() =
-        runTest {
-            stubPreferences(showTakenTime = false)
-            whenever(medicineRepository.getAll()).thenReturn(emptyList())
-            // Anchor the dose to a whole minute so the interval comes out to a clean 90 minutes.
-            val processed = Instant.ofEpochSecond(1_700_000_400)
-            val lastIntervalMinutes = (processed.epochSecond / 60).toInt() - 90
-            whenever(reminderEventRepository.getAllFlow(any(), any())).thenReturn(
-                flowOf(
-                    listOf(
-                        event(
-                            ReminderEvent.ReminderStatus.TAKEN,
-                            daysAgo = 1,
-                            medicineName = "Vitamin X",
-                            processedTimestamp = processed,
-                            lastIntervalReminderTimeInMinutes = lastIntervalMinutes,
-                        ),
-                    )
-                )
-            )
-
-            val structured =
-                provider.getStructuredEvents(ALL_MEDICINES, pastMonths = 3)
-                    .getValue(LocalDate.now().minusDays(1))[0]
-
-            assertEquals(Duration.ofMinutes(90), structured.interval)
-            assertNull(structured.takenTime)
+            assertEquals(processed, structured.takenTime)
         }
 
     @Test
@@ -213,7 +193,7 @@ class CalendarEventsProviderTest {
 
         assertEquals(1, result.size)
         assertEquals(tomorrow, result.keys.first())
-        assertEquals(CalendarDayEvent.Status.SCHEDULED, result.getValue(tomorrow)[0].status)
+        assertEquals(ReminderEventState.PENDING, result.getValue(tomorrow)[0].state)
         assertEquals("Vitamin X", result.getValue(tomorrow)[0].medicineName)
     }
 
@@ -233,12 +213,6 @@ class CalendarEventsProviderTest {
         processedTimestamp = processedTimestamp,
         lastIntervalReminderTimeInMinutes = lastIntervalReminderTimeInMinutes,
     )
-
-    private fun stubPreferences(showTakenTime: Boolean) {
-        val preferences =
-            mock<UserPreferences> { on { showTakenTimeInOverview } doReturn showTakenTime }
-        whenever(preferencesDataSource.preferences).thenReturn(MutableStateFlow(preferences))
-    }
 
     private companion object {
         const val ALL_MEDICINES = -1

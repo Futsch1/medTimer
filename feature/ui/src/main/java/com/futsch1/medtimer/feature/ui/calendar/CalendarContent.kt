@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.statistics.calendar
+package com.futsch1.medtimer.feature.ui.calendar
 
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedContent
@@ -47,9 +47,12 @@ import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass.Companion.BREAKPOINTS_V1
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOWER_BOUND
 import androidx.window.core.layout.computeWindowSizeClass
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.currentLocale
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.previewReminderEventContents
 import com.futsch1.medtimer.feature.ui.rememberFirstDayOfWeek
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
@@ -65,7 +68,7 @@ import java.time.format.TextStyle
 
 @Composable
 fun CalendarContent(
-    dayEvents: Map<LocalDate, List<CalendarDayEvent>>,
+    dayEvents: Map<LocalDate, List<ReminderEventContent>>,
     modifier: Modifier = Modifier,
     pastMonths: Int = 3,
     futureMonths: Int = 0,
@@ -92,7 +95,7 @@ fun CalendarContent(
     val configuration = LocalConfiguration.current
     val isTabletLandscape = remember(windowAdaptiveInfo, configuration) {
         windowAdaptiveInfo.windowSizeClass.isWidthAtLeastBreakpoint(WIDTH_DP_MEDIUM_LOWER_BOUND) &&
-            configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
     }
 
     // The month grid; the caller supplies the calendar Modifier and the per-cell size cap. Shared by both
@@ -121,9 +124,11 @@ fun CalendarContent(
             modifier = cardModifier,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         ) {
-            Column(modifier = if (isTabletLandscape) Modifier
-                .fillMaxSize()
-                .padding(8.dp) else Modifier.padding(8.dp)) {
+            Column(
+                modifier = if (isTabletLandscape) Modifier
+                    .fillMaxSize()
+                    .padding(8.dp) else Modifier.padding(8.dp)
+            ) {
                 CalendarNavigationRow(
                     yearMonth = visibleMonth,
                     startMonth = startMonth,
@@ -144,9 +149,11 @@ fun CalendarContent(
                     // Fill the height under the nav row and size the grid to the largest square cells that fit
                     // both axes: 7 columns, and one row-height reserved for the weekday header above the six
                     // week rows of the EndOfGrid grid. The grid scales up while keeping its square aspect.
-                    BoxWithConstraints(modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()) {
+                    BoxWithConstraints(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    ) {
                         val cellSize = minOf(maxWidth / 7, maxHeight / 7)
                         calendarGrid(
                             Modifier
@@ -186,9 +193,11 @@ fun CalendarContent(
 
     if (isTabletLandscape) {
         Row(modifier = modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            calendarCard(Modifier
-                .weight(2f)
-                .fillMaxHeight())
+            calendarCard(
+                Modifier
+                    .weight(2f)
+                    .fillMaxHeight()
+            )
             eventPanel(Modifier.weight(1f))
         }
     } else {
@@ -220,6 +229,7 @@ private fun WeekDaysRow(firstDayOfWeek: DayOfWeek) {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun CalendarContentPreview() {
@@ -228,18 +238,14 @@ private fun CalendarContentPreview() {
         Surface {
             CalendarContent(
                 dayEvents = mapOf(
-                    today to listOf(
-                        CalendarDayEvent(today.atTime(8, 0), "1 tablet", "Vitamin X 500 mg", CalendarDayEvent.Status.TAKEN),
-                    ),
-                    today.minusDays(2) to listOf(
-                        CalendarDayEvent(today.minusDays(2).atTime(20, 0), "2 ml", "Medicine A", CalendarDayEvent.Status.SKIPPED),
-                    ),
+                    today to previewReminderEventContents(),
                 ),
             )
         }
     }
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "Calendar — tablet landscape", widthDp = 900, heightDp = 480)
 @Composable
 private fun CalendarContentLandscapePreview() {
@@ -254,12 +260,7 @@ private fun CalendarContentLandscapePreview() {
             CompositionLocalProvider(LocalConfiguration provides landscapeConfiguration) {
                 CalendarContent(
                     dayEvents = mapOf(
-                        today to listOf(
-                            CalendarDayEvent(today.atTime(8, 0), "1 tablet", "Vitamin X 500 mg", CalendarDayEvent.Status.TAKEN),
-                        ),
-                        today.minusDays(2) to listOf(
-                            CalendarDayEvent(today.minusDays(2).atTime(20, 0), "2 ml", "Medicine A", CalendarDayEvent.Status.SKIPPED),
-                        ),
+                        today to previewReminderEventContents(),
                     ),
                     windowAdaptiveInfo = WindowAdaptiveInfo(
                         windowSizeClass = BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 900f, heightDp = 480f),

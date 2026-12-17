@@ -20,9 +20,11 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.stateIn
 import java.time.LocalTime
 import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.time.DurationUnit
 import kotlin.time.toDuration
 
+@Singleton
 class PreferencesDataSource @Inject constructor(
     @param:DefaultPreferences private val sharedPreferences: SharedPreferences,
     @param:ApplicationScope private val scope: kotlinx.coroutines.CoroutineScope,

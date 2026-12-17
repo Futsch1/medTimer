@@ -47,6 +47,7 @@ import com.futsch1.medtimer.core.ui.component.DateTimePickerField
 import com.futsch1.medtimer.core.ui.component.EditValueField
 import com.futsch1.medtimer.core.ui.component.SeededTextField
 import com.futsch1.medtimer.core.ui.component.TimePickerField
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedInterval
@@ -494,6 +495,7 @@ private fun helpFor(type: ReminderType) = when (type) {
 }
 
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun NewReminderFlowDialogPreview() {

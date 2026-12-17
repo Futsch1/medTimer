@@ -50,31 +50,25 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
-import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.list.SelectionListController
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.event.PREVIEW_BOTTLE_ICON_ID
+import com.futsch1.medtimer.feature.ui.event.PREVIEW_CAPSULE_ICON_ID
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventBase
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.previewReminderEventBases
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsFactory
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.actions.MultipleActions
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewGroup
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.StockChange
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
-import com.google.gson.Gson
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentSetOf
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import java.time.Duration
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 import kotlin.math.absoluteValue
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 
@@ -97,10 +91,10 @@ var overviewEventListScrollToNowEnabled = true
 @Composable
 fun OverviewEventList(
     groups: ImmutableList<OverviewGroup>,
-    selection: SelectionListController<OverviewEvent>,
-    onEventClick: (OverviewEvent) -> Unit,
-    onEnterSelectionMode: (OverviewEvent) -> Unit,
-    onAction: (Button, List<OverviewEvent>) -> Unit,
+    selection: SelectionListController<ReminderEventBase>,
+    onEventClick: (ReminderEventBase) -> Unit,
+    onEnterSelectionMode: (ReminderEventBase) -> Unit,
+    onAction: (Button, List<ReminderEventBase>) -> Unit,
     modifier: Modifier = Modifier,
     scrollTargetEventIds: ImmutableSet<Int> = persistentSetOf(),
     onScrolledToTarget: () -> Unit = {},
@@ -168,7 +162,6 @@ fun OverviewEventList(
                     OverviewEventItem(
                         content = event.content,
                         relativeTimeMinute = relativeTimeMinute,
-                        state = event.state,
                         color = event.color,
                         icon = rememberOverviewEventIcon(event.icon),
                         isSelected = selection.isSelected(event),
@@ -183,7 +176,8 @@ fun OverviewEventList(
                         onRailAnchor = { button ->
                             listCoordinates?.takeIf { it.isAttached }?.let { list ->
                                 // Root coordinates can use stale cached positions for lazy items.
-                                railAnchors[event.stableKey] = list.localPositionOf(button, Offset(0f, button.size.height / 2f)).y
+                                railAnchors[event.stableKey] =
+                                    list.localPositionOf(button, Offset(0f, button.size.height / 2f)).y
                             }
                         },
                     )
@@ -231,7 +225,7 @@ private fun InitialScrollEffect(
         }
         scrolled = true
         val groupIndex = groups.indexOfFirst { group ->
-            group.events.any { it.state == OverviewState.PENDING || it.state == OverviewState.RAISED }
+            group.events.any { it.content.state == ReminderEventState.PENDING || it.content.state == ReminderEventState.RAISED }
         }
         if (groupIndex >= 0) {
             listState.scrollToItem(groupStartIndices[groupIndex])
@@ -293,10 +287,6 @@ private fun DrawScope.drawRailPills(anchors: Collection<Float>, color: Color) {
     }
 }
 
-// Negative IDs are preview-only keys, separate from real icon-pack IDs.
-private const val PREVIEW_CAPSULE_ICON_ID = -1
-private const val PREVIEW_BOTTLE_ICON_ID = -2
-
 @Composable
 private fun rememberOverviewEventIcon(iconId: Int): ImageBitmap? {
     if (!LocalInspectionMode.current || iconId >= 0) return rememberMedicineIcon(iconId)
@@ -311,115 +301,15 @@ private fun rememberOverviewEventIcon(iconId: Int): ImageBitmap? {
     }
 }
 
-private val EVENT_LIST_PREVIEW_TIME: Instant =
-    LocalDate.of(2026, 5, 28).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
-
-private class EventListPreviewEvent(
-    override val stableKey: String,
-    override val reminderId: Int,
-    override val timestamp: Long,
-    override val content: OverviewEventContent,
-    override val state: OverviewState,
-    preferencesDataSource: PreferencesDataSource,
-    override val icon: Int = 0,
-    override val color: Int? = null,
-) : OverviewEvent(preferencesDataSource) {
-    override val cannotSkipMedicine = false
-}
-
 @Composable
-private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
-    val context = LocalContext.current
-    val preferencesDataSource = remember {
-        val prefs = context.getSharedPreferences("overview_event_list_preview", Context.MODE_PRIVATE)
-        PreferencesDataSource(prefs, CoroutineScope(Dispatchers.Unconfined), Gson())
-    }
-    return remember {
-        listOf(
-            EventListPreviewEvent(
-                stableKey = "preview:1",
-                reminderId = 1,
-                timestamp = EVENT_LIST_PREVIEW_TIME.epochSecond,
-                content = OverviewEventContent(
-                    reminderType = ReminderType.TIME_BASED,
-                    time = EVENT_LIST_PREVIEW_TIME,
-                    medicineName = "Vitamin D",
-                    dose = "1 tablet",
-                    takenTime = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofMinutes(42)),
-                    interval = Duration.ofMinutes(150),
-                    stock = StockChange(before = 12.0, after = 11.0, unit = "tablets"),
-                ),
-                state = OverviewState.TAKEN,
-                icon = PREVIEW_CAPSULE_ICON_ID,
-                preferencesDataSource = preferencesDataSource,
-            ),
-            EventListPreviewEvent(
-                stableKey = "preview:2",
-                reminderId = 2,
-                timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
-                content = OverviewEventContent(
-                    reminderType = ReminderType.TIME_BASED,
-                    time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
-                    medicineName = "Ibuprofen for occasional headaches",
-                    dose = "2 tablets",
-                ),
-                state = OverviewState.RAISED,
-                color = 0xFF64B5F6.toInt(),
-                preferencesDataSource = preferencesDataSource,
-            ),
-            EventListPreviewEvent(
-                stableKey = "preview:4",
-                reminderId = 4,
-                timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
-                content = OverviewEventContent(
-                    reminderType = ReminderType.TIME_BASED,
-                    time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
-                    medicineName = "Magnesium",
-                    dose = "1 tablet",
-                    stock = StockChange(before = 8.0, after = 7.0, unit = "tablets"),
-                ),
-                state = OverviewState.PENDING,
-                icon = PREVIEW_CAPSULE_ICON_ID,
-                color = 0xFF81C784.toInt(),
-                preferencesDataSource = preferencesDataSource,
-            ),
-            EventListPreviewEvent(
-                stableKey = "preview:5",
-                reminderId = 5,
-                timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
-                content = OverviewEventContent(
-                    reminderType = ReminderType.TIME_BASED,
-                    time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
-                    medicineName = "Selen",
-                    dose = "3 tablets",
-                ),
-                state = OverviewState.SKIPPED,
-                preferencesDataSource = preferencesDataSource,
-            ),
-            EventListPreviewEvent(
-                stableKey = "preview:3",
-                reminderId = 3,
-                timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)).epochSecond,
-                content = OverviewEventContent(
-                    reminderType = ReminderType.TIME_BASED,
-                    time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)),
-                    medicineName = "Antibiotic",
-                    dose = "1 capsule",
-                    takenTime = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)).plus(Duration.ofMinutes(12)),
-                ),
-                state = OverviewState.TAKEN,
-                icon = PREVIEW_BOTTLE_ICON_ID,
-                color = 0xFFFFD54F.toInt(),
-                preferencesDataSource = preferencesDataSource,
-            ),
-        ).let { groupOverviewEvents(it, groupByReminderTime = true) }
-    }
-}
+private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> =
+    remember { groupOverviewEvents(previewReminderEventBases(), groupByReminderTime = true) }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun OverviewEventListPreview() {
-    val selection = remember { SelectionListController<OverviewEvent> { it.stableKey } }
+    val selection = remember { SelectionListController<ReminderEventBase> { it.stableKey } }
     MedTimerTheme {
         Surface {
             OverviewEventList(

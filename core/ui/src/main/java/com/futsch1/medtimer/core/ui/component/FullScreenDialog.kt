@@ -35,6 +35,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.window.core.layout.WindowSizeClass.Companion.HEIGHT_DP_MEDIUM_LOWER_BOUND
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOWER_BOUND
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 
@@ -143,6 +144,7 @@ private fun FullScreenDialogScaffold(
 }
 
 /** A preview cannot show the dialog window, so it shows the dialog layout. */
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun FullScreenDialogScaffoldPreview() {

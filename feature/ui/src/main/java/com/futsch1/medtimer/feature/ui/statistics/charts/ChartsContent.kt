@@ -42,6 +42,7 @@ import androidx.window.core.layout.WindowSizeClass.Companion.BREAKPOINTS_V1
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOWER_BOUND
 import androidx.window.core.layout.computeWindowSizeClass
 import com.futsch1.medtimer.core.ui.R
+import com.futsch1.medtimer.core.ui.preview.CoverageExcludedGenerated
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.statistics.ChartsState
@@ -302,6 +303,7 @@ private fun LegendDot(color: Color, label: String) {
     }
 }
 
+@CoverageExcludedGenerated
 @MedTimerPreview
 @Composable
 private fun ChartsContentPreview() {
@@ -329,6 +331,7 @@ private fun ChartsContentPreview() {
     }
 }
 
+@CoverageExcludedGenerated
 @Preview(name = "Charts — tablet landscape", widthDp = 900, heightDp = 480)
 @Composable
 private fun ChartsContentLandscapePreview() {

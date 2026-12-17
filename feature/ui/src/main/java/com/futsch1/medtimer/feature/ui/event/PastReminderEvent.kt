@@ -1,9 +1,8 @@
-package com.futsch1.medtimer.feature.ui.overview.model
+package com.futsch1.medtimer.feature.ui.event
 
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.time.TimeAccess
-import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource
+import com.futsch1.medtimer.core.domain.model.PendingSnooze
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import dagger.assisted.Assisted
@@ -11,30 +10,41 @@ import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import java.time.Duration
 
+data class PastReminderEventPreferences(
+    val showRemindedTime: Boolean = true,
+    val showStockChanges: Boolean = true,
+    val showTakenTime: Boolean = true,
+    val useRelativeDateTime: Boolean = false,
+    val remindersCannotBeSkipped: Boolean = false
+)
+
 class PastReminderEvent @AssistedInject constructor(
-    preferencesDataSource: PreferencesDataSource,
-    val persistentDataDataSource: PersistentDataDataSource,
     private val timeAccess: TimeAccess,
-    @Assisted val reminderEvent: ReminderEvent
+    @Assisted val reminderEvent: ReminderEvent,
+    @Assisted val pastReminderEventPreferences: PastReminderEventPreferences,
+    @Assisted val pendingSnoozeList: List<PendingSnooze>
 ) :
-    OverviewEvent(preferencesDataSource) {
+    ReminderEventBase(pastReminderEventPreferences.remindersCannotBeSkipped) {
 
     @AssistedFactory
     fun interface Factory {
-        fun create(reminderEvent: ReminderEvent): PastReminderEvent
+        fun create(
+            reminderEvent: ReminderEvent,
+            pastReminderEventPreferences: PastReminderEventPreferences,
+            pendingSnoozeList: List<PendingSnooze>
+        ): PastReminderEvent
     }
 
-    private val preferences = preferencesDataSource.preferences.value
-
-    override val content: OverviewEventContent = OverviewEventContent(
+    override val content: ReminderEventContent = ReminderEventContent(
+        state = mapReminderEventState(reminderEvent),
         reminderType = reminderEvent.reminderType,
-        time = reminderEvent.remindedTimestamp.takeIf { preferences.showRemindedTimeInOverview },
+        time = reminderEvent.remindedTimestamp.takeIf { pastReminderEventPreferences.showRemindedTime },
         medicineName = reminderEvent.medicineName,
         dose = reminderEvent.amount,
         takenTime = takenTime(reminderEvent),
         interval = interval(reminderEvent),
-        stock = stockChange(reminderEvent).takeIf { preferences.showStockChangesInOverview },
-        useRelativeTime = preferences.useRelativeDateTime,
+        stock = stockChange(reminderEvent).takeIf { pastReminderEventPreferences.showStockChanges },
+        useRelativeTime = pastReminderEventPreferences.useRelativeDateTime,
     )
 
     override val stableKey: String
@@ -45,8 +55,6 @@ class PastReminderEvent @AssistedInject constructor(
         get() = reminderEvent.iconId
     override val color: Int?
         get() = if (reminderEvent.useColor) reminderEvent.color else null
-    override val state: OverviewState
-        get() = mapReminderEventState(reminderEvent)
     override val reminderId: Int
         get() = reminderEvent.reminderId
     override val cannotSkipMedicine: Boolean
@@ -54,7 +62,7 @@ class PastReminderEvent @AssistedInject constructor(
 
     private fun takenTime(reminderEvent: ReminderEvent) =
         reminderEvent.processedTimestamp.takeIf {
-            it.epochSecond != 0L && reminderEvent.isTaken && preferences.showTakenTimeInOverview
+            it.epochSecond != 0L && reminderEvent.isTaken && pastReminderEventPreferences.showTakenTime
         }
 
     private fun interval(reminderEvent: ReminderEvent): Duration? {
@@ -98,28 +106,27 @@ class PastReminderEvent @AssistedInject constructor(
         reminderEvent.remindedTimestamp.atZone(timeAccess.systemZone()).toLocalDate()
             .isBefore(timeAccess.localDate())
 
-    private fun mapReminderEventState(reminderEvent: ReminderEvent): OverviewState {
+    private fun mapReminderEventState(reminderEvent: ReminderEvent): ReminderEventState {
         return when (reminderEvent.status) {
             ReminderEvent.ReminderStatus.RAISED -> {
                 if (reminderEvent.remindedTimestamp <= timeAccess.now()) {
                     if (isLocationSnooze(reminderEvent)) {
-                        OverviewState.LOCATION
+                        ReminderEventState.LOCATION
                     } else {
-                        OverviewState.RAISED
+                        ReminderEventState.RAISED
                     }
-                } else OverviewState.PENDING
+                } else ReminderEventState.PENDING
             }
 
-            ReminderEvent.ReminderStatus.TAKEN -> OverviewState.TAKEN
-            ReminderEvent.ReminderStatus.SKIPPED -> OverviewState.SKIPPED
-            ReminderEvent.ReminderStatus.ACKNOWLEDGED -> OverviewState.TAKEN
-            ReminderEvent.ReminderStatus.DELETED -> OverviewState.SKIPPED
+            ReminderEvent.ReminderStatus.TAKEN -> ReminderEventState.TAKEN
+            ReminderEvent.ReminderStatus.SKIPPED -> ReminderEventState.SKIPPED
+            ReminderEvent.ReminderStatus.ACKNOWLEDGED -> ReminderEventState.TAKEN
+            ReminderEvent.ReminderStatus.DELETED -> ReminderEventState.SKIPPED
         }
     }
 
     private fun isLocationSnooze(reminderEvent: ReminderEvent): Boolean {
-        return persistentDataDataSource.getPendingLocationSnoozes()
-            .any { it.reminderEventIds.contains(reminderEvent.reminderEventId) }
+        return pendingSnoozeList.any { it.reminderEventIds.contains(reminderEvent.reminderEventId) }
     }
 }
 
