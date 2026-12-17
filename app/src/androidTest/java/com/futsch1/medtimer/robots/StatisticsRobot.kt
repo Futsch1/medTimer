@@ -8,14 +8,15 @@ import androidx.compose.ui.test.performTextReplacement
 import com.futsch1.medtimer.core.domain.model.StatisticFragment
 import com.futsch1.medtimer.core.ui.ScreenTestTags
 import com.futsch1.medtimer.core.ui.component.SortableTableTestTags
-import com.futsch1.medtimer.feature.ui.calendar.CalendarTestTags
 import com.futsch1.medtimer.feature.ui.statistics.ANALYSIS_RANGES
 import com.futsch1.medtimer.feature.ui.statistics.StatisticsTestTags
-import kotlin.test.assertTrue
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 
 /** The Analysis tab: its view selection, range, reminder table and calendar day events. */
-class StatisticsRobot(private val ui: ComposeUi) {
+class StatisticsRobot(
+    private val ui: ComposeUi,
+    private val calendarEvents: CalendarEventsRobot,
+) {
 
     private val screen get() = ui.scope(ScreenTestTags.STATISTICS)
     private val table get() = screen.scope(SortableTableTestTags.TABLE)
@@ -43,18 +44,7 @@ class StatisticsRobot(private val ui: ComposeUi) {
         table.await { table.exists(hasText(text, substring = true)) }
     }
 
-    fun assertCalendarDayEventsContain(substring: String) {
-        screen.await { screen.textsUnder(DAY_EVENTS).any { it.contains(substring) } }
-    }
+    fun assertCalendarDayEventsContain(substring: String) = calendarEvents.assertDayEventsContain(substring)
 
-    fun assertNoCalendarDayEventContains(substring: String) {
-        screen.node(DAY_EVENTS).assertExists()
-        screen.waitForIdle()
-        val texts = screen.textsUnder(DAY_EVENTS)
-        assertTrue(texts.none { it.contains(substring) }, "A calendar day event contains '$substring': $texts")
-    }
-
-    private companion object {
-        val DAY_EVENTS = hasTestTag(CalendarTestTags.DAY_EVENTS)
-    }
+    fun assertNoCalendarDayEventContains(substring: String) = calendarEvents.assertNoDayEventContains(substring)
 }
