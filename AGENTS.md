@@ -104,6 +104,9 @@ Full detail is in [`docs/guidelines/`](docs/guidelines/README.md). The one-liner
 - **Comments:** keep them minimal; explain only non-obvious intent, constraints, or behavior not clear from the code. → [`kotlin-android.md`](docs/guidelines/kotlin-android.md#comments)
 - **Translations:** consider all locales when changing strings; escape `'` as `\'`; use `\n` for newline. → [
   `kotlin-android.md`](docs/guidelines/kotlin-android.md#translations)
+- **Changelog:** for each user-visible change, add a concise note under `[Unreleased]` in
+  [`CHANGELOG.md`](CHANGELOG.md). Check that it accurately describes the behavior; move notes
+  to the versioned section when preparing a release.
 
 ## AI hygiene
 

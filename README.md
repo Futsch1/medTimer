@@ -99,6 +99,8 @@ on F-Droid.
 Open the in-app offline [Help guide](docs/help/index.md) for getting started and task-oriented help.
 [More tasks](docs/help/more-tasks.md) index covers additional app features.
 
+See the [changelog](CHANGELOG.md) for release history.
+
 ## Contributing
 
 See the [contributing guide](CONTRIBUTING.md) for details on how to contribute.

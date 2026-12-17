@@ -27,7 +27,10 @@ open class IntervalScheduling(
         }
     }
 
-    private fun getNextIntervalTimeFromReminderEvent(lastReminderEvent: ReminderEvent): Instant? {
+    protected fun getNextIntervalTimeFromReminderEvent(lastReminderEvent: ReminderEvent): Instant? {
+        if (reminder.time.seconds <= 0) {
+            return null
+        }
         val instant =
             if (reminder.intervalStartsFromProcessed) {
                 val processedTimestamp = lastReminderEvent.processedTimestamp
