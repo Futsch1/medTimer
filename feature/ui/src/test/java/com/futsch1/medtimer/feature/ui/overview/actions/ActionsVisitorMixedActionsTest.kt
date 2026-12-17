@@ -203,6 +203,7 @@ class ActionsVisitorMixedActionsTest {
     private fun scheduledEvent(reminder: ScheduledReminder) = SimulatedReminderEvent(
         preferencesDataSource,
         SimulatedReminder(reminder, 0.0, 0.0),
+        false,
     )
 
     private fun pastEvent(
@@ -216,6 +217,7 @@ class ActionsVisitorMixedActionsTest {
         persistentDataDataSource,
         timeAccess,
         reminderEvent(id, type, status, cannotBeSkipped, remindedTimestamp),
+        false,
     )
 
     private fun reminderEvent(

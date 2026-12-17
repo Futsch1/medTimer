@@ -216,6 +216,7 @@ class OverviewEventListGroupTest {
             stockBefore = 0.0,
             stockAfter = 0.0,
         ),
+        ignorePreferences = false,
     )
 
     private fun pastEvent(id: Int, timestamp: Long): PastReminderEvent {
@@ -235,6 +236,7 @@ class OverviewEventListGroupTest {
                 medicineName = "Medicine $id",
                 remindedTimestamp = Instant.ofEpochSecond(timestamp),
             ),
+            ignorePreferences = false,
         )
     }
 

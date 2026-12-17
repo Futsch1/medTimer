@@ -97,11 +97,12 @@ class RescheduleTest {
     }
 
     private fun pastReminderEvent(event: ReminderEvent = reminderEvent) =
-        PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, event)
+        PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, event, false)
 
     private fun simulatedReminderEvent(scheduledReminder: ScheduledReminder) = SimulatedReminderEvent(
         preferencesDataSource,
         SimulatedReminder(scheduledReminder, 0.0, 0.0),
+        false,
     )
 
     @Test

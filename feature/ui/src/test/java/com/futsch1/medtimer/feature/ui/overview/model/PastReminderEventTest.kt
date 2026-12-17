@@ -137,7 +137,7 @@ class PastReminderEventTest {
     }
 
     private fun shownStock(event: ReminderEvent) =
-        PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, event).content.stock
+        PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, event, false).content.stock
 
     private fun event(
         amount: String,

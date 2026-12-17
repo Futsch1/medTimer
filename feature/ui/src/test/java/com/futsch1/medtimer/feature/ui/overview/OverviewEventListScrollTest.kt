@@ -57,7 +57,8 @@ class OverviewEventListScrollTest {
                 medicineName = "Medicine A",
                 status = ReminderEvent.ReminderStatus.TAKEN,
                 remindedTimestamp = Instant.ofEpochSecond(id * 60L),
-            )
+            ),
+            ignorePreferences = false,
         )
     }.toPersistentList()
 

@@ -16,11 +16,12 @@ internal class TestOverviewEvent(
     id: Int,
     override val timestamp: Long,
     medicineName: String,
-    override val state: ReminderEventState = ReminderEventState.PENDING,
+    state: ReminderEventState = ReminderEventState.PENDING,
     override val reminderId: Int = id,
 ) : OverviewEvent(testPreferencesDataSource()) {
     override val stableKey = "test:$id"
     override val content = ReminderEventContent(
+        state = state,
         reminderType = ReminderType.TIME_BASED,
         time = Instant.ofEpochSecond(timestamp),
         medicineName = medicineName,

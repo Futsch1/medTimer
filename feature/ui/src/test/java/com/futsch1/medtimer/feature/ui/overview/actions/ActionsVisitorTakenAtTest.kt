@@ -272,6 +272,7 @@ class ActionsVisitorTakenAtTest {
     private fun simulatedReminderEvent(scheduledReminder: ScheduledReminder) = SimulatedReminderEvent(
         preferencesDataSource,
         SimulatedReminder(scheduledReminder, 0.0, 0.0),
+        false,
     )
 
     private fun idle() = shadowOf(activity.mainLooper).idle()
@@ -304,5 +305,6 @@ class ActionsVisitorTakenAtTest {
             status = status,
             medicineName = medicineName,
         ),
+        false,
     )
 }

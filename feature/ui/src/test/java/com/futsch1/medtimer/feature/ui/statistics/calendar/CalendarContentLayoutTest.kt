@@ -19,13 +19,16 @@ import androidx.window.core.layout.WindowSizeClass.Companion.BREAKPOINTS_V1
 import androidx.window.core.layout.computeWindowSizeClass
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.feature.ui.calendar.CalendarContent
-import com.futsch1.medtimer.feature.ui.calendar.CalendarDayEvent
+import com.futsch1.medtimer.core.domain.model.ReminderType
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -116,11 +119,12 @@ class CalendarContentLayoutTest {
                         CalendarContent(
                             dayEvents = mapOf(
                                 today to listOf(
-                                    CalendarDayEvent(
-                                        today.atTime(8, 0),
-                                        "1 tablet",
-                                        "Vitamin X 500 mg",
-                                        CalendarDayEvent.Status.TAKEN
+                                    ReminderEventContent(
+                                        state = ReminderEventState.TAKEN,
+                                        reminderType = ReminderType.TIME_BASED,
+                                        time = today.atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant(),
+                                        medicineName = "Vitamin X 500 mg",
+                                        dose = "1 tablet",
                                     ),
                                 ),
                             ),

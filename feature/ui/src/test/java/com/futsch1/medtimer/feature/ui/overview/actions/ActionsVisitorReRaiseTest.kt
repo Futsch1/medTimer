@@ -95,7 +95,7 @@ class ActionsVisitorReRaiseTest {
             stockHandled = true,
         )
         val pastReminderEvent =
-            PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, reminderEvent)
+            PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, reminderEvent, false)
 
         actionsVisitor.startVisit(Button.RERAISE).use {
             actionsVisitor.visit(pastReminderEvent)

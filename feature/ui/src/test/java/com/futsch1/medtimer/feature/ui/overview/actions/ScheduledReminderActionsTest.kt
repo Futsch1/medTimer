@@ -38,7 +38,8 @@ class ScheduledReminderActionsTest {
     private fun actionsFor(reminder: Reminder) = ScheduledReminderActions(
         SimulatedReminderEvent(
             preferencesDataSource,
-            SimulatedReminder(ScheduledReminder(Medicine.default(), reminder, Instant.ofEpochSecond(3600)), 0.0, 0.0)
+            SimulatedReminder(ScheduledReminder(Medicine.default(), reminder, Instant.ofEpochSecond(3600)), 0.0, 0.0),
+            false,
         )
     )
 }

@@ -82,5 +82,6 @@ class MultipleActionsTest {
             remindedTimestamp = Instant.ofEpochSecond(36_000),
             cannotBeSkipped = cannotBeSkipped,
         ),
+        false,
     )
 }

@@ -55,6 +55,7 @@ class TakenTimeViewModelTest {
     private val simulatedReminderEvent = SimulatedReminderEvent(
         preferencesDataSource,
         SimulatedReminder(ScheduledReminder(Medicine.default(), Reminder.default(), now), 0.0, 0.0),
+        false,
     )
     private val request = TakenTimeRequest(listOf(VisitedEvent.Scheduled(simulatedReminderEvent)))
 
