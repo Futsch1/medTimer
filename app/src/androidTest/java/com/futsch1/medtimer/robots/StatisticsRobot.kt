@@ -8,9 +8,9 @@ import androidx.compose.ui.test.performTextReplacement
 import com.futsch1.medtimer.core.domain.model.StatisticFragment
 import com.futsch1.medtimer.core.ui.ScreenTestTags
 import com.futsch1.medtimer.core.ui.component.SortableTableTestTags
+import com.futsch1.medtimer.feature.ui.calendar.CalendarTestTags
 import com.futsch1.medtimer.feature.ui.statistics.ANALYSIS_RANGES
 import com.futsch1.medtimer.feature.ui.statistics.StatisticsTestTags
-import com.futsch1.medtimer.feature.ui.statistics.calendar.CalendarTestTags
 import kotlin.test.assertTrue
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 

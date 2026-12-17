@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.statistics.calendar
+package com.futsch1.medtimer.feature.ui.calendar
 
 import androidx.compose.animation.animateColor
 import androidx.compose.animation.core.tween

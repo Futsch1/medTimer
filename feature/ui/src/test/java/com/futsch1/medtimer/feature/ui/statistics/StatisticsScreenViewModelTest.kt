@@ -13,6 +13,7 @@ import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.TagRepository
 import com.futsch1.medtimer.core.ui.TimeFormatter
 import com.futsch1.medtimer.core.ui.filter.TagEventFilter
+import com.futsch1.medtimer.feature.ui.calendar.CalendarEventsProvider
 import com.futsch1.medtimer.feature.ui.statistics.charts.ChartsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderTablePresenter
@@ -204,7 +205,10 @@ class StatisticsScreenViewModelTest {
         // One series named "Vitamin X" so its color is driven by the medicine flow.
         whenever(statisticsProvider.aggregate(any(), any())).thenReturn(
             ChartsData(
-                perDay = MedicinePerDayData(epochDays = listOf(0L), series = listOf(MedicineDaySeries("Vitamin X", listOf(1)))),
+                perDay = MedicinePerDayData(
+                    epochDays = listOf(0L),
+                    series = listOf(MedicineDaySeries("Vitamin X", listOf(1)))
+                ),
                 period = StatisticsProvider.TakenSkipped(0, 0),
                 total = StatisticsProvider.TakenSkipped(0, 0),
             )

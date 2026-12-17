@@ -56,17 +56,7 @@ class EditMedicineFragment : Fragment(), IconDialog.Callback {
     lateinit var ioDispatcher: CoroutineDispatcher
 
     @Inject
-    @Dispatcher(MedTimerDispatchers.Main)
-    lateinit var mainDispatcher: CoroutineDispatcher
-
-    @Inject
     lateinit var appOptionsActionsFactory: AppOptionsActionsFactory
-
-    @Inject
-    lateinit var linkedReminderHandlingFactory: LinkedReminderHandling.Factory
-
-    @Inject
-    lateinit var editMedicineSubmenusFactory: EditMedicineSubmenus.Factory
 
     @Inject
     lateinit var editMedicineActionsFactory: EditMedicineActions.Factory
@@ -76,9 +66,6 @@ class EditMedicineFragment : Fragment(), IconDialog.Callback {
 
     @Inject
     lateinit var timeFormatter: TimeFormatter
-
-    @Inject
-    lateinit var linkedReminderAlgorithms: LinkedReminderAlgorithms
 
     @Inject
     lateinit var medicineRepository: MedicineRepository

@@ -12,6 +12,7 @@ import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.TagRepository
 import com.futsch1.medtimer.core.ui.filter.TagEventFilter
+import com.futsch1.medtimer.feature.ui.calendar.CalendarEventsProvider
 import com.futsch1.medtimer.feature.ui.statistics.charts.ChartsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsPresenter
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderRowFilter

@@ -18,6 +18,8 @@ import androidx.window.core.layout.WindowSizeClass
 import androidx.window.core.layout.WindowSizeClass.Companion.BREAKPOINTS_V1
 import androidx.window.core.layout.computeWindowSizeClass
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.calendar.CalendarContent
+import com.futsch1.medtimer.feature.ui.calendar.CalendarDayEvent
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,7 +32,7 @@ import java.util.Locale
 import kotlin.test.assertTrue
 
 /**
- * Verifies the adaptive arrangement of [CalendarContent]: the event panel sits to the right of the
+ * Verifies the adaptive arrangement of [com.futsch1.medtimer.feature.ui.calendar.CalendarContent]: the event panel sits to the right of the
  * calendar on a tablet in landscape, and below it otherwise. WindowAdaptiveInfo is injected so the
  * width signal does not depend on host window metrics. The calendar is anchored by its month-year
  * navigation title (a sibling of the HorizontalCalendar) and the event panel by the leading status
@@ -54,7 +56,11 @@ class CalendarContentLayoutTest {
     @Test
     @Config(qualifiers = "land")
     fun `tablet landscape places the event panel to the right of the calendar`() {
-        setCalendar(width = 900.dp, height = 500.dp, windowSizeClass = BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 900f, heightDp = 500f))
+        setCalendar(
+            width = 900.dp,
+            height = 500.dp,
+            windowSizeClass = BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 900f, heightDp = 500f)
+        )
 
         val calendar = composeTestRule.onNodeWithText(calendarTitle).getBoundsInRoot()
         val event = composeTestRule.onNode(hasContentDescription("Taken")).getBoundsInRoot()
@@ -67,7 +73,11 @@ class CalendarContentLayoutTest {
 
     @Test
     fun `phone portrait stacks the event panel below the calendar`() {
-        setCalendar(width = 420.dp, height = 900.dp, windowSizeClass = BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 420f, heightDp = 900f))
+        setCalendar(
+            width = 420.dp,
+            height = 900.dp,
+            windowSizeClass = BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 420f, heightDp = 900f)
+        )
 
         val calendar = composeTestRule.onNodeWithText(calendarTitle).getBoundsInRoot()
         val event = composeTestRule.onNode(hasContentDescription("Taken")).getBoundsInRoot()
@@ -82,7 +92,11 @@ class CalendarContentLayoutTest {
     @Config(qualifiers = "port")
     fun `wide tablet in portrait stacks the event panel below the calendar`() {
         // Width passes the medium breakpoint, so only the orientation guard keeps the layout stacked.
-        setCalendar(width = 900.dp, height = 1200.dp, windowSizeClass = BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 900f, heightDp = 1200f))
+        setCalendar(
+            width = 900.dp,
+            height = 1200.dp,
+            windowSizeClass = BREAKPOINTS_V1.computeWindowSizeClass(widthDp = 900f, heightDp = 1200f)
+        )
 
         val calendar = composeTestRule.onNodeWithText(calendarTitle).getBoundsInRoot()
         val event = composeTestRule.onNode(hasContentDescription("Taken")).getBoundsInRoot()
@@ -102,7 +116,12 @@ class CalendarContentLayoutTest {
                         CalendarContent(
                             dayEvents = mapOf(
                                 today to listOf(
-                                    CalendarDayEvent(today.atTime(8, 0), "1 tablet", "Vitamin X 500 mg", CalendarDayEvent.Status.TAKEN),
+                                    CalendarDayEvent(
+                                        today.atTime(8, 0),
+                                        "1 tablet",
+                                        "Vitamin X 500 mg",
+                                        CalendarDayEvent.Status.TAKEN
+                                    ),
                                 ),
                             ),
                             windowAdaptiveInfo = WindowAdaptiveInfo(

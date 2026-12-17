@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.statistics.calendar
+package com.futsch1.medtimer.feature.ui.calendar
 
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import java.time.Duration

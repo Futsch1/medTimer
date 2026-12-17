@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.futsch1.medtimer.core.domain.model.StatisticFragment
 import com.futsch1.medtimer.core.ui.component.SortableTableRow
-import com.futsch1.medtimer.feature.ui.statistics.calendar.CalendarDayEvent
+import com.futsch1.medtimer.feature.ui.calendar.CalendarDayEvent
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap

@@ -58,7 +58,7 @@ class EditMedicineSubmenus @AssistedInject constructor(
             Submenu.CALENDAR -> {
                 val action =
                     EditMedicineFragmentDirections.actionEditMedicineFragmentToMedicineCalendarFragment(
-                        medicineId, 1, 9
+                        medicineId
                     )
                 try {
                     navController.navigate(action)

@@ -39,7 +39,7 @@ import com.futsch1.medtimer.core.domain.model.StatisticFragment
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
-import com.futsch1.medtimer.feature.ui.statistics.calendar.CalendarContent
+import com.futsch1.medtimer.feature.ui.calendar.CalendarContent
 import com.futsch1.medtimer.feature.ui.statistics.charts.ChartsContent
 import com.futsch1.medtimer.feature.ui.statistics.levels.LevelsContent
 import com.futsch1.medtimer.feature.ui.statistics.table.ReminderTable

@@ -6,6 +6,8 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.calendar.CalendarDayEvent
+import com.futsch1.medtimer.feature.ui.calendar.DayEventsCard
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,7 +18,7 @@ import java.time.LocalDate
 import kotlin.test.assertTrue
 
 /**
- * Verifies that each event row in [DayEventsCard] renders a leading status icon (labelled by status)
+ * Verifies that each event row in [com.futsch1.medtimer.feature.ui.calendar.DayEventsCard] renders a leading status icon (labelled by status)
  * for past events, while a SCHEDULED (future) event renders no status icon. The status label is
  * surfaced as the icon's content description, so it can be asserted without depending on tint or size.
  */
@@ -32,7 +34,13 @@ class DayEventsCardTest {
     @Test
     fun `a taken event renders a status icon labelled Taken`() {
         setEvents(
-            CalendarDayEvent(date.atTime(8, 0), "1 tablet", "Vitamin X 500 mg", CalendarDayEvent.Status.TAKEN, ReminderType.TIME_BASED),
+            CalendarDayEvent(
+                date.atTime(8, 0),
+                "1 tablet",
+                "Vitamin X 500 mg",
+                CalendarDayEvent.Status.TAKEN,
+                ReminderType.TIME_BASED
+            ),
         )
 
         composeTestRule.onNodeWithText("Vitamin X 500 mg", substring = true).assertExists()
@@ -45,7 +53,13 @@ class DayEventsCardTest {
     @Test
     fun `a scheduled event renders no status icon`() {
         setEvents(
-            CalendarDayEvent(date.atTime(20, 0), "1 capsule", "Supplement B", CalendarDayEvent.Status.SCHEDULED, ReminderType.WINDOWED_INTERVAL),
+            CalendarDayEvent(
+                date.atTime(20, 0),
+                "1 capsule",
+                "Supplement B",
+                CalendarDayEvent.Status.SCHEDULED,
+                ReminderType.WINDOWED_INTERVAL
+            ),
         )
 
         // The row still renders, but a future event carries no status label.
@@ -60,8 +74,13 @@ class DayEventsCardTest {
     fun `a taken event renders the taken time and interval`() {
         setEvents(
             CalendarDayEvent(
-                date.atTime(8, 0), "1 tablet", "Vitamin X 500 mg", CalendarDayEvent.Status.TAKEN, ReminderType.CONTINUOUS_INTERVAL,
-                takenTime = date.atTime(8, 42), interval = Duration.ofMinutes(150),
+                date.atTime(8, 0),
+                "1 tablet",
+                "Vitamin X 500 mg",
+                CalendarDayEvent.Status.TAKEN,
+                ReminderType.CONTINUOUS_INTERVAL,
+                takenTime = date.atTime(8, 42),
+                interval = Duration.ofMinutes(150),
             ),
         )
 

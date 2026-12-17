@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.statistics.calendar
+package com.futsch1.medtimer.feature.ui.calendar
 
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedContent
@@ -92,7 +92,7 @@ fun CalendarContent(
     val configuration = LocalConfiguration.current
     val isTabletLandscape = remember(windowAdaptiveInfo, configuration) {
         windowAdaptiveInfo.windowSizeClass.isWidthAtLeastBreakpoint(WIDTH_DP_MEDIUM_LOWER_BOUND) &&
-            configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
     }
 
     // The month grid; the caller supplies the calendar Modifier and the per-cell size cap. Shared by both
@@ -121,9 +121,11 @@ fun CalendarContent(
             modifier = cardModifier,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         ) {
-            Column(modifier = if (isTabletLandscape) Modifier
-                .fillMaxSize()
-                .padding(8.dp) else Modifier.padding(8.dp)) {
+            Column(
+                modifier = if (isTabletLandscape) Modifier
+                    .fillMaxSize()
+                    .padding(8.dp) else Modifier.padding(8.dp)
+            ) {
                 CalendarNavigationRow(
                     yearMonth = visibleMonth,
                     startMonth = startMonth,
@@ -144,9 +146,11 @@ fun CalendarContent(
                     // Fill the height under the nav row and size the grid to the largest square cells that fit
                     // both axes: 7 columns, and one row-height reserved for the weekday header above the six
                     // week rows of the EndOfGrid grid. The grid scales up while keeping its square aspect.
-                    BoxWithConstraints(modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()) {
+                    BoxWithConstraints(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    ) {
                         val cellSize = minOf(maxWidth / 7, maxHeight / 7)
                         calendarGrid(
                             Modifier
@@ -186,9 +190,11 @@ fun CalendarContent(
 
     if (isTabletLandscape) {
         Row(modifier = modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            calendarCard(Modifier
-                .weight(2f)
-                .fillMaxHeight())
+            calendarCard(
+                Modifier
+                    .weight(2f)
+                    .fillMaxHeight()
+            )
             eventPanel(Modifier.weight(1f))
         }
     } else {
@@ -229,10 +235,20 @@ private fun CalendarContentPreview() {
             CalendarContent(
                 dayEvents = mapOf(
                     today to listOf(
-                        CalendarDayEvent(today.atTime(8, 0), "1 tablet", "Vitamin X 500 mg", CalendarDayEvent.Status.TAKEN),
+                        CalendarDayEvent(
+                            today.atTime(8, 0),
+                            "1 tablet",
+                            "Vitamin X 500 mg",
+                            CalendarDayEvent.Status.TAKEN
+                        ),
                     ),
                     today.minusDays(2) to listOf(
-                        CalendarDayEvent(today.minusDays(2).atTime(20, 0), "2 ml", "Medicine A", CalendarDayEvent.Status.SKIPPED),
+                        CalendarDayEvent(
+                            today.minusDays(2).atTime(20, 0),
+                            "2 ml",
+                            "Medicine A",
+                            CalendarDayEvent.Status.SKIPPED
+                        ),
                     ),
                 ),
             )
@@ -255,10 +271,20 @@ private fun CalendarContentLandscapePreview() {
                 CalendarContent(
                     dayEvents = mapOf(
                         today to listOf(
-                            CalendarDayEvent(today.atTime(8, 0), "1 tablet", "Vitamin X 500 mg", CalendarDayEvent.Status.TAKEN),
+                            CalendarDayEvent(
+                                today.atTime(8, 0),
+                                "1 tablet",
+                                "Vitamin X 500 mg",
+                                CalendarDayEvent.Status.TAKEN
+                            ),
                         ),
                         today.minusDays(2) to listOf(
-                            CalendarDayEvent(today.minusDays(2).atTime(20, 0), "2 ml", "Medicine A", CalendarDayEvent.Status.SKIPPED),
+                            CalendarDayEvent(
+                                today.minusDays(2).atTime(20, 0),
+                                "2 ml",
+                                "Medicine A",
+                                CalendarDayEvent.Status.SKIPPED
+                            ),
                         ),
                     ),
                     windowAdaptiveInfo = WindowAdaptiveInfo(
