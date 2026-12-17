@@ -3,9 +3,9 @@ package com.futsch1.medtimer.feature.ui.overview
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.UserPreferences
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
@@ -16,11 +16,11 @@ internal class TestOverviewEvent(
     id: Int,
     override val timestamp: Long,
     medicineName: String,
-    override val state: OverviewState = OverviewState.PENDING,
+    override val state: ReminderEventState = ReminderEventState.PENDING,
     override val reminderId: Int = id,
 ) : OverviewEvent(testPreferencesDataSource()) {
     override val stableKey = "test:$id"
-    override val content = OverviewEventContent(
+    override val content = ReminderEventContent(
         reminderType = ReminderType.TIME_BASED,
         time = Instant.ofEpochSecond(timestamp),
         medicineName = medicineName,

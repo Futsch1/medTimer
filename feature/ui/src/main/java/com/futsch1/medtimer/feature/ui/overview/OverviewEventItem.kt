@@ -36,11 +36,12 @@ import com.futsch1.medtimer.core.ui.component.MedicineSwatch
 import com.futsch1.medtimer.core.ui.component.SelectableCard
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.event.EventContent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.StockChange
 import com.futsch1.medtimer.feature.ui.overview.actions.Actions
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.StockChange
 import com.futsch1.medtimer.feature.ui.overview.model.isResolved
 import java.time.Duration
 import java.time.Instant
@@ -90,7 +91,7 @@ enum class OverviewGroupPosition {
 @Composable
 @SuppressWarnings("kotlin:S107")
 fun OverviewEventItem(
-    content: OverviewEventContent,
+    content: ReminderEventContent,
     color: Int?,
     icon: ImageBitmap?,
     isSelected: Boolean,
@@ -227,8 +228,8 @@ private fun OverviewEventItemPreviewBase(color: Int?, isSelected: Boolean, withI
     MedTimerTheme {
         Surface {
             OverviewEventItem(
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME,
                     medicineName = "Vitamin D",
@@ -257,8 +258,8 @@ private fun OverviewEventItemPreviewSimple() {
     MedTimerTheme {
         Surface {
             OverviewEventItem(
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME,
                     medicineName = "Vitamin D",

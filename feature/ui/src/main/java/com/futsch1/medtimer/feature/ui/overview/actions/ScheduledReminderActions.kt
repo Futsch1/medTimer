@@ -1,6 +1,6 @@
 package com.futsch1.medtimer.feature.ui.overview.actions
 
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 
 class ScheduledReminderActions(
     val event: SimulatedReminderEvent

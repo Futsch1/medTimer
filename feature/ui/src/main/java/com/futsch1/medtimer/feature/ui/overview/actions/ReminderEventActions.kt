@@ -1,8 +1,8 @@
 package com.futsch1.medtimer.feature.ui.overview.actions
 
 import com.futsch1.medtimer.core.domain.model.ReminderType
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 
 class ReminderEventActions(
     val event: PastReminderEvent
@@ -38,18 +38,18 @@ fun PastReminderEvent.isStockEvent(): Boolean {
 fun PastReminderEvent.supportsIntention(intention: Intention): Boolean {
     return if (isStockEvent()) {
         when (intention) {
-            Intention.CONFIRM -> state == OverviewState.RAISED
-            Intention.DELETE -> state != OverviewState.RAISED
+            Intention.CONFIRM -> state == ReminderEventState.RAISED
+            Intention.DELETE -> state != ReminderEventState.RAISED
             else -> false
         }
     } else {
         when (intention) {
-            Intention.CONFIRM -> state != OverviewState.TAKEN
-            Intention.SKIP -> state != OverviewState.SKIPPED && !cannotBeSkipped
-            Intention.RESCHEDULE -> state == OverviewState.RAISED || state == OverviewState.PENDING
+            Intention.CONFIRM -> state != ReminderEventState.TAKEN
+            Intention.SKIP -> state != ReminderEventState.SKIPPED && !cannotBeSkipped
+            Intention.RESCHEDULE -> state == ReminderEventState.RAISED || state == ReminderEventState.PENDING
             Intention.SET_TIME -> true
-            Intention.RERAISE -> state != OverviewState.RAISED && state != OverviewState.PENDING && reminderId != -1
-            Intention.DELETE -> state != OverviewState.RAISED && state != OverviewState.PENDING
+            Intention.RERAISE -> state != ReminderEventState.RAISED && state != ReminderEventState.PENDING && reminderId != -1
+            Intention.DELETE -> state != ReminderEventState.RAISED && state != ReminderEventState.PENDING
         }
     }
 }

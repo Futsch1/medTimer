@@ -6,6 +6,8 @@ import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.UserPreferences
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.StockChange
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Before
 import org.junit.Test
@@ -52,7 +54,12 @@ class PastReminderEventTest {
 
     @Test
     fun `should show the stock a pending dose of a later day takes`() {
-        val event = event(amount = "2", status = ReminderEvent.ReminderStatus.RAISED, day = currentDay.plusDays(1), stock = 10.0)
+        val event = event(
+            amount = "2",
+            status = ReminderEvent.ReminderStatus.RAISED,
+            day = currentDay.plusDays(1),
+            stock = 10.0
+        )
 
         assertEquals(StockChange(10.0, 8.0, "pills"), shownStock(event))
     }
@@ -73,7 +80,12 @@ class PastReminderEventTest {
 
     @Test
     fun `should show no stock for a pending dose of a past day`() {
-        val event = event(amount = "2", status = ReminderEvent.ReminderStatus.RAISED, day = currentDay.minusDays(1), stock = 10.0)
+        val event = event(
+            amount = "2",
+            status = ReminderEvent.ReminderStatus.RAISED,
+            day = currentDay.minusDays(1),
+            stock = 10.0
+        )
 
         assertNull(shownStock(event))
     }
@@ -110,8 +122,9 @@ class PastReminderEventTest {
 
     @Test
     fun `should show no stock for a pending out of stock reminder`() {
-        val event = event(amount = "10 pills", status = ReminderEvent.ReminderStatus.RAISED, day = currentDay, stock = 10.0)
-            .copy(reminderType = ReminderType.OUT_OF_STOCK)
+        val event =
+            event(amount = "10 pills", status = ReminderEvent.ReminderStatus.RAISED, day = currentDay, stock = 10.0)
+                .copy(reminderType = ReminderType.OUT_OF_STOCK)
 
         assertNull(shownStock(event))
     }

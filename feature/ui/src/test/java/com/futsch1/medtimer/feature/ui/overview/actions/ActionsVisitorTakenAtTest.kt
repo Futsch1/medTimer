@@ -11,9 +11,9 @@ import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.VariableAmountHandler
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -132,7 +132,13 @@ class ActionsVisitorTakenAtTest {
         takeAt(at(today, 8, 15))
 
         val ids = argumentCaptor<List<Int>>()
-        verifyBlocking(commandBus) { markReminderEvents(ids.capture(), eq(ReminderEvent.ReminderStatus.TAKEN), eq(at(today, 8, 15))) }
+        verifyBlocking(commandBus) {
+            markReminderEvents(
+                ids.capture(),
+                eq(ReminderEvent.ReminderStatus.TAKEN),
+                eq(at(today, 8, 15))
+            )
+        }
         assertEquals(setOf(1, 2, 3), ids.firstValue.toSet())
     }
 
@@ -151,7 +157,12 @@ class ActionsVisitorTakenAtTest {
 
         // The handler calls this only after OK on the amount dialog.
         assertEquals(3, runBlocking { request.reminderEventId() })
-        verifyBlocking(reminderEventCreator) { getOrCreateReminderEvent(scheduledReminder, scheduledReminder.timestamp.epochSecond) }
+        verifyBlocking(reminderEventCreator) {
+            getOrCreateReminderEvent(
+                scheduledReminder,
+                scheduledReminder.timestamp.epochSecond
+            )
+        }
         verifyBlocking(commandBus, never()) { markReminderEvents(any(), any(), anyOrNull()) }
     }
 
@@ -195,7 +206,13 @@ class ActionsVisitorTakenAtTest {
         )
         takeAt(at(today, 8, 15))
 
-        verifyBlocking(commandBus) { markReminderEvents(listOf(1, 2), ReminderEvent.ReminderStatus.TAKEN, at(today, 8, 15)) }
+        verifyBlocking(commandBus) {
+            markReminderEvents(
+                listOf(1, 2),
+                ReminderEvent.ReminderStatus.TAKEN,
+                at(today, 8, 15)
+            )
+        }
         assertEquals(listOf(3), amountRequests(at(today, 8, 15)).map { runBlocking { it.reminderEventId() } })
     }
 
@@ -208,7 +225,9 @@ class ActionsVisitorTakenAtTest {
         )
         takeAt(at(today, 8, 15))
 
-        assertEquals(listOf("Medicine A", "Medicine B", "Medicine C"), amountRequests(at(today, 8, 15)).map { it.medicineName })
+        assertEquals(
+            listOf("Medicine A", "Medicine B", "Medicine C"),
+            amountRequests(at(today, 8, 15)).map { it.medicineName })
     }
 
     @Test
@@ -257,7 +276,8 @@ class ActionsVisitorTakenAtTest {
 
     private fun idle() = shadowOf(activity.mainLooper).idle()
 
-    private fun at(date: LocalDate, hour: Int, minute: Int): Instant = date.atTime(hour, minute).atZone(zone).toInstant()
+    private fun at(date: LocalDate, hour: Int, minute: Int): Instant =
+        date.atTime(hour, minute).atZone(zone).toInstant()
 
     private fun stubCreatedEvent(scheduledReminder: ScheduledReminder, reminderEventId: Int) {
         reminderEventCreator.stub {

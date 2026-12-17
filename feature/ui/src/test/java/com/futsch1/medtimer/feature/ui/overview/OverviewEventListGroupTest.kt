@@ -26,11 +26,11 @@ import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.SystemDateTimeFormat
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
@@ -192,9 +192,9 @@ class OverviewEventListGroupTest {
     fun `taken and skipped rows strike through the medicine name and open rows do not`() {
         setList(
             listOf(
-                TestOverviewEvent(id = 1, timestamp = nine, medicineName = "One", state = OverviewState.TAKEN),
-                TestOverviewEvent(id = 2, timestamp = nine, medicineName = "Two", state = OverviewState.SKIPPED),
-                TestOverviewEvent(id = 3, timestamp = nine, medicineName = "Three", state = OverviewState.RAISED),
+                TestOverviewEvent(id = 1, timestamp = nine, medicineName = "One", state = ReminderEventState.TAKEN),
+                TestOverviewEvent(id = 2, timestamp = nine, medicineName = "Two", state = ReminderEventState.SKIPPED),
+                TestOverviewEvent(id = 3, timestamp = nine, medicineName = "Three", state = ReminderEventState.RAISED),
             ),
         )
 

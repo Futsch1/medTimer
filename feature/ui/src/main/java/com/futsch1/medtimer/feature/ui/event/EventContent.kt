@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.overview
+package com.futsch1.medtimer.feature.ui.event
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -45,11 +45,6 @@ import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.formatDuration
 import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
 import com.futsch1.medtimer.core.ui.time.rememberFormattedTime
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.StockChange
-import com.futsch1.medtimer.feature.ui.overview.model.getDrawableResource
-import com.futsch1.medtimer.feature.ui.overview.model.getStringResource
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -60,7 +55,7 @@ private val DETAIL_ICON_SIZE = 16.dp
 
 @Composable
 fun EventContent(
-    content: OverviewEventContent,
+    content: ReminderEventContent,
     modifier: Modifier = Modifier,
     strikeThrough: Boolean = false,
     mayHideTime: Boolean = false,
@@ -154,16 +149,20 @@ fun EventContent(
     }
 }
 
-@Composable private fun StatusAndTypeIcon(content: OverviewEventContent,
-                                          fadeSpec: FiniteAnimationSpec<Float>,
-                                          showStatusIcon: Boolean = false)
-{
+@Composable
+private fun StatusAndTypeIcon(
+    content: ReminderEventContent,
+    fadeSpec: FiniteAnimationSpec<Float>,
+    showStatusIcon: Boolean = false
+) {
     if (showStatusIcon) {
         Crossfade(content.state, animationSpec = fadeSpec) {
             Icon(
                 painter = painterResource(it.getDrawableResource()),
                 contentDescription = stringResource(it.getStringResource()),
-                modifier = Modifier.size(DETAIL_ICON_SIZE).padding(end = 2.dp),
+                modifier = Modifier
+                    .size(DETAIL_ICON_SIZE)
+                    .padding(end = 2.dp),
             )
         }
     }
@@ -208,8 +207,8 @@ private fun MinimalEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.CONTINUOUS_INTERVAL,
                     time = PREVIEW_TIME,
                     medicineName = "Ibuprofen",
@@ -226,8 +225,8 @@ private fun SkipTimeContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.CONTINUOUS_INTERVAL,
                     time = PREVIEW_TIME,
                     medicineName = "Ibuprofen",
@@ -246,8 +245,8 @@ private fun TakenWithIntervalEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME,
                     medicineName = "Vitamin D + Vitamin C + Vitamin E",
@@ -266,8 +265,8 @@ private fun StockChangeEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.CONTINUOUS_INTERVAL,
                     time = PREVIEW_TIME,
                     medicineName = "Paracetamol",
@@ -285,8 +284,8 @@ private fun ExpirationEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.EXPIRATION_DATE,
                     time = PREVIEW_TIME,
                     medicineName = "Amoxicillin",
@@ -304,8 +303,8 @@ private fun RelativeTimeEventContentPreview() {
     MedTimerTheme {
         Surface {
             EventContent(
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.CONTINUOUS_INTERVAL,
                     time = PREVIEW_TIME,
                     medicineName = "Ibuprofen",

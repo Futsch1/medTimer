@@ -39,6 +39,7 @@ import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
+import com.futsch1.medtimer.feature.ui.event.EventDialog
 import java.time.LocalDate
 
 object MedicineDetailsTestTags {

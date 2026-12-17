@@ -17,9 +17,9 @@ import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.VariableAmountHandler
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -91,7 +91,12 @@ class ActionsVisitorMixedActionsTest {
         val scheduled = scheduledReminder(stock = true)
         val event = reminderEvent(10, type = ReminderType.OUT_OF_STOCK)
         runBlocking {
-            whenever(reminderEventCreator.getOrCreateReminderEvent(scheduled, scheduled.timestamp.epochSecond)).thenReturn(event)
+            whenever(
+                reminderEventCreator.getOrCreateReminderEvent(
+                    scheduled,
+                    scheduled.timestamp.epochSecond
+                )
+            ).thenReturn(event)
         }
 
         dispatch(Button.ACKNOWLEDGED, MultipleActions(listOf(scheduledEvent(scheduled))))

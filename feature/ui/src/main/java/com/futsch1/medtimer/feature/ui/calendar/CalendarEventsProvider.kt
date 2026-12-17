@@ -7,9 +7,9 @@ import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -31,7 +31,7 @@ class CalendarEventsProvider @Inject constructor(
     fun structuredEventsFlow(
         medicineId: Int,
         pastMonths: Int
-    ): Flow<Map<LocalDate, List<OverviewEventContent>>> {
+    ): Flow<Map<LocalDate, List<ReminderEventContent>>> {
         val currentMonth = YearMonth.now()
         val zone = ZoneId.systemDefault()
         val startInstant = currentMonth.minusMonths(pastMonths.toLong())
@@ -54,17 +54,17 @@ class CalendarEventsProvider @Inject constructor(
     suspend fun getStructuredEvents(
         medicineId: Int,
         pastMonths: Int
-    ): Map<LocalDate, List<OverviewEventContent>> =
+    ): Map<LocalDate, List<ReminderEventContent>> =
         structuredEventsFlow(medicineId, pastMonths).first()
 
     private fun buildEntriesByDay(
         pastEvents: List<ReminderEvent>,
         simulatedReminders: List<SimulatedReminder>,
         medicine: Medicine?
-    ): Map<LocalDate, List<OverviewEventContent>> {
+    ): Map<LocalDate, List<ReminderEventContent>> {
         val zone = ZoneId.systemDefault()
 
-        val entriesByDay = LinkedHashMap<LocalDate, MutableList<OverviewEventContent>>()
+        val entriesByDay = LinkedHashMap<LocalDate, MutableList<ReminderEventContent>>()
 
         for (reminderEvent in pastEvents) {
             if (medicine == null ||

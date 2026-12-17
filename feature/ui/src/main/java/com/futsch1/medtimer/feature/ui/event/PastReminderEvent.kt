@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.overview.model
+package com.futsch1.medtimer.feature.ui.event
 
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.common.time.TimeAccess
@@ -6,6 +6,7 @@ import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
+import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -27,7 +28,7 @@ class PastReminderEvent @AssistedInject constructor(
 
     private val preferences = preferencesDataSource.preferences.value
 
-    override val content: OverviewEventContent = OverviewEventContent(
+    override val content: ReminderEventContent = ReminderEventContent(
         state = mapReminderEventState(reminderEvent),
         reminderType = reminderEvent.reminderType,
         time = reminderEvent.remindedTimestamp.takeIf { preferences.showRemindedTimeInOverview || ignorePreferences },
@@ -98,22 +99,22 @@ class PastReminderEvent @AssistedInject constructor(
         reminderEvent.remindedTimestamp.atZone(timeAccess.systemZone()).toLocalDate()
             .isBefore(timeAccess.localDate())
 
-    private fun mapReminderEventState(reminderEvent: ReminderEvent): OverviewState {
+    private fun mapReminderEventState(reminderEvent: ReminderEvent): ReminderEventState {
         return when (reminderEvent.status) {
             ReminderEvent.ReminderStatus.RAISED -> {
                 if (reminderEvent.remindedTimestamp <= timeAccess.now()) {
                     if (isLocationSnooze(reminderEvent)) {
-                        OverviewState.LOCATION
+                        ReminderEventState.LOCATION
                     } else {
-                        OverviewState.RAISED
+                        ReminderEventState.RAISED
                     }
-                } else OverviewState.PENDING
+                } else ReminderEventState.PENDING
             }
 
-            ReminderEvent.ReminderStatus.TAKEN -> OverviewState.TAKEN
-            ReminderEvent.ReminderStatus.SKIPPED -> OverviewState.SKIPPED
-            ReminderEvent.ReminderStatus.ACKNOWLEDGED -> OverviewState.TAKEN
-            ReminderEvent.ReminderStatus.DELETED -> OverviewState.SKIPPED
+            ReminderEvent.ReminderStatus.TAKEN -> ReminderEventState.TAKEN
+            ReminderEvent.ReminderStatus.SKIPPED -> ReminderEventState.SKIPPED
+            ReminderEvent.ReminderStatus.ACKNOWLEDGED -> ReminderEventState.TAKEN
+            ReminderEvent.ReminderStatus.DELETED -> ReminderEventState.SKIPPED
         }
     }
 

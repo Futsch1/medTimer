@@ -1,10 +1,11 @@
-package com.futsch1.medtimer.feature.ui.overview.model
+package com.futsch1.medtimer.feature.ui.event
 
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
+import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -23,8 +24,8 @@ class SimulatedReminderEvent @AssistedInject constructor(
 
     val scheduledReminder = simulatedReminder.scheduledReminder
 
-    override val content: OverviewEventContent = OverviewEventContent(
-        state = OverviewState.PENDING,
+    override val content: ReminderEventContent = ReminderEventContent(
+        state = ReminderEventState.PENDING,
         reminderType = scheduledReminder.reminder.reminderType,
         time = scheduledReminder.timestamp.takeIf { preferencesDataSource.preferences.value.showRemindedTimeInOverview || ignorePreferences },
         medicineName = scheduledReminder.medicine.name,

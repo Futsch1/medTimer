@@ -51,8 +51,8 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -285,7 +285,11 @@ private fun ArcActionButtons(
                 (anchorCenter.x - scrimRadius).roundToInt(),
                 (anchorCenter.y - scrimRadius).roundToInt(),
             )
-            placeArcTargets(targets, anchorCenter, fanRight = (layoutDirection == LayoutDirection.Ltr) != fanTowardsStart)
+            placeArcTargets(
+                targets,
+                anchorCenter,
+                fanRight = (layoutDirection == LayoutDirection.Ltr) != fanTowardsStart
+            )
             anchor.place(
                 (anchorCenter.x - anchor.width / 2f).roundToInt(),
                 (anchorCenter.y - anchor.height / 2f).roundToInt(),
@@ -408,7 +412,7 @@ private fun ArcActionMenuPreview(buttons: List<Button>) {
                 revealedCount = buttons.size,
                 expanded = true,
                 anchorCenter = anchorCenter,
-                anchorContent = { EventStateButtonFace(OverviewState.RAISED) },
+                anchorContent = { EventStateButtonFace(ReminderEventState.RAISED) },
                 onDismissRequest = {},
                 onAction = {},
             )

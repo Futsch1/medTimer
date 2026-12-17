@@ -1,6 +1,7 @@
 package com.futsch1.medtimer.feature.ui.overview.model
 
 import com.futsch1.medtimer.feature.reminders.api.scheduling.groupBySameTime
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toPersistentList
 
@@ -8,7 +9,7 @@ import kotlinx.collections.immutable.toPersistentList
 data class OverviewGroup(val timestamp: Long, val events: ImmutableList<OverviewEvent>)
 
 /** Taken or skipped: nothing is left to do for the event. */
-val OverviewState.isResolved: Boolean get() = this == OverviewState.TAKEN || this == OverviewState.SKIPPED
+val ReminderEventState.isResolved: Boolean get() = this == ReminderEventState.TAKEN || this == ReminderEventState.SKIPPED
 
 /**
  * The order of the overview events: by reminder time, then by reminder, so that a row keeps its slot

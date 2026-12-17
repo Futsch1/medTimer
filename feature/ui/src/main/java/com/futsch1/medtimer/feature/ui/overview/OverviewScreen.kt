@@ -46,12 +46,12 @@ import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.rememberFormattedDate
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders.Companion.DEFAULT_SIMULATION_DAYS
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.actions.MultipleActions
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewGroup
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import com.google.gson.Gson
 import kotlinx.collections.immutable.ImmutableList
@@ -250,7 +250,10 @@ fun OverviewScreen(
                             (
                                     slideIntoContainer(towards = direction, animationSpec = tween(500)) togetherWith
                                             (
-                                                    slideOutOfContainer(towards = direction, animationSpec = tween(500)) +
+                                                    slideOutOfContainer(
+                                                        towards = direction,
+                                                        animationSpec = tween(500)
+                                                    ) +
                                                             ExitTransition.KeepUntilTransitionsFinished
                                                     )
                                     )
@@ -296,7 +299,7 @@ private class PreviewOverviewEvent(
     override val stableKey: String,
     override val reminderId: Int,
     override val timestamp: Long,
-    override val content: OverviewEventContent,
+    override val content: ReminderEventContent,
     preferencesDataSource: PreferencesDataSource,
 ) : OverviewEvent(preferencesDataSource) {
     override val icon = 0
@@ -317,8 +320,8 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                 stableKey = "preview:1",
                 reminderId = 1,
                 timestamp = PREVIEW_TIME.epochSecond,
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME,
                     medicineName = "Vitamin D",
@@ -331,8 +334,8 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                 stableKey = "preview:2",
                 reminderId = 2,
                 timestamp = PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
-                content = OverviewEventContent(
-                    state = OverviewState.RAISED,
+                content = ReminderEventContent(
+                    state = ReminderEventState.RAISED,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Ibuprofen",
@@ -344,8 +347,8 @@ private fun rememberPreviewEvents(): List<OverviewEvent> {
                 stableKey = "preview:3",
                 reminderId = 3,
                 timestamp = PREVIEW_TIME.plus(Duration.ofHours(8)).epochSecond,
-                content = OverviewEventContent(
-                    state = OverviewState.SKIPPED,
+                content = ReminderEventContent(
+                    state = ReminderEventState.SKIPPED,
                     reminderType = ReminderType.TIME_BASED,
                     time = PREVIEW_TIME.plus(Duration.ofHours(8)),
                     medicineName = "Antibiotic",

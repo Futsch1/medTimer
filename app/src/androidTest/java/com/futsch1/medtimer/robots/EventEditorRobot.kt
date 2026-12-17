@@ -12,7 +12,7 @@ import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.espresso.Espresso.pressBack
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.core.ui.component.SaveChangesTestTags
-import com.futsch1.medtimer.feature.ui.overview.EditEventTestTags
+import com.futsch1.medtimer.feature.ui.event.EditEventTestTags
 import com.futsch1.medtimer.feature.ui.overview.MedicineDetailsTestTags
 import java.time.Instant
 import java.time.ZoneId
@@ -56,13 +56,17 @@ class EventEditorRobot(
         block()
     }
 
-    fun assertName(expected: String) = assertShown(editor, hasTestTag(EditEventTestTags.NAME) and hasText(expected, substring = true))
+    fun assertName(expected: String) =
+        assertShown(editor, hasTestTag(EditEventTestTags.NAME) and hasText(expected, substring = true))
 
-    fun assertNameDoesNotContain(text: String) = editor.assertAbsent(hasTestTag(EditEventTestTags.NAME) and hasText(text, substring = true))
+    fun assertNameDoesNotContain(text: String) =
+        editor.assertAbsent(hasTestTag(EditEventTestTags.NAME) and hasText(text, substring = true))
 
-    fun assertAmount(expected: String) = assertShown(editor, hasTestTag(EditEventTestTags.AMOUNT) and hasText(expected, substring = true))
+    fun assertAmount(expected: String) =
+        assertShown(editor, hasTestTag(EditEventTestTags.AMOUNT) and hasText(expected, substring = true))
 
-    fun assertNotes(expected: String) = assertShown(editor, hasTestTag(EditEventTestTags.NOTES) and hasText(expected, substring = true))
+    fun assertNotes(expected: String) =
+        assertShown(editor, hasTestTag(EditEventTestTags.NOTES) and hasText(expected, substring = true))
 
     /** For events that open the read-only medicine details instead of the editor. */
     fun assertMedicineNotes(expected: String) = assertMedicineDetails(expected)

@@ -15,13 +15,13 @@ import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsVisitor
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.actions.ReminderEventCreator
 import com.futsch1.medtimer.feature.ui.overview.actions.RescheduleRequest
 import com.futsch1.medtimer.feature.ui.overview.actions.Rescheduler
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -81,7 +81,13 @@ class RescheduleTest {
         whenever(preferencesDataSource.preferences).thenReturn(MutableStateFlow(UserPreferences.default()))
         whenever(persistentDataDataSource.getPendingLocationSnoozes()).thenReturn(emptyList())
         whenever(timeAccess.now()).thenReturn(remindedAt.plusSeconds(60))
-        val rescheduler = Rescheduler(reminderEventRepository, reminderEventCreator, preferencesDataSource, commandBus, CoroutineScope(testDispatcher))
+        val rescheduler = Rescheduler(
+            reminderEventRepository,
+            reminderEventCreator,
+            preferencesDataSource,
+            commandBus,
+            CoroutineScope(testDispatcher)
+        )
         viewModel = RescheduleViewModel(rescheduler)
     }
 

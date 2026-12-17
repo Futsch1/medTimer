@@ -18,6 +18,9 @@ import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.ui.component.PickerTestTags
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.event.EditEventDialog
+import com.futsch1.medtimer.feature.ui.event.EditEventDialogViewModel
+import com.futsch1.medtimer.feature.ui.event.EditEventTestTags
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
@@ -58,7 +61,12 @@ class EditEventDialogTest {
                 EditEventDialog(
                     reminderEventId = EVENT.reminderEventId,
                     onDismissRequest = { dismissed++ },
-                    windowAdaptiveInfo = WindowAdaptiveInfo(BREAKPOINTS_V2.computeWindowSizeClass(widthDp = widthDp, heightDp = heightDp), Posture()),
+                    windowAdaptiveInfo = WindowAdaptiveInfo(
+                        BREAKPOINTS_V2.computeWindowSizeClass(
+                            widthDp = widthDp,
+                            heightDp = heightDp
+                        ), Posture()
+                    ),
                     viewModel = viewModel,
                 )
             }

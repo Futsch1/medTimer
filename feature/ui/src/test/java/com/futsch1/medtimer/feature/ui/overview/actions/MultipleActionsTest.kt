@@ -6,7 +6,7 @@ import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.domain.model.UserPreferences
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Test
 import org.mockito.kotlin.mock

@@ -50,8 +50,7 @@ import androidx.window.core.layout.computeWindowSizeClass
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.time.currentLocale
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
 import com.futsch1.medtimer.feature.ui.rememberFirstDayOfWeek
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
@@ -67,7 +66,7 @@ import java.time.format.TextStyle
 
 @Composable
 fun CalendarContent(
-    dayEvents: Map<LocalDate, List<OverviewEventContent>>,
+    dayEvents: Map<LocalDate, List<ReminderEventContent>>,
     modifier: Modifier = Modifier,
     pastMonths: Int = 3,
     futureMonths: Int = 0,

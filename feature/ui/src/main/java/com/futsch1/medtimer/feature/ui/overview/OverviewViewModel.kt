@@ -18,10 +18,10 @@ import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
 import com.futsch1.medtimer.feature.ui.TagFilterViewModel
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import com.futsch1.medtimer.feature.ui.overview.model.overviewEventOrder
 import dagger.assisted.Assisted
@@ -355,10 +355,10 @@ internal fun minuteTickerFlow(
 private const val MILLIS_PER_MINUTE = 60_000L
 
 /** Whether an event in [state] is listed while [activeFilters] are checked; no checked filter lists every event. */
-internal fun isListedWithFilters(state: OverviewState, activeFilters: Set<OverviewFilter>): Boolean =
+internal fun isListedWithFilters(state: ReminderEventState, activeFilters: Set<OverviewFilter>): Boolean =
     activeFilters.isEmpty() || when (state) {
-        OverviewState.PENDING -> OverviewFilter.SCHEDULED
-        OverviewState.RAISED, OverviewState.LOCATION -> OverviewFilter.RAISED
-        OverviewState.TAKEN -> OverviewFilter.TAKEN
-        OverviewState.SKIPPED -> OverviewFilter.SKIPPED
+        ReminderEventState.PENDING -> OverviewFilter.SCHEDULED
+        ReminderEventState.RAISED, ReminderEventState.LOCATION -> OverviewFilter.RAISED
+        ReminderEventState.TAKEN -> OverviewFilter.TAKEN
+        ReminderEventState.SKIPPED -> OverviewFilter.SKIPPED
     } in activeFilters

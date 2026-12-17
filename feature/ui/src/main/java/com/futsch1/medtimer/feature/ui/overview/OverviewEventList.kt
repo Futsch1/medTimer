@@ -55,15 +55,15 @@ import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.rememberMedicineIcon
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.StockChange
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsFactory
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
 import com.futsch1.medtimer.feature.ui.overview.actions.MultipleActions
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewGroup
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
-import com.futsch1.medtimer.feature.ui.overview.model.StockChange
 import com.futsch1.medtimer.feature.ui.overview.model.groupOverviewEvents
 import com.google.gson.Gson
 import kotlinx.collections.immutable.ImmutableList
@@ -182,7 +182,8 @@ fun OverviewEventList(
                         onRailAnchor = { button ->
                             listCoordinates?.takeIf { it.isAttached }?.let { list ->
                                 // Root coordinates can use stale cached positions for lazy items.
-                                railAnchors[event.stableKey] = list.localPositionOf(button, Offset(0f, button.size.height / 2f)).y
+                                railAnchors[event.stableKey] =
+                                    list.localPositionOf(button, Offset(0f, button.size.height / 2f)).y
                             }
                         },
                     )
@@ -230,7 +231,7 @@ private fun InitialScrollEffect(
         }
         scrolled = true
         val groupIndex = groups.indexOfFirst { group ->
-            group.events.any { it.content.state == OverviewState.PENDING || it.content.state == OverviewState.RAISED }
+            group.events.any { it.content.state == ReminderEventState.PENDING || it.content.state == ReminderEventState.RAISED }
         }
         if (groupIndex >= 0) {
             listState.scrollToItem(groupStartIndices[groupIndex])
@@ -317,7 +318,7 @@ private class EventListPreviewEvent(
     override val stableKey: String,
     override val reminderId: Int,
     override val timestamp: Long,
-    override val content: OverviewEventContent,
+    override val content: ReminderEventContent,
     preferencesDataSource: PreferencesDataSource,
     override val icon: Int = 0,
     override val color: Int? = null,
@@ -338,8 +339,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 stableKey = "preview:1",
                 reminderId = 1,
                 timestamp = EVENT_LIST_PREVIEW_TIME.epochSecond,
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME,
                     medicineName = "Vitamin D",
@@ -355,8 +356,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 stableKey = "preview:2",
                 reminderId = 2,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
-                content = OverviewEventContent(
-                    state = OverviewState.RAISED,
+                content = ReminderEventContent(
+                    state = ReminderEventState.RAISED,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Ibuprofen for occasional headaches",
@@ -369,8 +370,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 stableKey = "preview:4",
                 reminderId = 4,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
-                content = OverviewEventContent(
-                    state = OverviewState.PENDING,
+                content = ReminderEventContent(
+                    state = ReminderEventState.PENDING,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Magnesium",
@@ -385,8 +386,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 stableKey = "preview:5",
                 reminderId = 5,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)).epochSecond,
-                content = OverviewEventContent(
-                    state = OverviewState.SKIPPED,
+                content = ReminderEventContent(
+                    state = ReminderEventState.SKIPPED,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(4)),
                     medicineName = "Selen",
@@ -398,8 +399,8 @@ private fun rememberEventListPreviewGroups(): ImmutableList<OverviewGroup> {
                 stableKey = "preview:3",
                 reminderId = 3,
                 timestamp = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)).epochSecond,
-                content = OverviewEventContent(
-                    state = OverviewState.TAKEN,
+                content = ReminderEventContent(
+                    state = ReminderEventState.TAKEN,
                     reminderType = ReminderType.TIME_BASED,
                     time = EVENT_LIST_PREVIEW_TIME.plus(Duration.ofHours(8)),
                     medicineName = "Antibiotic",

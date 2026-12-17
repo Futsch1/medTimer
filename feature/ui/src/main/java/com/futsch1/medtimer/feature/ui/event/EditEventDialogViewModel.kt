@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.overview
+package com.futsch1.medtimer.feature.ui.event
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -119,7 +119,11 @@ class EditEventDialogViewModel @AssistedInject constructor(
                 amount = edits.amount,
                 notes = edits.notes,
                 remindedTimestamp = computeTimestamp(event.remindedTimestamp, edits.remindedTime, edits.remindedDate),
-                processedTimestamp = computeTimestamp(event.processedTimestamp, edits.processedTime, edits.processedDate),
+                processedTimestamp = computeTimestamp(
+                    event.processedTimestamp,
+                    edits.processedTime,
+                    edits.processedDate
+                ),
                 status = edits.status ?: event.status
             )
 
@@ -172,10 +176,16 @@ class EditEventDialogViewModel @AssistedInject constructor(
         }
 
         commandBus.processStockHandling(correction, medicineId, edited.processedTimestamp.epochSecond)
-        return if (corrected.stockAfter >= 0) corrected.copy(stockAfter = maxOf(0.0, corrected.stockAfter - correction)) else corrected
+        return if (corrected.stockAfter >= 0) corrected.copy(
+            stockAfter = maxOf(
+                0.0,
+                corrected.stockAfter - correction
+            )
+        ) else corrected
     }
 
-    private fun Instant.toLocalMinute(): LocalDateTime = atZone(zoneId).toLocalDateTime().truncatedTo(ChronoUnit.MINUTES)
+    private fun Instant.toLocalMinute(): LocalDateTime =
+        atZone(zoneId).toLocalDateTime().truncatedTo(ChronoUnit.MINUTES)
 
     private fun computeTimestamp(original: Instant, time: LocalTime, date: LocalDate): Instant {
         val withTime = TimeHelper.changeTimeMinutes(original, time.hour * 60 + time.minute)

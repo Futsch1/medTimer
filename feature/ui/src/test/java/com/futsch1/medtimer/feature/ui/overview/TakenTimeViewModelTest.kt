@@ -8,10 +8,10 @@ import com.futsch1.medtimer.core.domain.model.ScheduledReminder
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.ui.TimeFormatter
+import com.futsch1.medtimer.feature.ui.event.SimulatedReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.TakenTimePickerState.Step
 import com.futsch1.medtimer.feature.ui.overview.actions.TakenTimeRequest
 import com.futsch1.medtimer.feature.ui.overview.actions.VisitedEvent
-import com.futsch1.medtimer.feature.ui.overview.model.SimulatedReminderEvent
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.toList
@@ -226,5 +226,6 @@ class TakenTimeViewModelTest {
         return confirmations
     }
 
-    private fun at(date: LocalDate, hour: Int, minute: Int): Instant = date.atTime(hour, minute).atZone(zone).toInstant()
+    private fun at(date: LocalDate, hour: Int, minute: Int): Instant =
+        date.atTime(hour, minute).atZone(zone).toInstant()
 }

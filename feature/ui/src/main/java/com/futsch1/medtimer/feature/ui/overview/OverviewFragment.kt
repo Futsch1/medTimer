@@ -22,6 +22,11 @@ import com.futsch1.medtimer.feature.ui.AppOptionsActionsFactory
 import com.futsch1.medtimer.feature.ui.AppOptionsMenuHost
 import com.futsch1.medtimer.feature.ui.AppOptionsViewModel
 import com.futsch1.medtimer.feature.ui.TagFilterViewModel
+import com.futsch1.medtimer.feature.ui.event.EventDialog
+import com.futsch1.medtimer.feature.ui.event.EventDialogHost
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.rememberEventDialogState
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsFactory
 import com.futsch1.medtimer.feature.ui.overview.actions.ActionsVisitor
 import com.futsch1.medtimer.feature.ui.overview.actions.Button
@@ -30,8 +35,6 @@ import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseDialog
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseSaveResult
 import com.futsch1.medtimer.feature.ui.overview.manualDose.ManualDoseViewModel
 import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.withCreationCallback
 import kotlinx.coroutines.launch
@@ -67,6 +70,7 @@ class OverviewFragment : Fragment() {
 
     // The same instance RescheduleDialog gets from hiltViewModel(): both use this fragment as the owner.
     private val rescheduleViewModel: RescheduleViewModel by viewModels()
+
     // The same instance TakenTimeDialog gets from hiltViewModel(): both use this fragment as the owner.
     private val takenTimeViewModel: TakenTimeViewModel by viewModels()
 
@@ -172,9 +176,9 @@ class OverviewFragment : Fragment() {
 
     private fun onEventClick(event: OverviewEvent, openDialog: (EventDialog) -> Unit) {
         val editable = event is PastReminderEvent &&
-                event.state != OverviewState.RAISED &&
-                event.state != OverviewState.PENDING &&
-                event.state != OverviewState.LOCATION
+                event.state != ReminderEventState.RAISED &&
+                event.state != ReminderEventState.PENDING &&
+                event.state != ReminderEventState.LOCATION
         if (editable) {
             openDialog(EventDialog.EditEvent(event.reminderEvent.reminderEventId))
         } else {

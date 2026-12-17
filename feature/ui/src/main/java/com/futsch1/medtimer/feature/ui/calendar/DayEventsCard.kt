@@ -1,40 +1,28 @@
 package com.futsch1.medtimer.feature.ui.calendar
 
-import androidx.annotation.DrawableRes
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.R
-import com.futsch1.medtimer.core.ui.getIcon
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
-import com.futsch1.medtimer.core.ui.time.formatDuration
-import com.futsch1.medtimer.feature.ui.overview.EventContent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEvent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewEventContent
-import com.futsch1.medtimer.feature.ui.overview.model.OverviewState
-import com.futsch1.medtimer.feature.ui.overview.model.StockChange
+import com.futsch1.medtimer.feature.ui.event.ReminderEventContent
+import com.futsch1.medtimer.feature.ui.event.ReminderEventState
+import com.futsch1.medtimer.feature.ui.event.StockChange
+import com.futsch1.medtimer.feature.ui.event.EventContent
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -49,7 +37,7 @@ object CalendarTestTags {
 @Composable
 fun DayEventsCard(
     date: LocalDate,
-    events: List<OverviewEventContent>,
+    events: List<ReminderEventContent>,
     modifier: Modifier = Modifier,
 ) {
     val dateFormatter = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
@@ -88,10 +76,10 @@ fun DayEventsCard(
 private val PREVIEW_DATE = LocalDate.of(2026, 5, 28)
 private val PREVIEW_TIME: Instant = PREVIEW_DATE.atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant()
 
-internal fun getPreviewEvents(): List<OverviewEventContent> {
+internal fun getPreviewEvents(): List<ReminderEventContent> {
     return listOf(
-        OverviewEventContent(
-            state = OverviewState.TAKEN,
+        ReminderEventContent(
+            state = ReminderEventState.TAKEN,
             reminderType = ReminderType.CONTINUOUS_INTERVAL,
             time = PREVIEW_TIME,
             medicineName = "Ibuprofen",
@@ -99,8 +87,8 @@ internal fun getPreviewEvents(): List<OverviewEventContent> {
             useRelativeTime = true,
             takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
         ),
-        OverviewEventContent(
-            state = OverviewState.TAKEN,
+        ReminderEventContent(
+            state = ReminderEventState.TAKEN,
             reminderType = ReminderType.TIME_BASED,
             time = PREVIEW_TIME,
             medicineName = "Vitamin D + Vitamin C + Vitamin E",
@@ -108,16 +96,16 @@ internal fun getPreviewEvents(): List<OverviewEventContent> {
             takenTime = PREVIEW_TIME.plus(Duration.ofMinutes(42)),
             interval = Duration.ofMinutes(150),
         ),
-        OverviewEventContent(
-            state = OverviewState.TAKEN,
+        ReminderEventContent(
+            state = ReminderEventState.TAKEN,
             reminderType = ReminderType.CONTINUOUS_INTERVAL,
             time = PREVIEW_TIME,
             medicineName = "Paracetamol",
             dose = "500 mg",
             stock = StockChange(before = 12.0, after = 11.0, unit = "pcs"),
         ),
-        OverviewEventContent(
-            state = OverviewState.SKIPPED,
+        ReminderEventContent(
+            state = ReminderEventState.SKIPPED,
             reminderType = ReminderType.EXPIRATION_DATE,
             time = PREVIEW_TIME,
             medicineName = "Amoxicillin",

@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.overview.model
+package com.futsch1.medtimer.feature.ui.event
 
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import java.time.Duration
@@ -15,8 +15,8 @@ import java.time.LocalDate
  * dose, either recorded (past events) or projected (simulated ones). [expirationDate] is only set
  * for expiration reminders.
  */
-data class OverviewEventContent(
-    val state: OverviewState,
+data class ReminderEventContent(
+    val state: ReminderEventState,
     val reminderType: ReminderType,
     val time: Instant?,
     val medicineName: String,

@@ -1,4 +1,4 @@
-package com.futsch1.medtimer.feature.ui.overview
+package com.futsch1.medtimer.feature.ui.event
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.futsch1.medtimer.core.ui.component.dialogViewModelStores
+import com.futsch1.medtimer.feature.ui.overview.MedicineDetailsDialog
 
 /** An event dialog that can be open on the Overview. */
 sealed interface EventDialog {

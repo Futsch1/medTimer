@@ -11,8 +11,8 @@ import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderRepository
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
+import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
 import com.futsch1.medtimer.feature.ui.overview.VariableAmountHandler
-import com.futsch1.medtimer.feature.ui.overview.model.PastReminderEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -94,7 +94,8 @@ class ActionsVisitorReRaiseTest {
             processedTimestamp = Instant.ofEpochSecond(730 * 60),
             stockHandled = true,
         )
-        val pastReminderEvent = PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, reminderEvent)
+        val pastReminderEvent =
+            PastReminderEvent(preferencesDataSource, persistentDataDataSource, timeAccess, reminderEvent)
 
         actionsVisitor.startVisit(Button.RERAISE).use {
             actionsVisitor.visit(pastReminderEvent)
