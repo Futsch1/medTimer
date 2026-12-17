@@ -38,7 +38,7 @@ class SimulatedReminderEvent @AssistedInject constructor(
         medicineName = scheduledReminder.medicine.name,
         dose = dose(scheduledReminder),
         stock = projectedStock(simulatedReminder).takeIf {
-            simulatedReminderEventPreferences.showReminderTime
+            simulatedReminderEventPreferences.showStockChanges
         },
         expirationDate = scheduledReminder.medicine.expirationDate
             .takeIf { scheduledReminder.reminder.reminderType == ReminderType.EXPIRATION_DATE },

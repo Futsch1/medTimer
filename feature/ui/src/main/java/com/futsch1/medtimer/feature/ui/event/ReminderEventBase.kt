@@ -19,7 +19,7 @@ abstract class ReminderEventBase(private val remindersCannotBeSkipped: Boolean) 
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
         other as ReminderEventBase
-        return stableKey == other.stableKey && timestamp == other.timestamp && content == other.content && icon == other.icon && color == other.color
+        return stableKey == other.stableKey && timestamp == other.timestamp && content == other.content && icon == other.icon && color == other.color && cannotBeSkipped == other.cannotBeSkipped
     }
 
     override fun hashCode(): Int {
@@ -27,6 +27,7 @@ abstract class ReminderEventBase(private val remindersCannotBeSkipped: Boolean) 
         result = 31 * result + timestamp.hashCode()
         result = 31 * result + content.hashCode()
         result = 31 * result + icon
+        result = 31 * result + cannotBeSkipped.hashCode()
         result = 31 * result + (color ?: 0)
         return result
     }
