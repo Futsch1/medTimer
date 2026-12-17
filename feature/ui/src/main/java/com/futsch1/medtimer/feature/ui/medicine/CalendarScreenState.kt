@@ -15,8 +15,7 @@ interface CalendarScreenState {
     val futureMonths: Int
 }
 
-class MutableCalendarScreenState(
-) : CalendarScreenState {
+class MutableCalendarScreenState : CalendarScreenState {
     override var calendarDayEvents by mutableStateOf<ImmutableMap<LocalDate, List<CalendarDayEvent>>>(persistentMapOf())
     override var pastMonths by mutableIntStateOf(0)
     override var futureMonths by mutableIntStateOf(0)

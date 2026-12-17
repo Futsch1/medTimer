@@ -28,7 +28,7 @@ import kotlinx.coroutines.flow.stateIn
 
 @HiltViewModel(assistedFactory = MedicinesScreenViewModel.Factory::class)
 class MedicinesScreenViewModel @AssistedInject constructor(
-    private val medicineRepository: MedicineRepository,
+    medicineRepository: MedicineRepository,
     @Assisted val tagFilterViewModel: TagFilterViewModel,
     private val medicineIcons: MedicineIcons,
     private val medicineStringFormatter: MedicineStringFormatter,
