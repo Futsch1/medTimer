@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.fragment.findNavController
 import com.futsch1.medtimer.core.common.helpers.DoseAmountParser
 import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.Reminder
@@ -195,12 +196,14 @@ class CalendarFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        val navController = findNavController()
         return ComposeView(requireContext()).apply {
             setContent {
                 MedTimerTheme {
                     Column {
                         MedTimerTopAppBar(
                             title = stringResource(R.string.calendar),
+                            onNavigateUp = { navController.navigateUp() },
                             actions = {
                                 AppOptionsMenuHost(
                                     fragment = this@CalendarFragment,
