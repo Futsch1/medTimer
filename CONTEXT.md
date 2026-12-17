@@ -16,15 +16,16 @@ intentional and is **not** being unified.
 _Note_: an earlier plan to rename `Statistic*` code symbols to `Analysis*` was **cancelled**
 (2026-05-29) — do not rename these symbols or their translations.
 
-**Statistics screen state** (`StatisticsUiState`):
-The single immutable render-ready value the Statistics screen draws from. The ViewModel exposes one
-read-only `uiState: StateFlow<StatisticsUiState>` — the two session selections combined with three
-independently-derived view slices (Charts, Reminder Table rows, Calendar day events), each keeping its
-own recompute trigger. The screen collects it once at the Compose edge (`collectAsStateWithLifecycle`),
-so the flow-to-snapshot conversion isn't a ViewModel concern.
+**Statistics screen state** (`StatisticsScreenState`):
+The read-only state contract the Statistics screen draws from. `StatisticsScreenViewModel` owns its
+mutable implementation (`MutableStatisticsScreenState`), collects repository flows, and writes the
+results into Compose snapshot state; the screen reads that state directly, without collecting a
+`StateFlow` at the Compose edge. It holds the persisted active view and Analysis range, plus the
+render-ready Charts, Levels, Reminder Table rows, and Calendar day events. The table's raw rows and
+debounced search query are internal inputs to its background filter.
 
 **Charts**:
-One of the three Statistics views — pie charts (taken vs. skipped) plus a per-day stacked bar chart of
+One of the four Statistics views — pie charts (taken vs. skipped) plus a per-day stacked bar chart of
 medicines. `StatisticsProvider` folds a single reminder-event read into the **Charts data** —
 the per-day series plus the windowed and all-time taken/skipped tallies. The **Charts presenter**
 (`ChartsPresenter`) then turns that data into the render-ready `ChartsState`: it formats per-day
@@ -32,20 +33,24 @@ labels and delegates per-series coloring to **Chart series colors** (`ChartSerie
 rule where a medicine's opted-in custom color wins, otherwise a fixed fallback palette cycles in
 order. The ViewModel supplies the medicines' custom colors; both modules are pure and JVM-testable.
 
+**Levels**:
+One of the four Statistics views — an estimated relative medication-level chart for medicines with
+half-life and time-to-peak values configured. It uses taken-dose history and shares the Analysis range
+with Charts; the user can scroll through dose history and the projected decay.
+
 **Calendar events provider** (`CalendarEventsProvider`):
-The single month-events traversal behind the Calendar. It loads events once and buckets past reminders
-and scheduler-simulated future ones into a **Calendar entry** per day (`CalendarEntry`: a past
-`ReminderEvent` or a future `ScheduledReminder`). Two renderers sit at that seam: the typed
-`CalendarDayEvent` for the Compose calendar, and the icon-bearing `Spanned` text the legacy XML
-`CalendarFragment` shows (built in `CalendarEventsViewModel`). The provider owns the calendar's
-reactivity for both renderers via one flow-shaped seam (`entriesFlow`): it adapts a change trigger into
-a stream of bucketed `CalendarEntry`s, re-reading the window on every emission. Each renderer maps that
-stream to its own leaf — `structuredEventsFlow` to `CalendarDayEvent` for the Compose screen (collecting
-the shared reminder-events flow as trigger), and `CalendarEventsViewModel` to `Spanned` for the legacy
-XML calendar (a one-shot trigger). Neither caller fakes reactivity around a suspend read.
+The shared data pipeline for the Statistics and medicine calendars. `entriesFlow` combines a Room flow
+of past reminder events, the simulated-reminders flow, and a medicine lookup, then buckets past
+`ReminderEvent`s and future `SimulatedReminder`s by day as `CalendarEntry`s. `structuredEventsFlow`
+maps those entries to typed `CalendarDayEvent`s for the shared Compose calendar (`CalendarContent` in
+`feature.ui.calendar`). Both `StatisticsScreenViewModel` and `CalendarScreenViewModel` collect this
+flow. Event and simulation updates re-bucket both calendars; changes to the selected medicine also
+refresh the medicine calendar. Statistics passes the all-medicines ID; the medicine calendar passes
+its selected medicine ID. The Statistics-only XML calendar was removed; the medicine `CalendarFragment`
+now hosts Compose. There is no longer a `CalendarEventsViewModel` or `Spanned` renderer.
 
 **Reminder Table**:
-One of the three Statistics views — a sortable, filterable table of reminder events. The **Reminder
+One of the four Statistics views — a sortable, filterable table of reminder events. The **Reminder
 Table presenter** (`ReminderTablePresenter`) owns the row contract — the cell order (taken timestamp,
 medicine name, amount, reminded timestamp) and the timestamp formatting — turning filtered reminder
 events into render-ready rows. Pure and JVM-testable, mirroring the Charts presenter; the ViewModel
@@ -53,17 +58,16 @@ applies the tag filter before handing the events to it.
 _Avoid_: Table (when ambiguous), grid.
 
 **Calendar**:
-One of the three Statistics views — a month calendar marking reminder events per day, with a
-read-only detail panel for the selected day.
+One of the four Statistics views — a month calendar marking reminder events per day, with a
+read-only detail panel for the selected day. Statistics shows events for all medicines; the medicine
+details calendar uses the same Compose UI but shows the selected medicine's events.
 
 **Analysis range**:
-The look-back window the Charts aggregate over. The actual options are **1 / 2 / 3 / 7 / 14 / 30 days**
-(`R.array.analysis_days_values`). Persisted across sessions. Drives the **Charts only** — the Reminder
-Table shows all taken/skipped events and the Calendar pages by month (neither is range-driven). The
-range and the active view are the two **session selections** — each a `PersistedSelection` (seeded from
-persistence, written through to it on change, skipping unchanged values) — so the persist rule lives in
-one module rather than per handler. The dropdown reads the range through the screen's single derived
-state, so the displayed range and the aggregated range cannot drift apart.
+The look-back window the Charts and Levels use. The actual options are **1 / 2 / 3 / 7 / 14 / 30 days**
+(`R.array.analysis_days_values`). Persisted across sessions. The Reminder Table is not range-limited,
+and the Statistics Calendar uses a month window rather than this range. The range and active view are
+persisted selections held in `StatisticsScreenState`; `StatisticsScreenViewModel` seeds them from
+persistence and writes changes through to `PersistentDataDataSource`, skipping unchanged values.
 _Avoid_: days, time span (in user-facing text "Analysis" owns this; the underlying setting key is
 `analysisDays`).
 
@@ -85,8 +89,9 @@ The `processedTimestamp` of a Taken reminder event: the time the dose was really
 _Avoid_: processed time (in user-facing text), log time.
 
 **Tag filter**:
-A global filter on medicines by tag. The Reminder Table respects it; Charts do not; the Calendar
-filters by a single selected medicine instead.
+A global filter on medicines by tag. The Reminder Table respects it; Charts and Levels do not. The
+Statistics Calendar shows all medicines without applying this filter; the medicine details calendar
+shows only its selected medicine.
 
 ### Reminder schedules
 
@@ -137,12 +142,13 @@ _Avoid_: forecast horizon, lookahead period.
 ## Example dialogue
 
 > **Dev:** When the user opens Analysis, which view shows first?
-> **Expert:** Charts by default, unless they last left it on the Reminder Table or Calendar — the
-> active view is remembered.
+> **Expert:** Charts by default, unless they last left it on the Reminder Table, Calendar, or Levels —
+> the active view is remembered.
 > **Dev:** And the 30-day setting — does that affect the Calendar too?
-> **Expert:** No. The Analysis range drives the **Charts only**. The Reminder Table shows all
-> taken/skipped events, and the Calendar pages by month and filters by a chosen medicine — neither is
-> driven by the range or the tag filter.
+> **Expert:** No. The Analysis range drives Charts and Levels. The Reminder Table is not date-range
+> limited, though tag and text filters can narrow its rows. The Statistics Calendar pages by month and
+> shows all medicines; the medicine details calendar shows one selected medicine. Neither calendar
+> uses the Analysis range.
 > **Dev:** So a tag filter set elsewhere only changes the Reminder Table?
-> **Expert:** Right — Charts ignore tags, the Calendar is per-medicine, only the Reminder Table is
-> tag-filtered.
+> **Expert:** Right — Charts and Levels ignore tags, the Statistics Calendar shows all medicines, and
+> the medicine details calendar shows its selected medicine.
