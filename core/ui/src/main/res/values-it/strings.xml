@@ -62,6 +62,7 @@
     <string name="daily_below_threshold">Giornalmente sotto soglia</string>
     <string name="out_of_stock_notification_title">Promemoria di esaurimento della scorta del farmaco</string>
     <string name="snooze_until_home">Posticipa fino al ritorno a casa</string>
+    <string name="remind_at_home">Ricordami a casa</string>
     <string name="default_">Predefinito</string>
     <string name="high">Alta</string>
     <string name="snooze">Posticipa</string>
@@ -109,13 +110,13 @@
     <string name="three_days">3 giorni</string>
     <string name="color">Colore</string>
     <string name="select_color">Seleziona il colore</string>
-    <string name="exact_reminders">Promemoria esatti</string>
+
     <string name="reminder_scheduling">Pianificazione dei promemoria</string>
-    <string name="reminder_scheduling_best_effort">Promemoria secondo disponibilità — Android può ritardarli per risparmiare batteria</string>
+    <string name="reminder_scheduling_standard">Promemoria standard — Android può ritardarli per risparmiare batteria</string>
     <string name="reminder_scheduling_exact">Promemoria esatti — possono consumare più batteria</string>
     <string name="reminder_scheduling_alarm">Promemoria sveglia — massima precisione; Android mostra l’icona di una sveglia</string>
     <string name="change_color_toast">Nota che il cambio di colore avrà effetto solo per gli eventi futuri</string>
-    <string name="exact_reminders_summary">I promemoria sono programmati all\'ora esatta (maggiore consumo di batteria)</string>
+
     <string name="enable_alarm_dialog">Per poter programmare allarmi precisi, abilita questa impostazione per MedTimer nel menu seguente</string>
     <string name="generate_test_data">Genera dati di prova</string>
     <string name="create_reminder_dosage_hint">Dose per il nuovo promemoria</string>
@@ -215,11 +216,11 @@
     <string name="statistics_tab_description">Scheda Statistiche</string>
     <string name="previous_month">Mese precedente</string>
     <string name="next_month">Mese successivo</string>
-    <string name="repeat_reminders">Ripeti i promemoria</string>
+    <string name="repeat_reminders">Ripetizioni automatiche</string>
     <string name="minutes_1">1 minuto</string>
     <string name="number_of_repetitions">Numero di ripetizioni</string>
     <string name="time_between_repetitions">Tempo tra le ripetizioni</string>
-    <string name="repeat_reminders_summary">Ripete automaticamente un promemoria finché non viene contrassegnato come preso o saltato</string>
+    <string name="repeat_reminders_summary">Mostra di nuovo automaticamente il promemoria finché non viene contrassegnato come preso o ignorato</string>
     <string name="add_linked_reminder">Promemoria per la dose successiva</string>
     <string name="linked_reminder_delay">Ritardo per la dose successiva</string>
     <string name="delay">Ritardo</string>
@@ -257,14 +258,11 @@
     <string name="enable_dnd_dialog">Per poter forzare la riproduzione dei suoni di notifica, attivare per MedTimer l\'accesso alle modalità nel menù seguente</string>
     <string name="app_authentication">Richiede l\'autenticazione per aprire l\'app</string>
     <string name="login">Accede a MedTimer mediante l\'autenticazione biometrica</string>
-    <string name="privacy_settings">Impostazioni della privacy</string>
     <string name="hide_med_name">Nasconde il nome del farmaco nella notifica</string>
     <string name="disable_widget">Disabilita i widget della schermata iniziale</string>
     <string name="disable_widget_summary">Impedisce ai widget di visualizzare informazioni sensibili sui farmaci nella schermata iniziale</string>
     <string name="re_raise_event">Rilancia l\'evento</string>
-    <string name="notification_reminder_settings">Impostazioni di notifica e promemoria</string>
     <string name="notifications_missing_or_late">Notifiche mancanti o in ritardo</string>
-    <string name="display_settings">Impostazioni visualizzazione</string>
     <string name="use_relative_date_time_summary">Mostra la data/ora relativa per i promemoria</string>
     <string name="use_relative_date_time">Data/ora relativa</string>
     <string name="invalid_amount">La quantità deve essere un numero per permettere il tracciamento delle scorte di farmaci per questo promemoria.</string>
@@ -300,7 +298,6 @@
     <string name="automatically_taken_summary">Quando attivo, il promemoria non mostra una notifica e il farmaco viene automaticamente segnato come \'assunto\' (utile per tracciare solo la scorta di farmaci).</string>
     <string name="reminder_status_summary">Attiva un interruttore per impostare la prima o l\'ultima data di notifica. Lascia entrambi disattivati per nessun limite di date.</string>
     <string name="further_settings">Impostazioni aggiuntive</string>
-    <string name="alarm_settings">Impostazioni di allarme</string>
     <string name="alarm_volume_ramp">Aumenta gradualmente il volume della sveglia</string>
     <string name="off">Disattivato</string>
     <string name="no_alarm_sound_when_silent">Nessun suono di allarme in modalità silenziosa</string>
@@ -319,10 +316,10 @@
     <string name="reschedule_reminder">Ripianifica il promemoria</string>
     <string name="interval_start_condition">Condizione di inizio dell\'intervallo</string>
     <string name="tag_filter_active">Filtro etichetta attivo. Verranno esportati solo i dati con etichette corrispondenti.</string>
-    <string name="show_taken_time_in_overview">Mostra nella panoramica l\'orario di assunzione</string>
-    <string name="show_reminded_time_in_overview">Mostra nella panoramica l\'ora del promemoria</string>
-    <string name="show_stock_changes_in_overview">Mostra nella panoramica le variazioni delle scorte</string>
-    <string name="group_overview_events">Raggruppa le voci per orario del promemoria nella panoramica</string>
+    <string name="show_taken_time_in_overview">Mostra l\'orario di assunzione</string>
+    <string name="show_reminded_time_in_overview">Mostra l\'ora del promemoria</string>
+    <string name="show_stock_changes_in_overview">Mostra le variazioni delle scorte</string>
+    <string name="group_overview_events">Raggruppa le voci per orario del promemoria</string>
     <string name="expiration_settings">Impostazioni di scadenza</string>
     <string name="remind_days_before_expiration">Promemoria giorni prima della scadenza</string>
     <string name="medicine_stock_settings">Impostazioni scorte dei farmaci</string>
@@ -349,7 +346,6 @@
     <string name="location_snooze_no_play_services">Il posticipo basato sulla posizione richiede Google Play Services, che non è disponibile su questo dispositivo</string>
     <string name="location_snooze_background_permission">Per ricevere notifiche al rientro a casa, consenti a MedTimer di accedere alla posizione in background</string>
     <string name="location_snooze_permission_disclosure">MedTimer richiede l\'accesso alla tua posizione per consentire il posticipo basato sulla posizione. Quando la funzione è attiva, MedTimer usa la tua posizione in background per notificarti nuovamente quando arrivi alla posizione di casa salvata. MedTimer non condivide la tua posizione.</string>
-    <string name="snooze_settings">Impostazioni del posticipo</string>
     <string name="home_location">Posizione di casa</string>
     <string name="home_location_not_set">Non impostata</string>
     <string name="home_location_set">Impostata</string>
@@ -421,4 +417,15 @@
     <string name="copied">Copiato</string>
     <string name="paste_no_time">Impossibile incollare l\'orario</string>
     <string name="paste_no_date">Impossibile incollare la data</string>
+    <string name="reminder_behavior">Comportamento dei promemoria</string>
+    <string name="notifications">Notifiche</string>
+    <string name="alarms_and_snooze">Sveglie e snooze</string>
+    <string name="privacy_and_security">Privacy e sicurezza</string>
+    <string name="general_and_system">Generale e sistema</string>
+    <string name="section_scheduling">Pianificazione</string>
+    <string name="section_after_reminder_appears">Dopo la comparsa di un promemoria</string>
+    <string name="section_full_screen_alarms">Sveglie a schermo intero</string>
+    <string name="section_snoozing">Rinvio</string>
+    <string name="section_display">Visualizzazione</string>
+    <string name="section_android_configuration">Configurazione di Android</string>
 </resources>

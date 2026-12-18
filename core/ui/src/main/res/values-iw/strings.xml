@@ -62,6 +62,7 @@
     <string name="daily_below_threshold">יומי מתחת לסף</string>
     <string name="out_of_stock_notification_title">תזכורת לתרופות שלא במלאי</string>
     <string name="snooze_until_home">נודניק עד הבית</string>
+    <string name="remind_at_home">תזכיר לי בבית</string>
     <string name="default_">ברירת מחדל</string>
     <string name="high">גבוה</string>
     <string name="snooze">דחו</string>
@@ -109,13 +110,13 @@
     <string name="three_days">3 ימים</string>
     <string name="color">צבע</string>
     <string name="select_color">בחרו צבע</string>
-    <string name="exact_reminders">התראות מדוייקות</string>
+
     <string name="reminder_scheduling">תזמון תזכורות</string>
-    <string name="reminder_scheduling_best_effort">תזכורות במאמץ מיטבי — Android עשוי לעכב אותן כדי לחסוך בסוללה</string>
+    <string name="reminder_scheduling_standard">תזכורות רגילות — Android עשוי לעכב אותן כדי לחסוך בסוללה</string>
     <string name="reminder_scheduling_exact">תזכורות מדויקות — עשויות לצרוך יותר סוללה</string>
     <string name="reminder_scheduling_alarm">תזכורות שעון מעורר — הדיוק הגבוה ביותר; Android מציג סמל של שעון מעורר</string>
     <string name="change_color_toast">שימו לב ששינויים בצבע יחולו רק על התראות עתידיות</string>
-    <string name="exact_reminders_summary">התזכורות יתוזמנו לשעה מדוייקת (מגדיל את צריכת הסוללה)</string>
+
     <string name="enable_alarm_dialog">כדי לאפשר תיזמון התראות מדוייקות, יש להפעיל את זה עבור מדטיימר בתפריט הבא</string>
     <string name="generate_test_data">ייצר נתוני בדיקה</string>
     <string name="create_reminder_dosage_hint">מינון לתזכורת חדשה</string>
@@ -216,11 +217,11 @@
     <string name="statistics_tab_description">לשונית סטטיסטיקה</string>
     <string name="previous_month">חודש קודם</string>
     <string name="next_month">חודש הבא</string>
-    <string name="repeat_reminders">תזכורות חוזרות</string>
+    <string name="repeat_reminders">חזרות אוטומטיות</string>
     <string name="minutes_1">דקה</string>
     <string name="number_of_repetitions">מספר חזרות</string>
     <string name="time_between_repetitions">זמן בין חזרות</string>
-    <string name="repeat_reminders_summary">חזרה אוטומטית על תזכורות עד שמסמנים אותן כנלקחו או שדולגו</string>
+    <string name="repeat_reminders_summary">הצגה אוטומטית מחדש של התזכורת עד לסימונה כנלקחה או כדילוג</string>
     <string name="add_linked_reminder">הוסיפו תזכורת למינון הבא</string>
     <string name="linked_reminder_delay">דחייה למינון הבא</string>
     <string name="delay">דחייה</string>
@@ -258,14 +259,11 @@
     <string name="enable_dnd_dialog">כדי לאפשר השמעת קולות התראה, הפעילו הרשאת נא לא להפריע למדיטיימר בתפריט הבא</string>
     <string name="app_authentication">דרוש הזדהות כדי לפתוח את האפליקציה</string>
     <string name="login">התחבר למדיטיימר בעזרת זיהוי ביומטרי</string>
-    <string name="privacy_settings">הגדרות פרטיות</string>
     <string name="hide_med_name">הסתר את שם התרופות בהתראה</string>
     <string name="disable_widget">השבת ווידג\'טים של מסך הבית</string>
     <string name="disable_widget_summary">מניעת הצגת מידע רגיש על תרופות על ידי ווידג\'טים במסך הבית</string>
     <string name="re_raise_event">הקפצו את האירוע</string>
-    <string name="notification_reminder_settings">הגדרות תזכורות והתראות</string>
     <string name="notifications_missing_or_late">התראות חסרות או מאוחרות</string>
-    <string name="display_settings">הגדרות תצוגה</string>
     <string name="use_relative_date_time_summary">הראה תאריך/זמן יחסי לתזכורות</string>
     <string name="use_relative_date_time">תאריך/זמן יחסי</string>
     <string name="invalid_amount">הכמות חייבת לכלול מספר כדי לאפשר מעקב מלאי תרופות לתזכורת הזו.</string>
@@ -302,7 +300,6 @@
     <string name="automatically_taken_summary">כאשר מופעל, התזכורת לא מוצגת כהתראה ומסומנת אוטומטית כנלקחה (ניתן להשתמש בכך למעקב אחר המלאי בלבד).</string>
     <string name="reminder_status_summary">הפעל מתג כדי להגדיר את התאריך הראשון או האחרון להתראה. השאר את שניהם כבויים לאין הגבלת תאריך.</string>
     <string name="further_settings">הגדרות נוספות</string>
-    <string name="alarm_settings">הגדרות שעון מעורר</string>
     <string name="alarm_volume_ramp">הגברה הדרגתית של עוצמת צליל השעון המעורר</string>
     <string name="off">כבוי</string>
     <string name="no_alarm_sound_when_silent">ללא צליל שעון מעורר על מצב שקט</string>
@@ -319,10 +316,10 @@
     <string name="battery_optimization_warning_summary">אם תתקלו בבעיות של התראות שלא הופיעו, שקלו לבטל את התאמות הסוללה עבור אפליקציה זו בהגדרות ההתראות.</string>
     <string name="interval_start_condition">תנאי התחלת מחזור</string>
     <string name="tag_filter_active">מסנן התגיות פעיל. רק נתונים עם תגיות תואמות ייוצאו.</string>
-    <string name="show_taken_time_in_overview">הצג את שעת הנטילה בסקירה הכללית</string>
-    <string name="show_reminded_time_in_overview">הצג את זמן התזכורת בסקירה הכללית</string>
-    <string name="show_stock_changes_in_overview">הצג שינויים במלאי בסקירה הכללית</string>
-    <string name="group_overview_events">קבץ רשומות לפי זמן התזכורת בסקירה הכללית</string>
+    <string name="show_taken_time_in_overview">הצג את שעת הנטילה</string>
+    <string name="show_reminded_time_in_overview">הצג את זמן התזכורת</string>
+    <string name="show_stock_changes_in_overview">הצג שינויים במלאי</string>
+    <string name="group_overview_events">קבץ רשומות לפי זמן התזכורת</string>
     <string name="expiration_settings">הגדרות תפוגה</string>
     <string name="remind_days_before_expiration">תזכורת ימים לפני תפוגה</string>
     <string name="medicine_stock_settings">הגדרות מלאי תרופות</string>
@@ -349,7 +346,6 @@
     <string name="location_snooze_no_play_services">נודניק מבוסס מיקום דורש שירותי Google Play, שאינם זמינים במכשיר זה</string>
     <string name="location_snooze_background_permission">כדי לקבל הודעה חוזרת עם החזרה הביתה, אפשר ל-MedTimer גישה למיקום ברקע</string>
     <string name="location_snooze_permission_disclosure">MedTimer זקוקה לגישה למיקום שלך כדי לאפשר נודניק מבוסס מיקום. כאשר התכונה מופעלת, MedTimer משתמשת במיקום שלך ברקע כדי להודיע לך שוב כשתגיע למיקום הבית השמור שלך. MedTimer אינה משתפת את המיקום שלך.</string>
-    <string name="snooze_settings">הגדרות נודניק</string>
     <string name="home_location">מיקום הבית</string>
     <string name="home_location_not_set">לא הוגדר</string>
     <string name="home_location_set">הוגדר</string>
@@ -421,4 +417,15 @@
     <string name="copied">הועתק</string>
     <string name="paste_no_time">לא ניתן להדביק את השעה</string>
     <string name="paste_no_date">לא ניתן להדביק את התאריך</string>
+    <string name="reminder_behavior">התנהגות תזכורות</string>
+    <string name="notifications">התראות</string>
+    <string name="alarms_and_snooze">שעונים ודיחוי</string>
+    <string name="privacy_and_security">פרטיות ואבטחה</string>
+    <string name="general_and_system">כללי ומערכת</string>
+    <string name="section_scheduling">תזמון</string>
+    <string name="section_after_reminder_appears">לאחר הופעת תזכורת</string>
+    <string name="section_full_screen_alarms">שעונים במסך מלא</string>
+    <string name="section_snoozing">דיחוי</string>
+    <string name="section_display">תצוגה</string>
+    <string name="section_android_configuration">הגדרות Android</string>
 </resources>

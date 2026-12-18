@@ -62,6 +62,7 @@
     <string name="daily_below_threshold">Diariamente por debajo del umbral</string>
     <string name="out_of_stock_notification_title">Recordatorio de medicamentos agotados</string>
     <string name="snooze_until_home">Posponer hasta llegar a casa</string>
+    <string name="remind_at_home">Avísame en casa</string>
     <string name="default_">Predeterminado</string>
     <string name="high">Alta</string>
     <string name="snooze">Posponer</string>
@@ -109,13 +110,13 @@
     <string name="three_days">3 días</string>
     <string name="color">Color</string>
     <string name="select_color">Seleccionar color</string>
-    <string name="exact_reminders">Recordatorios exactos</string>
+
     <string name="reminder_scheduling">Programación de recordatorios</string>
-    <string name="reminder_scheduling_best_effort">Recordatorios de mejor esfuerzo — Android puede retrasarlos para ahorrar batería</string>
+    <string name="reminder_scheduling_standard">Recordatorios estándar — Android puede retrasarlos para ahorrar batería</string>
     <string name="reminder_scheduling_exact">Recordatorios exactos — pueden consumir más batería</string>
     <string name="reminder_scheduling_alarm">Recordatorios de alarma — máxima precisión; Android muestra un icono de alarma</string>
     <string name="change_color_toast">Ten en cuenta que los cambios en el color sólo tienen efecto en futuros eventos</string>
-    <string name="exact_reminders_summary">Los recordatorios se programan a la hora exacta (aumenta el uso de la batería)</string>
+
     <string name="enable_alarm_dialog">Para permitir programar recordatorios exactos, concede el permiso a MedTimer en el siguiente menú</string>
     <string name="generate_test_data">Generar datos de prueba</string>
     <string name="create_reminder_dosage_hint">Dosis para el nuevo recordatorio</string>
@@ -215,11 +216,11 @@
     <string name="statistics_tab_description">Pestaña de estadísticas</string>
     <string name="previous_month">Mes anterior</string>
     <string name="next_month">Próximo mes</string>
-    <string name="repeat_reminders">Repetir recordatorios</string>
+    <string name="repeat_reminders">Repeticiones automáticas</string>
     <string name="minutes_1">1 minuto</string>
     <string name="number_of_repetitions">Número de repeticiones</string>
     <string name="time_between_repetitions">Tiempo entre repeticiones</string>
-    <string name="repeat_reminders_summary">Repite automáticamente un recordatorio hasta que se marque como tomado o se omita</string>
+    <string name="repeat_reminders_summary">Mostrar automáticamente el recordatorio de nuevo hasta que se marque como tomado u omitido</string>
     <string name="add_linked_reminder">Añadir recordatorio para la siguiente dosis</string>
     <string name="linked_reminder_delay">Retraso para la siguiente dosis</string>
     <string name="delay">Retraso</string>
@@ -257,14 +258,11 @@
     <string name="enable_dnd_dialog">Para permitir la reproducción permanente de sonidos de notificación, active el acceso No molestar para MedTimer en el siguiente menú</string>
     <string name="app_authentication">Requiere autenticación para abrir la aplicación</string>
     <string name="login">Inicio de sesión en MedTimer mediante autenticación biométrica</string>
-    <string name="privacy_settings">Privacidad</string>
     <string name="hide_med_name">Ocultar el nombre del medicamento en la notificación</string>
     <string name="disable_widget">Deshabilitar widgets de la pantalla de inicio</string>
     <string name="disable_widget_summary">Evitar que los widgets muestren información sensible sobre medicamentos en la pantalla de inicio</string>
     <string name="re_raise_event">Volver a activar el evento</string>
-    <string name="notification_reminder_settings">Configuración de notificaciones y recordatorios</string>
     <string name="notifications_missing_or_late">Notificaciones ausentes o tardías</string>
-    <string name="display_settings">Configuración de la pantalla</string>
     <string name="use_relative_date_time_summary">Mostrar la fecha/hora relativa de los recordatorios</string>
     <string name="use_relative_date_time">Fecha/hora relativa</string>
     <string name="invalid_amount">La cantidad debe contener un número para habilitar el seguimiento del stock de medicamentos para este recordatorio.</string>
@@ -300,7 +298,6 @@
     <string name="automatically_taken_summary">Cuando está activo, el recordatorio no se muestra como notificación y se marca automáticamente como tomado (se puede usar para rastrear solo el stock).</string>
     <string name="reminder_status_summary">Activa un interruptor para definir la primera o última fecha de notificación. Deja ambos desactivados para no tener límite de fecha.</string>
     <string name="further_settings">Más ajustes</string>
-    <string name="alarm_settings">Ajustes de la alarma</string>
     <string name="alarm_volume_ramp">Aumentar gradualmente el volumen de la alarma</string>
     <string name="off">Desactivado</string>
     <string name="no_alarm_sound_when_silent">No sonar la alarma en modo silencio</string>
@@ -319,10 +316,10 @@
     <string name="reschedule_reminder">Reprogramar recordatorio</string>
     <string name="interval_start_condition">Condición de inicio de intervalo</string>
     <string name="tag_filter_active">Filtro de etiquetas activo. Solo se exportarán los datos con etiquetas coincidentes.</string>
-    <string name="show_taken_time_in_overview">Mostrar hora de toma en el resumen</string>
-    <string name="show_reminded_time_in_overview">Mostrar hora del recordatorio en el resumen</string>
-    <string name="show_stock_changes_in_overview">Mostrar cambios de stock en el resumen</string>
-    <string name="group_overview_events">Agrupar entradas por hora de recordatorio en el resumen</string>
+    <string name="show_taken_time_in_overview">Mostrar hora de toma</string>
+    <string name="show_reminded_time_in_overview">Mostrar hora del recordatorio</string>
+    <string name="show_stock_changes_in_overview">Mostrar cambios de stock</string>
+    <string name="group_overview_events">Agrupar entradas por hora de recordatorio</string>
     <string name="expiration_settings">Configuración de vencimiento</string>
     <string name="remind_days_before_expiration">Recordar días antes del vencimiento</string>
     <string name="medicine_stock_settings">Configuración de existencias</string>
@@ -349,7 +346,6 @@
     <string name="location_snooze_no_play_services">Posponer según ubicación requiere los servicios de Google Play, que no están disponibles en este dispositivo</string>
     <string name="location_snooze_background_permission">Para recibir notificaciones al llegar a casa, permita que MedTimer acceda a la ubicación en segundo plano</string>
     <string name="location_snooze_permission_disclosure">MedTimer necesita acceder a tu ubicación para activar la función de posponer según la ubicación. Cuando está activada, MedTimer usa tu ubicación en segundo plano para volver a avisarte al llegar a la ubicación de tu casa guardada. MedTimer no comparte tu ubicación.</string>
-    <string name="snooze_settings">Configuración de posposición</string>
     <string name="home_location">Ubicación de casa</string>
     <string name="home_location_not_set">No establecida</string>
     <string name="home_location_set">Establecida</string>
@@ -421,4 +417,15 @@
     <string name="copied">Copiado</string>
     <string name="paste_no_time">No se pudo pegar la hora</string>
     <string name="paste_no_date">No se pudo pegar la fecha</string>
+    <string name="reminder_behavior">Comportamiento de los recordatorios</string>
+    <string name="notifications">Notificaciones</string>
+    <string name="alarms_and_snooze">Alarmas y snooze</string>
+    <string name="privacy_and_security">Privacidad y seguridad</string>
+    <string name="general_and_system">General y sistema</string>
+    <string name="section_scheduling">Programación</string>
+    <string name="section_after_reminder_appears">Después de que aparezca un recordatorio</string>
+    <string name="section_full_screen_alarms">Alarmas a pantalla completa</string>
+    <string name="section_snoozing">Posponer</string>
+    <string name="section_display">Pantalla</string>
+    <string name="section_android_configuration">Configuración de Android</string>
 </resources>

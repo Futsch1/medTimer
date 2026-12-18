@@ -94,7 +94,7 @@ class NotificationTest : MedTimerTestBase() {
     @AllowFlaky(attempts = 3)
     fun actionOnDismissedNotification() {
         // Skip reminder on dismiss
-        settings.inSection(R.string.notification_reminder_settings) {
+        settings.inSection(R.string.reminder_behavior) {
             preferences.click(R.string.dismiss_notification_action)
             dialogs.clickItem(R.string.skip_reminder)
         }
@@ -110,7 +110,7 @@ class NotificationTest : MedTimerTestBase() {
         overview.assertEventState(0, R.string.skipped)
 
         // Now change to action taken on dismiss
-        settings.inSection(R.string.notification_reminder_settings) {
+        settings.inSection(R.string.reminder_behavior) {
             preferences.click(R.string.dismiss_notification_action)
             dialogs.clickItem(R.string.taken)
         }
@@ -127,7 +127,7 @@ class NotificationTest : MedTimerTestBase() {
         overview.assertEventState(0, R.string.taken)
 
         // Dismiss without changing the reminder state; explicit actions remain available.
-        settings.inSection(R.string.notification_reminder_settings) {
+        settings.inSection(R.string.reminder_behavior) {
             preferences.click(R.string.dismiss_notification_action)
             dialogs.clickItem(R.string.no_action)
         }
@@ -151,7 +151,7 @@ class NotificationTest : MedTimerTestBase() {
     @AllowFlaky(attempts = 3)
     fun repeatingReminders() {
         // Repeat reminder every minute and enable exact reminders
-        settings.inSection(R.string.notification_reminder_settings) {
+        settings.inSection(R.string.reminder_behavior) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 preferences.click(R.string.reminder_scheduling)
                 dialogs.clickItem(R.string.reminder_scheduling_exact)
@@ -164,7 +164,7 @@ class NotificationTest : MedTimerTestBase() {
             preferences.back()
         }
 
-        settings.click(R.string.display_settings, R.string.combine_notifications)
+        settings.click(R.string.notifications, R.string.combine_notifications)
 
         seed.medicine(TEST_MED) {
             reminder(FIRST_REMINDER, laterToday())
@@ -196,7 +196,7 @@ class NotificationTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun variableAmountBigButton() {
-        settings.inSection(R.string.display_settings) {
+        settings.inSection(R.string.notifications) {
             preferences.click(R.string.big_notifications)
             preferences.click(R.string.combine_notifications)
         }
@@ -293,14 +293,14 @@ class NotificationTest : MedTimerTestBase() {
     fun setSnoozeDuration() {
         val twoHours = Interval(120).toTranslatedString(InstrumentationRegistry.getInstrumentation().targetContext)
 
-        settings.inSection(R.string.snooze_settings) {
+        settings.inSection(R.string.alarms_and_snooze) {
             preferences.click(R.string.snooze_duration)
             dialogs.clickItem(R.string.set_duration)
             dialogs.enterTextAndConfirm("120")
             preferences.assertSummary(R.string.snooze_duration, twoHours)
         }
 
-        settings.inSection(R.string.snooze_settings) {
+        settings.inSection(R.string.alarms_and_snooze) {
             preferences.assertSummary(R.string.snooze_duration, twoHours)
             preferences.click(R.string.snooze_duration)
             dialogs.clickItem(R.string.set_duration)
@@ -323,11 +323,11 @@ class NotificationTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun customSnooze() {
-        settings.inSection(R.string.snooze_settings) {
+        settings.inSection(R.string.alarms_and_snooze) {
             preferences.click(R.string.snooze_duration)
             dialogs.clickItem(R.string.custom)
         }
-        settings.inSection(R.string.notification_reminder_settings) {
+        settings.inSection(R.string.reminder_behavior) {
             preferences.click(R.string.dismiss_notification_action)
             dialogs.clickItem(R.string.snooze)
         }
@@ -351,7 +351,7 @@ class NotificationTest : MedTimerTestBase() {
 
         navigation.toAnalysis()
 
-        settings.inSection(R.string.notification_reminder_settings) {
+        settings.inSection(R.string.reminder_behavior) {
             preferences.click(R.string.dismiss_notification_action)
             dialogs.clickItem(R.string.taken)
         }
@@ -377,7 +377,7 @@ class NotificationTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun hiddenMedicineName() {
-        settings.click(R.string.privacy_settings, R.string.hide_med_name)
+        settings.click(R.string.privacy_and_security, R.string.hide_med_name)
 
         seed.medicine(TEST_MED) { intervalReminder("1", 2.hours) }
         medicines.assertNameContains(TEST_MED)
@@ -388,7 +388,7 @@ class NotificationTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun bigButtons() {
-        settings.click(R.string.display_settings, R.string.big_notifications)
+        settings.click(R.string.notifications, R.string.big_notifications)
 
         seed.medicine(TEST_MED) { intervalReminder("1", 2.hours) }
 
@@ -404,7 +404,7 @@ class NotificationTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun sameTimeReminders() {
-        settings.click(R.string.display_settings, R.string.combine_notifications)
+        settings.click(R.string.notifications, R.string.combine_notifications)
 
         val notificationTime = aboutToFire()
 
@@ -457,7 +457,7 @@ class NotificationTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun takingCombinedRemindersFromOverviewRemovesNotification() {
-        settings.click(R.string.display_settings, R.string.combine_notifications)
+        settings.click(R.string.notifications, R.string.combine_notifications)
 
         val notificationTime = aboutToFire()
 
@@ -567,7 +567,7 @@ class NotificationTest : MedTimerTestBase() {
         navigation.toOverview()
         overview.assertEventState(0, R.string.reminded)
 
-        settings.click(R.string.display_settings, R.string.big_notifications)
+        settings.click(R.string.notifications, R.string.big_notifications)
 
         seed.medicine(TEST_MED_2) {
             cannotBeSkipped()

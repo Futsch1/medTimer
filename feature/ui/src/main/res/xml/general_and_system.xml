@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory app:title="@string/section_display">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="use_relative_date_time"
+            android:summary="@string/use_relative_date_time_summary"
+            android:title="@string/use_relative_date_time"
+            app:singleLineTitle="false" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="system_locale"
+            android:summary="@string/system_locale_summary"
+            android:title="@string/system_locale"
+            app:singleLineTitle="false" />
+        <ListPreference
+            android:defaultValue="0"
+            android:entries="@array/theme_entries_titles"
+            android:entryValues="@array/values_0_and_1"
+            android:title="@string/theme"
+            app:key="theme"
+            app:singleLineTitle="false"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/section_android_configuration">
+        <Preference
+            android:icon="@drawable/bell"
+            android:key="notification_settings_default"
+            android:title="@string/notification_settings_default"
+            app:singleLineTitle="false" />
+        <Preference
+            android:icon="@drawable/bell"
+            android:key="notification_settings_high"
+            android:title="@string/notification_settings_high"
+            app:singleLineTitle="false" />
+        <Preference
+            android:icon="@drawable/bell"
+            android:key="notification_settings_out_of_stock"
+            android:title="@string/notification_settings_out_of_stock"
+            app:singleLineTitle="false" />
+        <Preference
+            android:key="ignore_battery_optimization"
+            android:title="@string/ignore_battery_optimization"
+            app:singleLineTitle="false" />
+    </PreferenceCategory>
+</androidx.preference.PreferenceScreen>

@@ -29,6 +29,12 @@ class DialogRobot(private val ui: ComposeUi) {
         }
     }
 
+    fun cancel() {
+        onView(ViewMatchers.withId(R.id.button2))
+            .inRoot(RootMatchers.isDialog())
+            .perform(ViewActions.click())
+    }
+
     fun enterText(text: String): ViewInteraction = onView(ViewMatchers.withId(R.id.input))
         .inRoot(RootMatchers.isDialog())
         .perform(replaceText(text))

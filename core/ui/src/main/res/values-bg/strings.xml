@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Ежедневно при под прага</string>
     <string name="out_of_stock_notification_title">Напомняне за свършило лекарство</string>
     <string name="snooze_until_home">Отлагане до завръщане вкъщи</string>
+    <string name="remind_at_home">Напомни ми у дома</string>
     <string name="default_">По подразбиране</string>
     <string name="high">Висок</string>
     <string name="snooze">Отлагане</string>
@@ -104,13 +105,13 @@
     <string name="three_days">3 дена</string>
     <string name="color">Цвят</string>
     <string name="select_color">Изберете цвят</string>
-    <string name="exact_reminders">Точни напомняния</string>
+
     <string name="reminder_scheduling">График на напомнянията</string>
-    <string name="reminder_scheduling_best_effort">Напомняния с най-добро усилие — Android може да ги забави, за да пести батерия</string>
+    <string name="reminder_scheduling_standard">Стандартни напомняния — Android може да ги забави, за да пести батерия</string>
     <string name="reminder_scheduling_exact">Точни напомняния — може да използват повече батерия</string>
     <string name="reminder_scheduling_alarm">Напомняния тип аларма — най-висока точност; Android показва икона на аларма</string>
     <string name="change_color_toast">Промяната на цвета ще се отрази само за бъдещите събития</string>
-    <string name="exact_reminders_summary">Напомняния настроени за конкретно време (увеличава използването на батиря)</string>
+
     <string name="enable_alarm_dialog">За да се разреши планиране на точни напомняния, включете това за MedTimer в това меню</string>
     <string name="generate_test_data">Генерирай тестови данни</string>
     <string name="create_reminder_dosage_hint">Доза за ново напомняне</string>
@@ -210,11 +211,11 @@
     <string name="statistics_tab_description">Раздел Статистика</string>
     <string name="previous_month">Преден месец</string>
     <string name="next_month">Следващ месец</string>
-    <string name="repeat_reminders">Повторение на напомняне</string>
+    <string name="repeat_reminders">Автоматични повторения</string>
     <string name="minutes_1">1 минута</string>
     <string name="number_of_repetitions">Брой на повторенията</string>
     <string name="time_between_repetitions">Време между повторенията</string>
-    <string name="repeat_reminders_summary">Автоматично се повтаря напомняне, докато се отбележе като взето или изпуснато</string>
+    <string name="repeat_reminders_summary">Автоматично показвай напомнянето отново, докато не бъде отбелязано като прието или пропуснато</string>
     <string name="add_linked_reminder">Добавяне на напомняне за следващата доза</string>
     <string name="linked_reminder_delay">Забавяне на следващата доза</string>
     <string name="delay">Забавяне</string>
@@ -252,7 +253,6 @@
     <string name="hide_med_name">Скриване на името на лекарството в известията</string>
     <string name="disable_widget">Деактивиране на приспособленията на началния екран</string>
     <string name="disable_widget_summary">Предотвратяване на показването на чувствителна информация за лекарства в приспособленията</string>
-    <string name="notification_reminder_settings">Настройки на известията и напомнянията</string>
     <string name="notifications_missing_or_late">Известията липсват или закъсняват</string>
     <string name="use_relative_date_time_summary">Покажи относителни време/дата за напомнянията</string>
     <string name="use_relative_date_time">Относителни време/дата</string>
@@ -271,8 +271,6 @@
     <string name="refill_size">Количество за допълване</string>
     <string name="refill_now">Презареди сега</string>
     <string name="re_raise_event">Повторно събитие</string>
-    <string name="privacy_settings">Настройки на конфиденциалността</string>
-    <string name="display_settings">Настройки на екрана</string>
     <string name="reminder_status">Активен период от дати</string>
     <string name="reminder_enabled">Напомнянето е активирано</string>
     <string name="reminder_enabled_summary">Деактивирайте, за да спрете временно всички известия за това напомняне</string>
@@ -294,7 +292,6 @@
     <string name="automatically_taken_summary">Когато е активно, напомнянето не се показва като известие и автоматично се маркира като прието (може да се използва само за проследяване на наличността).</string>
     <string name="reminder_status_summary">Активирайте превключвател, за да зададете първата или последната дата на известие. Оставете и двата изключени за неограничено.</string>
     <string name="further_settings">Допълнителни настройки</string>
-    <string name="alarm_settings">Настройки на алармата</string>
     <string name="alarm_volume_ramp">Постепенно увеличаване на силата на звука на алармата</string>
     <string name="off">Изкл.</string>
     <string name="no_alarm_sound_when_silent">Без звук на алармата в безшумен режим</string>
@@ -313,10 +310,10 @@
     <string name="reschedule_reminder">Пренасрочване на напомнянето</string>
     <string name="interval_start_condition">Условие за стартиране на интервала</string>
     <string name="tag_filter_active">Филтърът за етикети е активен. Ще бъдат експортирани само данни с съвпадащи етикети.</string>
-    <string name="show_taken_time_in_overview">Покажи отнетото време в обзор</string>
-    <string name="show_reminded_time_in_overview">Показване на времето на напомнянето в обзора</string>
-    <string name="show_stock_changes_in_overview">Показване на промените в наличността в обзора</string>
-    <string name="group_overview_events">Групиране на записите по час на напомняне в обзора</string>
+    <string name="show_taken_time_in_overview">Покажи отнетото време</string>
+    <string name="show_reminded_time_in_overview">Показване на времето на напомнянето</string>
+    <string name="show_stock_changes_in_overview">Показване на промените в наличността</string>
+    <string name="group_overview_events">Групиране на записите по час на напомняне</string>
     <string name="expiration_settings">Настройки за изтичане на срока</string>
     <string name="remind_days_before_expiration">Напомняне дни преди изтичане</string>
     <string name="medicine_stock_settings">Настройки на запасите от лекарства</string>
@@ -343,7 +340,6 @@
     <string name="location_snooze_no_play_services">Отлагането по местоположение изисква Google Play Services, което не е налично на това устройство</string>
     <string name="location_snooze_background_permission">За повторно известяване при завръщане вкъщи, разрешете на MedTimer достъп до местоположението на заден план</string>
     <string name="location_snooze_permission_disclosure">MedTimer се нуждае от достъп до местоположението ви, за да осигури отлагане по местоположение. Когато е включена, функцията използва местоположението ви във фонов режим, за да ви извести повторно при пристигане на запазеното ви местоположение у дома. MedTimer не споделя местоположението ви.</string>
-    <string name="snooze_settings">Настройки за отлагане</string>
     <string name="home_location">Домашно местоположение</string>
     <string name="home_location_not_set">Не е зададено</string>
     <string name="home_location_set">Зададено</string>
@@ -415,4 +411,15 @@
     <string name="copied">Копирано</string>
     <string name="paste_no_time">Часът не можа да бъде поставен</string>
     <string name="paste_no_date">Датата не можа да бъде поставена</string>
+    <string name="reminder_behavior">Поведение на напомняния</string>
+    <string name="notifications">Известия</string>
+    <string name="alarms_and_snooze">Будилници и отлагане</string>
+    <string name="privacy_and_security">Поверителност и сигурност</string>
+    <string name="general_and_system">Общи и система</string>
+    <string name="section_scheduling">Планиране</string>
+    <string name="section_after_reminder_appears">След като се появи напомняне</string>
+    <string name="section_full_screen_alarms">Будилници на целия екран</string>
+    <string name="section_snoozing">Отлагане</string>
+    <string name="section_display">Дисплей</string>
+    <string name="section_android_configuration">Настройки на Android</string>
 </resources>

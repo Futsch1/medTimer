@@ -4,6 +4,7 @@ Design specs and implementation plans for larger, cross-cutting changes. Plans l
 
 ## Plans
 
+- [Global Settings Rework](./plans/2026-12-18-settings-preferences-rework.md)
 - [Adaptive App Navigation](./plans/2026-06-03-adaptive-app-navigation-suite.md)
 - [Analysis Calendar — Landscape Tablet Layout](./plans/2026-06-03-analysis-calendar-landscape-tablet.md)
 - [Analysis Charts — Landscape Tablet Layout](./plans/2026-06-03-analysis-charts-landscape-tablet.md)

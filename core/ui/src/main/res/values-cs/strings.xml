@@ -67,6 +67,7 @@
     <string name="daily_below_threshold">Denně, pokud je pod nastavenou mezí</string>
     <string name="out_of_stock_notification_title">Připomenutí prázdných zásob léků</string>
     <string name="snooze_until_home">Odložit do příchodu domů</string>
+    <string name="remind_at_home">Připomeň mi doma</string>
     <string name="default_">Výchozí</string>
     <string name="high">Vysoká</string>
     <string name="snooze">Odložit</string>
@@ -114,13 +115,13 @@
     <string name="three_days">3 dny</string>
     <string name="color">Barva</string>
     <string name="select_color">Vybrat barvu</string>
-    <string name="exact_reminders">Přesná připomenutí</string>
+
     <string name="reminder_scheduling">Plánování připomenutí</string>
-    <string name="reminder_scheduling_best_effort">Připomenutí podle možností — Android je může kvůli úspoře baterie zpozdit</string>
+    <string name="reminder_scheduling_standard">Standardní připomenutí — Android je může kvůli úspoře baterie zpozdit</string>
     <string name="reminder_scheduling_exact">Přesná připomenutí — mohou spotřebovat více baterie</string>
     <string name="reminder_scheduling_alarm">Připomenutí jako budík — nejvyšší přesnost; Android zobrazuje ikonu budíku</string>
     <string name="change_color_toast">Změny v barvě mají účinek pouze u budoucích událostí</string>
-    <string name="exact_reminders_summary">Připomenutí jsou naplánována na přesný čas (zvyšuje spotřebu baterie)</string>
+
     <string name="enable_alarm_dialog">Pro možnost naplánovaní přesných připomenutí povolte toto aplikaci MedTimer v následujícím menu</string>
     <string name="generate_test_data">Vygenerovat testovací data</string>
     <string name="create_reminder_dosage_hint">Dávka pro nové upozornění</string>
@@ -222,11 +223,11 @@
     <string name="statistics_tab_description">Záložka statistiky</string>
     <string name="previous_month">Předchozí měsíc</string>
     <string name="next_month">Následující měsíc</string>
-    <string name="repeat_reminders">Opakovat připomenutí</string>
+    <string name="repeat_reminders">Automatická opakování</string>
     <string name="minutes_1">1 minuta</string>
     <string name="number_of_repetitions">Počet opakování</string>
     <string name="time_between_repetitions">Doba mezi opakováními</string>
-    <string name="repeat_reminders_summary">Automaticky opakovat připomenutí, dokud není označeno jako užito nebo přeskočeno</string>
+    <string name="repeat_reminders_summary">Automaticky znovu zobrazovat připomenutí, dokud nebude označeno jako užité nebo přeskočené</string>
     <string name="add_linked_reminder">Přidat připomenutí pro navazující dávku</string>
     <string name="linked_reminder_delay">Zpoždění následující dávky</string>
     <string name="delay">Zpoždění</string>
@@ -264,14 +265,11 @@
     <string name="enable_dnd_dialog">Pro možnost vždy přehrávat zvuky notifikací povolte přístup k režimu Nerušit pro MedTimer v následujícím menu</string>
     <string name="app_authentication">Požadovat autentikaci pro otevření aplikace</string>
     <string name="login">Přihlásit se do MedTimer s použitím biometrie</string>
-    <string name="privacy_settings">Nastavení soukromí</string>
     <string name="hide_med_name">Skrýt jméno léku v notifikaci</string>
     <string name="disable_widget">Zakázat widgety na domovské obrazovce</string>
     <string name="disable_widget_summary">Zabránit widgetům zobrazovat citlivé informace o léčivech na domovské obrazovce</string>
     <string name="re_raise_event">Znovu vyvolat událost</string>
-    <string name="notification_reminder_settings">Nastavení notifikací a připomenutí</string>
     <string name="notifications_missing_or_late">Chybějící nebo opožděná oznámení</string>
-    <string name="display_settings">Nastavení zobrazení</string>
     <string name="use_relative_date_time_summary">Zobrazit relativní datum/čas pro připomenutí</string>
     <string name="use_relative_date_time">Relativní datum/čas</string>
     <string name="invalid_amount">Aby mohlo být sledováno množství zásob léku, musí toto připomenutí v hodnotě množství obsahovat číslo.</string>
@@ -306,7 +304,6 @@
     <string name="automatically_taken_summary">Pokud je aktivní, připomenutí není zobrazeno jako notifikace, ale je automaticky označeno jako užito (může být pouze použito ke sledování zásob).</string>
     <string name="reminder_status_summary">Zapněte přepínač a nastavte první nebo poslední datum oznámení. Nechte oba vypnuté pro neomezené.</string>
     <string name="further_settings">Další nastavení</string>
-    <string name="alarm_settings">Nastavení alarmu</string>
     <string name="alarm_volume_ramp">Postupně zvyšovat hlasitost budíku</string>
     <string name="off">Vypnuto</string>
     <string name="no_alarm_sound_when_silent">Bez zvuku alarmu v tichém režimu</string>
@@ -324,10 +321,10 @@
     <string name="ignore_battery_optimization">Ignorovat optimalizaci baterie</string>
     <string name="reschedule_reminder">Přeplánovat připomenutí</string>
     <string name="interval_start_condition">Podmínka začátku intervalu</string>
-    <string name="show_taken_time_in_overview">Zobrazit čas užití v přehledu</string>
-    <string name="show_reminded_time_in_overview">Zobrazit čas připomenutí v přehledu</string>
-    <string name="show_stock_changes_in_overview">Zobrazit změny zásob v přehledu</string>
-    <string name="group_overview_events">Seskupit položky v přehledu podle času připomenutí</string>
+    <string name="show_taken_time_in_overview">Zobrazit čas užití</string>
+    <string name="show_reminded_time_in_overview">Zobrazit čas připomenutí</string>
+    <string name="show_stock_changes_in_overview">Zobrazit změny zásob</string>
+    <string name="group_overview_events">Seskupit položky podle času připomenutí</string>
     <string name="tag_filter_active">Filtr štítků aktivní. Budou exportována pouze data s odpovídajícími štítky.</string>
     <string name="expiration_settings">Nastavení expirace</string>
     <string name="remind_days_before_expiration">Připomenout dny před expirací</string>
@@ -355,7 +352,6 @@
     <string name="location_snooze_no_play_services">Odložení na základě polohy vyžaduje Služby Google Play, které nejsou na tomto zařízení dostupné</string>
     <string name="location_snooze_background_permission">Aby vás MedTimer znovu upozornil po příchodu domů, povolte přístup k poloze na pozadí</string>
     <string name="location_snooze_permission_disclosure">MedTimer potřebuje přístup k vaší poloze, aby umožnil odložení na základě polohy. Když je funkce zapnutá, MedTimer používá vaši polohu na pozadí, aby vás znovu upozornil po příchodu na uloženou domácí polohu. MedTimer vaši polohu nesdílí.</string>
-    <string name="snooze_settings">Nastavení odložení</string>
     <string name="home_location">Domovská poloha</string>
     <string name="home_location_not_set">Nenastaveno</string>
     <string name="home_location_set">Nastaveno</string>
@@ -427,4 +423,15 @@
     <string name="copied">Zkopírováno</string>
     <string name="paste_no_time">Čas se nepodařilo vložit</string>
     <string name="paste_no_date">Datum se nepodařilo vložit</string>
+    <string name="reminder_behavior">Chování upomínek</string>
+    <string name="notifications">Oznámení</string>
+    <string name="alarms_and_snooze">Budíky &amp; snooze</string>
+    <string name="privacy_and_security">Soukromí &amp; zabezpečení</string>
+    <string name="general_and_system">Obecné &amp; systém</string>
+    <string name="section_scheduling">Plánování</string>
+    <string name="section_after_reminder_appears">Po zobrazení upomínky</string>
+    <string name="section_full_screen_alarms">Budíky na celou obrazovku</string>
+    <string name="section_snoozing">Oddalování</string>
+    <string name="section_display">Zobrazení</string>
+    <string name="section_android_configuration">Nastavení Androidu</string>
 </resources>

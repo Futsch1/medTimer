@@ -391,7 +391,7 @@ class ReminderTest : MedTimerTestBase() {
         val reminderTime = windowStart.plusMinutes(15)
         val windowEnd = windowStart.plusMinutes(30)
 
-        settings.inSection(R.string.weekend_mode) {
+        settings.inSection(R.string.reminder_behavior, R.string.weekend_mode) {
             preferences.click(R.string.active)
             preferences.click(R.string.days_string)
             dialogs.selectItem(frozenToday().dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()))
@@ -411,7 +411,7 @@ class ReminderTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun reschedule() {
-        settings.click(R.string.display_settings, R.string.combine_notifications)
+        settings.click(R.string.notifications, R.string.combine_notifications)
 
         seed.medicine(TEST_MED) { intervalReminder("1", intervalWithinToday()) }
 
