@@ -67,6 +67,7 @@
     <string name="daily_below_threshold">Denně, pokud je pod nastavenou mezí</string>
     <string name="out_of_stock_notification_title">Připomenutí prázdných zásob léků</string>
     <string name="snooze_until_home">Odložit do příchodu domů</string>
+    <string name="remind_at_home">Připomeň mi doma</string>
     <string name="default_">Výchozí</string>
     <string name="high">Vysoká</string>
     <string name="snooze">Odložit</string>

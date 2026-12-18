@@ -67,6 +67,7 @@
     <string name="daily_below_threshold">Щодня при нижче порогу</string>
     <string name="out_of_stock_notification_title">Скінчилися ліки</string>
     <string name="snooze_until_home">Відкласти до повернення додому</string>
+    <string name="remind_at_home">Нагадати вдома</string>
     <string name="default_">Типові</string>
     <string name="high">Високий</string>
     <string name="snooze">Відкласти</string>

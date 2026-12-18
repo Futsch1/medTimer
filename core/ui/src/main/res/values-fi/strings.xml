@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Päivittäin, kun alle kynnyksen</string>
     <string name="out_of_stock_notification_title">Muistutus lääkkeen loppumisesta</string>
     <string name="snooze_until_home">Torkuta kotiin asti</string>
+    <string name="remind_at_home">Muistuta kotona</string>
     <string name="default_">Oletus</string>
     <string name="high">Korkea</string>
     <string name="snooze">Torkuta</string>

@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Ежедневно при под прага</string>
     <string name="out_of_stock_notification_title">Напомняне за свършило лекарство</string>
     <string name="snooze_until_home">Отлагане до завръщане вкъщи</string>
+    <string name="remind_at_home">Напомни ми у дома</string>
     <string name="default_">По подразбиране</string>
     <string name="high">Висок</string>
     <string name="snooze">Отлагане</string>

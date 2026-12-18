@@ -67,6 +67,7 @@
     <string name="daily_below_threshold">Codziennie poniżej progu</string>
     <string name="out_of_stock_notification_title">Przypomnienie o wyczerpaniu zapasów leków</string>
     <string name="snooze_until_home">Drzemka do powrotu do domu</string>
+    <string name="remind_at_home">Przypomnij mi w domu</string>
     <string name="default_">Domyślny</string>
     <string name="high">Wysoki</string>
     <string name="snooze">Drzemka</string>

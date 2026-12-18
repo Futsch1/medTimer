@@ -77,6 +77,7 @@
     <string name="daily_below_threshold">يوميًا عندما يقل عن الحد الأدنى</string>
     <string name="out_of_stock_notification_title">تذكير بنفاد مخزون الدواء</string>
     <string name="snooze_until_home">تأجيل حتى العودة للمنزل</string>
+    <string name="remind_at_home">ذكّرني في المنزل</string>
     <string name="default_">افتراضي</string>
     <string name="high">مرتفع</string>
     <string name="snooze">غفوة</string>

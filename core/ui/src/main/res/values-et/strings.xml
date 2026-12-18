@@ -136,6 +136,7 @@
     <string name="time_based_reminder_help">Meenuta valitud kellaaegadel, näiteks iga päev kell 8:00.</string>
     <string name="out_of_stock_notification_title">Ravivarude lõppemise meeldetuletus</string>
     <string name="snooze_until_home">Lükka edasi kuni kojujõudmiseni</string>
+    <string name="remind_at_home">Meenuta kodus</string>
     <string name="default_">Vaikimisi</string>
     <string name="high">Kõrge</string>
     <string name="snooze">Lükka edasi</string>

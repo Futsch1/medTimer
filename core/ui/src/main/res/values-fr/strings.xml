@@ -62,6 +62,7 @@
     <string name="daily_below_threshold">Quotidiennement en dessous du seuil</string>
     <string name="out_of_stock_notification_title">Rappel de la réserve de médicaments</string>
     <string name="snooze_until_home">Répéter jusqu\'à la maison</string>
+    <string name="remind_at_home">Rappel à la maison</string>
     <string name="default_">Défaut</string>
     <string name="high">Haut</string>
     <string name="snooze">Répéter</string>

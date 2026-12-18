@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Naponta a küszöbérték alatt</string>
     <string name="out_of_stock_notification_title">Gyógyszerkészlet fogyóban</string>
     <string name="snooze_until_home">Szundi hazaérkezésig</string>
+    <string name="remind_at_home">Emlékeztess otthon</string>
     <string name="default_">Alapértelmezett</string>
     <string name="high">Magas</string>
     <string name="snooze">Emlékeztetés később</string>

@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Täglich bei Unterschreitung des Schwellenwerts</string>
     <string name="out_of_stock_notification_title">Erinnerung an Medikamentenvorrat</string>
     <string name="snooze_until_home">Schlummern bis zur Heimkehr</string>
+    <string name="remind_at_home">Zu Hause erinnern</string>
     <string name="default_">Standard</string>
     <string name="high">Hoch</string>
     <string name="snooze">Schlummern</string>

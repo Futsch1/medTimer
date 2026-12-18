@@ -54,6 +54,7 @@
     <string name="daily_below_threshold">低于阈值时每日提醒</string>
     <string name="out_of_stock_notification_title">药品低余量提醒</string>
     <string name="snooze_until_home">小睡直到回家</string>
+    <string name="remind_at_home">到家提醒</string>
     <string name="default_">默认</string>
     <string name="high">高</string>
     <string name="snooze">稍后提醒</string>

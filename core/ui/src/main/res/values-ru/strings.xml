@@ -67,6 +67,7 @@
     <string name="daily_below_threshold">Ежедневно при уровне ниже порогового</string>
     <string name="out_of_stock_notification_title">Напоминание об отсутствии лекарств на складе</string>
     <string name="snooze_until_home">Отложить до возвращения домой</string>
+    <string name="remind_at_home">Напомнить дома</string>
     <string name="default_">По умолчанию</string>
     <string name="high">Высокий</string>
     <string name="snooze">Отложить</string>

@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Dagligen under tröskelvärdet</string>
     <string name="out_of_stock_notification_title">Påminnelse om att läkemedlet är slut i lager</string>
     <string name="snooze_until_home">Snooze till hemkomst</string>
+    <string name="remind_at_home">Påminn mig hemma</string>
     <string name="default_">Standard</string>
     <string name="high">Hög</string>
     <string name="snooze">Snooza</string>

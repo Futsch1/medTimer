@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Σε καθημερινή βάση, όταν υπολειφθεί του ορίου</string>
     <string name="out_of_stock_notification_title">Υπενθύμιση εξάντλησης αποθέματος φαρμάκου</string>
     <string name="snooze_until_home">Αναβολή έως επιστροφή στο σπίτι</string>
+    <string name="remind_at_home">Υπενθύμιση στο σπίτι</string>
     <string name="default_">Προεπιλεγμένη</string>
     <string name="high">Υψηλή</string>
     <string name="snooze">Αναβολή</string>

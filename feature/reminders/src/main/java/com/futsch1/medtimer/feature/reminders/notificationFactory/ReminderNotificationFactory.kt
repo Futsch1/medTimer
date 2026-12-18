@@ -139,7 +139,7 @@ abstract class ReminderNotificationFactory(
         if (intents.pendingLocationSnooze != null) {
             builder.addAction(
                 R.drawable.geo_alt_fill,
-                context.getString(R.string.snooze_until_home),
+                context.getString(R.string.remind_at_home),
                 intents.pendingLocationSnooze
             )
         }

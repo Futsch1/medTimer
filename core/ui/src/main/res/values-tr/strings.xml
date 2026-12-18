@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Eşiğin altındayken günlük</string>
     <string name="out_of_stock_notification_title">İlaç stokta yok hatırlatması</string>
     <string name="snooze_until_home">Eve dönene kadar ertele</string>
+    <string name="remind_at_home">Evde hatırlat</string>
     <string name="default_">Varsayılan</string>
     <string name="high">Yüksek</string>
     <string name="snooze">Ertele</string>

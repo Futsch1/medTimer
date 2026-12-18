@@ -62,6 +62,7 @@
     <string name="daily_below_threshold">יומי מתחת לסף</string>
     <string name="out_of_stock_notification_title">תזכורת לתרופות שלא במלאי</string>
     <string name="snooze_until_home">נודניק עד הבית</string>
+    <string name="remind_at_home">תזכיר לי בבית</string>
     <string name="default_">ברירת מחדל</string>
     <string name="high">גבוה</string>
     <string name="snooze">דחו</string>

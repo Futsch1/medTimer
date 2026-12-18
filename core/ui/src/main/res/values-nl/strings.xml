@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Dagelijks onder drempel</string>
     <string name="out_of_stock_notification_title">Herinnering aan behandelingsvoorraad</string>
     <string name="snooze_until_home">Sluimeren tot thuiskomst</string>
+    <string name="remind_at_home">Herinner me thuis</string>
     <string name="default_">Standaard</string>
     <string name="high">Hoog</string>
     <string name="snooze">Sluimer</string>
