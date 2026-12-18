@@ -112,8 +112,8 @@
     <string name="exact_reminders">התראות מדוייקות</string>
     <string name="reminder_scheduling">תזמון תזכורות</string>
     <string name="reminder_scheduling_best_effort">תזכורות במאמץ מיטבי — Android עשוי לעכב אותן כדי לחסוך בסוללה</string>
-    <string name="reminder_scheduling_exact">תזכורות מדויקות — שימוש בהתראות מדויקות של Android (עשוי לצרוך יותר סוללה)</string>
-    <string name="reminder_scheduling_alarm">תזכורות שעון מעורר — לתזמן כשעון מעורר ולהציג בהתראה הבאה של Android</string>
+    <string name="reminder_scheduling_exact">תזכורות מדויקות — עשויות לצרוך יותר סוללה</string>
+    <string name="reminder_scheduling_alarm">תזכורות שעון מעורר — הדיוק הגבוה ביותר; Android מציג סמל של שעון מעורר</string>
     <string name="change_color_toast">שימו לב ששינויים בצבע יחולו רק על התראות עתידיות</string>
     <string name="exact_reminders_summary">התזכורות יתוזמנו לשעה מדוייקת (מגדיל את צריכת הסוללה)</string>
     <string name="enable_alarm_dialog">כדי לאפשר תיזמון התראות מדוייקות, יש להפעיל את זה עבור מדטיימר בתפריט הבא</string>

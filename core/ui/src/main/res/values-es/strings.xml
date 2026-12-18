@@ -112,8 +112,8 @@
     <string name="exact_reminders">Recordatorios exactos</string>
     <string name="reminder_scheduling">Programación de recordatorios</string>
     <string name="reminder_scheduling_best_effort">Recordatorios de mejor esfuerzo — Android puede retrasarlos para ahorrar batería</string>
-    <string name="reminder_scheduling_exact">Recordatorios exactos — usar alarmas exactas de Android (puede consumir más batería)</string>
-    <string name="reminder_scheduling_alarm">Recordatorios de alarma — programar como alarma y mostrar en la próxima alarma de Android</string>
+    <string name="reminder_scheduling_exact">Recordatorios exactos — pueden consumir más batería</string>
+    <string name="reminder_scheduling_alarm">Recordatorios de alarma — máxima precisión; Android muestra un icono de alarma</string>
     <string name="change_color_toast">Ten en cuenta que los cambios en el color sólo tienen efecto en futuros eventos</string>
     <string name="exact_reminders_summary">Los recordatorios se programan a la hora exacta (aumenta el uso de la batería)</string>
     <string name="enable_alarm_dialog">Para permitir programar recordatorios exactos, concede el permiso a MedTimer en el siguiente menú</string>

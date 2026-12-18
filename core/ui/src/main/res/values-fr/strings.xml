@@ -112,8 +112,8 @@
     <string name="exact_reminders">Rappels précis</string>
     <string name="reminder_scheduling">Planification des rappels</string>
     <string name="reminder_scheduling_best_effort">Rappels au mieux — Android peut les retarder pour économiser la batterie</string>
-    <string name="reminder_scheduling_exact">Rappels exacts — utiliser les alarmes exactes d’Android (peut consommer plus de batterie)</string>
-    <string name="reminder_scheduling_alarm">Rappels de réveil — planifier comme réveil et afficher dans la prochaine alarme d’Android</string>
+    <string name="reminder_scheduling_exact">Rappels exacts — peuvent consommer plus de batterie</string>
+    <string name="reminder_scheduling_alarm">Rappels de réveil — précision maximale ; Android affiche une icône d’alarme</string>
     <string name="change_color_toast">À noter que les changements de couleur ne prendront effet que lors des prochains événements</string>
     <string name="exact_reminders_summary">Les rappels sont programmés à l\'heure exacte (augmente l\'utilisation de la batterie)</string>
     <string name="enable_alarm_dialog">Afin de permettre la programmation d\'alarmes exactes, activez-la pour MedTimer dans le menu suivant</string>
