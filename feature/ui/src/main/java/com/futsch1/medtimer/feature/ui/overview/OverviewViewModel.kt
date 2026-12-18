@@ -20,6 +20,7 @@ import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
+import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import com.futsch1.medtimer.feature.ui.TagFilterViewModel
 import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
 import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
@@ -75,6 +76,7 @@ class OverviewViewModel @AssistedInject constructor(
     private val simulatedReminderEventFactory: SimulatedReminderEvent.Factory,
     private val powerManager: PowerManager,
     overviewDayRequests: OverviewDayRequests,
+    private val reminderCommandBus: ReminderCommandBus,
     @param:ApplicationContext private val context: Context,
     @param:IsDebugBuild private val isDebugBuild: Boolean,
     @Dispatcher(MedTimerDispatchers.Default) defaultDispatcher: CoroutineDispatcher,
@@ -305,6 +307,7 @@ class OverviewViewModel @AssistedInject constructor(
 
     fun enableExactReminders() {
         preferencesDataSource.setReminderSchedulingMode(ReminderSchedulingMode.EXACT)
+        viewModelScope.launch { reminderCommandBus.scheduleNextNotification() }
         dismissExactRemindersWarning()
     }
 
