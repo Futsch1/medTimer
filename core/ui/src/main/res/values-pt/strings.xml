@@ -62,6 +62,7 @@
     <string name="daily_below_threshold">Diariamente abaixo do limite</string>
     <string name="out_of_stock_notification_title">Lembrete de medicamento sem estoque</string>
     <string name="snooze_until_home">Soneca até chegar a casa</string>
+    <string name="remind_at_home">Avise-me em casa</string>
     <string name="default_">Padrão</string>
     <string name="high">Alta</string>
     <string name="snooze">Adiar</string>
@@ -107,9 +108,9 @@
     <string name="three_days">3 dias</string>
     <string name="color">Cor</string>
     <string name="select_color">Selecionar cor</string>
-    <string name="exact_reminders">Lembretes exatos</string>
+
     <string name="reminder_scheduling">Agendamento de lembretes</string>
-    <string name="reminder_scheduling_best_effort">Lembretes de melhor esforço — o Android pode atrasá-los para poupar bateria</string>
+    <string name="reminder_scheduling_standard">Lembretes padrão — o Android pode atrasá-los para poupar bateria</string>
     <string name="reminder_scheduling_exact">Lembretes exatos — podem consumir mais bateria</string>
     <string name="reminder_scheduling_alarm">Lembretes de alarme — máxima precisão; o Android mostra um ícone de alarme</string>
     <string name="change_color_toast">Note que mudanças de cor só terão efeito em eventos futuros</string>
@@ -192,7 +193,7 @@
     <string name="statistics_tab_description">Aba Estatísticas</string>
     <string name="previous_month">Mês anterior</string>
     <string name="next_month">Próximo mês</string>
-    <string name="repeat_reminders">Repetir lembretes</string>
+    <string name="repeat_reminders">Repetições automáticas</string>
     <string name="add_linked_reminder">Adicionar lembrete para a próxima dose</string>
     <string name="linked_reminder_delay">Atraso para a próxima dose</string>
     <string name="delay">Atraso</string>
@@ -211,7 +212,6 @@
     <string name="hide_med_name">Ocultar nome do medicamento na notificação</string>
     <string name="disable_widget">Desativar widgets da tela inicial</string>
     <string name="disable_widget_summary">Impedir que os widgets exibam informações sensíveis sobre medicamentos na tela inicial</string>
-    <string name="display_settings">Configurações de exibição</string>
     <string name="use_relative_date_time">Data/hora relativa</string>
     <string name="sticky_on_lockscreen">Lembretes persistentes na tela de bloqueio</string>
     <string name="big_notifications">Botões de notificação grandes</string>
@@ -220,17 +220,16 @@
     <string name="minutes_10">10 minutos</string>
     <string name="create_reminder_dosage_hint">Dosagem para novo lembrete</string>
     <string name="are_you_sure_delete_events">Isto irá apagar permanentemente todo o histórico de medicamentos. Esta ação não pode ser desfeita.</string>
-    <string name="exact_reminders_summary">Lembretes são agendados para o horário exato (aumenta o uso da bateria)</string>
+
     <string name="time_before_meal">x minutos antes da refeição</string>
     <string name="generate_test_data">Gerar dados de teste</string>
     <string name="minutes_15">15 minutos</string>
-    <string name="notification_reminder_settings">Configurações de notificações e lembretes</string>
     <string name="notifications_missing_or_late">Notificações em falta ou atrasadas</string>
     <string name="time_between_repetitions">Tempo entre repetições</string>
     <string name="edit_event">Editar evento</string>
     <string name="are_you_sure_delete_reminder_event">Tem certeza de que deseja excluir este evento de lembrete?</string>
     <string name="period_end">Ativo até</string>
-    <string name="repeat_reminders_summary">Repete automaticamente um lembrete até que ele seja marcado como tomado ou pulado</string>
+    <string name="repeat_reminders_summary">Mostrar novamente o lembrete de forma automática até ser marcado como tomado ou ignorado</string>
     <string name="minutes_1">1 minuto</string>
     <string name="create_reminder">Criar lembrete</string>
     <string name="interval_start_reminded">O intervalo começa quando notificado</string>
@@ -243,7 +242,6 @@
     <string name="reset_interval">Repor intervalo</string>
     <string name="interval_start_time">Hora de início do intervalo</string>
     <string name="unlimited">Ilimitado</string>
-    <string name="privacy_settings">Configurações de privacidade</string>
     <string name="sticky_on_lockscreen_summary">Os lembretes não podem ser dispensados na tela de bloqueio, apenas na gaveta de notificações\nObservação: alguns smartwatches podem não mostrar mais notificações</string>
     <string name="invalid_amount">O valor deve conter um número para permitir o monitoramento do estoque de medicamentos para este lembrete.</string>
     <string name="never">Nunca</string>
@@ -299,7 +297,6 @@
     <string name="automatically_taken_summary">Quando ativo, o lembrete não é exibido como notificação e é automaticamente marcado como tomado (pode ser usado apenas para controlar o estoque).</string>
     <string name="reminder_status_summary">Ative um interruptor para definir a primeira ou última data de notificação. Deixe ambos desativados para sem limite de data.</string>
     <string name="further_settings">Configurações adicionais</string>
-    <string name="alarm_settings">Configurações de alarme</string>
     <string name="alarm_volume_ramp">Aumentar o volume do alarme gradualmente</string>
     <string name="off">Desativado</string>
     <string name="no_alarm_sound_when_silent">Sem som de alarme no modo silencioso</string>
@@ -318,10 +315,10 @@
     <string name="reschedule_reminder">Reagendar lembrete</string>
     <string name="interval_start_condition">Condição de início do intervalo</string>
     <string name="tag_filter_active">Filtro de etiquetas ativo. Apenas os dados com etiquetas correspondentes serão exportados.</string>
-    <string name="show_taken_time_in_overview">Mostrar hora da toma na visão geral</string>
-    <string name="show_reminded_time_in_overview">Mostrar hora do lembrete na visão geral</string>
-    <string name="show_stock_changes_in_overview">Mostrar alterações de stock na visão geral</string>
-    <string name="group_overview_events">Agrupar entradas por hora do lembrete na visão geral</string>
+    <string name="show_taken_time_in_overview">Mostrar hora da toma</string>
+    <string name="show_reminded_time_in_overview">Mostrar hora do lembrete</string>
+    <string name="show_stock_changes_in_overview">Mostrar alterações de stock</string>
+    <string name="group_overview_events">Agrupar entradas por hora do lembrete</string>
     <string name="expiration_settings">Configurações de vencimento</string>
     <string name="remind_days_before_expiration">Lembrar dias antes do vencimento</string>
     <string name="medicine_stock_settings">Configurações de estoque de medicamentos</string>
@@ -348,7 +345,6 @@
     <string name="location_snooze_no_play_services">A soneca baseada em localização requer o Google Play Services, que não está disponível neste dispositivo</string>
     <string name="location_snooze_background_permission">Para ser notificado ao chegar a casa, permita que o MedTimer aceda à localização em segundo plano</string>
     <string name="location_snooze_permission_disclosure">O MedTimer precisa de acesso à sua localização para ativar a soneca baseada em localização. Quando ativada, a funcionalidade utiliza a sua localização em segundo plano para o notificar novamente quando chegar à sua localização de casa guardada. O MedTimer não partilha a sua localização.</string>
-    <string name="snooze_settings">Configurações de soneca</string>
     <string name="home_location">Localização de casa</string>
     <string name="home_location_not_set">Não definida</string>
     <string name="home_location_set">Definida</string>
@@ -418,4 +414,15 @@
     <string name="copied">Copiado</string>
     <string name="paste_no_time">Não foi possível colar o horário</string>
     <string name="paste_no_date">Não foi possível colar a data</string>
+    <string name="reminder_behavior">Comportamento dos lembretes</string>
+    <string name="notifications">Notificações</string>
+    <string name="alarms_and_snooze">Alarmes e snooze</string>
+    <string name="privacy_and_security">Privacidade e segurança</string>
+    <string name="general_and_system">Geral e sistema</string>
+    <string name="section_scheduling">Agendamento</string>
+    <string name="section_after_reminder_appears">Depois de um lembrete aparecer</string>
+    <string name="section_full_screen_alarms">Alarmes em tela cheia</string>
+    <string name="section_snoozing">Adiar</string>
+    <string name="section_display">Exibição</string>
+    <string name="section_android_configuration">Configuração do Android</string>
 </resources>

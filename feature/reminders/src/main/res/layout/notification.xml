@@ -77,7 +77,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:drawableStart="@drawable/geo_alt_fill"
-            android:text="@string/snooze_until_home"
+            android:text="@string/remind_at_home"
             android:textAllCaps="false"
             tools:ignore="ButtonStyle" />
 

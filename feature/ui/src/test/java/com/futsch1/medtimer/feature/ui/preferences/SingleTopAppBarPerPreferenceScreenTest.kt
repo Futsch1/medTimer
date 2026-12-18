@@ -33,6 +33,11 @@ class SingleTopAppBarPerPreferenceScreenTest {
         RepeatRemindersPreferencesFragment::class.java,
         WeekendModePreferencesFragment::class.java,
         PreferencesFragment::class.java,
+        ReminderBehaviorFragment::class.java,
+        NotificationsFragment::class.java,
+        AlarmsAndSnoozeFragment::class.java,
+        OverviewSettingsFragment::class.java,
+        GeneralSystemFragment::class.java,
     )
 
     @Test

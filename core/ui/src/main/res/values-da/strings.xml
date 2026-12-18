@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Dagligt under tærskelværdien</string>
     <string name="out_of_stock_notification_title">Påmindelse om lav medicinbeholdning</string>
     <string name="snooze_until_home">Snooze til hjemkomst</string>
+    <string name="remind_at_home">Påmind mig derhjemme</string>
     <string name="default_">Standard</string>
     <string name="high">Høj</string>
     <string name="snooze">Udsæt</string>
@@ -100,13 +101,13 @@
     <string name="three_days">3 dage</string>
     <string name="color">Farve</string>
     <string name="select_color">Vælg farve</string>
-    <string name="exact_reminders">Præcise påmindelser</string>
+
     <string name="reminder_scheduling">Planlægning af påmindelser</string>
-    <string name="reminder_scheduling_best_effort">Påmindelser efter bedste evne — Android kan forsinke dem for at spare batteri</string>
+    <string name="reminder_scheduling_standard">Standardpåmindelser — Android kan forsinke dem for at spare batteri</string>
     <string name="reminder_scheduling_exact">Præcise påmindelser — kan bruge mere batteri</string>
     <string name="reminder_scheduling_alarm">Alarm-påmindelser — højeste præcision; Android viser et alarmikon</string>
     <string name="change_color_toast">Bemærk, at farveændringer kun gælder fremtidige hændelser</string>
-    <string name="exact_reminders_summary">Påmindelser er planlagt på det præcise tidspunkt (øger batteribrug)</string>
+
     <string name="enable_alarm_dialog">For at tillade præcise alarmer skal du aktivere det for MedTimer i følgende menu</string>
     <string name="generate_test_data">Generér testdata</string>
     <string name="create_reminder_dosage_hint">Dosis for ny påmindelse</string>
@@ -206,11 +207,11 @@
     <string name="statistics_tab_description">Statistik-fane</string>
     <string name="previous_month">Sidste måned</string>
     <string name="next_month">Næste måned</string>
-    <string name="repeat_reminders">Gentag påmindelser</string>
+    <string name="repeat_reminders">Automatiske gentagelser</string>
     <string name="minutes_1">1 minut</string>
     <string name="number_of_repetitions">Antal gentagelser</string>
     <string name="time_between_repetitions">Tid mellem gentagelser</string>
-    <string name="repeat_reminders_summary">Gentager automatisk en påmindelse, indtil den markeres som taget eller sprunget over</string>
+    <string name="repeat_reminders_summary">Vis automatisk påmindelsen igen, indtil den markeres som taget eller sprunget over</string>
     <string name="add_linked_reminder">Tilføj påmindelse for den følgende dosis</string>
     <string name="linked_reminder_delay">Forsinkelse for følgende dosis</string>
     <string name="delay">Forsinkelse</string>
@@ -252,14 +253,11 @@
     <string name="enable_dnd_dialog">For at tillade altid at afspille notifikationslyde skal du give MedTimer adgang til Forstyr ikke i følgende menu</string>
     <string name="app_authentication">Kræv godkendelse for at åbne appen</string>
     <string name="login">Log ind på MedTimer med biometrisk godkendelse</string>
-    <string name="privacy_settings">Privatlivsindstillinger</string>
     <string name="hide_med_name">Skjul medicinnavn i notifikation</string>
     <string name="disable_widget">Deaktiver widgets på startskærmen</string>
     <string name="disable_widget_summary">Forhindre widgets i at vise følsomme medicin-oplysninger på startskærmen</string>
     <string name="re_raise_event">Genaktiver hændelse</string>
-    <string name="notification_reminder_settings">Notifikations- og påmindelsesindstillinger</string>
     <string name="notifications_missing_or_late">Manglende eller forsinkede notifikationer</string>
-    <string name="display_settings">Skærmindstillinger</string>
     <string name="use_relative_date_time_summary">Vis relativ dato/tid for påmindelser</string>
     <string name="use_relative_date_time">Relativ dato/tid</string>
     <string name="invalid_amount">Antallet skal indeholde et tal for at tillade medicinbeholdningssporing for denne påmindelse.</string>
@@ -294,7 +292,6 @@
     <string name="automatically_taken_summary">Når den er aktiv, vises påmindelsen ikke som en notifikation og markeres automatisk som taget (kan kun bruges til at spore lagerbeholdning).</string>
     <string name="reminder_status_summary">Aktiver en kontakt for at angive den første eller sidste notifikationsdato. Lad begge være slået fra for ingen datobegrænsning.</string>
     <string name="further_settings">Yderligere indstillinger</string>
-    <string name="alarm_settings">Alarmindstillinger</string>
     <string name="alarm_volume_ramp">Øg alarmens lydstyrke gradvist</string>
     <string name="off">Fra</string>
     <string name="no_alarm_sound_when_silent">Ingen alarmlyd i lydløs tilstand</string>
@@ -313,10 +310,10 @@
     <string name="reschedule_reminder">Flyt påmindelse</string>
     <string name="interval_start_condition">Intervallets starttilstand</string>
     <string name="tag_filter_active">Tagfilter aktivt. Kun data med matchende tags eksporteres.</string>
-    <string name="show_taken_time_in_overview">Vis indtagelsestidspunkt i oversigten</string>
-    <string name="show_reminded_time_in_overview">Vis påmindelsestidspunkt i oversigten</string>
-    <string name="show_stock_changes_in_overview">Vis lagerændringer i oversigten</string>
-    <string name="group_overview_events">Gruppér poster efter påmindelsestidspunkt i oversigten</string>
+    <string name="show_taken_time_in_overview">Vis indtagelsestidspunkt</string>
+    <string name="show_reminded_time_in_overview">Vis påmindelsestidspunkt</string>
+    <string name="show_stock_changes_in_overview">Vis lagerændringer</string>
+    <string name="group_overview_events">Gruppér poster efter påmindelsestidspunkt</string>
     <string name="expiration_settings">Indstillinger for udløbsdato</string>
     <string name="remind_days_before_expiration">Mind om dage før udløb</string>
     <string name="medicine_stock_settings">Indstillinger for medicinlager</string>
@@ -343,7 +340,6 @@
     <string name="location_snooze_no_play_services">Lokationsbaseret udsættelse kræver Google Play Services, som ikke er tilgængeligt på denne enhed</string>
     <string name="location_snooze_background_permission">For at påminde igen ved hjemkomst skal MedTimer have adgang til din lokation i baggrunden</string>
     <string name="location_snooze_permission_disclosure">MedTimer skal have adgang til din lokation for at aktivere lokationsbaseret udsættelse. Når funktionen er aktiveret, bruger MedTimer din lokation i baggrunden til at minde dig om det igen, når du ankommer til din gemte hjemmelokation. MedTimer deler ikke din lokation.</string>
-    <string name="snooze_settings">Snooze-indstillinger</string>
     <string name="home_location">Hjemsted</string>
     <string name="home_location_not_set">Ikke angivet</string>
     <string name="home_location_set">Angivet</string>
@@ -415,4 +411,15 @@
     <string name="copied">Kopieret</string>
     <string name="paste_no_time">Tid kunne ikke indsættes</string>
     <string name="paste_no_date">Dato kunne ikke indsættes</string>
+    <string name="reminder_behavior">Adfærd for påmindelser</string>
+    <string name="notifications">Notifikationer</string>
+    <string name="alarms_and_snooze">Alarmer &amp; snooze</string>
+    <string name="privacy_and_security">Fortrolighed &amp; sikkerhed</string>
+    <string name="general_and_system">Generelt &amp; system</string>
+    <string name="section_scheduling">Planlægning</string>
+    <string name="section_after_reminder_appears">Når en påmindelse vises</string>
+    <string name="section_full_screen_alarms">Fuldskærmsalarmer</string>
+    <string name="section_snoozing">Udsættelse</string>
+    <string name="section_display">Visning</string>
+    <string name="section_android_configuration">Android-konfiguration</string>
 </resources>

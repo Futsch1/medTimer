@@ -5,6 +5,41 @@ codebase and UI so code symbols, strings, and conversations stay aligned.
 
 ## Language
 
+### Settings
+
+**Global settings**:
+App-wide configuration opened from the main overflow menu, distinct from settings for an individual medicine or reminder and from backup/restore actions.
+
+**General & system**:
+App-wide display preferences and Android configuration destinations, grouped into Display and Android configuration sections.
+
+**Troubleshooting**:
+Diagnostic help for reminders that are late or do not work, distinct from persisted preferences and Android configuration.
+
+**Overview**:
+The screen where the user reviews and acts on reminders for a selected day; its settings control grouping and visible event details, distinct from general display preferences.
+
+**Privacy & security**:
+Protection against unauthorized app access and exposure of medication information through screen capture, notifications, and home-screen widgets.
+
+**Reminder behavior**:
+App-owned rules for repeating, dismissing, skipping, and scheduling reminders, distinct from Android's presentation of notifications.
+
+**Automatic repeats**:
+Automatically showing a reminder again after a configured delay until it is marked taken or skipped, distinct from a user-initiated snooze and from a recurring reminder schedule.
+
+**Notifications**:
+Android presentation and interaction choices for reminder alerts, distinct from reminder scheduling rules and full-screen alarm settings.
+
+**Weekend mode**:
+A recurring scheduling rule that delays notifications on selected days within a configured time range, distinct from a one-off snooze of an individual reminder.
+
+**Full-screen alarm**:
+A reminder presentation with its own sound, vibration, ringtone, and volume-ramp choices, distinct from a standard notification.
+
+**Snooze**:
+Postponement of an individual reminder for a configured duration or until arriving home, available from both notifications and full-screen alarms.
+
 ### Statistics feature
 
 **Statistics**:

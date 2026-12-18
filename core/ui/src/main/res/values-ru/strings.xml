@@ -67,6 +67,7 @@
     <string name="daily_below_threshold">Ежедневно при уровне ниже порогового</string>
     <string name="out_of_stock_notification_title">Напоминание об отсутствии лекарств на складе</string>
     <string name="snooze_until_home">Отложить до возвращения домой</string>
+    <string name="remind_at_home">Напомнить дома</string>
     <string name="default_">По умолчанию</string>
     <string name="high">Высокий</string>
     <string name="snooze">Отложить</string>
@@ -114,13 +115,13 @@
     <string name="three_days">3 дня</string>
     <string name="color">Цвет</string>
     <string name="select_color">Выбрать цвет</string>
-    <string name="exact_reminders">Точные напоминания</string>
+
     <string name="reminder_scheduling">Расписание напоминаний</string>
-    <string name="reminder_scheduling_best_effort">Напоминания с допустимой задержкой — Android может задержать их для экономии заряда</string>
+    <string name="reminder_scheduling_standard">Стандартные напоминания — Android может задержать их для экономии заряда</string>
     <string name="reminder_scheduling_exact">Точные напоминания — могут расходовать больше заряда</string>
     <string name="reminder_scheduling_alarm">Напоминания-будильники — максимальная точность; Android показывает значок будильника</string>
     <string name="change_color_toast">Имейте ввиду, что изменение цвета будет видно только в будущих напоминаниях</string>
-    <string name="exact_reminders_summary">Напоминания установлены в конкретное время (увеличивает использование баттареи)</string>
+
     <string name="enable_alarm_dialog">Чтобы разрешить планирование точных напоминаний, включите эту возможность для MedTimer в следующем меню</string>
     <string name="generate_test_data">Сгенерировать тестовые данные</string>
     <string name="create_reminder_dosage_hint">Доза для нового напоминания</string>
@@ -221,11 +222,11 @@
     <string name="statistics_tab_description">Вкладка Статистика</string>
     <string name="previous_month">Предыдущий месяц</string>
     <string name="next_month">Следующий месяц</string>
-    <string name="repeat_reminders">Повторные напоминания</string>
+    <string name="repeat_reminders">Автоматические повторы</string>
     <string name="minutes_1">1 минута</string>
     <string name="number_of_repetitions">Количество повторений</string>
     <string name="time_between_repetitions">Время между повторениями</string>
-    <string name="repeat_reminders_summary">Автоматически повторяйте напоминание, пока оно не будет отмечено как принятое или пропущенное</string>
+    <string name="repeat_reminders_summary">Автоматически показывать напоминание снова, пока оно не будет отмечено как принятое или пропущенное</string>
     <string name="add_linked_reminder">Добавьте напоминание о следующей дозе</string>
     <string name="linked_reminder_delay">Задержка для следующей дозы</string>
     <string name="delay">Задержка</string>
@@ -263,14 +264,11 @@
     <string name="enable_dnd_dialog">Чтобы разрешить постоянное воспроизведение звуков уведомлений, включите доступ \"Не беспокоить\" для MedTimer в следующем меню</string>
     <string name="app_authentication">Требуйте аутентификации для открытия приложения</string>
     <string name="login">Вход в MedTimer с помощью биометрической аутентификации</string>
-    <string name="privacy_settings">Настройки конфиденциальности</string>
     <string name="hide_med_name">Скрыть название лекарства в уведомлении</string>
     <string name="disable_widget">Отключить виджеты главного экрана</string>
     <string name="disable_widget_summary">Запретить виджетам отображать конфиденциальную информацию о лекарствах на главном экране</string>
     <string name="re_raise_event">Повторно вызвать событие</string>
-    <string name="notification_reminder_settings">Настройки уведомлений и напоминаний</string>
     <string name="notifications_missing_or_late">Уведомления не приходят или приходят с задержкой</string>
-    <string name="display_settings">Настройки дисплея</string>
     <string name="use_relative_date_time_summary">Показывайте относительную дату/время для напоминаний</string>
     <string name="use_relative_date_time">Относительная дата/время</string>
     <string name="invalid_amount">Сумма должна содержать число, чтобы включить отслеживание запасов лекарств для этого напоминания.</string>
@@ -306,7 +304,6 @@
     <string name="automatically_taken_summary">Когда активно, напоминание не отображается в виде уведомления и автоматически помечается как принятое (можно использовать только для отслеживания запасов).</string>
     <string name="reminder_status_summary">Включите переключатель, чтобы задать первую или последнюю дату уведомления. Оставьте оба выключенными для отсутствия ограничений.</string>
     <string name="further_settings">Дополнительные настройки</string>
-    <string name="alarm_settings">Настройки будильника</string>
     <string name="alarm_volume_ramp">Постепенно увеличивать громкость будильника</string>
     <string name="off">Выкл.</string>
     <string name="no_alarm_sound_when_silent">Нет звука будильника в беззвучном режиме</string>
@@ -325,10 +322,10 @@
     <string name="reschedule_reminder">Перенести напоминание</string>
     <string name="interval_start_condition">Условие запуска интервала</string>
     <string name="tag_filter_active">Фильтр тегов активен. Будут экспортированы только данные с соответствующими тегами.</string>
-    <string name="show_taken_time_in_overview">Показать время приёма в обзоре</string>
-    <string name="show_reminded_time_in_overview">Показать время напоминания в обзоре</string>
-    <string name="show_stock_changes_in_overview">Показать изменения запасов в обзоре</string>
-    <string name="group_overview_events">Группировать записи по времени напоминания в обзоре</string>
+    <string name="show_taken_time_in_overview">Показать время приёма</string>
+    <string name="show_reminded_time_in_overview">Показать время напоминания</string>
+    <string name="show_stock_changes_in_overview">Показать изменения запасов</string>
+    <string name="group_overview_events">Группировать записи по времени напоминания</string>
     <string name="expiration_settings">Настройки срока годности</string>
     <string name="remind_days_before_expiration">Напоминать за дни до истечения срока годности</string>
     <string name="medicine_stock_settings">Настройки запасов лекарств</string>
@@ -355,7 +352,6 @@
     <string name="location_snooze_no_play_services">Отсрочка по местоположению требует Google Play Services, которые недоступны на этом устройстве</string>
     <string name="location_snooze_background_permission">Чтобы получать уведомления при возвращении домой, разрешите MedTimer доступ к местоположению в фоне</string>
     <string name="location_snooze_permission_disclosure">MedTimer нужен доступ к вашему местоположению, чтобы включить отсрочку по местоположению. Когда функция включена, MedTimer использует ваше местоположение в фоновом режиме, чтобы повторно уведомить вас по прибытии к сохранённому домашнему местоположению. MedTimer не передаёт ваше местоположение.</string>
-    <string name="snooze_settings">Настройки отложенных уведомлений</string>
     <string name="home_location">Домашнее местоположение</string>
     <string name="home_location_not_set">Не задано</string>
     <string name="home_location_set">Задано</string>
@@ -427,4 +423,15 @@
     <string name="copied">Скопировано</string>
     <string name="paste_no_time">Не удалось вставить время</string>
     <string name="paste_no_date">Не удалось вставить дату</string>
+    <string name="reminder_behavior">Поведение напоминаний</string>
+    <string name="notifications">Уведомления</string>
+    <string name="alarms_and_snooze">Будильники и отложенные сигналы</string>
+    <string name="privacy_and_security">Конфиденциальность и безопасность</string>
+    <string name="general_and_system">Общие и система</string>
+    <string name="section_scheduling">Планирование</string>
+    <string name="section_after_reminder_appears">После появления напоминания</string>
+    <string name="section_full_screen_alarms">Полноэкранные будильники</string>
+    <string name="section_snoozing">Отложенные сигналы</string>
+    <string name="section_display">Отображение</string>
+    <string name="section_android_configuration">Настройки Android</string>
 </resources>

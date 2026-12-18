@@ -57,6 +57,7 @@
     <string name="daily_below_threshold">Päivittäin, kun alle kynnyksen</string>
     <string name="out_of_stock_notification_title">Muistutus lääkkeen loppumisesta</string>
     <string name="snooze_until_home">Torkuta kotiin asti</string>
+    <string name="remind_at_home">Muistuta kotona</string>
     <string name="default_">Oletus</string>
     <string name="high">Korkea</string>
     <string name="snooze">Torkuta</string>
@@ -104,13 +105,13 @@
     <string name="three_days">3 päivää</string>
     <string name="color">Väri</string>
     <string name="select_color">Valitse väri</string>
-    <string name="exact_reminders">Tarkat muistutukset</string>
+
     <string name="reminder_scheduling">Muistutusten ajoitus</string>
-    <string name="reminder_scheduling_best_effort">Parhaansa mukaan ajoitetut muistutukset — Android voi viivästää niitä akun säästämiseksi</string>
+    <string name="reminder_scheduling_standard">Tavalliset muistutukset — Android voi viivästää niitä akun säästämiseksi</string>
     <string name="reminder_scheduling_exact">Tarkat muistutukset — voivat kuluttaa enemmän akkua</string>
     <string name="reminder_scheduling_alarm">Herätysmuistutukset — suurin tarkkuus; Android näyttää herätyskellokuvakkeen</string>
     <string name="change_color_toast">Huomaa, että värien muutokset astuvat voimaan vasta tulevissa tapahtumissa</string>
-    <string name="exact_reminders_summary">Muistutukset ajoitetaan tarkkaan aikaan (lisää akun kulutusta)</string>
+
     <string name="enable_alarm_dialog">Jotta voit ajoittaa tarkkoja hälytyksiä, ota tämä käyttöön MedTimerille seuraavassa valikossa</string>
     <string name="generate_test_data">Luo testidata</string>
     <string name="create_reminder_dosage_hint">Annos uudelle muistutukselle</string>
@@ -210,11 +211,11 @@
     <string name="statistics_tab_description">Tilastovälilehti</string>
     <string name="previous_month">Edellinen kuukausi</string>
     <string name="next_month">Seuraava kuukausi</string>
-    <string name="repeat_reminders">Toista muistutukset</string>
+    <string name="repeat_reminders">Automaattiset toistot</string>
     <string name="minutes_1">1 minuutti</string>
     <string name="number_of_repetitions">Toistojen määrä</string>
     <string name="time_between_repetitions">Toistojen välinen aika</string>
-    <string name="repeat_reminders_summary">Automaattisesti toistaa muistutuksen, kunnes se on merkitty otetuksi tai ohitetuksi</string>
+    <string name="repeat_reminders_summary">Näytä muistutus automaattisesti uudelleen, kunnes se merkitään otetuksi tai ohitetuksi</string>
     <string name="add_linked_reminder">Lisää muistutus seuraavalle annokselle</string>
     <string name="linked_reminder_delay">Viive seuraavalle annokselle</string>
     <string name="delay">Viive</string>
@@ -252,14 +253,11 @@
     <string name="enable_dnd_dialog">Salli MedTimerin toistaa ilmoitusääniä aina ottamalla sille \"Älä häiritse\" -oikeus käyttöön seuraavasta valikosta</string>
     <string name="app_authentication">Vaadi tunnistautumista sovelluksen avaamiseen</string>
     <string name="login">Kirjaudu MedTimeriin käyttämällä biometrista tunnistautumista</string>
-    <string name="privacy_settings">Yksityisyysasetukset</string>
     <string name="hide_med_name">Piilota lääkkeen nimi ilmoituksessa</string>
     <string name="disable_widget">Poista aloitusnäytön widgetit käytöstä</string>
     <string name="disable_widget_summary">Estä widgettejä näyttämästä arkaluonteisia lääketietoja aloitusnäytöllä</string>
     <string name="re_raise_event">Nosta tapahtuma uudelleen</string>
-    <string name="notification_reminder_settings">Ilmoitus- ja muistutusasetukset</string>
     <string name="notifications_missing_or_late">Ilmoitukset puuttuvat tai saapuvat myöhässä</string>
-    <string name="display_settings">Näyttöasetukset</string>
     <string name="use_relative_date_time_summary">Näytä suhteellinen päivämäärä/aika muistutuksille</string>
     <string name="use_relative_date_time">Suhteellinen päivämäärä/aika</string>
     <string name="invalid_amount">Määrän tulee sisältää numero, jotta lääkevaraston seuranta voidaan ottaa käyttöön tässä muistutuksessa.</string>
@@ -294,7 +292,6 @@
     <string name="automatically_taken_summary">Kun toiminto on aktiivinen, muistutusta ei näytetä ilmoituksena ja se merkitään automaattisesti otetuksi (voidaan käyttää vain varaston seurantaan).</string>
     <string name="reminder_status_summary">Ota käyttöön valitsin asettaaksesi ensimmäisen tai viimeisen ilmoituspäivämäärän. Jätä molemmat pois päältä ilman päivämäärärajoitusta.</string>
     <string name="further_settings">Lisäasetukset</string>
-    <string name="alarm_settings">Hälytysasetukset</string>
     <string name="alarm_volume_ramp">Lisää hälytyksen äänenvoimakkuutta vähitellen</string>
     <string name="off">Ei käytössä</string>
     <string name="no_alarm_sound_when_silent">Ei hälytysääntä äänettömässä tilassa</string>
@@ -313,10 +310,10 @@
     <string name="reschedule_reminder">Ajoita muistutus uudelleen</string>
     <string name="interval_start_condition">Intervallin käynnistysehto</string>
     <string name="tag_filter_active">Tunnisteiden suodatin aktiivinen. Vain tunnisteiden kanssa vastaavat tiedot viedään.</string>
-    <string name="show_taken_time_in_overview">Näytä kuluva aika yleiskatsauksessa</string>
-    <string name="show_reminded_time_in_overview">Näytä muistutusaika yleiskatsauksessa</string>
-    <string name="show_stock_changes_in_overview">Näytä varastomuutokset yleiskatsauksessa</string>
-    <string name="group_overview_events">Ryhmittele merkinnät muistutusajan mukaan yleiskatsauksessa</string>
+    <string name="show_taken_time_in_overview">Näytä ottoaika</string>
+    <string name="show_reminded_time_in_overview">Näytä muistutusaika</string>
+    <string name="show_stock_changes_in_overview">Näytä varastomuutokset</string>
+    <string name="group_overview_events">Ryhmittele merkinnät muistutusajan mukaan</string>
     <string name="expiration_settings">Vanhentumisasetukset</string>
     <string name="remind_days_before_expiration">Muistuta päiviä ennen vanhenemista</string>
     <string name="medicine_stock_settings">Lääkevaraston asetukset</string>
@@ -343,7 +340,6 @@
     <string name="location_snooze_no_play_services">Sijaintipohjainen torkku vaatii Google Play -palvelut, jotka eivät ole saatavilla tällä laitteella</string>
     <string name="location_snooze_background_permission">Jotta MedTimer voi ilmoittaa uudelleen kotiin saapuessa, salli sijaintipalvelujen käyttö taustalla</string>
     <string name="location_snooze_permission_disclosure">MedTimer tarvitsee sijaintisi käyttöoikeuden mahdollistaakseen sijaintiin perustuvan torkutuksen. Kun ominaisuus on käytössä, MedTimer käyttää sijaintiasi taustalla ilmoittaakseen sinulle uudelleen, kun saavut tallennettuun kotisijaintiisi. MedTimer ei jaa sijaintiasi.</string>
-    <string name="snooze_settings">Torkku-asetukset</string>
     <string name="home_location">Kotisijainti</string>
     <string name="home_location_not_set">Ei asetettu</string>
     <string name="home_location_set">Asetettu</string>
@@ -415,4 +411,15 @@
     <string name="copied">Kopioitu</string>
     <string name="paste_no_time">Ajan liittäminen epäonnistui</string>
     <string name="paste_no_date">Päivämäärän liittäminen epäonnistui</string>
+    <string name="reminder_behavior">Muistutusten käytös</string>
+    <string name="notifications">Ilmoitukset</string>
+    <string name="alarms_and_snooze">Hälytykset &amp; snooze</string>
+    <string name="privacy_and_security">Yksityisyys &amp; turvallisuus</string>
+    <string name="general_and_system">Yleiset &amp; järjestelmä</string>
+    <string name="section_scheduling">Ajastus</string>
+    <string name="section_after_reminder_appears">Kun muistutus ilmestyy</string>
+    <string name="section_full_screen_alarms">Kokoruudun hälytykset</string>
+    <string name="section_snoozing">Torkutus</string>
+    <string name="section_display">Näyttö</string>
+    <string name="section_android_configuration">Android-asetukset</string>
 </resources>

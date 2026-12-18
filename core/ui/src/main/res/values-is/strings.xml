@@ -3,9 +3,9 @@
     <string name="alarm_volume_ramp">Auka hljóðstyrk vekjara smám saman</string>
     <string name="off">Slökkt</string>
     <string name="help_english_only">Hjálpin er sem stendur aðeins í boði á ensku.</string>
-    <string name="show_reminded_time_in_overview">Sýna áminningartíma í yfirliti</string>
-    <string name="show_stock_changes_in_overview">Sýna birgðabreytingar í yfirliti</string>
-    <string name="group_overview_events">Flokka færslur eftir áminningartíma í yfirliti</string>
+    <string name="show_reminded_time_in_overview">Sýna áminningartíma</string>
+    <string name="show_stock_changes_in_overview">Sýna birgðabreytingar</string>
+    <string name="group_overview_events">Flokka færslur eftir áminningartíma</string>
     <string name="cycle_reminder">Endurteknar áminningar</string>
     <string name="cycle_start_date">Fyrsta umferð</string>
     <string name="day_of_month_limited">Takmarkað við nokkra daga mánaðar</string>
@@ -42,6 +42,7 @@
     <string name="always_below_threshold">Alltaf ef neðan þröskulds</string>
     <string name="out_of_stock_notification_title">Áminning um að lyf sé ekki til</string>
     <string name="snooze_until_home">Snooze þar til heim</string>
+    <string name="remind_at_home">Minna mig heima</string>
     <string name="default_">Sjálfgefið</string>
     <string name="high">Hátt</string>
     <string name="snooze">Snooze</string>
@@ -83,9 +84,9 @@
     <string name="three_days">3 dagar</string>
     <string name="color">Litur</string>
     <string name="select_color">Velja lit</string>
-    <string name="exact_reminders">Nákvæmar tilkynningar</string>
+
     <string name="change_color_toast">Athugaðu að litur breytist aðeins á nýjum atburðum</string>
-    <string name="exact_reminders_summary">Áminningar á nákvæman tíma (eykur rafhlöðunotkun)</string>
+
     <string name="enable_alarm_dialog">Til að leyfa áminningar á nákvæmum tímum, virkjaðu þetta fyrir MedTimer í eftirfarandi valmynd</string>
     <string name="generate_test_data">Búa til prófunargögn</string>
     <string name="cycle_consecutive_days">Virkir dagar</string>
@@ -184,11 +185,11 @@
     <string name="statistics_tab_description">Tölfræðiflipi</string>
     <string name="previous_month">Fyrri mánuður</string>
     <string name="next_month">Næsti mánuður</string>
-    <string name="repeat_reminders">Endurtaka áminningar</string>
+    <string name="repeat_reminders">Sjálfvirkar endurtekningar</string>
     <string name="minutes_1">1 mínúta</string>
     <string name="number_of_repetitions">Fjöldi endurtekninga</string>
     <string name="time_between_repetitions">Tími milli endurtekninga</string>
-    <string name="repeat_reminders_summary">Endurtaka áminningu þar til hún er merkt tekin eða sleppt</string>
+    <string name="repeat_reminders_summary">Birta áminninguna sjálfkrafa aftur þar til hún er merkt tekin eða sleppt</string>
     <string name="add_linked_reminder">Bæta við áminningu um eftirfarandi skammt</string>
     <string name="linked_reminder_delay">Seinkun eftirfarandi skammts</string>
     <string name="delay">Seinka</string>
@@ -224,7 +225,6 @@
     <string name="location_snooze_no_play_services">Staðsetningarbundið snooze krefst Google Play Services, sem er ekki tiltækt á þessum tæki</string>
     <string name="location_snooze_background_permission">Til að fá tilkynningu við heimkomu skaltu leyfa MedTimer að fá aðgang að staðsetningu í bakgrunni</string>
     <string name="location_snooze_permission_disclosure">MedTimer þarf aðgang að staðsetningu þinni til að virkja staðsetningarbundið snooze. Þegar eiginleikinn er virkur notar MedTimer staðsetningu þína í bakgrunni til að senda þér tilkynningu aftur þegar þú kemur á vistaðan heimastað. MedTimer deilir ekki staðsetningu þinni.</string>
-    <string name="snooze_settings">Snooze-stillingar</string>
     <string name="home_location">Heimilisstaðsetning</string>
     <string name="home_location_not_set">Ekki stillt</string>
     <string name="home_location_set">Stillt</string>

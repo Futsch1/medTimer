@@ -114,7 +114,7 @@ class MedicineStockTest : MedTimerTestBase() {
     fun hiddenMedicineNameInStockReminder() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
 
-        settings.click(R.string.privacy_settings, R.string.hide_med_name)
+        settings.click(R.string.privacy_and_security, R.string.hide_med_name)
 
         seed.medicine("TestMed") {
             stock(amount = 120.0, refillSize = 100.0)
@@ -233,7 +233,7 @@ class MedicineStockTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun allTaken() {
-        settings.click(R.string.display_settings, R.string.combine_notifications)
+        settings.click(R.string.notifications, R.string.combine_notifications)
 
         seed.medicine(TEST_MED) {
             stock(amount = 10.0)

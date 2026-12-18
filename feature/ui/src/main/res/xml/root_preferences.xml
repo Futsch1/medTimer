@@ -1,28 +1,31 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <Preference
+        app:icon="@drawable/repeat"
+        app:key="reminder_behavior"
+        app:title="@string/reminder_behavior" />
+    <Preference
         app:icon="@drawable/bell"
-        app:key="notification_settings"
-        app:title="@string/notification_reminder_settings" />
+        app:key="notifications"
+        app:title="@string/notifications" />
     <Preference
-        android:icon="@drawable/alarm"
-        app:key="alarm_settings"
-        app:title="@string/alarm_settings" />
+        app:icon="@drawable/alarm"
+        app:key="alarms_and_snooze"
+        app:title="@string/alarms_and_snooze" />
     <Preference
-        android:icon="@drawable/snooze"
-        app:key="snooze_settings"
-        app:title="@string/snooze_settings" />
+        app:icon="@drawable/display"
+        app:key="overview"
+        app:title="@string/tab_overview" />
     <Preference
-        android:icon="@drawable/display"
-        app:key="display_settings"
-        app:title="@string/display_settings" />
+        app:icon="@drawable/shield_lock"
+        app:key="privacy_and_security"
+        app:title="@string/privacy_and_security" />
     <Preference
-        android:icon="@drawable/shield_lock"
-        app:key="privacy_settings"
-        app:title="@string/privacy_settings" />
+        app:icon="@drawable/gear"
+        app:key="general_and_system"
+        app:title="@string/general_and_system" />
     <Preference
-        app:icon="@drawable/calendar_week"
-        app:key="weekend_mode"
-        app:summary="@string/weekend_mode_summary"
-        app:title="@string/weekend_mode" />
+        app:icon="@drawable/question_circle"
+        app:key="notifications_missing_or_late"
+        app:title="@string/notifications_missing_or_late" />
 </PreferenceScreen>
