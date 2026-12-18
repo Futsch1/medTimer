@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory app:title="@string/section_scheduling">
+        <ListPreference
+            android:defaultValue="BEST_EFFORT"
+            android:entries="@array/reminder_scheduling_entries"
+            android:entryValues="@array/reminder_scheduling_values"
+            android:title="@string/reminder_scheduling"
+            app:key="reminder_scheduling_mode"
+            app:singleLineTitle="false"
+            app:useSimpleSummaryProvider="true" />
+        <Preference
+            android:summary="@string/weekend_mode_summary"
+            android:title="@string/weekend_mode"
+            app:key="weekend_mode"
+            app:singleLineTitle="false" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/section_after_reminder_appears">
+        <Preference
+            android:summary="@string/repeat_reminders_summary"
+            android:title="@string/repeat_reminders"
+            app:key="repeat_reminders_preferences"
+            app:singleLineTitle="false" />
+        <ListPreference
+            android:defaultValue="0"
+            android:entries="@array/dismiss_notification_action"
+            android:entryValues="@array/values_0_to_3"
+            android:key="dismiss_notification_action"
+            android:title="@string/dismiss_notification_action"
+            app:singleLineTitle="false"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:summary="@string/reminders_cannot_be_skipped_summary"
+            android:title="@string/reminders_cannot_be_skipped"
+            app:key="cannot_skip_reminders"
+            app:singleLineTitle="false" />
+    </PreferenceCategory>
+</androidx.preference.PreferenceScreen>

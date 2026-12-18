@@ -64,7 +64,7 @@ class MedicineHandlingTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun skippedActionIsUnavailableForRestrictedReminders() {
-        settings.inSection(R.string.notification_reminder_settings) {
+        settings.inSection(R.string.reminder_behavior) {
             preferences.click(R.string.dismiss_notification_action)
             dialogs.clickItem(R.string.snooze)
         }
@@ -75,7 +75,7 @@ class MedicineHandlingTest : MedTimerTestBase() {
         }
         assertSkippedActionUnavailable(TEST_MED_1)
 
-        settings.inSection(R.string.notification_reminder_settings) {
+        settings.inSection(R.string.reminder_behavior) {
             preferences.click(R.string.reminders_cannot_be_skipped)
         }
 

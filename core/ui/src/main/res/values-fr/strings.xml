@@ -215,11 +215,11 @@
     <string name="statistics_tab_description">Onglet Statistiques</string>
     <string name="previous_month">Mois précédent</string>
     <string name="next_month">Le mois prochain</string>
-    <string name="repeat_reminders">Répéter les rappels</string>
+    <string name="repeat_reminders">Répétitions automatiques</string>
     <string name="minutes_1">1 minute</string>
     <string name="number_of_repetitions">Nombre de répétitions</string>
     <string name="time_between_repetitions">Temps entre les répétitions</string>
-    <string name="repeat_reminders_summary">Répétition automatique d\'un rappel jusqu\'à ce qu\'il soit marqué comme pris ou ignoré</string>
+    <string name="repeat_reminders_summary">Afficher automatiquement le rappel à nouveau jusqu’à ce qu’il soit marqué comme pris ou ignoré</string>
     <string name="add_linked_reminder">Ajouter un rappel pour la dose suivante</string>
     <string name="linked_reminder_delay">Délai pour la dose suivante</string>
     <string name="delay">Délai</string>
@@ -257,14 +257,11 @@
     <string name="enable_dnd_dialog">Pour que les sons de notification soient toujours diffusés, activez l\'accès Ne pas déranger pour MedTimer dans le menu suivant</string>
     <string name="app_authentication">Exiger une authentification pour ouvrir l\'application</string>
     <string name="login">Se connecter à MedTimer en utilisant l\'authentification biométrique</string>
-    <string name="privacy_settings">Paramètres de confidentialité</string>
     <string name="hide_med_name">Cacher le nom du médicament dans la notification</string>
     <string name="disable_widget">Désactiver les widgets de l\'écran d\'accueil</string>
     <string name="disable_widget_summary">Empêcher les widgets d\'afficher des informations sensibles sur les médicaments sur l\'écran d\'accueil</string>
     <string name="re_raise_event">Redéclencher l\'événement</string>
-    <string name="notification_reminder_settings">Paramètres de notification et de rappel</string>
     <string name="notifications_missing_or_late">Notifications manquantes ou en retard</string>
-    <string name="display_settings">Paramètres d\'affichage</string>
     <string name="use_relative_date_time_summary">Afficher la date et l\'heure relatives pour les rappels</string>
     <string name="use_relative_date_time">Date/heure relative</string>
     <string name="invalid_amount">Le montant doit contenir un nombre pour activer le suivi du stock de médicaments pour ce rappel.</string>
@@ -300,7 +297,6 @@
     <string name="automatically_taken_summary">Lorsqu\'il est actif, le rappel n\'est pas affiché comme une notification et est automatiquement marqué comme pris (peut être utilisé pour suivre uniquement le stock).</string>
     <string name="reminder_status_summary">Activez un interrupteur pour définir la première ou dernière date de notification. Laissez les deux désactivés pour aucune limite de date.</string>
     <string name="further_settings">Autres paramètres</string>
-    <string name="alarm_settings">Paramètres de l\'alarme</string>
     <string name="alarm_volume_ramp">Augmenter progressivement le volume de l’alarme</string>
     <string name="off">Désactivé</string>
     <string name="no_alarm_sound_when_silent">Pas de son d\'alarme en mode silencieux</string>
@@ -319,10 +315,10 @@
     <string name="reschedule_reminder">Reporter le rappel</string>
     <string name="interval_start_condition">Condition de démarrage de l\'intervalle</string>
     <string name="tag_filter_active">Filtre de balises actif. Seules les données comportant des balises correspondantes seront exportées.</string>
-    <string name="show_taken_time_in_overview">Afficher l\'heure de prise dans l\'aperçu</string>
-    <string name="show_reminded_time_in_overview">Afficher l\'heure du rappel dans l\'aperçu</string>
-    <string name="show_stock_changes_in_overview">Afficher les changements de stock dans l\'aperçu</string>
-    <string name="group_overview_events">Regrouper les entrées par heure de rappel dans l\'aperçu</string>
+    <string name="show_taken_time_in_overview">Afficher l\'heure de prise</string>
+    <string name="show_reminded_time_in_overview">Afficher l\'heure du rappel</string>
+    <string name="show_stock_changes_in_overview">Afficher les changements de stock</string>
+    <string name="group_overview_events">Regrouper les entrées par heure de rappel</string>
     <string name="expiration_settings">Paramètres d\'expiration</string>
     <string name="remind_days_before_expiration">Rappel jours avant l\'expiration</string>
     <string name="medicine_stock_settings">Paramètres du stock</string>
@@ -349,7 +345,6 @@
     <string name="location_snooze_no_play_services">La répétition basée sur la localisation nécessite Google Play Services, qui n\'est pas disponible sur cet appareil</string>
     <string name="location_snooze_background_permission">Pour être notifié en rentrant à la maison, autorisez MedTimer à accéder à la localisation en arrière-plan</string>
     <string name="location_snooze_permission_disclosure">MedTimer a besoin d\'accéder à votre localisation pour activer la répétition basée sur la localisation. Lorsque cette fonctionnalité est activée, MedTimer utilise votre localisation en arrière-plan pour vous notifier à nouveau lorsque vous arrivez à votre domicile enregistré. MedTimer ne partage pas votre localisation.</string>
-    <string name="snooze_settings">Paramètres de répétition</string>
     <string name="home_location">Position du domicile</string>
     <string name="home_location_not_set">Non définie</string>
     <string name="home_location_set">Définie</string>
@@ -421,4 +416,15 @@
     <string name="copied">Copié</string>
     <string name="paste_no_time">Impossible de coller l’heure</string>
     <string name="paste_no_date">Impossible de coller la date</string>
+    <string name="reminder_behavior">Comportement des rappels</string>
+    <string name="notifications">Notifications</string>
+    <string name="alarms_and_snooze">Alarmes &amp; snooze</string>
+    <string name="privacy_and_security">Confidentialité &amp; sécurité</string>
+    <string name="general_and_system">Général &amp; système</string>
+    <string name="section_scheduling">Planification</string>
+    <string name="section_after_reminder_appears">Après l\'apparition d\'un rappel</string>
+    <string name="section_full_screen_alarms">Alarmes en plein écran</string>
+    <string name="section_snoozing">Snooze</string>
+    <string name="section_display">Affichage</string>
+    <string name="section_android_configuration">Configuration d\'Android</string>
 </resources>

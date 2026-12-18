@@ -215,11 +215,11 @@
     <string name="statistics_tab_description">Статистика</string>
     <string name="previous_month">Попередній місяць</string>
     <string name="next_month">Наступного місяця</string>
-    <string name="repeat_reminders">Повторювати нагадування</string>
+    <string name="repeat_reminders">Автоматичні повторення</string>
     <string name="minutes_1">1 хвилина</string>
     <string name="number_of_repetitions">Кількість повторень</string>
     <string name="time_between_repetitions">Час між повтореннями</string>
-    <string name="repeat_reminders_summary">Автоматично повторює нагадування, доки його не буде позначено як прийняте або пропущене</string>
+    <string name="repeat_reminders_summary">Автоматично показувати нагадування знову, доки його не буде позначено як прийняте або пропущене</string>
     <string name="add_linked_reminder">Нагадати про наступну дозу</string>
     <string name="linked_reminder_delay">Інтервал наступної дози</string>
     <string name="delay">Затримка до</string>
@@ -263,14 +263,11 @@
     <string name="enable_dnd_dialog">Щоб дозволити завжди відтворювати звук сповіщень, надайте MedTimer доступ до режиму “Не турбувати” в наступному меню</string>
     <string name="app_authentication">Вимагати автентифікацію для відкриття програми</string>
     <string name="login">Вхід до MedTimer за допомогою біометрії</string>
-    <string name="privacy_settings">Налаштування конфіденційності</string>
     <string name="hide_med_name">Приховати назву препарату в сповіщенні</string>
     <string name="disable_widget">Вимкнути віджети головного екрану</string>
     <string name="disable_widget_summary">Заборонити віджетам відображати конфіденційну інформацію про ліки на головному екрані</string>
     <string name="re_raise_event">Повторно запустити подію</string>
-    <string name="notification_reminder_settings">Налаштування сповіщень та нагадувань</string>
     <string name="notifications_missing_or_late">Сповіщення відсутні або надходять із запізненням</string>
-    <string name="display_settings">Налаштування відображення</string>
     <string name="use_relative_date_time_summary">Показувати відносну дату/час для нагадувань</string>
     <string name="use_relative_date_time">Відносна дата/час</string>
     <string name="invalid_amount">Введіть число, аби увімкнути відстеження запасу ліків.</string>
@@ -306,7 +303,6 @@
     <string name="automatically_taken_summary">Коли активно, нагадування не відображається як сповіщення та автоматично позначається як прийняте (можна використовувати лише для відстеження залишків).</string>
     <string name="reminder_status_summary">Увімкніть перемикач, щоб задати першу або останню дату сповіщення. Залиште обидва вимкненими для відсутності обмеження дат.</string>
     <string name="further_settings">Додаткові налаштування</string>
-    <string name="alarm_settings">Налаштування будильника</string>
     <string name="alarm_volume_ramp">Поступове збільшення гучності будильника</string>
     <string name="off">Вимкнено</string>
     <string name="no_alarm_sound_when_silent">Немає звуку будильника в беззвучному режимі</string>
@@ -325,10 +321,10 @@
     <string name="reschedule_reminder">Перенести нагадування</string>
     <string name="interval_start_condition">Умова запуску інтервалу</string>
     <string name="tag_filter_active">Фільтр тегів активний. Експортуватимуться лише дані з відповідними тегами.</string>
-    <string name="show_taken_time_in_overview">Показати час прийому в огляді</string>
-    <string name="show_reminded_time_in_overview">Показувати час нагадування в огляді</string>
-    <string name="show_stock_changes_in_overview">Показувати зміни запасу в огляді</string>
-    <string name="group_overview_events">Групувати записи за часом нагадування в огляді</string>
+    <string name="show_taken_time_in_overview">Показати час прийому</string>
+    <string name="show_reminded_time_in_overview">Показувати час нагадування</string>
+    <string name="show_stock_changes_in_overview">Показувати зміни запасу</string>
+    <string name="group_overview_events">Групувати записи за часом нагадування</string>
     <string name="expiration_settings">Налаштування терміну придатності</string>
     <string name="remind_days_before_expiration">Нагадувати за дні до закінчення терміну придатності</string>
     <string name="medicine_stock_settings">Налаштування запасу ліків</string>
@@ -355,7 +351,6 @@
     <string name="location_snooze_no_play_services">Відкладення за місцезнаходженням вимагає Google Play Services, які недоступні на цьому пристрої</string>
     <string name="location_snooze_background_permission">Щоб отримувати сповіщення при поверненні додому, дозвольте MedTimer доступ до місцезнаходження у фоновому режимі</string>
     <string name="location_snooze_permission_disclosure">MedTimer потрібен доступ до вашого місцезнаходження, щоб увімкнути відкладення за місцезнаходженням. Коли функцію ввімкнено, MedTimer використовує ваше місцезнаходження у фоновому режимі, щоб повторно повідомити вас після прибуття до збереженого домашнього місцезнаходження. MedTimer не передає ваше місцезнаходження.</string>
-    <string name="snooze_settings">Налаштування відкладення</string>
     <string name="home_location">Домашнє місцезнаходження</string>
     <string name="home_location_not_set">Не задано</string>
     <string name="home_location_set">Задано</string>
@@ -427,4 +422,15 @@
     <string name="copied">Скопійовано</string>
     <string name="paste_no_time">Не вдалося вставити час</string>
     <string name="paste_no_date">Не вдалося вставити дату</string>
+    <string name="reminder_behavior">Поведінка нагадувань</string>
+    <string name="notifications">Сповіщення</string>
+    <string name="alarms_and_snooze">Будильники та відкладення</string>
+    <string name="privacy_and_security">Приватність і безпека</string>
+    <string name="general_and_system">Загальні та система</string>
+    <string name="section_scheduling">Планування</string>
+    <string name="section_after_reminder_appears">Після появи нагадування</string>
+    <string name="section_full_screen_alarms">Будильники на весь екран</string>
+    <string name="section_snoozing">Відкладення</string>
+    <string name="section_display">Відображення</string>
+    <string name="section_android_configuration">Налаштування Android</string>
 </resources>

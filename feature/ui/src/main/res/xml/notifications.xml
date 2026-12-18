@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:title="@string/big_notifications"
+        app:key="big_notifications"
+        app:singleLineTitle="false" />
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:summary="@string/combine_notifications_summary"
+        android:title="@string/combine_notifications"
+        app:key="combine_notifications"
+        app:singleLineTitle="false" />
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:summary="@string/sticky_on_lockscreen_summary"
+        android:title="@string/sticky_on_lockscreen"
+        app:key="sticky_on_lockscreen"
+        app:singleLineTitle="false" />
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:summary="@string/override_dnd_summary"
+        android:title="@string/override_dnd"
+        app:key="override_dnd"
+        app:singleLineTitle="false" />
+</androidx.preference.PreferenceScreen>

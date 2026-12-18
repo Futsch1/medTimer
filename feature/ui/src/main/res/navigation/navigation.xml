@@ -142,23 +142,23 @@
         android:name="com.futsch1.medtimer.feature.ui.preferences.PreferencesFragment"
         android:label="@string/tab_settings">
         <action
-            android:id="@+id/action_preferencesFragment_to_weekendModePreferencesFragment"
-            app:destination="@id/weekendModePreferencesFragment" />
+            android:id="@+id/action_preferencesFragment_to_reminderBehaviorFragment"
+            app:destination="@id/reminderBehaviorFragment" />
+        <action
+            android:id="@+id/action_preferencesFragment_to_notificationsFragment"
+            app:destination="@id/notificationsFragment" />
+        <action
+            android:id="@+id/action_preferencesFragment_to_alarmsAndSnoozeFragment"
+            app:destination="@id/alarmsAndSnoozeFragment" />
+        <action
+            android:id="@+id/action_preferencesFragment_to_overviewSettingsFragment"
+            app:destination="@id/overviewSettingsFragment" />
         <action
             android:id="@+id/action_preferencesFragment_to_privacyPreferencesFragment"
             app:destination="@id/privacyPreferencesFragment" />
         <action
-            android:id="@+id/action_preferencesFragment_to_notificationSettingsFragment"
-            app:destination="@id/notificationSettingsFragment" />
-        <action
-            android:id="@+id/action_preferencesFragment_to_displaySettingsFragment"
-            app:destination="@id/displaySettingsFragment" />
-        <action
-            android:id="@+id/action_preferencesFragment_to_alarmSettingsFragment"
-            app:destination="@id/alarmSettingsFragment" />
-        <action
-            android:id="@+id/action_preferencesFragment_to_snoozeSettingsFragment"
-            app:destination="@id/snoozeSettingsFragment" />
+            android:id="@+id/action_preferencesFragment_to_generalSystemFragment"
+            app:destination="@id/generalSystemFragment" />
     </fragment>
     <fragment
         android:id="@+id/weekendModePreferencesFragment"
@@ -181,25 +181,32 @@
     <fragment
         android:id="@+id/privacyPreferencesFragment"
         android:name="com.futsch1.medtimer.feature.ui.preferences.PrivacyPreferencesFragment"
-        android:label="@string/privacy_settings" />
+        android:label="@string/privacy_and_security" />
     <fragment
-        android:id="@+id/notificationSettingsFragment"
-        android:name="com.futsch1.medtimer.feature.ui.preferences.NotificationSettingsFragment"
-        android:label="@string/notification_reminder_settings">
+        android:id="@+id/reminderBehaviorFragment"
+        android:name="com.futsch1.medtimer.feature.ui.preferences.ReminderBehaviorFragment"
+        android:label="@string/reminder_behavior">
         <action
-            android:id="@+id/action_notificationSettingsFragment_to_repeatRemindersPreferencesFragment"
+            android:id="@+id/action_reminderBehaviorFragment_to_weekendModePreferencesFragment"
+            app:destination="@id/weekendModePreferencesFragment" />
+        <action
+            android:id="@+id/action_reminderBehaviorFragment_to_repeatRemindersPreferencesFragment"
             app:destination="@id/repeatRemindersPreferencesFragment" />
     </fragment>
     <fragment
-        android:id="@+id/snoozeSettingsFragment"
-        android:name="com.futsch1.medtimer.feature.ui.preferences.SnoozeSettingsFragment"
-        android:label="@string/snooze_settings" />
+        android:id="@+id/notificationsFragment"
+        android:name="com.futsch1.medtimer.feature.ui.preferences.NotificationsFragment"
+        android:label="@string/notifications" />
     <fragment
-        android:id="@+id/displaySettingsFragment"
-        android:name="com.futsch1.medtimer.feature.ui.preferences.DisplaySettingsFragment"
-        android:label="@string/display_settings" />
+        android:id="@+id/alarmsAndSnoozeFragment"
+        android:name="com.futsch1.medtimer.feature.ui.preferences.AlarmsAndSnoozeFragment"
+        android:label="@string/alarms_and_snooze" />
     <fragment
-        android:id="@+id/alarmSettingsFragment"
-        android:name="com.futsch1.medtimer.feature.ui.preferences.AlarmSettingsFragment"
-        android:label="@string/alarm_settings" />
+        android:id="@+id/overviewSettingsFragment"
+        android:name="com.futsch1.medtimer.feature.ui.preferences.OverviewSettingsFragment"
+        android:label="@string/tab_overview" />
+    <fragment
+        android:id="@+id/generalSystemFragment"
+        android:name="com.futsch1.medtimer.feature.ui.preferences.GeneralSystemFragment"
+        android:label="@string/general_and_system" />
 </navigation>

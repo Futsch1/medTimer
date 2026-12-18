@@ -194,7 +194,7 @@
     <string name="overview_tab_description">Karta przeglądu</string>
     <string name="statistics_tab_description">Karta statystyk</string>
     <string name="previous_month">Poprzedni miesiąc</string>
-    <string name="repeat_reminders">Powtarzaj przypomnienia</string>
+    <string name="repeat_reminders">Automatyczne powtórzenia</string>
     <string name="add_linked_reminder">Dodaj przypomnienie o następnej dawce</string>
     <string name="linked_reminder_delay">Opóźnienie kolejnej dawki</string>
     <string name="delay">Opóźnienie</string>
@@ -219,7 +219,6 @@
     <string name="interval_start_time">Czas rozpoczęcia</string>
     <string name="interval_start_reminded">Odstęp czasu rozpoczyna się od momentu przypomnienia</string>
     <string name="interval_start_processed">Odstęp czasu rozpoczyna się zarówno po przyjęciu dawki, jak i po pominięciu dawki</string>
-    <string name="privacy_settings">Prywatność</string>
     <string name="are_you_sure_delete_medicine">Czy na pewno chcesz usunąć ten lek?</string>
     <string name="intro_welcome_description">MedTimer to darmowa i otwartoźródłowa aplikacja przypominająca o zażyciu leków, która kładzie nacisk na prywatność.\n\nWymagane jest zezwolenie na wyświetlanie powiadomień przypominających o lekach.</string>
     <string name="intro_setup">Skonfiguruj swoje pierwsze przypomnienie</string>
@@ -241,7 +240,7 @@
     <string name="exact_reminders_summary">Przypomnienia są zaplanowane na dokładny czas (zwiększa to zużycie baterii)</string>
     <string name="edit_event">Edytuj zdarzenie</string>
     <string name="period_start">Aktywne od</string>
-    <string name="repeat_reminders_summary">Automatyczne powtarza przypomnienie, dopóki nie zostanie oznaczone jako przyjęto lub pominięto</string>
+    <string name="repeat_reminders_summary">Automatycznie wyświetlaj przypomnienie ponownie, aż zostanie oznaczone jako przyjęte lub pominięte</string>
     <string name="delete_re_raise_event">Czy chcesz usunąć to zdarzenie i ponownie wysłać powiadomienie?</string>
     <string name="amount">Ilość</string>
     <string name="remaining_stock">Pozostały zapas</string>
@@ -268,9 +267,7 @@
     <string name="refill_now">Uzupełnij teraz</string>
     <string name="enable_dnd_dialog">Aby umożliwić ciągłe odtwarzanie dźwięków powiadomień, włącz opcję Nie przeszkadzać dla MedTimer w następującym menu</string>
     <string name="add_tag">Dodaj tag</string>
-    <string name="notification_reminder_settings">Powiadomienia i przypomnienia</string>
     <string name="notifications_missing_or_late">Brakujące lub opóźnione powiadomienia</string>
-    <string name="display_settings">Wyświetlanie</string>
     <string name="use_relative_date_time_summary">Wyświetlanie względnej daty/godziny dla przypomnień</string>
     <string name="use_relative_date_time">Względna data/godzina</string>
     <string name="invalid_amount">Pole musi zawierać liczbę, aby włączyć śledzenie zapasów leków dla tego przypomnienia.</string>
@@ -306,7 +303,6 @@
     <string name="automatically_taken_summary">Gdy opcja jest aktywna, przypomnienie nie jest wyświetlane jako powiadomienie i jest automatycznie oznaczane jako przyjęte (może być używane tylko do śledzenia zapasów).</string>
     <string name="reminder_status_summary">Włącz przełącznik, aby ustawić pierwszy lub ostatni dzień powiadomień. Pozostaw oba wyłączone, aby nie ustawiać limitu dat.</string>
     <string name="further_settings">Dalsze ustawienia</string>
-    <string name="alarm_settings">Ustawienia alarmu</string>
     <string name="alarm_volume_ramp">Stopniowe zwiększanie głośności alarmu</string>
     <string name="off">Wył.</string>
     <string name="no_alarm_sound_when_silent">Bez dźwięku w trybie cichym</string>
@@ -325,10 +321,10 @@
     <string name="reschedule_reminder">Zmień termin przypomnienia</string>
     <string name="interval_start_condition">Warunek rozpoczęcia interwału</string>
     <string name="tag_filter_active">Filtr tagów aktywny. Eksportowane będą tylko dane z pasującymi tagami.</string>
-    <string name="show_taken_time_in_overview">Pokaż godzinę przyjęcia w przeglądzie</string>
-    <string name="show_reminded_time_in_overview">Pokaż czas przypomnienia w przeglądzie</string>
-    <string name="show_stock_changes_in_overview">Pokaż zmiany stanu zapasów w przeglądzie</string>
-    <string name="group_overview_events">Grupuj wpisy w przeglądzie według godziny przypomnienia</string>
+    <string name="show_taken_time_in_overview">Pokaż godzinę przyjęcia</string>
+    <string name="show_reminded_time_in_overview">Pokaż czas przypomnienia</string>
+    <string name="show_stock_changes_in_overview">Pokaż zmiany stanu zapasów</string>
+    <string name="group_overview_events">Grupuj wpisy według godziny przypomnienia</string>
     <string name="expiration_settings">Ustawienia wygaśnięcia</string>
     <string name="remind_days_before_expiration">Przypomnij dni przed wygaśnięciem</string>
     <string name="medicine_stock_settings">Ustawienia zapasów leków</string>
@@ -355,7 +351,6 @@
     <string name="location_snooze_no_play_services">Drzemka oparta na lokalizacji wymaga usług Google Play, które nie są dostępne na tym urządzeniu</string>
     <string name="location_snooze_background_permission">Aby ponownie otrzymywać powiadomienia po przybyciu do domu, zezwól MedTimer na dostęp do lokalizacji w tle</string>
     <string name="location_snooze_permission_disclosure">MedTimer potrzebuje dostępu do Twojej lokalizacji, aby umożliwić drzemkę opartą na lokalizacji. Gdy funkcja jest włączona, MedTimer używa Twojej lokalizacji w tle, aby ponownie powiadomić Cię po dotarciu do zapisanej lokalizacji domu. MedTimer nie udostępnia Twojej lokalizacji.</string>
-    <string name="snooze_settings">Ustawienia drzemki</string>
     <string name="home_location">Lokalizacja domowa</string>
     <string name="home_location_not_set">Nie ustawiono</string>
     <string name="home_location_set">Ustawiono</string>
@@ -427,4 +422,15 @@
     <string name="copied">Skopiowano</string>
     <string name="paste_no_time">Nie udało się wkleić godziny</string>
     <string name="paste_no_date">Nie udało się wkleić daty</string>
+    <string name="reminder_behavior">Zachowanie przypomnień</string>
+    <string name="notifications">Powiadomienia</string>
+    <string name="alarms_and_snooze">Alarmy i drzemka</string>
+    <string name="privacy_and_security">Prywatność i bezpieczeństwo</string>
+    <string name="general_and_system">Ogólne i system</string>
+    <string name="section_scheduling">Planowanie</string>
+    <string name="section_after_reminder_appears">Po pojawieniu się przypomnienia</string>
+    <string name="section_full_screen_alarms">Alarmy na pełnym ekranie</string>
+    <string name="section_snoozing">Drzemka</string>
+    <string name="section_display">Wyświetlanie</string>
+    <string name="section_android_configuration">Konfiguracja Androida</string>
 </resources>

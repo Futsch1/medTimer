@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory app:title="@string/section_full_screen_alarms">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="no_alarm_sound_when_silent"
+            android:title="@string/no_alarm_sound_when_silent" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="no_vibration_when_silent"
+            android:title="@string/no_vibration_when_silent" />
+        <ListPreference
+            android:defaultValue="0"
+            android:entries="@array/alarm_volume_ramp_entries"
+            android:entryValues="@array/alarm_volume_ramp_values"
+            android:key="alarm_volume_ramp_seconds"
+            android:title="@string/alarm_volume_ramp"
+            app:useSimpleSummaryProvider="true" />
+        <com.futsch1.medtimer.feature.ui.preferences.RingtonePreference
+            android:defaultValue="content://settings/system/alarm_alert"
+            android:key="alarm_ringtone"
+            android:ringtoneType="alarm"
+            android:showDefault="true"
+            android:title="@string/alarm_ringtone" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/section_snoozing">
+        <ListPreference
+            android:defaultValue="15"
+            android:entries="@array/snooze_duration"
+            android:entryValues="@array/snooze_duration_values"
+            android:key="snooze_duration"
+            android:title="@string/snooze_duration"
+            app:singleLineTitle="false" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/geo_alt_fill"
+            android:key="location_snooze_enabled"
+            android:summary="@string/location_snooze_summary"
+            android:title="@string/location_snooze"
+            app:singleLineTitle="false" />
+        <Preference
+            android:key="home_location"
+            android:summary="@string/home_location_not_set"
+            android:title="@string/home_location"
+            app:singleLineTitle="false" />
+        <Preference
+            android:icon="@drawable/link"
+            android:key="show_home_location_on_map"
+            android:title="@string/show_home_location_on_map"
+            app:singleLineTitle="false" />
+    </PreferenceCategory>
+</androidx.preference.PreferenceScreen>

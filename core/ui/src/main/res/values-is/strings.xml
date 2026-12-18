@@ -3,9 +3,9 @@
     <string name="alarm_volume_ramp">Auka hljóðstyrk vekjara smám saman</string>
     <string name="off">Slökkt</string>
     <string name="help_english_only">Hjálpin er sem stendur aðeins í boði á ensku.</string>
-    <string name="show_reminded_time_in_overview">Sýna áminningartíma í yfirliti</string>
-    <string name="show_stock_changes_in_overview">Sýna birgðabreytingar í yfirliti</string>
-    <string name="group_overview_events">Flokka færslur eftir áminningartíma í yfirliti</string>
+    <string name="show_reminded_time_in_overview">Sýna áminningartíma</string>
+    <string name="show_stock_changes_in_overview">Sýna birgðabreytingar</string>
+    <string name="group_overview_events">Flokka færslur eftir áminningartíma</string>
     <string name="cycle_reminder">Endurteknar áminningar</string>
     <string name="cycle_start_date">Fyrsta umferð</string>
     <string name="day_of_month_limited">Takmarkað við nokkra daga mánaðar</string>
@@ -184,11 +184,11 @@
     <string name="statistics_tab_description">Tölfræðiflipi</string>
     <string name="previous_month">Fyrri mánuður</string>
     <string name="next_month">Næsti mánuður</string>
-    <string name="repeat_reminders">Endurtaka áminningar</string>
+    <string name="repeat_reminders">Sjálfvirkar endurtekningar</string>
     <string name="minutes_1">1 mínúta</string>
     <string name="number_of_repetitions">Fjöldi endurtekninga</string>
     <string name="time_between_repetitions">Tími milli endurtekninga</string>
-    <string name="repeat_reminders_summary">Endurtaka áminningu þar til hún er merkt tekin eða sleppt</string>
+    <string name="repeat_reminders_summary">Birta áminninguna sjálfkrafa aftur þar til hún er merkt tekin eða sleppt</string>
     <string name="add_linked_reminder">Bæta við áminningu um eftirfarandi skammt</string>
     <string name="linked_reminder_delay">Seinkun eftirfarandi skammts</string>
     <string name="delay">Seinka</string>
@@ -224,7 +224,6 @@
     <string name="location_snooze_no_play_services">Staðsetningarbundið snooze krefst Google Play Services, sem er ekki tiltækt á þessum tæki</string>
     <string name="location_snooze_background_permission">Til að fá tilkynningu við heimkomu skaltu leyfa MedTimer að fá aðgang að staðsetningu í bakgrunni</string>
     <string name="location_snooze_permission_disclosure">MedTimer þarf aðgang að staðsetningu þinni til að virkja staðsetningarbundið snooze. Þegar eiginleikinn er virkur notar MedTimer staðsetningu þína í bakgrunni til að senda þér tilkynningu aftur þegar þú kemur á vistaðan heimastað. MedTimer deilir ekki staðsetningu þinni.</string>
-    <string name="snooze_settings">Snooze-stillingar</string>
     <string name="home_location">Heimilisstaðsetning</string>
     <string name="home_location_not_set">Ekki stillt</string>
     <string name="home_location_set">Stillt</string>

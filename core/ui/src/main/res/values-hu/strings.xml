@@ -210,11 +210,11 @@
     <string name="statistics_tab_description">Statisztika fül</string>
     <string name="previous_month">Előző hónap</string>
     <string name="next_month">Következő hónap</string>
-    <string name="repeat_reminders">Ismétlődő emlékeztető</string>
+    <string name="repeat_reminders">Automatikus ismétlések</string>
     <string name="minutes_1">1 perc</string>
     <string name="number_of_repetitions">Ismétlések száma</string>
     <string name="time_between_repetitions">Ismétlések közötti idő</string>
-    <string name="repeat_reminders_summary">Az emlékeztető automatikusan ismétlődik, amíg nincs megjelölve bevettnek vagy kihagyottnak</string>
+    <string name="repeat_reminders_summary">Az emlékeztető automatikus újbóli megjelenítése, amíg bevettként vagy kihagyottként nincs megjelölve</string>
     <string name="add_linked_reminder">Emlékeztető létrehozása a következő adaghoz</string>
     <string name="linked_reminder_delay">Idő a következő adagig</string>
     <string name="delay">Késleltetés</string>
@@ -252,14 +252,11 @@
     <string name="enable_dnd_dialog">Ahhoz, hogy mindig lejátszható legyen az értesítési hang, engedélyezd a MedTimer számára a Ne zavarjanak hozzáférést a következő menüben</string>
     <string name="app_authentication">Az alkalmazás feloldásához kérjen azonosítást</string>
     <string name="login">MedTimer feloldása biometrikus azonosítással</string>
-    <string name="privacy_settings">Adatvédelmi beállítások</string>
     <string name="hide_med_name">Gyógyszer neve ne jelenjen meg az értesítésekben</string>
     <string name="disable_widget">Kezdőképernyő-widgetek letiltása</string>
     <string name="disable_widget_summary">Megakadályozza, hogy a widgetek érzékeny gyógyszerinformációkat jelenítsenek meg a kezdőképernyőn</string>
     <string name="re_raise_event">Esemény megismétlése</string>
-    <string name="notification_reminder_settings">Értesítési és emlékeztető beállítások</string>
     <string name="notifications_missing_or_late">Hiányzó vagy késő értesítések</string>
-    <string name="display_settings">Megjelenítési beállítások</string>
     <string name="use_relative_date_time_summary">Megjeleníti az emlékeztetők idejét hozzávetőleges formában is</string>
     <string name="use_relative_date_time">Hozzávetőleges dátum/idő</string>
     <string name="invalid_amount">Ahhoz, hogy a gyógyszerkészlet nyomon követhető legyen, a mennyiségnek számnak kell lennie.</string>
@@ -294,7 +291,6 @@
     <string name="automatically_taken_summary">Ha be van kapcsolva, az emlékeztető nem jelenik meg értesítésként, és automatikusan bevettként lesz jelölve (használható csak a készlet nyomon követésére).</string>
     <string name="reminder_status_summary">Kapcsolj be egy kapcsolót az első vagy utolsó értesítési dátum beállításához. Mindkettőt hagyd kikapcsolva a korlátlan időszakhoz.</string>
     <string name="further_settings">További beállítások</string>
-    <string name="alarm_settings">Ébresztő beállításai</string>
     <string name="alarm_volume_ramp">Az ébresztő hangerejének fokozatos növelése</string>
     <string name="off">Ki</string>
     <string name="no_alarm_sound_when_silent">Nincs ébresztőhang némításkor</string>
@@ -313,10 +309,10 @@
     <string name="reschedule_reminder">Emlékeztető átütemezése</string>
     <string name="interval_start_condition">Intervallum indítási feltétel</string>
     <string name="tag_filter_active">Címke szűrő aktív. Csak az egyező címkékkel rendelkező adatok kerülnek exportálásra.</string>
-    <string name="show_taken_time_in_overview">Az elvett idő áttekintése</string>
-    <string name="show_reminded_time_in_overview">Emlékeztetési idő megjelenítése az áttekintésben</string>
-    <string name="show_stock_changes_in_overview">Készletváltozások megjelenítése az áttekintésben</string>
-    <string name="group_overview_events">Bejegyzések csoportosítása emlékeztetési idő szerint az áttekintésben</string>
+    <string name="show_taken_time_in_overview">Bevétel idejének megjelenítése</string>
+    <string name="show_reminded_time_in_overview">Emlékeztetési idő megjelenítése</string>
+    <string name="show_stock_changes_in_overview">Készletváltozások megjelenítése</string>
+    <string name="group_overview_events">Bejegyzések csoportosítása emlékeztetési idő szerint</string>
     <string name="expiration_settings">Lejárati beállítások</string>
     <string name="remind_days_before_expiration">Emlékeztetés napokkal a lejárat előtt</string>
     <string name="medicine_stock_settings">Gyógyszerkészlet beállításai</string>
@@ -343,7 +339,6 @@
     <string name="location_snooze_no_play_services">A helyzet alapú szundi Google Play Services szolgáltatást igényel, amely nem érhető el ezen az eszközön</string>
     <string name="location_snooze_background_permission">Hazaérkezéskor történő újraértesítéshez engedélyezze a MedTimer számára a háttérben való helymeghatározást</string>
     <string name="location_snooze_permission_disclosure">A helyzet alapú szundi engedélyezéséhez a MedTimernek hozzáférésre van szüksége a helyadataidhoz. Ha a funkció be van kapcsolva, a MedTimer a háttérben használja a helyadataidat, hogy újra értesítsen, amikor megérkezel a mentett otthoni helyszínedre. A MedTimer nem osztja meg a helyadataidat.</string>
-    <string name="snooze_settings">Szundi beállítások</string>
     <string name="home_location">Otthoni helyszín</string>
     <string name="home_location_not_set">Nincs beállítva</string>
     <string name="home_location_set">Beállítva</string>
@@ -415,4 +410,15 @@
     <string name="copied">Másolva</string>
     <string name="paste_no_time">Nem sikerült beilleszteni az időt</string>
     <string name="paste_no_date">Nem sikerült beilleszteni a dátumot</string>
+    <string name="reminder_behavior">Emlékeztetők viselkedése</string>
+    <string name="notifications">Értesítések</string>
+    <string name="alarms_and_snooze">Ébresztők &amp; szundi</string>
+    <string name="privacy_and_security">Adatvédelem &amp; biztonság</string>
+    <string name="general_and_system">Általános &amp; rendszer</string>
+    <string name="section_scheduling">Ütemezés</string>
+    <string name="section_after_reminder_appears">Miután az emlékeztető megjelenik</string>
+    <string name="section_full_screen_alarms">Teljes képernyős ébresztők</string>
+    <string name="section_snoozing">Szundi</string>
+    <string name="section_display">Megjelenítés</string>
+    <string name="section_android_configuration">Android-beállítások</string>
 </resources>

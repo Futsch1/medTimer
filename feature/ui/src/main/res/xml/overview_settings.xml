@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:title="@string/group_overview_events"
+        app:key="group_overview_events"
+        app:singleLineTitle="false" />
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:title="@string/show_taken_time_in_overview"
+        app:key="show_taken_time_in_overview"
+        app:singleLineTitle="false" />
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:title="@string/show_reminded_time_in_overview"
+        app:key="show_reminded_time_in_overview"
+        app:singleLineTitle="false" />
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:title="@string/show_stock_changes_in_overview"
+        app:key="show_stock_changes_in_overview"
+        app:singleLineTitle="false" />
+</androidx.preference.PreferenceScreen>

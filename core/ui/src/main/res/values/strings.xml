@@ -234,12 +234,12 @@
     <string name="next_month">Next month</string>
     <string name="previous_week">Previous week</string>
     <string name="next_week">Next week</string>
-    <string name="repeat_reminders">Repeat reminders</string>
+    <string name="repeat_reminders">Automatic repeats</string>
     <string name="minutes_1">1 minute</string>
     <string name="minutes_3">3 minutes</string>
     <string name="number_of_repetitions">Number of repetitions</string>
     <string name="time_between_repetitions">Time between repetitions</string>
-    <string name="repeat_reminders_summary">Automatically repeats a reminder until it is marked taken or skipped</string>
+    <string name="repeat_reminders_summary">Automatically show the reminder again until it is marked taken or skipped</string>
     <string name="add_linked_reminder">Add reminder for following dose</string>
     <string name="linked_reminder_delay">Delay for following dose</string>
     <string name="delay">Delay</string>
@@ -278,14 +278,11 @@
     <string name="enable_dnd_dialog">In order to allow always playing notification sounds, enable Do not disturb access for MedTimer in the following menu</string>
     <string name="app_authentication">Require authentication to open the app</string>
     <string name="login">Login to MedTimer using biometric authentication</string>
-    <string name="privacy_settings">Privacy settings</string>
     <string name="hide_med_name">Hide medication name in notification</string>
     <string name="disable_widget">Disable home screen widgets</string>
     <string name="disable_widget_summary">Prevent widgets from displaying sensitive medication information on the home screen</string>
     <string name="re_raise_event">Re-raise event</string>
-    <string name="notification_reminder_settings">Notification and reminder settings</string>
     <string name="notifications_missing_or_late">Notifications missing or late</string>
-    <string name="snooze_settings">Snooze settings</string>
     <string name="home_location">Home location</string>
     <string name="home_location_not_set">Not set</string>
     <string name="home_location_set">Set</string>
@@ -293,7 +290,6 @@
     <string name="show_home_location_on_map">Show home location on map</string>
     <string name="set_home_location_confirm">Set home location to\n%1$s, %2$s?</string>
     <string name="home_location_error">Could not determine your current location</string>
-    <string name="display_settings">Display settings</string>
     <string name="use_relative_date_time_summary">Show relative date/time for reminders</string>
     <string name="use_relative_date_time">Relative date/time</string>
     <string name="invalid_amount">The amount has to contain a number to enable medicine stock tracking for this reminder.</string>
@@ -331,7 +327,6 @@
     <string name="automatically_taken_summary">When active, the reminder is not shown as notification and automatically marked as taken (can be used to only track the stock).</string>
     <string name="reminder_status_summary">Enable a switch to set the first or last notification date. Leave both off for no date limit.</string>
     <string name="further_settings">Further settings</string>
-    <string name="alarm_settings">Alarm settings</string>
     <string name="alarm_volume_ramp">Gradually increase alarm volume</string>
     <string name="off">Off</string>
     <string name="no_alarm_sound_when_silent">No alarm sound when silent</string>
@@ -351,10 +346,10 @@
     <string name="reschedule_reminder">Reschedule reminder</string>
     <string name="interval_start_condition">Interval start condition</string>
     <string name="tag_filter_active">Tag filter active. Only data with matching tags will be exported.</string>
-    <string name="show_taken_time_in_overview">Show taken time in overview</string>
-    <string name="show_reminded_time_in_overview">Show reminded time in overview</string>
-    <string name="show_stock_changes_in_overview">Show stock changes in overview</string>
-    <string name="group_overview_events">Group entries by reminder time in overview</string>
+    <string name="show_taken_time_in_overview">Show taken time</string>
+    <string name="show_reminded_time_in_overview">Show reminded time</string>
+    <string name="show_stock_changes_in_overview">Show stock changes</string>
+    <string name="group_overview_events">Group entries by reminder time</string>
     <string name="expiration_settings">Expiration settings</string>
     <string name="remind_days_before_expiration">Remind days before expiration</string>
     <string name="weekly">Weekly</string>
@@ -421,4 +416,15 @@
     <string name="copied">Copied</string>
     <string name="paste_no_time">Could not paste time</string>
     <string name="paste_no_date">Could not paste date</string>
+    <string name="reminder_behavior">Reminder behavior</string>
+    <string name="notifications">Notifications</string>
+    <string name="alarms_and_snooze">Alarms &amp; snooze</string>
+    <string name="privacy_and_security">Privacy &amp; security</string>
+    <string name="general_and_system">General &amp; system</string>
+    <string name="section_scheduling">Scheduling</string>
+    <string name="section_after_reminder_appears">After a reminder appears</string>
+    <string name="section_full_screen_alarms">Full-screen alarms</string>
+    <string name="section_snoozing">Snoozing</string>
+    <string name="section_display">Display</string>
+    <string name="section_android_configuration">Android configuration</string>
 </resources>

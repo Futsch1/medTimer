@@ -3,15 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <SwitchPreferenceCompat
         android:defaultValue="false"
-        android:key="window_flag_secure"
-        android:title="@string/block_screen_capture"
-        android:singleLineTitle="false"
-        app:singleLineTitle="false"/>
-    <SwitchPreferenceCompat
-        android:defaultValue="false"
         android:enabled="false"
         android:key="app_authentication"
         android:title="@string/app_authentication"
+        app:singleLineTitle="false"/>
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="window_flag_secure"
+        android:singleLineTitle="false"
+        android:title="@string/block_screen_capture"
         app:singleLineTitle="false"/>
     <SwitchPreferenceCompat
         android:defaultValue="false"

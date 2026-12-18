@@ -13,17 +13,27 @@ class HelpRobot(private val menus: MenuRobot) {
     fun open() = menus.clickAppOption(R.string.help)
 
     fun assertHelpDisplayed() {
+        assertDisplayed(null)
+    }
+
+    fun assertArticleDisplayed(title: String) {
+        assertDisplayed(title)
+    }
+
+    private fun assertDisplayed(title: String?) {
         val deadline = SystemClock.uptimeMillis() + UI_TIMEOUT_MILLIS
         while (SystemClock.uptimeMillis() < deadline) {
             try {
-                val webView = device.findObject(By.clazz("android.webkit.WebView"))
-                if (webView != null) return
+                val selector = By.clazz("android.webkit.WebView").apply {
+                    title?.let { hasDescendant(By.text(it)) }
+                }
+                if (device.findObject(selector) != null) return
             } catch (_: StaleObjectException) {
                 // The WebView document can be replaced while its accessibility tree is updating.
             }
             SystemClock.sleep(POLL_INTERVAL_MILLIS)
         }
-        throw AssertionError("Help not displayed")
+        throw AssertionError(title?.let { "Help article not displayed: $it" } ?: "Help not displayed")
     }
 
     fun pressBack() {

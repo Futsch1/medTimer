@@ -3,6 +3,7 @@ package com.futsch1.medtimer.feature.ui.preferences
 import android.Manifest
 import android.content.Intent
 import android.location.Location
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.text.InputType
@@ -23,6 +24,7 @@ import com.futsch1.medtimer.core.domain.model.HomeLocation
 import com.futsch1.medtimer.core.location.GeofenceRegistrar
 import com.futsch1.medtimer.core.location.LocationProvider
 import com.futsch1.medtimer.core.ui.Interval
+import com.futsch1.medtimer.core.ui.preferences.MedTimerPreferenceFragment
 import com.futsch1.medtimer.feature.ui.R
 import com.futsch1.medtimer.feature.ui.helpers.TextInputDialogBuilder
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -31,7 +33,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class SnoozeSettingsFragment : PreferencesFragment() {
+class AlarmsAndSnoozeFragment : MedTimerPreferenceFragment() {
     @Inject
     lateinit var preferencesDataSource: PreferencesDataSource
 
@@ -46,6 +48,18 @@ class SnoozeSettingsFragment : PreferencesFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        parentFragmentManager.setFragmentResultListener(
+            RingtonePreferenceDialogFragment.RESULT,
+            this
+        ) { _, result ->
+            val key = result.getString(RingtonePreferenceDialogFragment.KEY_PREFERENCE)
+                ?: return@setFragmentResultListener
+            val preference = preferenceManager.findPreference<RingtonePreference>(key)
+                ?: return@setFragmentResultListener
+            preference.setRingtone(
+                result.getString(RingtonePreferenceDialogFragment.KEY_URI)?.let(Uri::parse)
+            )
+        }
         requestFineLocationLauncher = registerForActivityResult(RequestPermission()) { granted ->
             when {
                 granted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !geofenceRegistrar.hasRequiredPermissions() -> showBackgroundLocationRationale()
@@ -65,12 +79,23 @@ class SnoozeSettingsFragment : PreferencesFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceManager.preferenceDataStore = preferencesDataSource
 
-        setPreferencesFromResource(R.xml.snooze_settings, rootKey)
+        setPreferencesFromResource(R.xml.alarms_and_snooze, rootKey)
 
         setupSnoozeDuration()
         setupLocationSnooze()
         setupHomeLocation()
         setupShowOnMap()
+    }
+
+    override fun onDisplayPreferenceDialog(preference: Preference) {
+        if (preference is RingtonePreference) {
+            RingtonePreferenceDialogFragment.newInstance(preference).show(
+                parentFragmentManager,
+                preference.key
+            )
+        } else {
+            super.onDisplayPreferenceDialog(preference)
+        }
     }
 
     private fun setupSnoozeDuration() {

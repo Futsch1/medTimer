@@ -71,6 +71,31 @@ class PreferenceScreenRobot(private val ui: ComposeUi, private val dialogs: Dial
             )
     }
 
+    fun assertSwitchNotChecked(@StringRes titleRes: Int) {
+        val title = ui.getString(titleRes)
+        onView(Matchers.allOf(ViewMatchers.withId(androidx.preference.R.id.recycler_view), ViewMatchers.isDisplayed()))
+            .perform(
+                RecyclerViewActions.scrollTo<RecyclerView.ViewHolder>(
+                    Matchers.allOf(
+                        ViewMatchers.hasDescendant(titleMatcher(title)),
+                        ViewMatchers.hasDescendant(
+                            Matchers.allOf(
+                                ViewMatchers.withId(androidx.preference.R.id.switchWidget),
+                                ViewMatchers.isNotChecked(),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+    }
+
+    /** Scrolls the row into view and asserts that it is displayed. */
+    fun assertRow(@StringRes titleRes: Int) {
+        val title = ui.getString(titleRes)
+        scrollToRow(title)
+        onView(titleMatcher(title)).check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
+    }
+
     /** Reads the summary rather than asserting on it, so a value that is not there yet can be retried. */
     private fun summaryText(title: String): String? {
         var text: String? = null

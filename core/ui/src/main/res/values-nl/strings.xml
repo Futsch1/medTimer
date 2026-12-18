@@ -209,11 +209,11 @@
     <string name="statistics_tab_description">Tabblad Statistieken</string>
     <string name="previous_month">Vorige maand</string>
     <string name="next_month">Volgende maand</string>
-    <string name="repeat_reminders">Herhaal herinneringen</string>
+    <string name="repeat_reminders">Automatische herhalingen</string>
     <string name="minutes_1">1 minute</string>
     <string name="number_of_repetitions">Aantal herhalingen</string>
     <string name="time_between_repetitions">Tijd tussen herhalingen</string>
-    <string name="repeat_reminders_summary">Herhaalt automatisch een herinnering totdat deze gemarkeerd is als ingenomen of overgeslagen</string>
+    <string name="repeat_reminders_summary">Toon de herinnering automatisch opnieuw totdat deze als ingenomen of overgeslagen is gemarkeerd</string>
     <string name="add_linked_reminder">Herinnering toevoegen voor volgende dosis</string>
     <string name="linked_reminder_delay">Vertraging voor volgende dosis</string>
     <string name="delay">Vertraging</string>
@@ -251,14 +251,11 @@
     <string name="enable_dnd_dialog">Als u wilt dat meldingsgeluiden altijd worden afgespeeld, schakelt u de toegang Niet storen voor MedTimer in het volgende menu in</string>
     <string name="app_authentication">Verificatie vereist om de app te openen</string>
     <string name="login">Aanmelden bij MedTimer met biometrische verificatie</string>
-    <string name="privacy_settings">Privacy-instellingen</string>
     <string name="hide_med_name">Verberg medicijnnaam in melding</string>
     <string name="disable_widget">Widgets op startscherm uitschakelen</string>
     <string name="disable_widget_summary">Voorkom dat widgets gevoelige medicatie-informatie weergeven op het startscherm</string>
     <string name="re_raise_event">De gebeurtenis opnieuw activeren</string>
-    <string name="notification_reminder_settings">Instellingen voor meldingen en herinneringen</string>
     <string name="notifications_missing_or_late">Meldingen ontbreken of komen te laat</string>
-    <string name="display_settings">Weergave-instellingen</string>
     <string name="use_relative_date_time_summary">Toon relatieve datum/tijd voor herinneringen</string>
     <string name="use_relative_date_time">Relatieve datum/tijd</string>
     <string name="invalid_amount">Het bedrag moet een getal bevatten om de medicijnvoorraad-tracking voor deze herinnering in te schakelen.</string>
@@ -294,7 +291,6 @@
     <string name="automatically_taken_summary">Indien actief, wordt de herinnering niet als melding getoond en automatisch als ingenomen gemarkeerd (kan worden gebruikt om alleen de voorraad bij te houden).</string>
     <string name="reminder_status_summary">Schakel een schakelaar in om de eerste of laatste meldingsdatum in te stellen. Laat beide uit voor geen datumlimiet.</string>
     <string name="further_settings">Verdere instellingen</string>
-    <string name="alarm_settings">Alarminstellingen</string>
     <string name="alarm_volume_ramp">Alarmvolume geleidelijk verhogen</string>
     <string name="off">Uit</string>
     <string name="no_alarm_sound_when_silent">Geen alarmgeluid in stille modus</string>
@@ -313,10 +309,10 @@
     <string name="reschedule_reminder">Herinnering opnieuw plannen</string>
     <string name="interval_start_condition">Interval startvoorwaarde</string>
     <string name="tag_filter_active">Tagfilter actief. Alleen gegevens met overeenkomende tags worden geëxporteerd.</string>
-    <string name="show_taken_time_in_overview">Toon tijdstip van inname in overzicht</string>
-    <string name="show_reminded_time_in_overview">Herinneringstijd in overzicht tonen</string>
-    <string name="show_stock_changes_in_overview">Voorraadwijzigingen in overzicht tonen</string>
-    <string name="group_overview_events">Items in overzicht groeperen op herinneringstijd</string>
+    <string name="show_taken_time_in_overview">Toon tijdstip van inname</string>
+    <string name="show_reminded_time_in_overview">Herinneringstijd tonen</string>
+    <string name="show_stock_changes_in_overview">Voorraadwijzigingen tonen</string>
+    <string name="group_overview_events">Items groeperen op herinneringstijd</string>
     <string name="expiration_settings">Instellingen voor vervaldatum</string>
     <string name="remind_days_before_expiration">Herinner dagen voor vervaldatum</string>
     <string name="medicine_stock_settings">Instellingen medicijnvoorraad</string>
@@ -343,7 +339,6 @@
     <string name="location_snooze_no_play_services">Locatiegebaseerd sluimeren vereist Google Play Services, die niet beschikbaar zijn op dit apparaat</string>
     <string name="location_snooze_background_permission">Sta MedTimer toe op de achtergrond toegang te hebben tot de locatie om opnieuw te melden bij thuiskomst</string>
     <string name="location_snooze_permission_disclosure">MedTimer heeft toegang tot je locatie nodig om locatiegebaseerd sluimeren mogelijk te maken. Wanneer deze functie is ingeschakeld, gebruikt MedTimer je locatie op de achtergrond om je opnieuw te melden wanneer je op je opgeslagen thuislocatie aankomt. MedTimer deelt je locatie niet.</string>
-    <string name="snooze_settings">Sluimerinstellingen</string>
     <string name="home_location">Thuislocatie</string>
     <string name="home_location_not_set">Niet ingesteld</string>
     <string name="home_location_set">Ingesteld</string>
@@ -415,4 +410,15 @@
     <string name="copied">Gekopieerd</string>
     <string name="paste_no_time">Tijd kon niet worden geplakt</string>
     <string name="paste_no_date">Datum kon niet worden geplakt</string>
+    <string name="reminder_behavior">Herinneringsgedrag</string>
+    <string name="notifications">Meldingen</string>
+    <string name="alarms_and_snooze">Wekkers &amp; snooze</string>
+    <string name="privacy_and_security">Privacy &amp; veiligheid</string>
+    <string name="general_and_system">Algemeen &amp; systeem</string>
+    <string name="section_scheduling">Planning</string>
+    <string name="section_after_reminder_appears">Na het verschijnen van een herinnering</string>
+    <string name="section_full_screen_alarms">Schermvullende wekkers</string>
+    <string name="section_snoozing">Snoozen</string>
+    <string name="section_display">Weergave</string>
+    <string name="section_android_configuration">Android-configuratie</string>
 </resources>

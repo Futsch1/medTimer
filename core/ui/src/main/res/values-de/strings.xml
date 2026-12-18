@@ -209,11 +209,11 @@
     <string name="statistics_tab_description">Registerkarte Statistik</string>
     <string name="previous_month">Vorheriger Monat</string>
     <string name="next_month">Nächster Monat</string>
-    <string name="repeat_reminders">Erinnerungen wiederholen</string>
+    <string name="repeat_reminders">Automatische Wiederholungen</string>
     <string name="minutes_1">1 Minute</string>
     <string name="number_of_repetitions">Anzahl der Wiederholungen</string>
     <string name="time_between_repetitions">Zeit zwischen den Wiederholungen</string>
-    <string name="repeat_reminders_summary">Wiederholt eine Erinnerung automatisch, bis sie als erledigt oder übersprungen markiert wird</string>
+    <string name="repeat_reminders_summary">Erinnerung automatisch erneut anzeigen, bis sie als eingenommen oder übersprungen markiert wird</string>
     <string name="add_linked_reminder">Verknüpfte Erinnerung hinzufügen</string>
     <string name="linked_reminder_delay">Verzögerung der verknüpften Erinnerung</string>
     <string name="delay">Verzögerung</string>
@@ -251,14 +251,11 @@
     <string name="enable_dnd_dialog">Um das Abspielen von Benachrichtigungstönen während Nicht Stören zu ermöglichen, aktiviere den Nicht Stören-Zugang für MedTimer im folgenden Menü</string>
     <string name="app_authentication">Authentifizierung notwendig für Zugriff auf die App</string>
     <string name="login">Anmeldung bei MedTimer mit biometrischer Authentifizierung</string>
-    <string name="privacy_settings">Datenschutz-Einstellungen</string>
     <string name="hide_med_name">Medikamentenname in Benachrichtigung ausblenden</string>
     <string name="disable_widget">Widgets auf dem Startbildschirm deaktivieren</string>
     <string name="disable_widget_summary">Verhindert, dass Widgets sensible Medikamenteninformationen auf dem Startbildschirm anzeigen</string>
     <string name="re_raise_event">Ereignis erneut auslösen</string>
-    <string name="notification_reminder_settings">Einstellungen für Benachrichtigungen und Erinnerungen</string>
     <string name="notifications_missing_or_late">Benachrichtigungen fehlen oder kommen verspätet</string>
-    <string name="display_settings">Anzeigeeinstellungen</string>
     <string name="use_relative_date_time_summary">Relatives Datum/Uhrzeit für Erinnerungen anzeigen</string>
     <string name="use_relative_date_time">Relatives Datum/Uhrzeit</string>
     <string name="invalid_amount">Die Dosis muss eine Zahl enthalten, um die Vorratserinnerung zu aktivieren.</string>
@@ -294,7 +291,6 @@
     <string name="automatically_taken_summary">Wenn aktiv, wird die Erinnerung nicht als Benachrichtigung angezeigt und automatisch als eingenommen markiert (kann verwendet werden, um nur den Vorrat zu verfolgen).</string>
     <string name="reminder_status_summary">Schalter aktivieren, um das erste oder letzte Benachrichtigungsdatum festzulegen. Beide aus lassen für kein Datumslimit.</string>
     <string name="further_settings">Weitere Einstellungen</string>
-    <string name="alarm_settings">Alarmeinstellungen</string>
     <string name="alarm_volume_ramp">Alarmlautstärke langsam erhöhen</string>
     <string name="off">Aus</string>
     <string name="no_alarm_sound_when_silent">Kein Alarmton im Lautlos-Modus</string>
@@ -313,10 +309,10 @@
     <string name="reschedule_reminder">Erinnerung verschieben</string>
     <string name="interval_start_condition">Intervallstartbedingung</string>
     <string name="tag_filter_active">Tag-Filter aktiv. Es werden nur Daten mit übereinstimmenden Tags exportiert.</string>
-    <string name="show_taken_time_in_overview">Zeit der Einnahme in der Übersicht anzeigen</string>
-    <string name="show_reminded_time_in_overview">Erinnerungszeit in der Übersicht anzeigen</string>
-    <string name="show_stock_changes_in_overview">Bestandsänderungen in der Übersicht anzeigen</string>
-    <string name="group_overview_events">Einträge in der Übersicht nach Erinnerungszeit gruppieren</string>
+    <string name="show_taken_time_in_overview">Einnahmezeit anzeigen</string>
+    <string name="show_reminded_time_in_overview">Erinnerungszeit anzeigen</string>
+    <string name="show_stock_changes_in_overview">Bestandsänderungen anzeigen</string>
+    <string name="group_overview_events">Einträge nach Erinnerungszeit gruppieren</string>
     <string name="expiration_settings">Ablauf-Einstellungen</string>
     <string name="remind_days_before_expiration">Tage vor Ablauf erinnern</string>
     <string name="medicine_stock_settings">Vorratseinstellungen</string>
@@ -343,7 +339,6 @@
     <string name="location_snooze_no_play_services">Standortbasiertes Schlummern erfordert Google Play Services, die auf diesem Gerät nicht verfügbar sind</string>
     <string name="location_snooze_background_permission">Um bei der Heimkehr erneut benachrichtigt zu werden, erlaube MedTimer den Hintergrundstandortzugriff</string>
     <string name="location_snooze_permission_disclosure">MedTimer benötigt Zugriff auf Ihren Standort, um standortbasiertes Schlummern zu ermöglichen. Wenn die Funktion aktiviert ist, verwendet MedTimer Ihren Standort im Hintergrund, um dich bei deiner gespeicherten Heimatadresse erneut zu benachrichtigen. MedTimer gibt Ihren Standort nicht weiter.</string>
-    <string name="snooze_settings">Schlummer-Einstellungen</string>
     <string name="home_location">Heimstandort</string>
     <string name="home_location_not_set">Nicht festgelegt</string>
     <string name="home_location_set">Festgelegt</string>
@@ -415,4 +410,15 @@
     <string name="copied">Kopiert</string>
     <string name="paste_no_time">Uhrzeit konnte nicht eingefügt werden</string>
     <string name="paste_no_date">Datum konnte nicht eingefügt werden</string>
+    <string name="reminder_behavior">Erinnerungsverhalten</string>
+    <string name="notifications">Benachrichtigungen</string>
+    <string name="alarms_and_snooze">Wecker &amp; Snooze</string>
+    <string name="privacy_and_security">Datenschutz &amp; Sicherheit</string>
+    <string name="general_and_system">Allgemein &amp; System</string>
+    <string name="section_scheduling">Zeitplanung</string>
+    <string name="section_after_reminder_appears">Nachdem eine Erinnerung erscheint</string>
+    <string name="section_full_screen_alarms">Vollbildwecker</string>
+    <string name="section_snoozing">Schlummern</string>
+    <string name="section_display">Anzeige</string>
+    <string name="section_android_configuration">Android-Konfiguration</string>
 </resources>
