@@ -153,9 +153,10 @@ class NotificationTest : MedTimerTestBase() {
         // Repeat reminder every minute and enable exact reminders
         settings.inSection(R.string.notification_reminder_settings) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                preferences.click(R.string.exact_reminders)
+                preferences.click(R.string.reminder_scheduling)
+                dialogs.clickItem(R.string.reminder_scheduling_exact)
             }
-            // The first tap turns the switch on, the second opens the screen behind it.
+            // The first tap opens the nested preference, the second opens the screen behind it.
             preferences.click(R.string.repeat_reminders)
             preferences.click(R.string.repeat_reminders)
             preferences.click(R.string.time_between_repetitions)

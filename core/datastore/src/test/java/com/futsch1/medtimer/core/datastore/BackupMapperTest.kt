@@ -7,6 +7,7 @@ import com.futsch1.medtimer.core.domain.backup.SettingsBackup
 import com.futsch1.medtimer.core.domain.model.BackupInterval
 import com.futsch1.medtimer.core.domain.model.DismissNotificationAction
 import com.futsch1.medtimer.core.domain.model.HomeLocation
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.core.domain.model.ThemeSetting
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.google.gson.GsonBuilder
@@ -33,7 +34,7 @@ class BackupMapperTest {
             weekendEndTime = LocalTime.of(22, 0),
             weekendMode = true,
             weekendDays = setOf("SATURDAY", "SUNDAY"),
-            exactReminders = true,
+            reminderSchedulingMode = ReminderSchedulingMode.EXACT,
             repeatReminders = true,
             numberOfRepetitions = 5,
             repeatDelay = 20.minutes,
@@ -72,6 +73,7 @@ class BackupMapperTest {
         assertEquals(true, backup.weekendMode)
         assertEquals(setOf("SATURDAY", "SUNDAY"), backup.weekendDays)
         assertEquals(true, backup.exactReminders)
+        assertEquals("EXACT", backup.reminderSchedulingMode)
         assertEquals(true, backup.repeatReminders)
         assertEquals(5, backup.numberOfRepetitions)
         assertEquals(20L, backup.repeatDelayMinutes)
@@ -115,6 +117,7 @@ class BackupMapperTest {
         assertEquals(false, backup.weekendMode)
         assertEquals(emptySet<String>(), backup.weekendDays)
         assertEquals(false, backup.exactReminders)
+        assertEquals("BEST_EFFORT", backup.reminderSchedulingMode)
         assertEquals(false, backup.repeatReminders)
         assertEquals(3, backup.numberOfRepetitions)
         assertEquals(10L, backup.repeatDelayMinutes)
@@ -283,7 +286,7 @@ class BackupMapperTest {
         assertEquals(LocalTime.of(22, 0), p.weekendEndTime)
         assertEquals(true, p.weekendMode)
         assertEquals(setOf("SATURDAY", "SUNDAY"), p.weekendDays)
-        assertEquals(true, p.exactReminders)
+        assertEquals(ReminderSchedulingMode.EXACT, p.reminderSchedulingMode)
         assertEquals(true, p.repeatReminders)
         assertEquals(5, p.numberOfRepetitions)
         assertEquals(20.minutes, p.repeatDelay)
@@ -390,7 +393,7 @@ class BackupMapperTest {
             weekendEndTime = LocalTime.of(21, 45),
             weekendMode = true,
             weekendDays = setOf("MONDAY", "WEDNESDAY", "FRIDAY"),
-            exactReminders = true,
+            reminderSchedulingMode = ReminderSchedulingMode.ALARM,
             repeatReminders = true,
             numberOfRepetitions = 4,
             repeatDelay = 25.minutes,
@@ -428,7 +431,7 @@ class BackupMapperTest {
         assertEquals(original.weekendEndTime, result.weekendEndTime)
         assertEquals(original.weekendMode, result.weekendMode)
         assertEquals(original.weekendDays, result.weekendDays)
-        assertEquals(original.exactReminders, result.exactReminders)
+        assertEquals(original.reminderSchedulingMode, result.reminderSchedulingMode)
         assertEquals(original.repeatReminders, result.repeatReminders)
         assertEquals(original.numberOfRepetitions, result.numberOfRepetitions)
         assertEquals(original.repeatDelay, result.repeatDelay)

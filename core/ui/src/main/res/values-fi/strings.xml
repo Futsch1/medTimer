@@ -105,6 +105,10 @@
     <string name="color">Väri</string>
     <string name="select_color">Valitse väri</string>
     <string name="exact_reminders">Tarkat muistutukset</string>
+    <string name="reminder_scheduling">Muistutusten ajoitus</string>
+    <string name="reminder_scheduling_best_effort">Parhaansa mukaan ajoitetut muistutukset — Android voi viivästää niitä akun säästämiseksi</string>
+    <string name="reminder_scheduling_exact">Tarkat muistutukset — käytä Androidin tarkkoja hälytyksiä (voi kuluttaa enemmän akkua)</string>
+    <string name="reminder_scheduling_alarm">Herätysmuistutukset — ajoita herätyksenä, joka näkyy Androidin seuraavassa herätyksessä</string>
     <string name="change_color_toast">Huomaa, että värien muutokset astuvat voimaan vasta tulevissa tapahtumissa</string>
     <string name="exact_reminders_summary">Muistutukset ajoitetaan tarkkaan aikaan (lisää akun kulutusta)</string>
     <string name="enable_alarm_dialog">Jotta voit ajoittaa tarkkoja hälytyksiä, ota tämä käyttöön MedTimerille seuraavassa valikossa</string>

@@ -1,5 +1,6 @@
 package com.futsch1.medtimer.processortests
 
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.feature.reminders.AlarmProcessor
 import com.futsch1.medtimer.core.common.time.TimeAccess
@@ -27,7 +28,7 @@ class AlarmProcessorTest {
     @Test
     fun exactAlarms() {
         val reminderContext = TestReminderContext()
-        reminderContext.userPreferences = UserPreferences.default().copy(exactReminders = true)
+        reminderContext.userPreferences = UserPreferences.default().copy(reminderSchedulingMode = ReminderSchedulingMode.EXACT)
         val processedNotificationData = fillWithTwoReminders(reminderContext)
         processedNotificationData.remindInstant = processedNotificationData.remindInstant.plusSeconds(10)
 
@@ -47,6 +48,75 @@ class AlarmProcessorTest {
             anyLong(),
             any()
         )
+    }
+
+    @Test
+    fun alarmReminderUsesAlarmClockScheduling() {
+        val reminderContext = TestReminderContext()
+        reminderContext.userPreferences = UserPreferences.default().copy(reminderSchedulingMode = ReminderSchedulingMode.ALARM)
+        val processedNotificationData = fillWithTwoReminders(reminderContext)
+        processedNotificationData.remindInstant = processedNotificationData.remindInstant.plusSeconds(10)
+
+        AlarmProcessor(
+            reminderContext.contextMock,
+            reminderContext.alarmManagerMock,
+            timeAccess,
+            reminderContext.preferencesDataSourceMock
+        ).setSecondaryAlarm(processedNotificationData)
+
+        verify(reminderContext.alarmManagerMock).setAlarmClock(any(), any())
+    }
+
+    @Test
+    fun alarmModeFallsBackToInexactWhenPermissionIsMissing() {
+        val reminderContext = TestReminderContext()
+        reminderContext.userPreferences = UserPreferences.default().copy(reminderSchedulingMode = ReminderSchedulingMode.ALARM)
+        org.mockito.Mockito.`when`(reminderContext.alarmManagerMock.canScheduleExactAlarms()).thenReturn(false)
+        val processedNotificationData = fillWithTwoReminders(reminderContext)
+        processedNotificationData.remindInstant = processedNotificationData.remindInstant.plusSeconds(10)
+
+        AlarmProcessor(
+            reminderContext.contextMock,
+            reminderContext.alarmManagerMock,
+            timeAccess,
+            reminderContext.preferencesDataSourceMock
+        ).setSecondaryAlarm(processedNotificationData)
+
+        verify(reminderContext.alarmManagerMock).setAndAllowWhileIdle(anyInt(), anyLong(), any())
+    }
+
+    @Test
+    fun exactModeFallsBackWhenPermissionIsMissing() {
+        val reminderContext = TestReminderContext()
+        reminderContext.userPreferences = UserPreferences.default().copy(reminderSchedulingMode = ReminderSchedulingMode.EXACT)
+        org.mockito.Mockito.`when`(reminderContext.alarmManagerMock.canScheduleExactAlarms()).thenReturn(false)
+        val processedNotificationData = fillWithTwoReminders(reminderContext)
+        processedNotificationData.remindInstant = processedNotificationData.remindInstant.plusSeconds(10)
+
+        AlarmProcessor(
+            reminderContext.contextMock,
+            reminderContext.alarmManagerMock,
+            timeAccess,
+            reminderContext.preferencesDataSourceMock
+        ).setSecondaryAlarm(processedNotificationData)
+
+        verify(reminderContext.alarmManagerMock).setAndAllowWhileIdle(anyInt(), anyLong(), any())
+    }
+
+    @Test
+    fun bestEffortUsesInexactScheduling() {
+        val reminderContext = TestReminderContext()
+        val processedNotificationData = fillWithTwoReminders(reminderContext)
+        processedNotificationData.remindInstant = processedNotificationData.remindInstant.plusSeconds(10)
+
+        AlarmProcessor(
+            reminderContext.contextMock,
+            reminderContext.alarmManagerMock,
+            timeAccess,
+            reminderContext.preferencesDataSourceMock
+        ).setSecondaryAlarm(processedNotificationData)
+
+        verify(reminderContext.alarmManagerMock).setAndAllowWhileIdle(anyInt(), anyLong(), any())
     }
 
     @Test

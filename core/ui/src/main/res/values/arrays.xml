@@ -9,6 +9,16 @@
         <item>@string/always_below_threshold</item>
         <item>@string/daily_below_threshold</item>
     </string-array>
+    <string-array name="reminder_scheduling_entries">
+        <item>@string/reminder_scheduling_best_effort</item>
+        <item>@string/reminder_scheduling_exact</item>
+        <item>@string/reminder_scheduling_alarm</item>
+    </string-array>
+    <string-array name="reminder_scheduling_values">
+        <item>BEST_EFFORT</item>
+        <item>EXACT</item>
+        <item>ALARM</item>
+    </string-array>
     <string-array name="values_0_to_2">
         <item>0</item>
         <item>1</item>

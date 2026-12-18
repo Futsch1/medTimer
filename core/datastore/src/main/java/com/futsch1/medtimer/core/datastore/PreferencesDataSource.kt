@@ -10,6 +10,7 @@ import com.futsch1.medtimer.core.datastore.di.DefaultPreferences
 import com.futsch1.medtimer.core.domain.model.BackupInterval
 import com.futsch1.medtimer.core.domain.model.DismissNotificationAction
 import com.futsch1.medtimer.core.domain.model.HomeLocation
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.core.domain.model.ThemeSetting
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.google.gson.Gson
@@ -48,6 +49,13 @@ class PreferencesDataSource @Inject constructor(
 
     fun setWeekendEndTime(value: LocalTime) {
         sharedPreferences.edit { putInt(WEEKEND_TIME, value.toSecondOfDay() / 60) }
+    }
+
+    fun setReminderSchedulingMode(mode: ReminderSchedulingMode) {
+        sharedPreferences.edit {
+            putString(REMINDER_SCHEDULING_MODE, mode.name)
+            remove(EXACT_REMINDERS)
+        }
     }
 
     fun setAutomaticBackupInterval(backupInterval: BackupInterval) {
@@ -111,6 +119,20 @@ class PreferencesDataSource @Inject constructor(
         sharedPreferences.edit { putString(key, value) }
     }
 
+    private fun getReminderSchedulingMode(
+        default: ReminderSchedulingMode = ReminderSchedulingMode.BEST_EFFORT
+    ): ReminderSchedulingMode {
+        sharedPreferences.getString(REMINDER_SCHEDULING_MODE, null)?.let { storedValue ->
+            ReminderSchedulingMode.entries.firstOrNull { it.name == storedValue }?.let { return it }
+        }
+
+        // Migration code to set the value after the update
+        val legacyExact = sharedPreferences.all[EXACT_REMINDERS] as? Boolean ?: return default
+        val migratedMode = if (legacyExact) ReminderSchedulingMode.EXACT else ReminderSchedulingMode.BEST_EFFORT
+        setReminderSchedulingMode(migratedMode)
+        return migratedMode
+    }
+
     private fun getSettings(): UserPreferences {
         val default = UserPreferences.default()
         return UserPreferences(
@@ -137,7 +159,7 @@ class PreferencesDataSource @Inject constructor(
             weekendMode = sharedPreferences.getBoolean(WEEKEND_MODE, default.weekendMode),
             weekendDays = sharedPreferences.getStringSet(WEEKEND_DAYS, default.weekendDays)
                 ?: emptySet(),
-            exactReminders = sharedPreferences.getBoolean(EXACT_REMINDERS, default.exactReminders),
+            reminderSchedulingMode = getReminderSchedulingMode(default.reminderSchedulingMode),
             repeatReminders = sharedPreferences.getBoolean(
                 REPEAT_REMINDERS,
                 default.repeatReminders
@@ -260,6 +282,7 @@ class PreferencesDataSource @Inject constructor(
         const val WEEKEND_MODE = "weekend_mode"
         const val WEEKEND_DAYS = "weekend_days"
         const val EXACT_REMINDERS = "exact_reminders"
+        const val REMINDER_SCHEDULING_MODE = "reminder_scheduling_mode"
         const val REPEAT_REMINDERS = "repeat_reminders"
         const val NUMBER_OF_REPETITIONS = "repeat_reminders_repetitions"
         const val REPEAT_DELAY = "repeat_reminders_delay"

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Replace the exact-reminder switch with best-effort, exact, and alarm-clock scheduling modes, preserving existing preferences.
 - Added a retrospective release history, linked it from the README, and documented how to maintain it.
 - Fixed an app-not-responding issue in reminder scheduling.
 - Unify calendar views and use modern calendar UI also in the medicine view

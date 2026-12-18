@@ -105,6 +105,10 @@
     <string name="color">Χρώμα</string>
     <string name="select_color">Επιλογή χρώματος</string>
     <string name="exact_reminders">Ακριβείς υπενθυμίσεις</string>
+    <string name="reminder_scheduling">Προγραμματισμός υπενθυμίσεων</string>
+    <string name="reminder_scheduling_best_effort">Υπενθυμίσεις βέλτιστης προσπάθειας — το Android μπορεί να τις καθυστερήσει για εξοικονόμηση μπαταρίας</string>
+    <string name="reminder_scheduling_exact">Ακριβείς υπενθυμίσεις — χρήση ακριβών συναγερμών Android (ενδέχεται να καταναλώνουν περισσότερη μπαταρία)</string>
+    <string name="reminder_scheduling_alarm">Υπενθυμίσεις αφύπνισης — προγραμματισμός ως ξυπνητήρι και εμφάνιση στην επόμενη αφύπνιση Android</string>
     <string name="change_color_toast">Οι αλλαγές χρώματος εφαρμόζονται μόνο σε μελλοντικά συμβάντα</string>
     <string name="exact_reminders_summary">Οι υπενθυμίσεις θα προγραμματίζονται σε ακριβή χρόνο (αυξάνει την κατανάλωση μπαταρίας)</string>
     <string name="enable_alarm_dialog">Για να είναι δυνατός ο προγραμματισμός ακριβών ειδοποιήσεων, ενεργοποιήστε την επιλογή για το MedTimer στο επόμενο μενού</string>

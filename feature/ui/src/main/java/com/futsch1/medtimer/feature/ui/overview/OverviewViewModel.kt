@@ -13,6 +13,7 @@ import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.OverviewFilter
 import com.futsch1.medtimer.core.domain.model.PendingSnooze
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
@@ -287,7 +288,7 @@ class OverviewViewModel @AssistedInject constructor(
         )
         state.warnings.showExactRemindersWarning = showExactRemindersWarning(
             warningsSuppressed = isDebugBuild,
-            exactReminders = preferencesDataSource.preferences.value.exactReminders,
+            reminderSchedulingMode = preferencesDataSource.preferences.value.reminderSchedulingMode,
             exactRemindersWarningShown = persistentData.exactRemindersWarningShown,
         )
     }
@@ -303,7 +304,7 @@ class OverviewViewModel @AssistedInject constructor(
     }
 
     fun enableExactReminders() {
-        preferencesDataSource.putBoolean(PreferencesDataSource.EXACT_REMINDERS, true)
+        preferencesDataSource.setReminderSchedulingMode(ReminderSchedulingMode.EXACT)
         dismissExactRemindersWarning()
     }
 

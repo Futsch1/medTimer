@@ -61,13 +61,15 @@
         android:title="@string/sticky_on_lockscreen"
         app:key="sticky_on_lockscreen"
         app:singleLineTitle="false" />
-    <SwitchPreferenceCompat
+    <ListPreference
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:defaultValue="false"
-        android:summary="@string/exact_reminders_summary"
-        android:title="@string/exact_reminders"
-        app:key="exact_reminders"
+        android:defaultValue="BEST_EFFORT"
+        android:entries="@array/reminder_scheduling_entries"
+        android:entryValues="@array/reminder_scheduling_values"
+        android:title="@string/reminder_scheduling"
+        app:key="reminder_scheduling_mode"
+        app:useSimpleSummaryProvider="true"
         app:singleLineTitle="false" />
     <Preference
         android:layout_width="wrap_content"

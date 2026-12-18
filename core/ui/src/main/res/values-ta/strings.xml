@@ -112,6 +112,10 @@
     <string name="color">நிறம்</string>
     <string name="select_color">வண்ணத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="exact_reminders">சரியான நினைவூட்டல்கள்</string>
+    <string name="reminder_scheduling">நினைவூட்டல் அட்டவணை</string>
+    <string name="reminder_scheduling_best_effort">சிறந்த முயற்சி நினைவூட்டல்கள் — பேட்டரியைச் சேமிக்க Android தாமதப்படுத்தலாம்</string>
+    <string name="reminder_scheduling_exact">துல்லியமான நினைவூட்டல்கள் — Android துல்லிய அலாரங்களைப் பயன்படுத்தும் (அதிக பேட்டரி பயன்படுத்தலாம்)</string>
+    <string name="reminder_scheduling_alarm">அலாரம் நினைவூட்டல்கள் — அலாரமாகத் திட்டமிட்டு Android அடுத்த அலாரமாகக் காட்டும்</string>
     <string name="change_color_toast">வண்ணத்தில் மாற்றங்கள் எதிர்கால நிகழ்வுகளில் மட்டுமே நடைமுறைக்கு வருகின்றன என்பதை நினைவில் கொள்க</string>
     <string name="exact_reminders_summary">நினைவூட்டல்கள் சரியான நேரத்தில் திட்டமிடப்பட்டுள்ளன (பேட்டரி பயன்பாட்டை அதிகரிக்கிறது)</string>
     <string name="enable_alarm_dialog">சரியான அலாரங்களை திட்டமிட அனுமதிக்க, பின்வரும் பட்டியலில் மெட்டிமருக்கு இதை இயக்கவும்</string>

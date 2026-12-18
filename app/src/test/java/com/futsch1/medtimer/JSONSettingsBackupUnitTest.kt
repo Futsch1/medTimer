@@ -4,6 +4,7 @@ import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.BackupInterval
 import com.futsch1.medtimer.core.domain.model.DismissNotificationAction
 import com.futsch1.medtimer.core.domain.model.HomeLocation
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.core.domain.model.ThemeSetting
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.database.backup.JSONSettingsBackup
@@ -26,7 +27,7 @@ class JSONSettingsBackupUnitTest {
         weekendEndTime = LocalTime.of(10, 0),
         weekendMode = true,
         weekendDays = setOf("1", "7"),
-        exactReminders = true,
+        reminderSchedulingMode = ReminderSchedulingMode.EXACT,
         repeatReminders = true,
         numberOfRepetitions = 2,
         repeatDelay = 5.toDuration(DurationUnit.MINUTES),
@@ -72,7 +73,7 @@ class JSONSettingsBackupUnitTest {
         assertTrue(backup2.applyBackup(json))
 
         verify(mockPrefs2).putBoolean(PreferencesDataSource.WEEKEND_MODE, true)
-        verify(mockPrefs2).putBoolean(PreferencesDataSource.EXACT_REMINDERS, true)
+        verify(mockPrefs2).setReminderSchedulingMode(ReminderSchedulingMode.EXACT)
         verify(mockPrefs2).putBoolean(PreferencesDataSource.REPEAT_REMINDERS, true)
         verify(mockPrefs2).putString(PreferencesDataSource.NUMBER_OF_REPETITIONS, "2")
         verify(mockPrefs2).putString(PreferencesDataSource.REPEAT_DELAY, "5")

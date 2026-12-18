@@ -115,6 +115,10 @@
     <string name="color">Цвет</string>
     <string name="select_color">Выбрать цвет</string>
     <string name="exact_reminders">Точные напоминания</string>
+    <string name="reminder_scheduling">Расписание напоминаний</string>
+    <string name="reminder_scheduling_best_effort">Напоминания с допустимой задержкой — Android может задержать их для экономии заряда</string>
+    <string name="reminder_scheduling_exact">Точные напоминания — использовать точные сигналы Android (может увеличить расход заряда)</string>
+    <string name="reminder_scheduling_alarm">Напоминания-будильники — планировать как будильник и показывать среди следующих будильников Android</string>
     <string name="change_color_toast">Имейте ввиду, что изменение цвета будет видно только в будущих напоминаниях</string>
     <string name="exact_reminders_summary">Напоминания установлены в конкретное время (увеличивает использование баттареи)</string>
     <string name="enable_alarm_dialog">Чтобы разрешить планирование точных напоминаний, включите эту возможность для MedTimer в следующем меню</string>

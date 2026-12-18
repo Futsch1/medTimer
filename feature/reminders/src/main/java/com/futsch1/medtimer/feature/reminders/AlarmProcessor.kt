@@ -9,10 +9,11 @@ import android.util.Log
 import com.futsch1.medtimer.core.common.LogTags
 import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.feature.reminders.ReminderProcessorBroadcastReceiver.Companion.receiverPermission
 import com.futsch1.medtimer.feature.reminders.api.notificationData.ReminderNotificationData
-import com.futsch1.medtimer.feature.reminders.notificationData.toPendingIntent
 import com.futsch1.medtimer.feature.reminders.api.notificationData.writeTo
+import com.futsch1.medtimer.feature.reminders.notificationData.toPendingIntent
 import com.futsch1.medtimer.feature.reminders.widgets.WidgetUpdateReceiver
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.Instant
@@ -23,9 +24,8 @@ class AlarmProcessor @Inject constructor(
     private val context: Context,
     private val alarmManager: AlarmManager,
     private val timeAccess: TimeAccess,
-    preferencesDataSource: PreferencesDataSource
+    private val preferencesDataSource: PreferencesDataSource
 ) {
-    private val exactReminders: Boolean = preferencesDataSource.preferences.value.exactReminders
 
     // Slot 0 — owns the next-scheduled-reminder alarm.
     // AlarmManager.set with same PendingIntent atomically replaces, so no explicit cancel.
@@ -33,7 +33,8 @@ class AlarmProcessor @Inject constructor(
         scheduledReminderNotificationData: ReminderNotificationData,
         reminderNotificationProcessor: ReminderNotificationProcessor
     ): Boolean {
-        scheduledReminderNotificationData.remindInstant = adjustTimestamp(timeAccess, scheduledReminderNotificationData.remindInstant)
+        scheduledReminderNotificationData.remindInstant =
+            adjustTimestamp(timeAccess, scheduledReminderNotificationData.remindInstant)
 
         if (!scheduledReminderNotificationData.remindInstant.isAfter(timeAccess.now())) {
             Log.i(
@@ -44,7 +45,10 @@ class AlarmProcessor @Inject constructor(
             return false
         }
 
-        scheduleAlarm(scheduledReminderNotificationData.remindInstant, scheduledReminderNotificationData.toPendingIntent(context))
+        scheduleAlarm(
+            scheduledReminderNotificationData.remindInstant,
+            scheduledReminderNotificationData.toPendingIntent(context)
+        )
 
         Log.i(
             LogTags.REMINDER,
@@ -91,10 +95,25 @@ class AlarmProcessor @Inject constructor(
     }
 
     private fun scheduleAlarm(instant: Instant, pendingIntent: PendingIntent) {
-        if (canScheduleExactAlarms()) {
-            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, instant.toEpochMilli(), pendingIntent)
+        val triggerAtMillis = instant.toEpochMilli()
+
+        if (canScheduleExactAlarms() && preferencesDataSource.preferences.value.reminderSchedulingMode == ReminderSchedulingMode.EXACT) {
+            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+        } else if (canScheduleExactAlarms() && preferencesDataSource.preferences.value.reminderSchedulingMode == ReminderSchedulingMode.ALARM) {
+            val showIntent = PendingIntent.getActivity(
+                context,
+                0,
+                Intent(Intent.ACTION_MAIN)
+                    .addCategory(Intent.CATEGORY_LAUNCHER)
+                    .setPackage(context.packageName),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+            alarmManager.setAlarmClock(
+                AlarmManager.AlarmClockInfo(triggerAtMillis, showIntent),
+                pendingIntent
+            )
         } else {
-            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, instant.toEpochMilli(), pendingIntent)
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
         }
     }
 
@@ -121,13 +140,8 @@ class AlarmProcessor @Inject constructor(
         }
     }
 
-    private fun canScheduleExactAlarms(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            exactReminders && alarmManager.canScheduleExactAlarms()
-        } else {
-            exactReminders
-        }
-    }
+    private fun canScheduleExactAlarms(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()
 
     private fun updateNextReminderWidget() {
         val intent = Intent(context, WidgetUpdateReceiver::class.java).apply {
