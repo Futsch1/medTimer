@@ -2,6 +2,7 @@ package com.futsch1.medtimer
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.os.Build
 import android.view.WindowManager
 import androidx.core.content.ContextCompat
 import androidx.test.platform.app.InstrumentationRegistry
@@ -102,7 +103,13 @@ class SettingsTest : MedTimerTestBase() {
             preferences.click(R.string.location_snooze)
             dialogs.assertContains(getString(R.string.location_snooze_permission_disclosure))
             dialogs.confirm(retryIfStillVisible = false)
-            val denyButton = By.res("com.android.permissioncontroller:id/permission_deny_button")
+            val permissionDialogPackage =
+                if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P) {
+                    "com.android.packageinstaller"
+                } else {
+                    "com.android.permissioncontroller"
+                }
+            val denyButton = By.res(permissionDialogPackage, "permission_deny_button")
             assertTrue(
                 "Location permission prompt should be visible",
                 device.wait(Until.hasObject(denyButton), 5_000)
