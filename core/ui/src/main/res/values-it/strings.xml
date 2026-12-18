@@ -110,6 +110,10 @@
     <string name="color">Colore</string>
     <string name="select_color">Seleziona il colore</string>
     <string name="exact_reminders">Promemoria esatti</string>
+    <string name="reminder_scheduling">Pianificazione dei promemoria</string>
+    <string name="reminder_scheduling_best_effort">Promemoria secondo disponibilità — Android può ritardarli per risparmiare batteria</string>
+    <string name="reminder_scheduling_exact">Promemoria esatti — possono consumare più batteria</string>
+    <string name="reminder_scheduling_alarm">Promemoria sveglia — massima precisione; Android mostra l’icona di una sveglia</string>
     <string name="change_color_toast">Nota che il cambio di colore avrà effetto solo per gli eventi futuri</string>
     <string name="exact_reminders_summary">I promemoria sono programmati all\'ora esatta (maggiore consumo di batteria)</string>
     <string name="enable_alarm_dialog">Per poter programmare allarmi precisi, abilita questa impostazione per MedTimer nel menu seguente</string>

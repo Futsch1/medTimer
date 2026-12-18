@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.futsch1.medtimer.core.domain.model.BackupInterval
 import com.futsch1.medtimer.core.domain.model.DismissNotificationAction
 import com.futsch1.medtimer.core.domain.model.HomeLocation
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.core.domain.model.ThemeSetting
 import com.google.gson.GsonBuilder
 import kotlinx.coroutines.CoroutineScope
@@ -43,6 +44,32 @@ class PreferencesDataSourceTest {
     }
 
     // ── B: Write-read roundtrips ───────────────────────────────────────
+
+    @Test
+    fun `reminder scheduling mode roundtrips`() {
+        ReminderSchedulingMode.entries.forEach { mode ->
+            dataSource.setReminderSchedulingMode(mode)
+            assertEquals(mode, dataSource.preferences.value.reminderSchedulingMode)
+        }
+    }
+
+    @Test
+    fun `legacy exact reminders setting migrates to exact mode`() {
+        sharedPreferences.edit().putBoolean(PreferencesDataSource.EXACT_REMINDERS, true).commit()
+
+        assertEquals(ReminderSchedulingMode.EXACT, dataSource.preferences.value.reminderSchedulingMode)
+        assertEquals("EXACT", sharedPreferences.getString(PreferencesDataSource.REMINDER_SCHEDULING_MODE, null))
+        assertEquals(false, sharedPreferences.contains(PreferencesDataSource.EXACT_REMINDERS))
+    }
+
+    @Test
+    fun `legacy disabled exact reminders setting migrates to best effort mode`() {
+        sharedPreferences.edit().putBoolean(PreferencesDataSource.EXACT_REMINDERS, false).commit()
+
+        assertEquals(ReminderSchedulingMode.BEST_EFFORT, dataSource.preferences.value.reminderSchedulingMode)
+        assertEquals("BEST_EFFORT", sharedPreferences.getString(PreferencesDataSource.REMINDER_SCHEDULING_MODE, null))
+        assertEquals(false, sharedPreferences.contains(PreferencesDataSource.EXACT_REMINDERS))
+    }
 
     @Test
     fun `alarmVolumeRampSeconds defaults to off and parses valid values`() {

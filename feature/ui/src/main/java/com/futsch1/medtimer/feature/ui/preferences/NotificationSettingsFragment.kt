@@ -12,21 +12,25 @@ import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import androidx.preference.SwitchPreferenceCompat
+import com.futsch1.medtimer.core.common.di.ApplicationScope
 import com.futsch1.medtimer.core.common.helpers.safeStartActivity
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource.Companion.CANNOT_SKIP_REMINDERS
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource.Companion.DISMISS_NOTIFICATION_ACTION
-import com.futsch1.medtimer.core.datastore.PreferencesDataSource.Companion.EXACT_REMINDERS
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource.Companion.OVERRIDE_DND
+import com.futsch1.medtimer.core.datastore.PreferencesDataSource.Companion.REMINDER_SCHEDULING_MODE
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource.Companion.STICKY_ON_LOCKSCREEN
 import com.futsch1.medtimer.core.domain.model.DismissNotificationAction
 import com.futsch1.medtimer.core.domain.model.Medicine
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
+import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import com.futsch1.medtimer.feature.ui.AppOptionsActions
 import com.futsch1.medtimer.feature.ui.AppOptionsActionsFactory
 import com.futsch1.medtimer.feature.ui.R
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -46,6 +50,14 @@ class NotificationSettingsFragment : PreferencesFragment() {
     @Inject
     lateinit var notificationManager: NotificationManager
 
+    @Inject
+    lateinit var commandBus: ReminderCommandBus
+
+    @Inject
+    @ApplicationScope
+    lateinit var applicationScope: CoroutineScope
+
+    private var awaitingExactAlarmPermission = false
     private lateinit var appOptionsActions: AppOptionsActions
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,7 +71,7 @@ class NotificationSettingsFragment : PreferencesFragment() {
         setPreferencesFromResource(R.xml.notification_settings, rootKey)
 
         setupNotificationSettings()
-        setupExactReminders()
+        setupReminderScheduling()
         setupBatteryOptimization()
         preferenceScreen.findPreference<Preference>("notifications_missing_or_late")?.setOnPreferenceClickListener {
             appOptionsActions.openHelp("notifications-missing-or-late")
@@ -125,20 +137,23 @@ class NotificationSettingsFragment : PreferencesFragment() {
     }
 
 
-    private fun setupExactReminders() {
-        val preference =
-            preferenceScreen.findPreference<Preference?>(EXACT_REMINDERS) ?: return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            preference.onPreferenceChangeListener =
-                Preference.OnPreferenceChangeListener { _, newValue ->
-                    if (true == newValue) {
-                        showExactReminderDialog()
-                    }
-                    true
-                }
-        } else {
-            preference.isVisible = false
+    private fun setupReminderScheduling() {
+        val preference = preferenceScreen.findPreference<ListPreference>(REMINDER_SCHEDULING_MODE) ?: return
+        preference.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+            val mode = ReminderSchedulingMode.entries.firstOrNull { it.name == newValue }
+                ?: return@OnPreferenceChangeListener false
+            preferencesDataSource.setReminderSchedulingMode(mode)
+            preference.value = mode.name
+            if (mode != ReminderSchedulingMode.BEST_EFFORT && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                showExactReminderDialog()
+            }
+            requestReschedule()
+            false
         }
+    }
+
+    private fun requestReschedule() {
+        applicationScope.launch { commandBus.scheduleNextNotification() }
     }
 
     @SuppressLint("BatteryLife")
@@ -161,6 +176,7 @@ class NotificationSettingsFragment : PreferencesFragment() {
     @RequiresApi(api = Build.VERSION_CODES.S)
     private fun showExactReminderDialog() {
         if (!alarmManager.canScheduleExactAlarms()) {
+            awaitingExactAlarmPermission = true
             val builder = MaterialAlertDialogBuilder(requireActivity())
             builder.setMessage(com.futsch1.medtimer.core.ui.R.string.enable_alarm_dialog)
             builder.setPositiveButton(com.futsch1.medtimer.core.ui.R.string.ok) { _, _ ->
@@ -169,7 +185,9 @@ class NotificationSettingsFragment : PreferencesFragment() {
             }
             builder.setNegativeButton(com.futsch1.medtimer.core.ui.R.string.cancel) { _, _ ->
                 try {
-                    resetBooleanPreferenceAndReload(EXACT_REMINDERS)
+                    resetReminderSchedulingAndReload()
+                    awaitingExactAlarmPermission = false
+                    requestReschedule()
                 } catch (_: IllegalStateException) {
                     // Intentionally empty (monkey test can cause this to fail)
                 }
@@ -179,14 +197,14 @@ class NotificationSettingsFragment : PreferencesFragment() {
         }
     }
 
-    private fun resetBooleanPreferenceAndReload(preferenceName: String) {
-        preferenceManager.preferenceDataStore?.putBoolean(preferenceName, false)
-        findPreference<SwitchPreferenceCompat>(preferenceName)?.isChecked = false
+    private fun resetReminderSchedulingAndReload() {
+        preferencesDataSource.setReminderSchedulingMode(ReminderSchedulingMode.BEST_EFFORT)
+        findPreference<ListPreference>(REMINDER_SCHEDULING_MODE)?.value = ReminderSchedulingMode.BEST_EFFORT.name
     }
 
     private fun cancelOverrideDnd() {
         try {
-            resetBooleanPreferenceAndReload(OVERRIDE_DND)
+            preferenceManager.preferenceDataStore?.putBoolean(OVERRIDE_DND, false)
         } catch (_: IllegalStateException) {
             // Intentionally empty (monkey test can cause this to fail)
         }
@@ -209,19 +227,26 @@ class NotificationSettingsFragment : PreferencesFragment() {
 
     override fun onResume() {
         super.onResume()
-        resumeExactReminders()
+        resumeReminderScheduling()
         resumeOverrideDnd()
     }
 
-    private fun resumeExactReminders() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
-            resetBooleanPreferenceAndReload(EXACT_REMINDERS)
+    private fun resumeReminderScheduling() {
+        val wasAwaitingPermission = awaitingExactAlarmPermission
+        awaitingExactAlarmPermission = false
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms() &&
+            preferencesDataSource.preferences.value.reminderSchedulingMode != ReminderSchedulingMode.BEST_EFFORT
+        ) {
+            resetReminderSchedulingAndReload()
+            requestReschedule()
+        } else if (wasAwaitingPermission) {
+            requestReschedule()
         }
     }
 
     private fun resumeOverrideDnd() {
         if (!notificationManager.isNotificationPolicyAccessGranted) {
-            resetBooleanPreferenceAndReload(OVERRIDE_DND)
+            preferenceManager.preferenceDataStore?.putBoolean(OVERRIDE_DND, false)
         }
     }
 

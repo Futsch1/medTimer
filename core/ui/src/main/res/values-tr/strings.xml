@@ -105,6 +105,10 @@
     <string name="color">Renk</string>
     <string name="select_color">Renk seç</string>
     <string name="exact_reminders">Kesin hatırlatıcılar</string>
+    <string name="reminder_scheduling">Hatırlatıcı zamanlaması</string>
+    <string name="reminder_scheduling_best_effort">En iyi çaba hatırlatıcıları — Android pil tasarrufu için geciktirebilir</string>
+    <string name="reminder_scheduling_exact">Kesin hatırlatıcılar — daha fazla pil tüketebilir</string>
+    <string name="reminder_scheduling_alarm">Alarm hatırlatıcıları — en yüksek hassasiyet; Android bir alarm simgesi gösterir</string>
     <string name="change_color_toast">Renk değişikliklerinin sadece gelecekteki hatırlatıcılarda geçerli olacağını unutmayın</string>
     <string name="exact_reminders_summary">Hatırlatıcılar tam olarak belirtilen saatte planlanır (pil kullanımını artırır)</string>
     <string name="enable_alarm_dialog">Kesin alarmları planlamaya izin vermek için, aşağıdaki menüde MedTimer için bu ayarı etkinleştirin</string>

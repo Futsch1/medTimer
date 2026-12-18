@@ -105,6 +105,10 @@
     <string name="color">Цвят</string>
     <string name="select_color">Изберете цвят</string>
     <string name="exact_reminders">Точни напомняния</string>
+    <string name="reminder_scheduling">График на напомнянията</string>
+    <string name="reminder_scheduling_best_effort">Напомняния с най-добро усилие — Android може да ги забави, за да пести батерия</string>
+    <string name="reminder_scheduling_exact">Точни напомняния — може да използват повече батерия</string>
+    <string name="reminder_scheduling_alarm">Напомняния тип аларма — най-висока точност; Android показва икона на аларма</string>
     <string name="change_color_toast">Промяната на цвета ще се отрази само за бъдещите събития</string>
     <string name="exact_reminders_summary">Напомняния настроени за конкретно време (увеличава използването на батиря)</string>
     <string name="enable_alarm_dialog">За да се разреши планиране на точни напомняния, включете това за MedTimer в това меню</string>

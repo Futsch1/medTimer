@@ -47,16 +47,19 @@ category's sound settings. Category settings can also affect other reminders usi
 Silent mode and Do Not Disturb can affect sound. **Always play notification sound** can request Do Not Disturb access
 when needed; enabling it does not guarantee sound in every device state.
 
-## 3. Review exact-reminder and battery settings
+## 3. Review reminder scheduling and battery settings
 
-In **Settings → Notification and reminder settings**:
+In **Settings → Notification and reminder settings**, **Reminder scheduling** offers three modes:
 
-- **Exact reminders** is available on Android 12 and later. If exact alarms are not allowed, MedTimer uses inexact
-  alarms, so a reminder may appear later than its scheduled time (from a few seconds to several minutes). Exact alarms
-  do not guarantee delivery or sound.
-- **Ignore battery optimization** opens an Android request to exempt MedTimer from battery optimization. This entry is
-  hidden when Android reports that the app is already exempt. If notifications are missing or late, you can also review
-  the device's app battery restrictions.
+- **Best effort reminders** use inexact alarms. Android may delay them to save battery.
+- **Exact reminders** use Android's exact-alarm scheduling when allowed; this can increase battery use.
+- **Alarm reminders** use Android's alarm-clock scheduling and may appear as the device's next alarm.
+
+On Android 12 and later, **Exact reminders** and **Alarm reminders** require MedTimer's exact-alarm permission. Without
+that permission, MedTimer falls back to inexact alarms. On earlier Android versions, the permission is not required.
+**Ignore battery optimization** opens an Android request to exempt MedTimer from battery optimization. This entry is
+hidden when Android reports that the app is already exempt. If notifications are missing or late, you can also review
+the device's app battery restrictions.
 
 Some devices add their own background-app restrictions. This guide does not cover every manufacturer's settings;
 changing a setting does not prove that future notifications will arrive on time.
@@ -64,15 +67,17 @@ changing a setting does not prove that future notifications will arrive on time.
 ### What the Overview warnings mean
 
 Overview may show **Battery optimization is enabled** or **Exact reminders are disabled**. These are prompts to review
-settings, not tests of notification delivery.
+settings, not tests of notification delivery. The exact-reminders warning is shown when **Best effort reminders** is
+selected.
 
 Selecting **OK** dismisses a warning persistently. It does not change the related setting or grant Android permission.
-The exact-reminders warning's **Enable** action turns on the app's **Exact reminders** option and opens Android's
-exact-alarm permission settings if permission is needed.
+The exact-reminders warning's **Enable** action selects **Exact reminders** and opens Android's exact-alarm permission
+settings if permission is needed.
 
-The exact-reminders warning checks the app option; it does not independently certify Android's exact-alarm permission. A
-dismissed or absent warning does not prove that Android will deliver a reminder. You can always open **Settings →
-Notification and reminder settings**, or open this guide from the main **Help** entry after dismissing a warning.
+The warning checks the selected app mode; it does not independently certify Android's exact-alarm permission. A
+dismissed
+or absent warning does not prove that Android will deliver a reminder. You can always open **Settings → Notification and
+reminder settings**, or open this guide from the main **Help** entry after dismissing a warning.
 
 ## 4. If a notification appeared but behaved unexpectedly
 

@@ -105,6 +105,10 @@
     <string name="color">Farbe</string>
     <string name="select_color">Farbe auswählen</string>
     <string name="exact_reminders">Exakte Erinnerungen</string>
+    <string name="reminder_scheduling">Erinnerungszeitplan</string>
+    <string name="reminder_scheduling_best_effort">Bestmögliche Erinnerungen — Android kann sie zur Akkuersparnis verzögern</string>
+    <string name="reminder_scheduling_exact">Genaue Erinnerungen — können mehr Akku verbrauchen</string>
+    <string name="reminder_scheduling_alarm">Wecker-Erinnerungen — höchste Genauigkeit; Android zeigt ein Weckersymbol</string>
     <string name="change_color_toast">Änderungen an den Farben wirken sich nur auf neue Ereignisse aus</string>
     <string name="exact_reminders_summary">Erinnerungen werden genau zur eingestellten Zeit erzeugt (erhöhter Batterieverbrauch)</string>
     <string name="enable_alarm_dialog">Um die Erstellung von exakten Erinnerungen zu ermöglichen, erlaube dies im folgenden Menü</string>

@@ -108,6 +108,10 @@
     <string name="color">Cor</string>
     <string name="select_color">Selecionar cor</string>
     <string name="exact_reminders">Lembretes exatos</string>
+    <string name="reminder_scheduling">Agendamento de lembretes</string>
+    <string name="reminder_scheduling_best_effort">Lembretes de melhor esforço — o Android pode atrasá-los para poupar bateria</string>
+    <string name="reminder_scheduling_exact">Lembretes exatos — podem consumir mais bateria</string>
+    <string name="reminder_scheduling_alarm">Lembretes de alarme — máxima precisão; o Android mostra um ícone de alarme</string>
     <string name="change_color_toast">Note que mudanças de cor só terão efeito em eventos futuros</string>
     <string name="enable_alarm_dialog">Para permitir o agendamento de alarmes exatos, habilite isso para o MedTimer no menu a seguir</string>
     <string name="cycle_consecutive_days">Dias ativos</string>

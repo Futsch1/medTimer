@@ -5,6 +5,7 @@ import com.futsch1.medtimer.core.domain.backup.SettingsBackup
 import com.futsch1.medtimer.core.domain.model.BackupInterval
 import com.futsch1.medtimer.core.domain.model.DismissNotificationAction
 import com.futsch1.medtimer.core.domain.model.HomeLocation
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.core.domain.model.ThemeSetting
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import java.time.LocalTime
@@ -14,7 +15,7 @@ fun UserPreferences.toSettingsBackup(): SettingsBackup = SettingsBackup(
     weekendEndTimeMinutes = weekendEndTime.toSecondOfDay() / 60,
     weekendMode = weekendMode,
     weekendDays = weekendDays,
-    exactReminders = exactReminders,
+    exactReminders = reminderSchedulingMode != ReminderSchedulingMode.BEST_EFFORT,
     repeatReminders = repeatReminders,
     numberOfRepetitions = numberOfRepetitions,
     repeatDelayMinutes = repeatDelay.inWholeMinutes,
@@ -46,6 +47,7 @@ fun UserPreferences.toSettingsBackup(): SettingsBackup = SettingsBackup(
     homeLongitude = homeLocation?.longitude,
     homeRadiusMeters = homeLocation?.radiusMeters,
     alarmVolumeRampSeconds = alarmVolumeRampSeconds,
+    reminderSchedulingMode = reminderSchedulingMode.name,
 )
 
 fun SettingsBackup.applyTo(preferencesDataSource: PreferencesDataSource) {
@@ -57,7 +59,11 @@ fun SettingsBackup.applyTo(preferencesDataSource: PreferencesDataSource) {
     )
     preferencesDataSource.putBoolean(PreferencesDataSource.WEEKEND_MODE, weekendMode)
     preferencesDataSource.putStringSet(PreferencesDataSource.WEEKEND_DAYS, weekendDays)
-    preferencesDataSource.putBoolean(PreferencesDataSource.EXACT_REMINDERS, exactReminders)
+    preferencesDataSource.setReminderSchedulingMode(
+        reminderSchedulingMode?.let { value ->
+            ReminderSchedulingMode.entries.firstOrNull { it.name == value }
+        } ?: if (exactReminders) ReminderSchedulingMode.EXACT else ReminderSchedulingMode.BEST_EFFORT
+    )
     preferencesDataSource.putBoolean(PreferencesDataSource.REPEAT_REMINDERS, repeatReminders)
     preferencesDataSource.putString(PreferencesDataSource.NUMBER_OF_REPETITIONS, numberOfRepetitions.toString())
     preferencesDataSource.putString(PreferencesDataSource.REPEAT_DELAY, repeatDelayMinutes.toString())

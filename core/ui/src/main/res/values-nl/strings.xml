@@ -105,6 +105,10 @@
     <string name="color">Kleur</string>
     <string name="select_color">Selecteer kleur</string>
     <string name="exact_reminders">Exacte herinneringen</string>
+    <string name="reminder_scheduling">Herinneringen plannen</string>
+    <string name="reminder_scheduling_best_effort">Herinneringen naar beste vermogen — Android kan ze vertragen om batterij te besparen</string>
+    <string name="reminder_scheduling_exact">Exacte herinneringen — kunnen meer batterij verbruiken</string>
+    <string name="reminder_scheduling_alarm">Alarmherinneringen — hoogste nauwkeurigheid; Android toont een alarmpictogram</string>
     <string name="change_color_toast">Houd er rekening mee dat kleurwijzigingen alleen van kracht worden bij toekomstige herinneringen</string>
     <string name="exact_reminders_summary">Herinneringen worden precies op het ingestelde tijdstip gegenereerd (verhoogd batterijverbruik)</string>
     <string name="enable_alarm_dialog">Om het aanmaken van exacte herinneringen in te schakelen, moet u dit toestaan in het volgende menu</string>

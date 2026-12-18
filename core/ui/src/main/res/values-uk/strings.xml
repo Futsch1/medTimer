@@ -97,6 +97,10 @@
     <string name="show_notifications">Показувати сповіщення</string>
     <string name="twenty_four_hours">24 години</string>
     <string name="exact_reminders">Точні нагадування</string>
+    <string name="reminder_scheduling">Планування нагадувань</string>
+    <string name="reminder_scheduling_best_effort">Нагадування за можливості — Android може відкласти їх для економії заряду</string>
+    <string name="reminder_scheduling_exact">Точні нагадування — можуть споживати більше заряду</string>
+    <string name="reminder_scheduling_alarm">Нагадування-будильники — найвища точність; Android показує значок будильника</string>
     <string name="exact_reminders_summary">Нагадування заплановано на точний час (збільшує використання батареї)</string>
     <string name="generate_test_data">Згенерувати тестові дані</string>
     <string name="create_reminder_dosage_hint">Дозування для нового нагадування</string>

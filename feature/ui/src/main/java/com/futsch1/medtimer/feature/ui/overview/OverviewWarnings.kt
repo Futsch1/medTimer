@@ -3,6 +3,7 @@ package com.futsch1.medtimer.feature.ui.overview
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 
 interface OverviewWarnings {
     val showBatteryOptimizationWarning: Boolean
@@ -22,6 +23,7 @@ internal fun showBatteryOptimizationWarning(
 
 internal fun showExactRemindersWarning(
     warningsSuppressed: Boolean,
-    exactReminders: Boolean,
+    reminderSchedulingMode: ReminderSchedulingMode,
     exactRemindersWarningShown: Boolean,
-): Boolean = !warningsSuppressed && !exactRemindersWarningShown && !exactReminders
+): Boolean = !warningsSuppressed && !exactRemindersWarningShown &&
+    reminderSchedulingMode == ReminderSchedulingMode.BEST_EFFORT

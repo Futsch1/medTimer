@@ -101,6 +101,10 @@
     <string name="color">Farve</string>
     <string name="select_color">Vælg farve</string>
     <string name="exact_reminders">Præcise påmindelser</string>
+    <string name="reminder_scheduling">Planlægning af påmindelser</string>
+    <string name="reminder_scheduling_best_effort">Påmindelser efter bedste evne — Android kan forsinke dem for at spare batteri</string>
+    <string name="reminder_scheduling_exact">Præcise påmindelser — kan bruge mere batteri</string>
+    <string name="reminder_scheduling_alarm">Alarm-påmindelser — højeste præcision; Android viser et alarmikon</string>
     <string name="change_color_toast">Bemærk, at farveændringer kun gælder fremtidige hændelser</string>
     <string name="exact_reminders_summary">Påmindelser er planlagt på det præcise tidspunkt (øger batteribrug)</string>
     <string name="enable_alarm_dialog">For at tillade præcise alarmer skal du aktivere det for MedTimer i følgende menu</string>

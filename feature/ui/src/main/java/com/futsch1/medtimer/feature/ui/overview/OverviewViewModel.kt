@@ -13,12 +13,14 @@ import com.futsch1.medtimer.core.domain.model.Medicine
 import com.futsch1.medtimer.core.domain.model.OverviewFilter
 import com.futsch1.medtimer.core.domain.model.PendingSnooze
 import com.futsch1.medtimer.core.domain.model.ReminderEvent
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.core.domain.model.SimulatedReminder
 import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.domain.repository.MedicineRepository
 import com.futsch1.medtimer.core.domain.repository.ReminderEventRepository
 import com.futsch1.medtimer.core.ui.list.SelectionListController
 import com.futsch1.medtimer.feature.reminders.api.SimulatedReminders
+import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
 import com.futsch1.medtimer.feature.ui.TagFilterViewModel
 import com.futsch1.medtimer.feature.ui.event.PastReminderEvent
 import com.futsch1.medtimer.feature.ui.event.PastReminderEventPreferences
@@ -74,6 +76,7 @@ class OverviewViewModel @AssistedInject constructor(
     private val simulatedReminderEventFactory: SimulatedReminderEvent.Factory,
     private val powerManager: PowerManager,
     overviewDayRequests: OverviewDayRequests,
+    private val reminderCommandBus: ReminderCommandBus,
     @param:ApplicationContext private val context: Context,
     @param:IsDebugBuild private val isDebugBuild: Boolean,
     @Dispatcher(MedTimerDispatchers.Default) defaultDispatcher: CoroutineDispatcher,
@@ -287,7 +290,7 @@ class OverviewViewModel @AssistedInject constructor(
         )
         state.warnings.showExactRemindersWarning = showExactRemindersWarning(
             warningsSuppressed = isDebugBuild,
-            exactReminders = preferencesDataSource.preferences.value.exactReminders,
+            reminderSchedulingMode = preferencesDataSource.preferences.value.reminderSchedulingMode,
             exactRemindersWarningShown = persistentData.exactRemindersWarningShown,
         )
     }
@@ -303,7 +306,8 @@ class OverviewViewModel @AssistedInject constructor(
     }
 
     fun enableExactReminders() {
-        preferencesDataSource.putBoolean(PreferencesDataSource.EXACT_REMINDERS, true)
+        preferencesDataSource.setReminderSchedulingMode(ReminderSchedulingMode.EXACT)
+        viewModelScope.launch { reminderCommandBus.scheduleNextNotification() }
         dismissExactRemindersWarning()
     }
 

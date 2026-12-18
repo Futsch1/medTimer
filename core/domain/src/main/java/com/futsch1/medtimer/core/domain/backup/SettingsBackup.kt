@@ -36,5 +36,6 @@ data class SettingsBackup(
     val homeLatitude: Double?,
     val homeLongitude: Double?,
     val homeRadiusMeters: Float?,
-    val alarmVolumeRampSeconds: Int = 0
+    val alarmVolumeRampSeconds: Int = 0,
+    val reminderSchedulingMode: String? = null
 )

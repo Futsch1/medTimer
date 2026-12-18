@@ -5,13 +5,14 @@ import com.futsch1.medtimer.core.common.di.IsDebugBuild
 import com.futsch1.medtimer.core.common.di.TimeAccessModule
 import com.futsch1.medtimer.core.common.time.TimeAccess
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.di.BuildConfigModule
 import com.futsch1.medtimer.utilities.pollUntil
 import dagger.hilt.android.testing.BindValue
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.UninstallModules
-import org.junit.Assert.assertFalse
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import javax.inject.Inject
@@ -34,7 +35,7 @@ class ExactRemindersWarningTest : MedTimerTestBase() {
     @Test
     @AllowFlaky(attempts = 3)
     fun enableExactRemindersFromWarning() {
-        assertFalse(preferencesDataSource.preferences.value.exactReminders)
+        assertEquals(ReminderSchedulingMode.BEST_EFFORT, preferencesDataSource.preferences.value.reminderSchedulingMode)
         appIntro.skip()
 
         navigation.toOverview()
@@ -42,7 +43,7 @@ class ExactRemindersWarningTest : MedTimerTestBase() {
         overview.clickWarningButton(R.string.exact_reminders_warning_title, R.string.enable)
 
         overview.assertWarningGone(R.string.exact_reminders_warning_title)
-        assertTrue(pollUntil { preferencesDataSource.preferences.value.exactReminders })
+        assertTrue(pollUntil { preferencesDataSource.preferences.value.reminderSchedulingMode == ReminderSchedulingMode.EXACT })
     }
 
     @Test

@@ -105,6 +105,10 @@
     <string name="color">Szín</string>
     <string name="select_color">Válasszon színt</string>
     <string name="exact_reminders">Pontos emlékeztetők</string>
+    <string name="reminder_scheduling">Emlékeztetők ütemezése</string>
+    <string name="reminder_scheduling_best_effort">Legjobb erőfeszítésű emlékeztetők — az Android késleltetheti őket az akkumulátor kíméléséhez</string>
+    <string name="reminder_scheduling_exact">Pontos emlékeztetők — több akkumulátort fogyaszthatnak</string>
+    <string name="reminder_scheduling_alarm">Ébresztő emlékeztetők — legnagyobb pontosság; az Android ébresztőikont jelenít meg</string>
     <string name="change_color_toast">A szín módosítása csak a jövőbeli eseményekre lesz érvényes</string>
     <string name="exact_reminders_summary">Az emlékeztetők pontos időpontra vannak ütemezve (növeli az akkumulátorhasználatot)</string>
     <string name="enable_alarm_dialog">Ahhoz, hogy a pontos riasztások ütemezése engedélyezve legyen, engedélyezd a MedTimer számára a következő menüben</string>

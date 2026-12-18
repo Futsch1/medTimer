@@ -1,5 +1,6 @@
 package com.futsch1.medtimer.feature.ui.overview
 
+import com.futsch1.medtimer.core.domain.model.ReminderSchedulingMode
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -55,7 +56,7 @@ class OverviewWarningsTest {
         assertTrue(
             showExactRemindersWarning(
                 warningsSuppressed = false,
-                exactReminders = false,
+                reminderSchedulingMode = ReminderSchedulingMode.BEST_EFFORT,
                 exactRemindersWarningShown = false,
             )
         )
@@ -66,7 +67,18 @@ class OverviewWarningsTest {
         assertFalse(
             showExactRemindersWarning(
                 warningsSuppressed = false,
-                exactReminders = true,
+                reminderSchedulingMode = ReminderSchedulingMode.EXACT,
+                exactRemindersWarningShown = false,
+            )
+        )
+    }
+
+    @Test
+    fun `exact reminders warning is hidden for alarm reminders`() {
+        assertFalse(
+            showExactRemindersWarning(
+                warningsSuppressed = false,
+                reminderSchedulingMode = ReminderSchedulingMode.ALARM,
                 exactRemindersWarningShown = false,
             )
         )
@@ -77,7 +89,7 @@ class OverviewWarningsTest {
         assertFalse(
             showExactRemindersWarning(
                 warningsSuppressed = false,
-                exactReminders = false,
+                reminderSchedulingMode = ReminderSchedulingMode.BEST_EFFORT,
                 exactRemindersWarningShown = true,
             )
         )
@@ -88,7 +100,7 @@ class OverviewWarningsTest {
         assertFalse(
             showExactRemindersWarning(
                 warningsSuppressed = true,
-                exactReminders = false,
+                reminderSchedulingMode = ReminderSchedulingMode.BEST_EFFORT,
                 exactRemindersWarningShown = false,
             )
         )
