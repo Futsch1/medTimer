@@ -114,13 +114,13 @@
     <string name="three_days">3 dny</string>
     <string name="color">Barva</string>
     <string name="select_color">Vybrat barvu</string>
-    <string name="exact_reminders">Přesná připomenutí</string>
+
     <string name="reminder_scheduling">Plánování připomenutí</string>
-    <string name="reminder_scheduling_best_effort">Připomenutí podle možností — Android je může kvůli úspoře baterie zpozdit</string>
+    <string name="reminder_scheduling_standard">Standardní připomenutí — Android je může kvůli úspoře baterie zpozdit</string>
     <string name="reminder_scheduling_exact">Přesná připomenutí — mohou spotřebovat více baterie</string>
     <string name="reminder_scheduling_alarm">Připomenutí jako budík — nejvyšší přesnost; Android zobrazuje ikonu budíku</string>
     <string name="change_color_toast">Změny v barvě mají účinek pouze u budoucích událostí</string>
-    <string name="exact_reminders_summary">Připomenutí jsou naplánována na přesný čas (zvyšuje spotřebu baterie)</string>
+
     <string name="enable_alarm_dialog">Pro možnost naplánovaní přesných připomenutí povolte toto aplikaci MedTimer v následujícím menu</string>
     <string name="generate_test_data">Vygenerovat testovací data</string>
     <string name="create_reminder_dosage_hint">Dávka pro nové upozornění</string>

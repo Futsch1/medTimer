@@ -142,13 +142,13 @@
     <string name="three_days">3 أيام</string>
     <string name="color">اللون</string>
     <string name="select_color">تحديد اللون</string>
-    <string name="exact_reminders">تذكيرات دقيقة</string>
+
     <string name="reminder_scheduling">جدولة التذكيرات</string>
-    <string name="reminder_scheduling_best_effort">تذكيرات حسب الإمكان — قد يؤخرها Android لتوفير البطارية</string>
+    <string name="reminder_scheduling_standard">تذكيرات عادية — قد يؤخرها Android لتوفير البطارية</string>
     <string name="reminder_scheduling_exact">تذكيرات دقيقة — قد تستهلك بطارية أكثر</string>
     <string name="reminder_scheduling_alarm">تذكيرات المنبه — أعلى دقة؛ يعرض Android رمز المنبه</string>
     <string name="change_color_toast">ملاحظة: تغييرات اللون لا تسري إلا على الأحداث المستقبلية</string>
-    <string name="exact_reminders_summary">يتم جدولة التذكيرات في الوقت المحدد (يزيد من استهلاك البطارية)</string>
+
     <string name="alternative">بديل</string>
     <string name="before_meal">قبل الوجبة</string>
     <string name="enable_alarm_dialog">للسماح بجدولة التنبيهات الدقيقة، فعّل ذلك لتطبيق منبه الدواء في القائمة التالية</string>

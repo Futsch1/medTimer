@@ -101,9 +101,9 @@
     <string name="three_days">3 天</string>
     <string name="color">标记颜色</string>
     <string name="select_color">自定义颜色</string>
-    <string name="exact_reminders">精确时间提醒</string>
+
     <string name="change_color_toast">颜色更改仅在将来的提醒与记录上生效</string>
-    <string name="exact_reminders_summary">在精确的时间进行提醒 (更加耗电)</string>
+
     <string name="enable_alarm_dialog">要使用精确时间提醒，请在以下菜单中为 MedTimer 启用此功能</string>
     <string name="generate_test_data">生成测试数据</string>
     <string name="create_reminder_dosage_hint">请输入服药剂量</string>

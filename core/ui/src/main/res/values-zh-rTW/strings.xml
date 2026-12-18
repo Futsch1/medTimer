@@ -101,9 +101,9 @@
     <string name="three_days">3 天</string>
     <string name="color">顔色</string>
     <string name="select_color">選擇顔色</string>
-    <string name="exact_reminders">精確提醒</string>
+
     <string name="change_color_toast">請注意，顏色變更僅會影響未來的事件</string>
-    <string name="exact_reminders_summary">提醒會在精確時間排程（將增加電池耗電）</string>
+
     <string name="enable_alarm_dialog">若要允許排程精確提醒，請在以下選單中為 MedTimer 啟用此設定</string>
     <string name="generate_test_data">產生測試資料</string>
     <string name="theme">主題</string>

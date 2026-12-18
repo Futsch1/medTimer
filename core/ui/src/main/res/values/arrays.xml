@@ -10,7 +10,7 @@
         <item>@string/daily_below_threshold</item>
     </string-array>
     <string-array name="reminder_scheduling_entries">
-        <item>@string/reminder_scheduling_best_effort</item>
+        <item>@string/reminder_scheduling_standard</item>
         <item>@string/reminder_scheduling_exact</item>
         <item>@string/reminder_scheduling_alarm</item>
     </string-array>

@@ -228,16 +228,16 @@
     <string name="intro_notifications">Zezwolenie na powiadomienia</string>
     <string name="intro_notifications_description">MedTimer potrzebuje zezwolenia na powiadomienia, aby ostrzegać Cię, gdy nadejdzie pora przypomnienia. Możesz pominąć wprowadzenie i wybrać, czy zezwolić na powiadomienia; później możesz zmienić to w ustawieniach Androida.</string>
     <string name="clear_events">Wyczyść całą historię</string>
-    <string name="exact_reminders">Dokładne przypomnienia</string>
+
     <string name="reminder_scheduling">Harmonogram przypomnień</string>
-    <string name="reminder_scheduling_best_effort">Przypomnienia w miarę możliwości — Android może je opóźnić, aby oszczędzać baterię</string>
+    <string name="reminder_scheduling_standard">Standardowe przypomnienia — Android może je opóźnić, aby oszczędzać baterię</string>
     <string name="reminder_scheduling_exact">Dokładne przypomnienia — mogą zużywać więcej baterii</string>
     <string name="reminder_scheduling_alarm">Przypomnienia alarmowe — najwyższa precyzja; Android wyświetla ikonę alarmu</string>
     <string name="hide_med_name">Ukryj nazwę leku w powiadomieniu</string>
     <string name="disable_widget">Wyłącz widgety na ekranie głównym</string>
     <string name="disable_widget_summary">Zapobiegaj wyświetlaniu przez widgety wrażliwych informacji o lekach na ekranie głównym</string>
     <string name="date">Data</string>
-    <string name="exact_reminders_summary">Przypomnienia są zaplanowane na dokładny czas (zwiększa to zużycie baterii)</string>
+
     <string name="edit_event">Edytuj zdarzenie</string>
     <string name="period_start">Aktywne od</string>
     <string name="repeat_reminders_summary">Automatycznie wyświetlaj przypomnienie ponownie, aż zostanie oznaczone jako przyjęte lub pominięte</string>

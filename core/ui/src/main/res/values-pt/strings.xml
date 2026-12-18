@@ -107,9 +107,9 @@
     <string name="three_days">3 dias</string>
     <string name="color">Cor</string>
     <string name="select_color">Selecionar cor</string>
-    <string name="exact_reminders">Lembretes exatos</string>
+
     <string name="reminder_scheduling">Agendamento de lembretes</string>
-    <string name="reminder_scheduling_best_effort">Lembretes de melhor esforço — o Android pode atrasá-los para poupar bateria</string>
+    <string name="reminder_scheduling_standard">Lembretes padrão — o Android pode atrasá-los para poupar bateria</string>
     <string name="reminder_scheduling_exact">Lembretes exatos — podem consumir mais bateria</string>
     <string name="reminder_scheduling_alarm">Lembretes de alarme — máxima precisão; o Android mostra um ícone de alarme</string>
     <string name="change_color_toast">Note que mudanças de cor só terão efeito em eventos futuros</string>
@@ -219,7 +219,7 @@
     <string name="minutes_10">10 minutos</string>
     <string name="create_reminder_dosage_hint">Dosagem para novo lembrete</string>
     <string name="are_you_sure_delete_events">Isto irá apagar permanentemente todo o histórico de medicamentos. Esta ação não pode ser desfeita.</string>
-    <string name="exact_reminders_summary">Lembretes são agendados para o horário exato (aumenta o uso da bateria)</string>
+
     <string name="time_before_meal">x minutos antes da refeição</string>
     <string name="generate_test_data">Gerar dados de teste</string>
     <string name="minutes_15">15 minutos</string>

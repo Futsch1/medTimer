@@ -68,7 +68,7 @@
     <string name="three_days">3 päeva</string>
     <string name="color">Värv</string>
     <string name="select_color">Vali värv</string>
-    <string name="exact_reminders">Täpsed meeldetuletused</string>
+
     <string name="change_color_toast">Palun arvesta, et värvide muudatused kehtivad vaid tulevaste sündmuste puhul</string>
     <string name="theme">Kujundus</string>
     <string name="alternative">Alternatiivne</string>
@@ -289,7 +289,7 @@
     <string name="reminders_cannot_be_skipped_summary">Sisselülitamisel saab meeldetuletusi tühistada ainult siis, kui ravim on märgitud võetuks. Seda saad iga üksiku ravimi kohta sisse lülitada.</string>
     <string name="close" tools:ignore="MissingTranslation">Sulge</string>
     <string name="more_options" tools:ignore="MissingTranslation">Lisavalikud</string>
-    <string name="exact_reminders_summary">Meeldetuletuste kuvamine ajastatakse täpselt (suurendab akukasutust)</string>
+
     <string name="enable_alarm_dialog">Täpsete äratuste toimimiseks luba järgmisest vaatest MedTimeri jaoks sellised õigused</string>
     <string name="cycle_consecutive_days">Aktiivseid päevi</string>
     <string name="restore_start">Järgnevaga asendad kõik ravimite seadistused ja /või meeldetuletused.\n\nKas jätkad?</string>

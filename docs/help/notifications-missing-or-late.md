@@ -51,7 +51,7 @@ when needed; enabling it does not guarantee sound in every device state.
 
 In **Settings → Reminder behavior**, **Reminder scheduling** offers three modes:
 
-- **Best effort reminders** use inexact alarms. Android may delay them to save battery.
+- **Standard reminders** use inexact alarms. Android may delay them to save battery.
 - **Exact reminders** use Android's exact-alarm scheduling when allowed; this can increase battery use.
 - **Alarm reminders** use Android's alarm-clock scheduling and may appear as the device's next alarm.
 
@@ -68,7 +68,7 @@ changing a setting does not prove that future notifications will arrive on time.
 ### What the Overview warnings mean
 
 Overview may show **Battery optimization is enabled** or **Exact reminders are disabled**. These are prompts to review
-settings, not tests of notification delivery. The exact-reminders warning is shown when **Best effort reminders** is
+settings, not tests of notification delivery. The exact-reminders warning is shown when **Standard reminders** is
 selected.
 
 Selecting **OK** dismisses a warning persistently. It does not change the related setting or grant Android permission.
