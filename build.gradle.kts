@@ -11,6 +11,7 @@ plugins {
 buildscript {
     repositories {
         google()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         maven { url = uri("https://jitpack.io") }
     }
     dependencies {
