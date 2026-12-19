@@ -1,9 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [v1.26.11](https://github.com/Futsch1/medTimer/releases/tag/v1.26.11) — 2026-12-19
 
 - Rename the location-based snooze notification action to “Remind at home” to distinguish it from “Snooze”.
-- Reorganize settings into top-level categories (Reminder behavior, Notifications, Alarms & snooze, Overview, Privacy & security, General & system), rename "Repeat reminders" to "Automatic repeats", link the notification troubleshooting guide directly from settings, and remove redundant "in overview" wording from Overview preferences.
+- Reorganize settings into top-level categories (Reminder behavior, Notifications, Alarms & snooze, Overview, Privacy &
+  security, General & system), rename "Repeat reminders" to "Automatic repeats", link the notification troubleshooting
+  guide directly from settings, and remove redundant "in overview" wording from Overview preferences.
 - Replace the exact-reminder switch with Standard, Exact, and Alarm scheduling modes, preserving existing preferences.
 - Added a retrospective release history, linked it from the README, and documented how to maintain it.
 - Fixed an app-not-responding issue in reminder scheduling.

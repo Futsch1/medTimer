@@ -50,6 +50,7 @@ class ScreenshotsTest : MedTimerTestBase() {
         Screengrab.screenshot("2")
 
         medicines.clickItem(0)
+        medicineEditor.assertReminderSetupGuidanceAbsent()
         Screengrab.screenshot("3")
 
         reminders.inSettingsOf(1) { Screengrab.screenshot("4") }
