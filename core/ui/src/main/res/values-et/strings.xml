@@ -408,7 +408,7 @@
     <string name="paste_no_date">Kuupäeva kleepimine ei õnnestunud</string>
     <string name="no_action">Tegevust pole</string>
     <string name="reminder_scheduling">Meeldetuletuste ajastamine</string>
-    <string name="reminder_scheduling_best_effort">„Parima jõupingutuse“ alusel tehtud meeldetuletused - Android võib neid aku säästmiseks edasi lükata</string>
+    <string name="reminder_scheduling_standard">„Parima jõupingutuse“ alusel tehtud meeldetuletused - Android võib neid aku säästmiseks edasi lükata</string>
     <string name="reminder_scheduling_exact">Täpsed meeldetuletused - võivad kasutada rohkem akut</string>
     <string name="reminder_scheduling_alarm">Äratusepõhised meeldetuletused - kõige täpsemad meeldetuletused, mille puhul Android kuvab ka äratuse ikooni</string>
 </resources>
