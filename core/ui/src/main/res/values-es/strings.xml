@@ -110,13 +110,11 @@
     <string name="three_days">3 días</string>
     <string name="color">Color</string>
     <string name="select_color">Seleccionar color</string>
-
     <string name="reminder_scheduling">Programación de recordatorios</string>
     <string name="reminder_scheduling_standard">Recordatorios estándar — Android puede retrasarlos para ahorrar batería</string>
     <string name="reminder_scheduling_exact">Recordatorios exactos — pueden consumir más batería</string>
     <string name="reminder_scheduling_alarm">Recordatorios de alarma — máxima precisión; Android muestra un icono de alarma</string>
     <string name="change_color_toast">Ten en cuenta que los cambios en el color sólo tienen efecto en futuros eventos</string>
-
     <string name="enable_alarm_dialog">Para permitir programar recordatorios exactos, concede el permiso a MedTimer en el siguiente menú</string>
     <string name="generate_test_data">Generar datos de prueba</string>
     <string name="create_reminder_dosage_hint">Dosis para el nuevo recordatorio</string>
@@ -425,7 +423,7 @@
     <string name="section_scheduling">Programación</string>
     <string name="section_after_reminder_appears">Después de que aparezca un recordatorio</string>
     <string name="section_full_screen_alarms">Alarmas a pantalla completa</string>
-    <string name="section_snoozing">Posponer</string>
+    <string name="section_snoozing">Aplazamiento</string>
     <string name="section_display">Pantalla</string>
     <string name="section_android_configuration">Configuración de Android</string>
 </resources>
