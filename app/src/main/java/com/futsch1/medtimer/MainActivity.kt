@@ -13,6 +13,7 @@ import android.os.Handler
 import android.os.PowerManager
 import android.util.Log
 import android.view.WindowManager
+import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -34,6 +35,7 @@ import com.futsch1.medtimer.core.datastore.PersistentDataDataSource
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
 import com.futsch1.medtimer.core.domain.model.ThemeSetting
 import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
+import com.futsch1.medtimer.databinding.ContentMainBinding
 import com.futsch1.medtimer.feature.reminders.ReminderNotificationChannelManager.Companion.initialize
 import com.futsch1.medtimer.feature.reminders.ReminderSchedulerService
 import com.futsch1.medtimer.feature.reminders.api.command.ReminderCommandBus
@@ -50,6 +52,8 @@ import javax.inject.Inject
 class MainActivity : AppCompatActivity() {
     private var navHostFragment: NavHostFragment? = null
     private var showOverviewWhenContentBound = false
+    private var startPending = false
+    private var contentStarted = false
 
     @Inject
     lateinit var autostartService: AutostartService
@@ -160,12 +164,25 @@ class MainActivity : AppCompatActivity() {
     }
 
     private suspend fun start() {
+        if (contentStarted) {
+            return
+        }
+        if (supportFragmentManager.isStateSaved) {
+            startPending = true
+            return
+        }
+
+        startPending = false
+        contentStarted = true
+        // Inflate before Compose can defer the binding factory until after onSaveInstanceState.
+        val contentBinding = ContentMainBinding.inflate(layoutInflater, FrameLayout(this), false)
         setContentView(
             ComposeView(this).apply {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
                     MedTimerTheme {
                         AppNavigationScaffold(
+                            contentBinding = contentBinding,
                             onContentBound = ::onContentBound,
                             onNavItemClick = ::onNavItemClick,
                         )
@@ -178,6 +195,15 @@ class MainActivity : AppCompatActivity() {
         this.intent = Intent()
 
         checkForceStopped()
+    }
+
+    override fun onResumeFragments() {
+        super.onResumeFragments()
+        if (startPending) {
+            lifecycleScope.launch {
+                start()
+            }
+        }
     }
 
     private fun handleBackPressed() {

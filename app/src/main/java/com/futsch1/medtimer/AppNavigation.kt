@@ -126,6 +126,7 @@ internal fun topLevelDestinationId(destination: NavDestination): Int =
  */
 @Composable
 fun AppNavigationScaffold(
+    contentBinding: ContentMainBinding,
     onContentBound: (NavHostFragment) -> Unit,
     onNavItemClick: (NavController, Int) -> Unit,
 ) {
@@ -163,7 +164,10 @@ fun AppNavigationScaffold(
         val keyboard =
             if (LocalWindowInfo.current.isWindowFocused) WindowInsets.ime else WindowInsets(0)
         Column(Modifier.windowInsetsPadding(WindowInsets.systemBars.union(keyboard))) {
-            AndroidViewBinding(ContentMainBinding::inflate, Modifier.weight(1f)) {
+            AndroidViewBinding(
+                factory = { _, _, _ -> contentBinding },
+                modifier = Modifier.weight(1f),
+            ) {
                 // The update block runs on every recomposition; set up exactly once.
                 if (navController == null) {
                     val fragment = root.getFragment<NavHostFragment>()
