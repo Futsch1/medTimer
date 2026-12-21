@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Fixed a startup crash when the navigation host was inflated after the activity state had been saved.
+
 ## [v1.26.11](https://github.com/Futsch1/medTimer/releases/tag/v1.26.11) — 2026-12-19
 
 - Rename the location-based snooze notification action to “Remind at home” to distinguish it from “Snooze”.
