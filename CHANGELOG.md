@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Play an alarm ringtone preview when selecting a sound.
+
 ## [v1.26.11](https://github.com/Futsch1/medTimer/releases/tag/v1.26.11) — 2026-12-19
 
 - Rename the location-based snooze notification action to “Remind at home” to distinguish it from “Snooze”.
