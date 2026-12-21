@@ -13,6 +13,7 @@ import androidx.biometric.BiometricManager.BIOMETRIC_SUCCESS
 import androidx.biometric.BiometricPrompt
 import androidx.fragment.app.FragmentActivity
 import com.futsch1.medtimer.core.common.LogTags
+import com.futsch1.medtimer.core.ui.R
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -21,7 +22,6 @@ import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
-import com.futsch1.medtimer.core.ui.R
 
 
 class Biometrics @AssistedInject constructor(
@@ -31,7 +31,7 @@ class Biometrics @AssistedInject constructor(
     @Assisted("onFailure") private val failureCallback: () -> Unit
 ) {
     companion object {
-        private const val KEY_ALIAS = "MedTimerBiometricKey"
+        private const val KEY_ALIAS = "MedTimerBiometricKeyWithPIN"
     }
 
     @AssistedFactory
@@ -70,44 +70,45 @@ class Biometrics @AssistedInject constructor(
         null
     }
 
-    private val biometricPrompt: BiometricPrompt = BiometricPrompt(activity, context.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
-        override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-            super.onAuthenticationError(errorCode, errString)
-            failureCallback()
-        }
-
-        override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-            super.onAuthenticationSucceeded(result)
-
-            if (result.cryptoObject == null) {
-                Log.d(LogTags.BIOMETRICS, "Successfully authenticated with device credentials")
-                successCallback()
-                return
-            }
-
-            val resultCipher = result.cryptoObject?.cipher
-            if (resultCipher == null) {
-                Log.w(LogTags.BIOMETRICS, "Failed to authenticate with biometrics - no crypto object")
-                failureCallback()
-                return
-            }
-
-            try {
-                val testData = "medtimer_auth".toByteArray(Charsets.UTF_8)
-                resultCipher.doFinal(testData)
-                Log.d(LogTags.BIOMETRICS, "Successfully authenticated with biometrics")
-                successCallback()
-            } catch (e: Exception) {
-                Log.w(LogTags.BIOMETRICS, "Failed to authenticate with biometrics: $e")
+    private val biometricPrompt: BiometricPrompt =
+        BiometricPrompt(activity, context.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
+            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                super.onAuthenticationError(errorCode, errString)
                 failureCallback()
             }
-        }
 
-        override fun onAuthenticationFailed() {
-            super.onAuthenticationFailed()
-            authenticate()
-        }
-    })
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                super.onAuthenticationSucceeded(result)
+
+                if (result.cryptoObject == null) {
+                    Log.d(LogTags.BIOMETRICS, "Successfully authenticated with device credentials")
+                    successCallback()
+                    return
+                }
+
+                val resultCipher = result.cryptoObject?.cipher
+                if (resultCipher == null) {
+                    Log.w(LogTags.BIOMETRICS, "Failed to authenticate with biometrics - no crypto object")
+                    failureCallback()
+                    return
+                }
+
+                try {
+                    val testData = "medtimer_auth".toByteArray(Charsets.UTF_8)
+                    resultCipher.doFinal(testData)
+                    Log.d(LogTags.BIOMETRICS, "Successfully authenticated with biometrics")
+                    successCallback()
+                } catch (e: Exception) {
+                    Log.w(LogTags.BIOMETRICS, "Failed to authenticate with biometrics: $e")
+                    failureCallback()
+                }
+            }
+
+            override fun onAuthenticationFailed() {
+                super.onAuthenticationFailed()
+                authenticate()
+            }
+        })
 
     private fun generateSecretKey() {
         val keyStore = KeyStore.getInstance("AndroidKeyStore").apply {
@@ -118,7 +119,7 @@ class Biometrics @AssistedInject constructor(
             return
         }
         Log.d(LogTags.BIOMETRICS, "Generating key")
-        val keyGenParameterSpec = KeyGenParameterSpec.Builder(
+        val keyGenParameterSpecBuilder = KeyGenParameterSpec.Builder(
             KEY_ALIAS,
             KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
         )
@@ -126,7 +127,15 @@ class Biometrics @AssistedInject constructor(
             .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_PKCS7)
             .setUserAuthenticationRequired(true)
             .setInvalidatedByBiometricEnrollment(true)
-            .build()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            keyGenParameterSpecBuilder.setUserAuthenticationParameters(
+                30,
+                KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL
+            )
+        }
+        val keyGenParameterSpec = keyGenParameterSpecBuilder.build()
+
         val keyGenerator = KeyGenerator.getInstance(
             KeyProperties.KEY_ALGORITHM_AES,
             "AndroidKeyStore"
