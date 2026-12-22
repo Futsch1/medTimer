@@ -68,7 +68,6 @@
     <string name="three_days">3 päeva</string>
     <string name="color">Värv</string>
     <string name="select_color">Vali värv</string>
-
     <string name="change_color_toast">Palun arvesta, et värvide muudatused kehtivad vaid tulevaste sündmuste puhul</string>
     <string name="theme">Kujundus</string>
     <string name="alternative">Alternatiivne</string>
@@ -290,7 +289,6 @@
     <string name="reminders_cannot_be_skipped_summary">Sisselülitamisel saab meeldetuletusi tühistada ainult siis, kui ravim on märgitud võetuks. Seda saad iga üksiku ravimi kohta sisse lülitada.</string>
     <string name="close" tools:ignore="MissingTranslation">Sulge</string>
     <string name="more_options" tools:ignore="MissingTranslation">Lisavalikud</string>
-
     <string name="enable_alarm_dialog">Täpsete äratuste toimimiseks luba järgmisest vaatest MedTimeri jaoks sellised õigused</string>
     <string name="cycle_consecutive_days">Aktiivseid päevi</string>
     <string name="restore_start">Järgnevaga asendad kõik ravimite seadistused ja /või meeldetuletused.\n\nKas jätkad?</string>
@@ -411,4 +409,15 @@
     <string name="reminder_scheduling_standard">„Parima jõupingutuse“ alusel tehtud meeldetuletused - Android võib neid aku säästmiseks edasi lükata</string>
     <string name="reminder_scheduling_exact">Täpsed meeldetuletused - võivad kasutada rohkem akut</string>
     <string name="reminder_scheduling_alarm">Äratusepõhised meeldetuletused - kõige täpsemad meeldetuletused, mille puhul Android kuvab ka äratuse ikooni</string>
+    <string name="notifications">Teavitused</string>
+    <string name="reminder_behavior">Meeldetuletuste toimine</string>
+    <string name="alarms_and_snooze">Äratused ja nende edasilükkamine</string>
+    <string name="privacy_and_security">Privaatsus ja turvalisus</string>
+    <string name="general_and_system">Üldine ja süsteem</string>
+    <string name="section_scheduling">Ajastamine</string>
+    <string name="section_after_reminder_appears">Peale meeldetuletuse ilmumist</string>
+    <string name="section_full_screen_alarms">Äratused täisekraanivaates</string>
+    <string name="section_snoozing">Lükkan edasi</string>
+    <string name="section_display">Ekraan</string>
+    <string name="section_android_configuration">Androidi seadistused</string>
 </resources>
