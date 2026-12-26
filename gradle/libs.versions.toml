@@ -12,7 +12,7 @@ ksp = "2.3.15"
 # AndroidX
 appcompat = "1.8.0"
 webkit = "1.18.0"
-core-ktx = "1.19.1"
+core-ktx = "1.20.0"
 constraintlayout = "2.2.2"
 navigation = "2.10.2"
 preference-ktx = "1.2.1"
