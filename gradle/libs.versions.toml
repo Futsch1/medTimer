@@ -62,7 +62,7 @@ kotlinx-coroutines = "1.11.0"
 # Compose
 compose-bom = "2026.12.00"
 kotlinx-collections-immutable = "0.5.2"
-kotlin-compose-compiler = "2.4.21"
+kotlin-compose-compiler = "2.5.0"
 
 [libraries]
 
