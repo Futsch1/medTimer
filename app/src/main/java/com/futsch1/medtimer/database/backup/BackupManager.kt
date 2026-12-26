@@ -229,6 +229,7 @@ class BackupManager @AssistedInject constructor(
         var restoreSuccessful = false
         try {
             val rootElement = JsonParser.parseString(json).getAsJsonObject()
+            restoreSuccessful = rootElement.has(MEDICINE_KEY) || rootElement.has(EVENT_KEY)
             if (rootElement.has(MEDICINE_KEY)) {
                 restoreSuccessful = restoreBackup(
                     rootElement[MEDICINE_KEY].toString(),
