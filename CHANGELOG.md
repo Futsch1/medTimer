@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Play an alarm ringtone preview when selecting a sound.
+- Fixed restoring backups that contain only reminder events.
 
 ## [v1.26.11](https://github.com/Futsch1/medTimer/releases/tag/v1.26.11) — 2026-12-19
 

@@ -226,9 +226,13 @@ class BackupManager @AssistedInject constructor(
     }
 
     private suspend fun restoreCombinedBackup(json: String): Boolean {
-        var restoreSuccessful = false
+        var restoreSuccessful = true
         try {
             val rootElement = JsonParser.parseString(json).getAsJsonObject()
+            if (listOf(MEDICINE_KEY, EVENT_KEY, SETTINGS_KEY).none { rootElement.has(it) }) {
+                // Not a combined backup, let the caller try the legacy formats
+                return false
+            }
             if (rootElement.has(MEDICINE_KEY)) {
                 restoreSuccessful = restoreBackup(
                     rootElement[MEDICINE_KEY].toString(),
@@ -242,7 +246,8 @@ class BackupManager @AssistedInject constructor(
                 )
             }
             if (rootElement.has(SETTINGS_KEY)) {
-                JSONSettingsBackup(preferencesDataSource).applyBackup(rootElement[SETTINGS_KEY].toString())
+                restoreSuccessful = restoreSuccessful &&
+                        JSONSettingsBackup(preferencesDataSource).applyBackup(rootElement[SETTINGS_KEY].toString())
             }
         } catch (_: JsonSyntaxException) {
             restoreSuccessful = false
