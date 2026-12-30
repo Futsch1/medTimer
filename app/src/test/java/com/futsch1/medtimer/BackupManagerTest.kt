@@ -9,22 +9,32 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import com.futsch1.medtimer.core.datastore.PreferencesDataSource
+import com.futsch1.medtimer.core.domain.backup.FullMedicineBackup
+import com.futsch1.medtimer.core.domain.backup.MedicineBackup
 import com.futsch1.medtimer.core.domain.backup.ReminderEventBackup
+import com.futsch1.medtimer.core.domain.model.BackupInterval
+import com.futsch1.medtimer.core.domain.model.UserPreferences
 import com.futsch1.medtimer.core.domain.repository.BackupRepository
 import com.futsch1.medtimer.core.ui.R
 import com.futsch1.medtimer.database.backup.BackupManager
+import com.futsch1.medtimer.database.backup.JSONMedicineBackup
 import com.futsch1.medtimer.database.backup.JSONReminderEventBackup
+import com.futsch1.medtimer.database.backup.JSONSettingsBackup
 import dagger.hilt.android.testing.BindValue
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.any
 import org.mockito.kotlin.argThat
+import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
+import org.mockito.kotlin.stub
+import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyBlocking
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -69,6 +79,38 @@ class BackupManagerTest {
 
         verifyBlocking(backupRepository, never()) { insertReminderEvents(any()) }
         assertEquals(context.getString(R.string.restore_failed), dialogMessage())
+    }
+
+    @Test
+    fun `should report failure when settings in the backup are invalid`() {
+        restore("""{"events": ${eventsBackup("Medicine A")}, "settings": "invalid"}""")
+
+        verifyBlocking(backupRepository) { insertReminderEvents(any()) }
+        assertEquals(context.getString(R.string.restore_failed), dialogMessage())
+    }
+
+    @Test
+    fun `should restore settings together with events`() {
+        restore("""{"events": ${eventsBackup("Medicine A")}, "settings": ${settingsBackup()}}""")
+
+        verify(mockPreferenceDataSource).setAutomaticBackupInterval(BackupInterval.WEEKLY)
+        assertEquals(context.getString(R.string.restore_successful), dialogMessage())
+    }
+
+    @Test
+    fun `should restore legacy medicine backup without combined keys`() {
+        backupRepository.stub { onBlocking { insertMedicine(any()) } doReturn 1 }
+        val medicine = MedicineBackup(name = "Medicine A", refillSizes = mutableListOf(), unit = "")
+        restore(JSONMedicineBackup(backupRepository).createBackupAsString(1, listOf(FullMedicineBackup(medicine))))
+
+        verifyBlocking(backupRepository) { insertMedicine(argThat { name == "Medicine A" }) }
+        assertEquals(context.getString(R.string.restore_successful), dialogMessage())
+    }
+
+    private fun settingsBackup(): String {
+        val preferences = UserPreferences.default().copy(automaticBackupInterval = BackupInterval.WEEKLY)
+        val source: PreferencesDataSource = mock { on { this.preferences } doReturn MutableStateFlow(preferences) }
+        return JSONSettingsBackup(source).createBackup().toString()
     }
 
     private fun eventsBackup(name: String) = JSONReminderEventBackup(backupRepository)
